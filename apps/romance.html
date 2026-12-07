@@ -3,33 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>사이하라 × 오마 연애 시뮬레이션</title>
+  <title>🔎×🏁 사이하라 × 오마 1년 인생 연애 시뮬레이션</title>
   <style>
     :root {
-      --bg: #f5f6fa;
+      --bg: #f4f5fa;
       --card: #ffffff;
-      --sub-card: #f0f2f8;
+      --sub-card: #eef0f7;
       --text: #191f28;
       --muted: #6b7684;
-      --border: #e5e8eb;
-      --accent: #6c5ce7;
-      --accent-soft: #efeafd;
-      --pink: #e84393;
-      --pink-soft: #fde8f2;
+      --border: #e2e6ef;
+      --accent: #5b4ce0;
+      --accent-soft: #ece9ff;
+      --pink: #e63973;
+      --pink-soft: #ffe8f0;
+      --gold: #c98a2e;
       --radius: 18px;
     }
 
     body.dark {
-      --bg: #111018;
-      --card: #1b1926;
-      --sub-card: #252234;
+      --bg: #0f0e17;
+      --card: #191726;
+      --sub-card: #232034;
       --text: #f3f1fa;
-      --muted: #9e97b5;
-      --border: #2e2a40;
-      --accent: #8b7cf6;
-      --accent-soft: rgba(139, 124, 246, 0.18);
+      --muted: #9d96b6;
+      --border: #2d2942;
+      --accent: #8576ff;
+      --accent-soft: rgba(133, 118, 255, 0.18);
       --pink: #ff6b9d;
       --pink-soft: rgba(255, 107, 157, 0.18);
+      --gold: #e6b35c;
     }
 
     * {
@@ -43,9 +45,9 @@
       font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.62;
       min-height: 100vh;
-      padding-bottom: 60px;
+      padding-bottom: 84px;
       transition: background-color 0.2s, color 0.2s;
     }
 
@@ -56,16 +58,17 @@
       z-index: 100;
       background: var(--card);
       border-bottom: 1px solid var(--border);
-      padding: 11px 16px;
+      padding: 10px 16px;
     }
 
     .nav-inner {
-      max-width: 640px;
+      max-width: 680px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .nav-left {
@@ -79,7 +82,7 @@
       background: var(--sub-card);
       border: 1px solid var(--border);
       color: var(--text);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       padding: 6px 10px;
       border-radius: 10px;
@@ -87,7 +90,7 @@
     }
 
     .app-title {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 800;
     }
 
@@ -99,12 +102,13 @@
 
     .nav-right {
       display: flex;
-      gap: 6px;
+      gap: 5px;
+      flex-wrap: wrap;
     }
 
     /* 메인 컨테이너 */
     main {
-      max-width: 640px;
+      max-width: 680px;
       margin: 14px auto 0;
       padding: 0 16px;
       display: flex;
@@ -112,7 +116,7 @@
       gap: 12px;
     }
 
-    /* 1. 상단 상태 카드 (날짜, 시간, 호감도, 신뢰도) */
+    /* 1. 기간 · 스탯 · 관계 상태 카드 */
     .status-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -124,11 +128,13 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
       margin-bottom: 10px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
     }
 
-    .day-tag {
+    .week-badge {
       background: var(--accent-soft);
       color: var(--accent);
       font-weight: 800;
@@ -136,8 +142,14 @@
       border-radius: 99px;
     }
 
-    .rel-stage {
-      font-weight: 700;
+    .ap-badge {
+      font-weight: 800;
+      color: var(--gold);
+      font-size: 0.8rem;
+    }
+
+    .rel-badge {
+      font-weight: 800;
       color: var(--pink);
       font-size: 0.8rem;
     }
@@ -145,13 +157,14 @@
     .bars-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
     .bar-head {
       display: flex;
       justify-content: space-between;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--muted);
       margin-bottom: 4px;
@@ -168,22 +181,46 @@
       height: 100%;
       background: var(--pink);
       border-radius: 99px;
-      transition: width 0.35s ease;
+      transition: width 0.3s ease;
     }
 
     .bar-fill-trust {
       height: 100%;
       background: var(--accent);
       border-radius: 99px;
-      transition: width 0.35s ease;
+      transition: width 0.3s ease;
     }
 
-    /* 2. 캐릭터 투샷 & 대화 스테이지 카드 */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      font-size: 0.75rem;
+    }
+
+    .stat-box {
+      background: var(--sub-card);
+      border-radius: 10px;
+      padding: 6px 8px;
+      text-align: center;
+    }
+
+    .stat-box span {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    .stat-box strong {
+      font-size: 0.85rem;
+    }
+
+    /* 2. 캐릭터 투샷 & 대화 스테이지 */
     .stage-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px 16px;
+      padding: 16px;
     }
 
     .couple-row {
@@ -191,8 +228,8 @@
       justify-content: space-around;
       align-items: center;
       gap: 10px;
-      margin-bottom: 14px;
-      padding-bottom: 14px;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -204,95 +241,113 @@
       flex: 1;
     }
 
-    .avatar-circle {
-      width: 72px;
-      height: 72px;
-      border-radius: 22px;
+    .avatar-box {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
       background: var(--sub-card);
       border: 2px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 2rem;
+      font-size: 1.9rem;
       overflow: hidden;
       margin-bottom: 6px;
       transition: transform 0.2s, border-color 0.2s;
     }
 
-    .char-unit.speaking .avatar-circle {
+    .char-unit.speaking .avatar-box {
       border-color: var(--accent);
       transform: translateY(-2px);
     }
 
-    .char-unit.ouma.speaking .avatar-circle {
+    .char-unit.ouma.speaking .avatar-box {
       border-color: var(--pink);
     }
 
-    .avatar-circle img {
+    .avatar-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
 
-    .char-label {
+    .char-name {
       font-size: 0.85rem;
       font-weight: 800;
     }
 
-    .char-sub {
-      font-size: 0.72rem;
+    .char-call {
+      font-size: 0.7rem;
       color: var(--muted);
     }
 
     .heart-bridge {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       color: var(--pink);
-      opacity: 0.85;
     }
 
-    /* 대화 말풍선 영역 */
     .dialogue-area {
       background: var(--sub-card);
       border-radius: 14px;
       padding: 14px 15px;
-      min-height: 132px;
+      min-height: 138px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       cursor: pointer;
     }
 
-    .speaker-name {
-      font-size: 0.8rem;
+    .speaker-line {
+      font-size: 0.82rem;
       font-weight: 800;
       color: var(--accent);
       margin-bottom: 5px;
     }
 
-    .speaker-name.ouma {
+    .speaker-line.ouma {
       color: var(--pink);
     }
 
-    .dialogue-msg {
+    .dialogue-text {
       font-size: 0.94rem;
       white-space: pre-line;
       word-break: keep-all;
     }
 
-    .tap-guide {
-      text-align: right;
+    .dialogue-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       font-size: 0.72rem;
       color: var(--muted);
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
-    /* 3. 행동 / 선택지 버튼 리스트 */
-    .action-section-title {
-      font-size: 0.82rem;
-      font-weight: 800;
+    /* 3. 행동 / 선택지 탭 & 버튼 */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--card);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .mode-tab {
+      border: none;
+      background: transparent;
       color: var(--muted);
-      margin-bottom: 8px;
-      padding-left: 2px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 9px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .mode-tab.active {
+      background: var(--accent);
+      color: #fff;
     }
 
     .action-list {
@@ -309,7 +364,7 @@
       color: var(--text);
       padding: 13px 15px;
       border-radius: 14px;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       font-weight: 600;
       cursor: pointer;
       display: flex;
@@ -326,11 +381,11 @@
 
     .action-btn.romance {
       background: var(--pink-soft);
-      border-color: rgba(232, 67, 147, 0.35);
+      border-color: rgba(230, 57, 115, 0.35);
     }
 
     .action-tag {
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 700;
       padding: 3px 8px;
       border-radius: 7px;
@@ -340,8 +395,21 @@
     }
 
     .action-btn.romance .action-tag {
-      background: rgba(232, 67, 147, 0.18);
+      background: rgba(230, 57, 115, 0.18);
       color: var(--pink);
+    }
+
+    .next-week-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 4px;
     }
 
     /* 모달 */
@@ -362,11 +430,11 @@
     .modal-sheet {
       background: var(--card);
       width: 100%;
-      max-width: 560px;
+      max-width: 580px;
       max-height: 88vh;
       overflow-y: auto;
       border-radius: 22px 22px 0 0;
-      padding: 22px 18px 28px;
+      padding: 22px 18px 30px;
     }
 
     .modal-head {
@@ -410,15 +478,15 @@
       cursor: pointer;
     }
 
-    .memory-item {
+    .dex-item {
       background: var(--sub-card);
       border-radius: 12px;
       padding: 12px;
       margin-bottom: 8px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
-    .memory-item.locked {
+    .dex-item.locked {
       opacity: 0.45;
     }
   </style>
@@ -430,151 +498,717 @@
       <div class="nav-left">
         <a href="../index.html" class="btn-chip">← 허브</a>
         <div>
-          <div class="app-title">사이하라 × 오마</div>
+          <div class="app-title">🔎×🏁 사이하라 × 오마 연애심</div>
           <div class="sync-badge" id="syncStatus">● 로컬 저장</div>
         </div>
       </div>
       <div class="nav-right">
-        <button type="button" class="btn-chip" onclick="openMemoryModal()">📖 추억</button>
-        <button type="button" class="btn-chip" onclick="openPhotoModal()">📷 사진</button>
-        <button type="button" class="btn-chip" onclick="toggleTheme()">🌓 테마</button>
+        <button type="button" class="btn-chip" onclick="openAlbumModal()">📖 이벤트/엔딩</button>
+        <button type="button" class="btn-chip" onclick="openProfileModal()">📷 사진/설정</button>
+        <button type="button" class="btn-chip" onclick="toggleTheme()">🌓</button>
+        <button type="button" class="btn-chip" onclick="newRunConfirm()">새 회차</button>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- 1. 날짜 & 호감도 상태 카드 -->
+    <!-- 1. 1년(52주) 인생 & 관계 상태 카드 -->
     <section class="status-card">
       <div class="status-top">
-        <span class="day-tag" id="dayTimeLabel">DAY 1 · 오후</span>
-        <span class="rel-stage" id="relStageLabel">관계: 미묘한 신경전</span>
+        <span class="week-badge" id="weekSeasonLabel">1년차 1주차 · 봄</span>
+        <span class="ap-badge" id="apLabel">⚡ 행동력 3/3</span>
+        <span class="rel-badge" id="relStageLabel">🔎→🏁 미묘한 신경전</span>
       </div>
+
       <div class="bars-grid">
         <div>
-          <div class="bar-head"><span>♥ 오마의 호감도</span><span id="loveVal">20%</span></div>
-          <div class="bar-track"><div class="bar-fill-love" id="loveBar" style="width:20%"></div></div>
+          <div class="bar-head"><span>🏁 오마군 호감도</span><span id="loveVal">15%</span></div>
+          <div class="bar-track"><div class="bar-fill-love" id="loveBar" style="width:15%"></div></div>
         </div>
         <div>
-          <div class="bar-head"><span>✦ 진심(신뢰도)</span><span id="trustVal">15%</span></div>
+          <div class="bar-head"><span>🔎 진심·신뢰도</span><span id="trustVal">15%</span></div>
           <div class="bar-track"><div class="bar-fill-trust" id="trustBar" style="width:15%"></div></div>
         </div>
       </div>
+
+      <div class="stats-strip">
+        <div class="stat-box"><span>🔍 추리력</span><strong id="stLogic">20</strong></div>
+        <div class="stat-box"><span>✨ 매력</span><strong id="stCharm">15</strong></div>
+        <div class="stat-box"><span>💪 체력</span><strong id="stStamina">80</strong></div>
+        <div class="stat-box"><span>💰 자금</span><strong id="stMoney">60만</strong></div>
+      </div>
     </section>
 
-    <!-- 2. 사이하라 & 오마 대화 스테이지 -->
+    <!-- 2. 사이하라(🔎) & 오마(🏁) 대화 스테이지 -->
     <section class="stage-card">
       <div class="couple-row">
-        <div class="char-unit saihara" id="unitSaihara">
-          <div class="avatar-circle" id="avatarSaihara">🕵️</div>
-          <div class="char-label">사이하라 슈이치</div>
-          <div class="char-sub">나 · 탐정</div>
+        <div class="char-unit saihara speaking" id="unitSaihara">
+          <div class="avatar-box" id="avatarSaihara">🔎</div>
+          <div class="char-name">🔎 사이하라 슈이치</div>
+          <div class="char-call">오마군이라고 부름</div>
         </div>
         <div class="heart-bridge">♥</div>
         <div class="char-unit ouma" id="unitOuma">
-          <div class="avatar-circle" id="avatarOuma">🃏</div>
-          <div class="char-label">오마 코키치</div>
-          <div class="char-sub">연인 후보 · 총통</div>
+          <div class="avatar-box" id="avatarOuma">🏁</div>
+          <div class="char-name">🏁 오마 코키치</div>
+          <div class="char-call">사이하라쨩이라고 부름</div>
         </div>
       </div>
 
-      <div class="dialogue-area" onclick="handleDialogueNext()">
+      <div class="dialogue-area" onclick="handleStageClick()">
         <div>
-          <div class="speaker-name" id="speakerName">오마 코키치</div>
-          <div class="dialogue-msg" id="dialogueMsg"></div>
+          <div class="speaker-line" id="speakerLine">🏁 오마 코키치</div>
+          <div class="dialogue-text" id="dialogueText"></div>
         </div>
-        <div class="tap-guide" id="tapGuide">아래에서 행동을 선택하세요</div>
+        <div class="dialogue-foot">
+          <span id="sceneProgressText">1년(52주) 장기 연애 시뮬레이션</span>
+          <span id="tapHint">행동을 선택하세요</span>
+        </div>
       </div>
     </section>
 
-    <!-- 3. 행동 및 연애 선택지 영역 -->
-    <section>
-      <div class="action-section-title" id="actionSectionTitle">오늘 오마와 무엇을 할까?</div>
-      <div class="action-list" id="actionList"></div>
-    </section>
+    <!-- 3. 활동 탭 & 선택지 영역 -->
+    <div class="mode-switch" id="modeSwitch">
+      <button type="button" id="tabDate" class="mode-tab active" onclick="switchMode('date')">🏁 오마군과의 시간</button>
+      <button type="button" id="tabLife" class="mode-tab" onclick="switchMode('life')">🔎 탐정 일상 &amp; 육성</button>
+    </div>
+
+    <section class="action-list" id="actionList"></section>
+    <button type="button" id="nextWeekBtn" class="next-week-btn" onclick="nextWeek()">
+      🌙 이번 주 마무리하고 다음 주로 넘어가기 (행동력 3 회복)
+    </button>
   </main>
 
-  <!-- 프로필 사진 등록 모달 -->
-  <div class="modal-bg" id="photoModal" onclick="if(event.target===this) closePhotoModal()">
+  <!-- 프로필 사진 설정 모달 -->
+  <div class="modal-bg" id="profileModal" onclick="if(event.target===this) closeProfileModal()">
     <div class="modal-sheet">
       <div class="modal-head">
-        <h3>📷 사이하라 &amp; 오마 프로필 사진 설정</h3>
-        <button type="button" class="btn-chip" onclick="closePhotoModal()">닫기</button>
+        <h3>📷 프로필 사진 설정 (기본 🔎 / 🏁)</h3>
+        <button type="button" class="btn-chip" onclick="closeProfileModal()">닫기</button>
       </div>
       <form onsubmit="savePhotos(event)">
         <div class="form-group">
-          <label>사이하라 슈이치 이미지 URL 또는 사진 선택</label>
-          <input type="text" id="saiharaImgUrl" class="form-input" placeholder="https://..." style="margin-bottom:6px;" />
-          <input type="file" accept="image/*" class="form-input" onchange="resizePhoto(event, 'saiharaImgUrl')" />
+          <label>🔎 사이하라 슈이치 이미지 URL 또는 사진 선택 (비우면 🔎)</label>
+          <input type="text" id="saiharaImgInput" class="form-input" placeholder="https://..." style="margin-bottom:6px;" />
+          <input type="file" accept="image/*" class="form-input" onchange="resizePhoto(event, 'saiharaImgInput')" />
         </div>
         <div class="form-group">
-          <label>오마 코키치 이미지 URL 또는 사진 선택</label>
-          <input type="text" id="oumaImgUrl" class="form-input" placeholder="https://..." style="margin-bottom:6px;" />
-          <input type="file" accept="image/*" class="form-input" onchange="resizePhoto(event, 'oumaImgUrl')" />
+          <label>🏁 오마 코키치 이미지 URL 또는 사진 선택 (비우면 🏁)</label>
+          <input type="text" id="oumaImgInput" class="form-input" placeholder="https://..." style="margin-bottom:6px;" />
+          <input type="file" accept="image/*" class="form-input" onchange="resizePhoto(event, 'oumaImgInput')" />
         </div>
-        <button type="submit" class="btn-save">사진 저장하기</button>
+        <button type="submit" class="btn-save">저장하기</button>
       </form>
     </div>
   </div>
 
-  <!-- 해금된 연애 추억 & 초기화 모달 -->
-  <div class="modal-bg" id="memoryModal" onclick="if(event.target===this) closeMemoryModal()">
+  <!-- 해금된 1년 이벤트 & 멀티 엔딩 도감 모달 -->
+  <div class="modal-bg" id="albumModal" onclick="if(event.target===this) closeAlbumModal()">
     <div class="modal-sheet">
       <div class="modal-head">
-        <h3>📖 사이하라 × 오마 연애 기록</h3>
-        <button type="button" class="btn-chip" onclick="closeMemoryModal()">닫기</button>
+        <h3>📖 해금된 시즌 이벤트 &amp; 엔딩</h3>
+        <button type="button" class="btn-chip" onclick="closeAlbumModal()">닫기</button>
       </div>
-      <div id="memoryList"></div>
-      <button type="button" class="btn-chip" style="width:100%; margin-top:12px; padding:10px; color:#f04452;" onclick="resetSim()">
-        처음부터 다시 연애 시작하기 (사진 유지)
-      </button>
+      <div id="albumContent"></div>
     </div>
   </div>
 
   <script>
     const TOKEN_STORAGE_KEY = 'gh_app_studio_pat_v1';
-    const GIST_FILENAME = 'saihara-ouma-love-sim.json';
-    const GIST_DESC = 'Saihara x Ouma Love Simulation Data';
+    const GIST_FILENAME = 'saihara-ouma-5h-love-sim.json';
+    const GIST_DESC = 'Saihara x Ouma 52-Week Love Simulation Data';
+    const MAX_WEEKS = 52;
+
+    // 사이하라 슈이치(🔎) & 오마 코키치(🏁) + 선제 스킨십·진심 이벤트 확장 (총 26개)
+    const SEASON_EVENTS = [
+      {
+        id: 'ep1', week: 1, title: '1주차 · 오마군의 첫인사와 호칭 강요',
+        speaker: '🏁 오마 코키치',
+        text: '“어라라~ 초고교급 탐정님이라면서 생각보다 순해 보이네? 사이하라쨩이라고 불러도 돼? 아, 환타도 사 오면 더 좋고~”',
+        choices: [
+          {
+            label: '“..오마군 마음대로 불러. 대신 창문은 깨지 말고 문으로 들어와.”',
+            tag: '호감도 +6 · 진심 +6',
+            love: 6, trust: 6,
+            reply: '🔎 사이하라 슈이치: “..평범하게 비밀번호 치고 들어오는 오마군을 보는 게 더 의외라 즐거울 거야.”\n🏁 오마 코키치: “흠.. 그래? 사이하라쨩이 그렇게 말한다면 오늘 밤은 문으로 들어가 줄게~”'
+          },
+          {
+            label: '“환타는 냉장고에 넣어뒀어. 이상한 장난은 적당히 해줘, 오마군.”',
+            tag: '호감도 +8 · 진심 +4',
+            love: 8, trust: 4,
+            reply: '🏁 오마 코키치: “니시시~ 역시 사이하라쨩 봉사정신이 투철하잖아! 마음에 들었으니까 특별히 가까이 가 줄게~”'
+          }
+        ]
+      },
+      {
+        id: 'ep2', week: 3, title: '3주차 · 불쑥 잡힌 손목과 오마군의 스킨십',
+        speaker: '🏁 오마 코키치',
+        text: '오마군이 아무 예고 없이 다가와 사이하라군의 손목을 덥석 잡는다[span_12](start_span)[span_12](end_span)[span_13](start_span)[span_13](end_span). “사이하라쨩 손가락 되게 가늘다~ 놀려 주고 싶게 생기긴 했어.”',
+        choices: [
+          {
+            label: '“..갑자기 손 잡으면 놀라잖아, 오마군. (조심스럽게 손깍지를 낀다)”',
+            tag: '호감도 +8 · 진심 +7',
+            love: 8, trust: 7,
+            reply: '🏁 오마 코키치: “어라, 도망 안 가고 오히려 마주 잡네? 사이하라쨩 오늘따라 대담한데~”'
+          },
+          {
+            label: '“오마군 손은 따뜻하네.. 이렇게 잡고 있으면 금방 얌전해지는 것 같아.”',
+            tag: '진심 +9 · 호감도 +7',
+            love: 7, trust: 9,
+            reply: '🏁 오마 코키치: “..치사해. 그런 말 하면 나도 손 못 떼게 되잖아, 사이하라쨩.”'
+          }
+        ]
+      },
+      {
+        id: 'ep3', week: 5, title: '5주차 · 모자 아래 숨겨진 시선',
+        speaker: '🏁 오마 코키치',
+        text: '오마군이 불쑥 다가와 사이하라군의 모자 챙을 살짝 들어 올린다. “니시시~ 모자 아래 눈빛, 생각보다 진지하잖아, 사이하라쨩?”',
+        choices: [
+          {
+            label: '“..그렇게 가까이서 쳐다보지 마, 오마군. 부끄러우니까.”',
+            tag: '호감도 +8 · 진심 +6',
+            love: 8, trust: 6,
+            reply: '🏁 오마 코키치: “우와, 귀까지 빨개졌어~ 사이하라쨩은 정말 알기 쉬워서 재밌다니까!”'
+          },
+          {
+            label: '“오마군이야말로 무슨 생각을 하는지 감이 안 잡히는걸.”',
+            tag: '진심 +8 · 추리력 +2',
+            love: 5, trust: 8, logic: 2,
+            reply: '🏁 오마 코키치: “모르는 게 약일지도? ..그래도 사이하라쨩한테만큼은 조금만 힌트 줄까나~”'
+          }
+        ]
+      },
+      {
+        id: 'ep4', week: 7, title: '7주차 · 추리소설과 진실에 대한 고민',
+        speaker: '🏁 오마 코키치',
+        text: '책상 위 추리소설을 넘기던 오마군이 사이하라군 옆자리에 턱을 괴고 앉는다. “진실을 파헤치는 게 늘 좋은 일만은 아니잖아, 사이하라쨩?”',
+        choices: [
+          {
+            label: '“..맞아. 때로는 상처를 줄 수도 있어서 무섭지만, 그래도 외면하고 싶진 않아.”',
+            tag: '진심 +9 · 호감도 +6',
+            love: 6, trust: 9,
+            reply: '🏁 오마 코키치: “..사이하라쨩은 역시 그런 사람이네. 그래서 내 거짓말도 쉽게 못 믿는 거구나.”'
+          },
+          {
+            label: '“오마군의 거짓말도 언젠간 진심이 담겨 있는지 꼭 알아내고 싶어.”',
+            tag: '호감도 +8 · 진심 +7',
+            love: 8, trust: 7,
+            reply: '🏁 오마 코키치: “에에~ 그런 말 하면 내가 거짓말쟁이인 걸 잊어버리잖아, 바보!”'
+          }
+        ]
+      },
+      {
+        id: 'ep5', week: 9, title: '9주차 · 심야에 먼저 기댄 어깨와 속마음',
+        speaker: '🏁 오마 코키치',
+        text: '조용한 밤, 오마군이 평소와 달리 장난기를 거두고 사이하라군 어깨에 이마를 기댄다[span_14](start_span)[span_14](end_span)[span_15](start_span)[span_15](end_span). “..사이하라쨩, 오늘 좀 늦어서 미안..”',
+        choices: [
+          {
+            label: '“..괜찮아, 오마군. 무사히 돌아와 줘서 다행이야.”',
+            tag: '진심 +10 · 호감도 +8',
+            love: 8, trust: 10,
+            reply: '🏁 오마 코키치: “..사이하라쨩은 늘 그렇게 상냥하게 말해 주니까.. 나도 모르게 기댔잖아.”'
+          },
+          {
+            label: '“오마군이 사과하다니.. 오늘 밤은 진짜 피곤했나 보네. (머리를 쓰다듬는다)”',
+            tag: '호감도 +9 · 진심 +8',
+            love: 9, trust: 8,
+            reply: '🏁 오마 코키치: “응.. 사이하라쨩이 쓰다듬어 주니까 금방 나른해지네.. 조금만 이대로 있을게.”'
+          }
+        ]
+      },
+      {
+        id: 'ep6', week: 11, title: '11주차 · 모모타군의 열혈 기세와 오마군의 딴지',
+        speaker: '🏁 오마 코키치',
+        text: '“사이하라쨩~ 아까 모모타쨩이 또 열혈 바보처럼 소리지르던데, 사이하라쨩은 나랑 같이 있는 게 더 재밌지?”',
+        choices: [
+          {
+            label: '“모모타군도 소중한 친구지만.. 오마군이랑 있을 때도 꽤 즐거워.”',
+            tag: '호감도 +7 · 진심 +7',
+            love: 7, trust: 7,
+            reply: '🏁 오마 코키치: “치사해, 친구랑 비교하기야?! ..뭐, 나랑 있을 때가 더 재밌다고 해 줬으니까 봐줄게~”'
+          },
+          {
+            label: '“또 질투하는 거야, 오마군? 그렇게 삐진 척해도 다 보여.”',
+            tag: '호감도 +9 · 진심 +5',
+            love: 9, trust: 5,
+            reply: '🏁 오마 코키치: “질투라니 무슨 소리야! 사이하라쨩이 나만 봐 줬으면 하는 건 당연하잖아!”'
+          }
+        ]
+      },
+      {
+        id: 'ep7', week: 13, title: '13주차 · 초여름 야미나베와 요리의 재앙',
+        speaker: '🏁 오마 코키치',
+        text: '“오늘 저녁은 특제 야미나베야! 사이하라쨩이 좋아하는 재료랑 내가 고른 비밀 재료가 들어갔지~”',
+        choices: [
+          {
+            label: '“제발 먹을 수 있는 재료만 넣었길 바랄게, 오마군.”',
+            tag: '진심 +7 · 호감도 +5',
+            love: 5, trust: 7,
+            reply: '🏁 오마 코키치: “에이~ 시시하게 굴기는! 사이하라쨩이 맛있게 먹어 주면 나도 기분이 좋으니까~”'
+          },
+          {
+            label: '“어떤 재료가 들어갔는지 한 입 먹기 전에 먼저 추리해 볼까?”',
+            tag: '호감도 +7 · 추리력 +3',
+            love: 7, trust: 5, logic: 3,
+            reply: '🏁 오마 코키치: “와아~ 탐정 군 눈빛이 진지하잖아! 맞히면 뽀뽀해 줄게!”'
+          }
+        ]
+      },
+      {
+        id: 'ep8', week: 16, title: '16주차 · 키보군의 질문과 오마군의 농담',
+        speaker: '🏁 오마 코키치',
+        text: '“사이하라쨩, 키보쨩이 또 로봇 인권 어쩌고 하던데~ 사이하라쨩은 기계보다 살아있는 내가 훨씬 낫지?”',
+        choices: [
+          {
+            label: '“키보군한테 실례되는 말이야.. 그래도 오마군이 옆에 있는 게 편해.”',
+            tag: '진심 +8 · 호감도 +6',
+            love: 6, trust: 8,
+            reply: '🏁 오마 코키치: “후후, 편하다고 했어! 지금 그 말 녹음했다, 사이하라쨩~”'
+          },
+          {
+            label: '“오마군은 시끄럽고 장난이 심하지만.. 그래도 미워할 수가 없네.”',
+            tag: '호감도 +8 · 진심 +6',
+            love: 8, trust: 6,
+            reply: '🏁 오마 코키치: “니시시~ 미워할 수 없다니, 완전 반해 버렸잖아!”'
+          }
+        ]
+      },
+      {
+        id: 'ep9', week: 19, title: '19주차 · 이루마상의 발명품 소동',
+        speaker: '🏁 오마 코키치',
+        text: '“이루마쨩이 또 이상한 발명품을 들고 와서 난리였어~ 사이하라쨩은 그런 거 쓰면 안 돼! 내가 지켜 줄 테니까!”',
+        choices: [
+          {
+            label: '“고마워, 오마군. 하지만 오마군도 이상한 물건은 함부로 만지지 마.”',
+            tag: '진심 +8 · 호감도 +7',
+            love: 7, trust: 8,
+            reply: '🏁 오마 코키치: “사이하라쨩은 걱정쟁이라니까~ 그렇게 챙겨 주면 내가 더 장난치고 싶어지잖아.”'
+          },
+          {
+            label: '“오마군이 지켜 준다니 든든하네. ..거짓말은 아니지?”',
+            tag: '호감도 +8 · 진심 +7',
+            love: 8, trust: 7,
+            reply: '🏁 오마 코키치: “에이~ 사이하라쨩을 지키는 건 진짜야! ..아마도!”'
+          }
+        ]
+      },
+      {
+        id: 'ep10', week: 21, title: '21주차 · 한여름 밤, 뺨에 닿는 짧은 입맞춤',
+        speaker: '🏁 오마 코키치',
+        text: '오마군이 씩 웃으며 사이하라군 뺨에 쪽 하고 입을 맞춘다[span_16](start_span)[span_16](end_span)[span_17](start_span)[span_17](end_span). “니시시~ 방심했네, 사이하라쨩! ..사실은 그냥 뽀뽀하고 싶었어.”',
+        choices: [
+          {
+            label: '“..오마군, 갑자기 그런 짓 하면 심장 떨어지잖아. (얼굴을 감싼다)”',
+            tag: '호감도 +9 · 진심 +7',
+            love: 9, trust: 7,
+            reply: '🏁 오마 코키치: “꺄하하~ 사이하라쨩 반응 보는 게 제일 재밌어! 하나 더 해 줘?”'
+          },
+          {
+            label: '“그렇게 솔직하게 말하면 나도 반격할 맛이 나는데.. (오마군 뺨에 답례한다)”',
+            tag: '호감도 +10 · 진심 +8',
+            love: 10, trust: 8,
+            reply: '🏁 오마 코키치: “..으앗, 반칙이야! 사이하라쨩이 먼저 해 주니까 왠지 더 두근거리잖아..”'
+          }
+        ]
+      },
+      {
+        id: 'ep11', week: 23, title: '23주차 · 한여름 빗속의 우산 하나',
+        speaker: '🏁 오마 코키치',
+        text: '갑작스러운 소나기가 쏟아지는 밤. 오마군이 성큼 다가와 작은 우산을 사이하라군 쪽으로 기울인다. “사이하라쨩 어깨 젖겠다~”',
+        choices: [
+          {
+            label: '“우산 기울이다 오마군 어깨 젖겠다. 이쪽으로 더 가까이 와.”',
+            tag: '호감도 +8 · 진심 +7',
+            love: 8, trust: 7,
+            reply: '🏁 오마 코키치: “사이하라쨩은 쓸데없이 다정하다니까.. 이렇게 붙으면 심장소리 들릴 텐데 괜찮아?”'
+          },
+          {
+            label: '“거짓말쟁이 오마군도 오늘은 젖은 채로 집까지 걸어가야겠네.”',
+            tag: '호감도 +6 · 진심 +6',
+            love: 6, trust: 6,
+            reply: '🏁 오마 코키치: “치사해! 사이하라쨩이랑 같이 젖는 거라면 나쁘지 않지만~ 집에 가면 따뜻한 물로 녹여줘!”'
+          }
+        ]
+      },
+      {
+        id: 'ep12', week: 26, title: '26주차 · 곤타군처럼 순수한 약속',
+        speaker: '🏁 오마 코키치',
+        text: '“곤타쨩은 순수해서 좋겠다~ 사이하라쨩은 너무 똑똑해서 내 거짓말을 자꾸 간파하려고 하잖아!”',
+        choices: [
+          {
+            label: '“오마군이 진심을 숨기려 하니까 나도 모르게 자꾸 들여다보게 돼.”',
+            tag: '진심 +9 · 호감도 +7',
+            love: 7, trust: 9,
+            reply: '🏁 오마 코키치: “..들여다보지 마, 사이하라쨩. 다 보여 버리면 재미없잖아.”'
+          },
+          {
+            label: '“곤타군처럼 솔직하게 말해 주면 나도 훨씬 기쁠 텐데, 오마군.”',
+            tag: '호감도 +8 · 진심 +8',
+            love: 8, trust: 8,
+            reply: '🏁 오마 코키치: “..어쩔 수 없네. 사이하라쨩한테만은 조금씩 솔직해져 볼까나.”'
+          }
+        ]
+      },
+      {
+        id: 'ep13', week: 29, title: '29주차 · 1년 반환점과 오마군의 진심 고백',
+        speaker: '🏁 오마 코키치',
+        text: '반년이 지나고 선선한 바람이 분다. 오마군이 조용히 사이하라군 손을 잡고 눈을 맞춘다[span_18](start_span)[span_18](end_span)[span_19](start_span)[span_19](end_span). “사이하라쨩.. 나랑 계속 같이 있을 거야?”',
+        choices: [
+          {
+            label: '“당연하지, 오마군. 내가 먼저 손을 놓는 일은 없을 거야.”',
+            tag: '진심 +10 · 호감도 +9',
+            love: 9, trust: 10,
+            reply: '🏁 오마 코키치: “..약속이야, 사이하라쨩. 어긋나면 내가 가만 안 있을 거니까~”'
+          },
+          {
+            label: '“오마군이야말로 갑자기 왜 그렇게 진지한 얼굴을 해?”',
+            tag: '호감도 +8 · 진심 +7',
+            love: 8, trust: 7,
+            reply: '🏁 오마 코키치: “니시시~ 속았지? 거짓말이야~ ..라고 하면 믿을 거야?”'
+          }
+        ]
+      },
+      {
+        id: 'ep14', week: 32, title: '32주차 · 아카마츠상과의 추억과 가을밤',
+        speaker: '🏁 오마 코키치',
+        text: '“가을밤엔 왠지 감상에 젖기 쉽네~ 사이하라쨩도 옛날 생각하고 있어?”',
+        choices: [
+          {
+            label: '“지금 내 옆에 오마군이 있다는 게 가장 큰 힘이 되고 있어.”',
+            tag: '호감도 +9 · 진심 +8',
+            love: 9, trust: 8,
+            reply: '🏁 오마 코키치: “우와.. 그런 말 하면 내가 더 잘해 주고 싶어지잖아, 사이하라쨩.”'
+          },
+          {
+            label: '“과거보다 앞으로 오마군과 함께할 시간이 더 중요하다고 생각해.”',
+            tag: '진심 +9 · 호감도 +7',
+            love: 7, trust: 9,
+            reply: '🏁 오마 코키치: “좋아! 미래는 이 총통님이 멋지게 만들어 줄게~”'
+          }
+        ]
+      },
+      {
+        id: 'ep15', week: 35, title: '35주차 · 포옹과 함께 털어놓는 속내',
+        speaker: '🏁 오마 코키치',
+        text: '오마군이 뒤에서 불쑥 사이하라군 허리를 감싸 안는다[span_20](start_span)[span_20](end_span)[span_21](start_span)[span_21](end_span). “사이하라쨩.. 가끔은 나도 진짜로 기대고 싶을 때가 있단 말이야.”',
+        choices: [
+          {
+            label: '“..기대고 싶을 땐 언제든 기대, 오마군. 난 늘 여기 있을게.”',
+            tag: '진심 +10 · 호감도 +9',
+            love: 9, trust: 10,
+            reply: '🏁 오마 코키치: “..바보. 그렇게 상냥하게 굴면 거짓말쟁이 체면이 서질 않잖아..”'
+          },
+          {
+            label: '“오마군이 이렇게 조용히 안아 주니까 오히려 더 두근거리네.”',
+            tag: '호감도 +10 · 진심 +8',
+            love: 10, trust: 8,
+            reply: '🏁 오마 코키치: “니시시~ 사이하라쨩 심장소리 내 귀에 다 들리거든~”'
+          }
+        ]
+      },
+      {
+        id: 'ep16', week: 37, title: '37주차 · 수수께끼의 초대장과 아지트',
+        speaker: '🏁 오마 코키치',
+        text: '“사이하라쨩, 오늘은 내가 아끼는 아지트에 초대해 줄게! 단, 탐정 군답게 단서를 놓치지 말라구~”',
+        choices: [
+          {
+            label: '“오마군이 안내해 주는 곳이라면 기꺼이 따라갈게.”',
+            tag: '진심 +8 · 호감도 +8',
+            love: 8, trust: 8,
+            reply: '🏁 오마 코키치: “그렇게 믿어 주면 괜히 뿌듯하잖아~ 자, 이쪽이야!”'
+          },
+          {
+            label: '“아지트 규칙 어기면 환타 금지 내기 걸어도 괜찮아?”',
+            tag: '호감도 +7 · 추리력 +3',
+            love: 7, trust: 6, logic: 3,
+            reply: '🏁 오마 코키치: “에에~ 환타를 인질로 잡다니 너무해! 하지만 사이하라쨩 내기라면 받아 줄게!”'
+          }
+        ]
+      },
+      {
+        id: 'ep17', week: 39, title: '39주차 · 늦가을 밤, 무릎베개와 속삭임',
+        speaker: '🏁 오마 코키치',
+        text: '오마군이 살며시 사이하라군의 무릎에 머리를 기댄다. “사이하라쨩 무릎은 의외로 편하네.. 조금만 더 이대로 있을래.”',
+        choices: [
+          {
+            label: '“힘들면 언제든 기대, 오마군. 머리카락 쓰다듬어도 돼?”',
+            tag: '호감도 +8 · 진심 +8',
+            love: 8, trust: 8,
+            reply: '🏁 오마 코키치: “응.. 사이하라쨩 손길은 따뜻해서 금방 잠들 것 같아..”'
+          },
+          {
+            label: '“어리광 부리는 모습 보니까 왠지 기분이 묘하네, 오마군.”',
+            tag: '호감도 +9 · 진심 +6',
+            love: 9, trust: 6,
+            reply: '🏁 오마 코키치: “사이하라쨩한테만 보여 주는 특별 서비스니까 소중히 여겨~”'
+          }
+        ]
+      },
+      {
+        id: 'ep18', week: 41, title: '41주차 · 초겨울 첫눈과 입김',
+        speaker: '🏁 오마 코키치',
+        text: '창밖으로 하얀 첫눈이 내린다. 오마군이 사이하라군의 차가운 손을 두 손으로 감싼다. “사이하라쨩 손 엄청 차갑네~”',
+        choices: [
+          {
+            label: '“오마군 손은 따뜻하네. ..이대로 손잡고 걸을까?”',
+            tag: '호감도 +9 · 진심 +8',
+            love: 9, trust: 8,
+            reply: '🏁 오마 코키치: “당연하지! 눈 내리는 날엔 손잡고 걷는 게 국룰이잖아~”'
+          },
+          {
+            label: '“눈싸움 걸려고 뜸 들이는 거면 미리 말해 줘, 오마군.”',
+            tag: '진심 +7 · 호감도 +7',
+            love: 7, trust: 7,
+            reply: '🏁 오마 코키치: “니시시~ 들켰네? 대신 사이하라쨩한테는 살살 던져 줄게!”'
+          }
+        ]
+      },
+      {
+        id: 'ep19', week: 43, title: '43주차 · 커플 목도리와 겨울밤 산책',
+        speaker: '🏁 오마 코키치',
+        text: '“이 목도리, 사이하라쨩이 골라 준 거라 그런지 더 따뜻한 것 같아. ..거짓말 아니야, 진짜야.”',
+        choices: [
+          {
+            label: '“오마군이 잘 어울려서 다행이야. 추우니까 목도리 더 여며 줄게.”',
+            tag: '호감도 +8 · 진심 +8',
+            love: 8, trust: 8,
+            reply: '🏁 오마 코키치: “..사이하라쨩이 직접 해 주니까 더 두근거리잖아.”'
+          },
+          {
+            label: '“진심이라고 말해 줘서 고마워, 오마군. 나도 좋아해.”',
+            tag: '호감도 +10 · 진심 +8',
+            love: 10, trust: 8,
+            reply: '🏁 오마 코키치: “우와.. 갑자기 직구 날리기야? 나도 사이하라쨩 엄청 좋아해!”'
+          }
+        ]
+      },
+      {
+        id: 'ep20', week: 45, title: '45주차 · 잠들기 전 침대 위에서의 속마음',
+        speaker: '🏁 오마 코키치',
+        text: '불이 꺼진 방, 오마군이 이불 속으로 파고들며 조용히 속삭인다[span_22](start_span)[span_22](end_span)[span_23](start_span)[span_23](end_span). “사이하라쨩.. 나랑 함께 지내는 거, 진짜로 좋아?”',
+        choices: [
+          {
+            label: '“..응, 거짓말이 아니라 정말로 좋아해, 오마군. (오마군을 끌어안는다)”',
+            tag: '진심 +11 · 호감도 +10',
+            love: 10, trust: 11,
+            reply: '🏁 오마 코키치: “..그 말 들으니까 이제 안심하고 잘 수 있을 것 같아, 사이하라쨩..”'
+          },
+          {
+            label: '“오마군이랑 함께하는 매일이 내겐 가장 큰 진실이야.”',
+            tag: '호감도 +11 · 진심 +9',
+            love: 11, trust: 9,
+            reply: '🏁 오마 코키치: “니시시~ 사이하라쨩은 진짜.. 내 마음을 다 가져가 버렸네.”'
+          }
+        ]
+      },
+      {
+        id: 'ep21', week: 46, title: '46주차 · 거짓말 뒤에 감춰진 외로움',
+        speaker: '🏁 오마 코키치',
+        text: '조용한 방 안, 오마군이 평소와 달리 작게 중얼거린다. “..혼자 있는 건 익숙하다고 생각했는데, 사이하라쨩이 없으면 좀 허전하네.”',
+        choices: [
+          {
+            label: '“이제 혼자 두지 않을게, 오마군. 내가 옆에 있을게.”',
+            tag: '진심 +10 · 호감도 +10',
+            love: 10, trust: 10,
+            reply: '🏁 오마 코키치: “..바보. 그런 말 쉽게 하지 마.. 정말로 믿어 버릴 거니까.”'
+          },
+          {
+            label: '“가끔은 그렇게 솔직하게 말해 줘도 괜찮아, 오마군.”',
+            tag: '호감도 +9 · 진심 +9',
+            love: 9, trust: 9,
+            reply: '🏁 오마 코키치: “..사이하라쨩한테만은 어쩔 수 없네. 고마워.”'
+          }
+        ]
+      },
+      {
+        id: 'ep22', week: 48, title: '48주차 · 연말의 불빛과 커플링',
+        speaker: '🏁 오마 코키치',
+        text: '“사이하라쨩, 손 내밀어 봐. ..니시시, 반짝이는 거 좋아하지? 앞으로도 내 옆에서 도망가지 말라는 뜻이야.”',
+        choices: [
+          {
+            label: '“도망갈 생각 없어. 나도 오마군 손에 반지 끼워 줄게.”',
+            tag: '호감도 +11 · 진심 +10',
+            love: 11, trust: 10,
+            reply: '🏁 오마 코키치: “..진짜로 끼워 주는 거야? 나.. 엄청 기쁜데.”'
+          },
+          {
+            label: '“이렇게 소중한 걸 줘서 고마워, 오마군.”',
+            tag: '진심 +10 · 호감도 +9',
+            love: 9, trust: 10,
+            reply: '🏁 오마 코키치: “사이하라쨩이 기뻐해 주니까 나도 마음이 놓인다~”'
+          }
+        ]
+      },
+      {
+        id: 'ep23', week: 49, title: '49주차 · 오마군의 선제 키스와 약속',
+        speaker: '🏁 오마 코키치',
+        text: '오마군이 사이하라군 턱 끝을 살짝 들어 올리며 입술을 맞춘다[span_24](start_span)[span_24](end_span)[span_25](start_span)[span_25](end_span). “..사이하라쨩, 내일도 모레도 계속 내 옆에 있어 줘.”',
+        choices: [
+          {
+            label: '“..응. 오마군이 원하는 한 계속 옆에 있을게.”',
+            tag: '호감도 +11 · 진심 +10',
+            love: 11, trust: 10,
+            reply: '🏁 오마 코키치: “약속했어~ 사이하라쨩 약속은 절대 안 어기는 거 알지?”'
+          },
+          {
+            label: '“나도 오마군을 놓지 않을게. ..사랑해, 오마군.”',
+            tag: '진심 +12 · 호감도 +10',
+            love: 10, trust: 12,
+            reply: '🏁 오마 코키치: “..우와, 반칙이야.. 나도 사이하라쨩 정말 사랑해.”'
+          }
+        ]
+      },
+      {
+        id: 'ep24', week: 50, title: '50주차 · 진실과 거짓의 마지막 추리',
+        speaker: '🔎 사이하라 슈이치',
+        text: '1년의 시간이 막바지에 다다랐다. 오마군의 수많은 말 속에서 내가 붙잡은 단 하나의 진실은 무엇일까.',
+        choices: [
+          {
+            label: '“오마군이 어떤 모습이어도, 나는 오마군이라는 사람을 좋아해.”',
+            tag: '진심 +10 · 호감도 +10',
+            love: 10, trust: 10,
+            reply: '🏁 오마 코키치: “..사이하라쨩은 정말.. 끝까지 내 마음을 흔드는구나.”'
+          },
+          {
+            label: '“1년 동안 함께해 줘서 고마워, 오마군. 다음 계절도 같이 가자.”',
+            tag: '호감도 +10 · 진심 +9',
+            love: 10, trust: 9,
+            reply: '🏁 오마 코키치: “응! 약속이야, 사이하라쨩. 끝까지 같이 가자!”'
+          }
+        ]
+      },
+      {
+        id: 'ep25', week: 51, title: '51주차 · 마지막 주를 앞둔 밤',
+        speaker: '🏁 오마 코키치',
+        text: '“내일이면 벌써 마지막 52주차야, 사이하라쨩. 1년 동안 나랑 지내면서 후회한 적 없어?”',
+        choices: [
+          {
+            label: '“후회할 리가 없잖아. 오마군과 만난 건 내게 큰 행운이야.”',
+            tag: '호감도 +9 · 진심 +9',
+            love: 9, trust: 9,
+            reply: '🏁 오마 코키치: “..그렇게 말해 주면 내가 더 잘해야겠다는 생각밖에 안 든다.”'
+          },
+          {
+            label: '“오마군이랑 다툰 날도 있었지만.. 그마저도 소중한 추억이야.”',
+            tag: '진심 +8 · 호감도 +8',
+            love: 8, trust: 8,
+            reply: '🏁 오마 코키치: “니시시~ 투닥거린 것까지 추억이라니, 사이하라쨩도 참~”'
+          }
+        ]
+      },
+      {
+        id: 'ep26', week: 52, title: '52주차 · 1년의 끝, 우리의 선택',
+        speaker: '🏁 오마 코키치',
+        text: '“드디어 마지막 주네, 사이하라쨩! 1년 동안 쌓인 우리의 이야기, 이제 결말을 맺을 시간이야~”',
+        choices: [
+          {
+            label: '“오마군과 함께할 우리의 결말을 향해 나아가자.”',
+            tag: '엔딩 판정 준비',
+            love: 5, trust: 5,
+            reply: '🏁 오마 코키치: “좋아! [다음 주로 넘어가기]를 누르면 우리의 1년 엔딩이 열릴 거야~”'
+          },
+          {
+            label: '“조용히 오마군의 손을 맞잡고 마지막 밤을 맞이한다.”',
+            tag: '엔딩 판정 준비',
+            love: 6, trust: 6,
+            reply: '🏁 오마 코키치: “..응. 놓지 않을게, 사이하라쨩. [다음 주로 넘어가기]를 눌러 줘.”'
+          }
+        ]
+      }
+    ];
+
+    // 6가지 멀티 엔딩 (52주 완료 시 호감도·진심에 따라 결정)
+    const ENDINGS = [
+      {
+        id: 'end_true_love',
+        title: '트루 러브 엔딩 · 거짓말 없는 새벽의 연인',
+        minLove: 80, minTrust: 80,
+        desc: '1년 동안 쌓인 무수한 대화와 신뢰 끝에, 오마군은 더 이상 거짓말 뒤에 숨지 않고 사이하라군을 바라본다.\n“사이하라쨩과 함께한 1년은 내 인생 최고의 진실이야. 앞으로도 계속 내 옆에 있어 줘.”'
+      },
+      {
+        id: 'end_partner_lie',
+        title: '공범 엔딩 · 달콤한 거짓말과 비밀 동거',
+        minLove: 75, minTrust: 0,
+        desc: '“니시시~ 세상은 속여도 사이하라쨩한테는 다 들키네!”\n장난과 애정 공세가 가득한 두 사람의 동거는 1년이 지나도 멈추지 않는 즐거운 비밀 놀이처럼 이어진다.'
+      },
+      {
+        id: 'end_trust_bond',
+        title: '신뢰 엔딩 · 조용히 깊어진 마음의 거리',
+        minLove: 0, minTrust: 75,
+        desc: '서두르지 않고 천천히 서로의 속내를 헤아린 시간.\n사이하라군은 오마군의 외로움을, 오마군은 사이하라군의 진심을 온전히 품으며 단단한 연인이 되었다.'
+      },
+      {
+        id: 'end_sweet_dawn',
+        title: '따뜻한 온기 엔딩 · 계절을 넘긴 약속',
+        minLove: 50, minTrust: 45,
+        desc: '투닥거리면서도 놓지 않았던 손길.\n겨울이 지나 다시 봄이 와도, 두 사람의 톡방과 거실에는 언제나 오마군의 웃음소리와 사이하라군의 다정한 대답이 머문다.'
+      },
+      {
+        id: 'end_tease_loop',
+        title: '티키타카 엔딩 · 끝나지 않는 신경전',
+        minLove: 30, minTrust: 0,
+        desc: '“에에~ 아직도 나한테 반할 여지가 남아 있다니, 사이하라쨩은 정말 굼벵이네~”\n아직 다 털어놓지 못한 마음과 장난스러운 신경전 속에서 새로운 2년차가 시작된다.'
+      },
+      {
+        id: 'end_lingering',
+        title: '여운 엔딩 · 아직 풀리지 않은 수수께끼',
+        minLove: 0, minTrust: 0,
+        desc: '1년의 시간이 흘렀지만 오마군의 진심은 여전히 안개 너머에 있다.\n“다음엔 조금 더 가까이 다가가 볼까.” 사이하라군은 새로운 마음으로 오마군을 바라본다.'
+      }
+    ];
 
     const githubToken = localStorage.getItem(TOKEN_STORAGE_KEY) || '';
     let currentGistId = null;
+    let activeMode = 'date';
+    let pendingChoices = null;
 
-    const TIMES = ['아침', '오후', '밤', '심야'];
-
-    const MEMORIES = [
-      { id: 'm1', reqLove: 35, title: '첫 번째 비밀 · 빗속의 같은 우산', desc: '소나기를 피해 좁은 우산 아래 어깨를 맞댄 날. 오마가 처음으로 거짓말이 아닌 온기를 건넸다.' },
-      { id: 'm2', reqLove: 60, title: '두 번째 비밀 · 자정의 입맞춤', desc: '탐정 사무소의 불이 꺼진 뒤, 오마의 넥타이를 끌어당겨 거짓말을 입술로 막았던 밤.' },
-      { id: 'm3', reqLove: 85, title: '세 번째 비밀 · 진실이 된 연인', desc: '“세상을 다 속여도 사이하라 군만은 못 속이겠어.” 두 사람이 정식으로 서로의 곁을 약속한 새벽.' }
-    ];
-
-    let state = {
+    let simState = {
       dark: false,
-      day: 1,
-      timeIdx: 1, // 0:아침, 1:오후, 2:밤, 3:심야
-      love: 20,
+      week: 1,
+      ap: 3,
+      maxAp: 3,
+      love: 15,
       trust: 15,
+      logic: 20,
+      charm: 15,
+      stamina: 80,
+      money: 60,
       saiharaImg: '',
       oumaImg: '',
-      unlockedMemories: []
+      triggeredSeasonIds: [],
+      unlockedEndings: [],
+      lastSpeaker: '🏁 오마 코키치',
+      lastText: '“어라라~ 초고교급 탐정님, 벌써부터 내 생각하고 있었어? 니시시, 1년(52주) 동안 잔뜩 놀아줄 테니까 각오해, 사이하라쨩!”'
     };
 
-    let pendingChoiceMode = false;
-
-    function getRelStageName(love, trust) {
-      const avg = (love + trust) / 2;
-      if (avg >= 85) return '관계: 서로뿐인 연인 ♥';
-      if (avg >= 60) return '관계: 비밀스러운 썸';
-      if (avg >= 35) return '관계: 신경 쓰이는 공범';
-      return '관계: 미묘한 신경전';
+    function getSeasonName(week) {
+      const m = ((week - 1) % 52) + 1;
+      if (m <= 13) return '봄';
+      if (m <= 26) return '여름';
+      if (m <= 39) return '가을';
+      return '겨울';
     }
 
-    function resizePhoto(event, targetInputId) {
+    function getRelStage(love, trust) {
+      const sum = love + trust;
+      if (sum >= 165) return '🔎→🏁 서로뿐인 연인 ♥';
+      if (sum >= 120) return '🔎→🏁 깊어진 진심과 설렘';
+      if (sum >= 75) return '🔎→🏁 아슬아슬한 썸과 장난';
+      return '🔎→🏁 미묘한 신경전';
+    }
+
+    function clamp(v, min = 0, max = 100) {
+      return Math.max(min, Math.min(max, v));
+    }
+
+    function resizePhoto(event, targetId) {
       const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function(e) {
         const img = new Image();
         img.onload = function() {
-          const max = 400;
+          const max = 380;
           let w = img.width, h = img.height;
           if (w > max || h > max) {
             if (w > h) { h = Math.round((h * max) / w); w = max; }
@@ -583,7 +1217,7 @@
           const canvas = document.createElement('canvas');
           canvas.width = w; canvas.height = h;
           canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-          document.getElementById(targetInputId).value = canvas.toDataURL('image/jpeg', 0.82);
+          document.getElementById(targetId).value = canvas.toDataURL('image/jpeg', 0.82);
         };
         img.src = e.target.result;
       };
@@ -604,10 +1238,10 @@
       return res.json();
     }
 
-    async function initApp() {
-      const local = localStorage.getItem('saihara_ouma_love_v2');
+    async function initSim() {
+      const local = localStorage.getItem('saihara_ouma_5h_sim_v3');
       if (local) {
-        try { state = { ...state, ...JSON.parse(local) }; } catch (e) {}
+        try { simState = { ...simState, ...JSON.parse(local) }; } catch (e) {}
       }
 
       if (githubToken) {
@@ -618,8 +1252,8 @@
             currentGistId = found.id;
             const detail = await ghFetch(`https://api.github.com/gists/${currentGistId}`);
             const parsed = JSON.parse(detail.files[GIST_FILENAME].content);
-            if (parsed && typeof parsed.love === 'number') {
-              state = { ...state, ...parsed };
+            if (parsed && typeof parsed.week === 'number') {
+              simState = { ...simState, ...parsed };
             }
           } else {
             const created = await ghFetch('https://api.github.com/gists', {
@@ -627,7 +1261,7 @@
               body: JSON.stringify({
                 description: GIST_DESC,
                 public: false,
-                files: { [GIST_FILENAME]: { content: JSON.stringify(state, null, 2) } }
+                files: { [GIST_FILENAME]: { content: JSON.stringify(simState, null, 2) } }
               })
             });
             currentGistId = created.id;
@@ -638,18 +1272,13 @@
         }
       }
 
-      if (state.dark) document.body.classList.add('dark');
+      if (simState.dark) document.body.classList.add('dark');
       renderAvatars();
-      updateStatusUI();
-      setDialogue(
-        '오마 코키치',
-        '“니히히, 왔구나 사이하라 군! 오늘도 내 거짓말에 속아주려고 찾아온 거야? …뭐, 사실은 나도 네가 오길 기다리고 있었지만~”'
-      );
-      renderDefaultActions();
+      renderAll();
     }
 
-    async function saveState() {
-      localStorage.setItem('saihara_ouma_love_v2', JSON.stringify(state));
+    async function saveSim() {
+      localStorage.setItem('saihara_ouma_5h_sim_v3', JSON.stringify(simState));
       if (!githubToken || !currentGistId) return;
       const badge = document.getElementById('syncStatus');
       badge.textContent = '↻ 저장 중...';
@@ -657,7 +1286,7 @@
         await ghFetch(`https://api.github.com/gists/${currentGistId}`, {
           method: 'PATCH',
           body: JSON.stringify({
-            files: { [GIST_FILENAME]: { content: JSON.stringify(state, null, 2) } }
+            files: { [GIST_FILENAME]: { content: JSON.stringify(simState, null, 2) } }
           })
         });
         badge.textContent = '● GitHub 동기화됨';
@@ -667,293 +1296,430 @@
     }
 
     function toggleTheme() {
-      state.dark = !state.dark;
-      document.body.classList.toggle('dark', state.dark);
-      saveState();
+      simState.dark = !simState.dark;
+      document.body.classList.toggle('dark', simState.dark);
+      saveSim();
     }
 
     function renderAvatars() {
       const sEl = document.getElementById('avatarSaihara');
       const oEl = document.getElementById('avatarOuma');
-      sEl.innerHTML = state.saiharaImg ? `<img src="${state.saiharaImg}" alt="사이하라" />` : '🕵️';
-      oEl.innerHTML = state.oumaImg ? `<img src="${state.oumaImg}" alt="오마" />` : '🃏';
+      sEl.innerHTML = simState.saiharaImg ? `<img src="${simState.saiharaImg}" alt="사이하라" />` : '🔎';
+      oEl.innerHTML = simState.oumaImg ? `<img src="${simState.oumaImg}" alt="오마" />` : '🏁';
     }
 
-    function updateStatusUI() {
-      document.getElementById('dayTimeLabel').textContent = `DAY ${state.day} · ${TIMES[state.timeIdx]}`;
-      document.getElementById('relStageLabel').textContent = getRelStageName(state.love, state.trust);
-      document.getElementById('loveVal').textContent = `${state.love}%`;
-      document.getElementById('loveBar').style.width = `${state.love}%`;
-      document.getElementById('trustVal').textContent = `${state.trust}%`;
-      document.getElementById('trustBar').style.width = `${state.trust}%`;
-    }
+    function updateDialogueUI(speaker, text) {
+      simState.lastSpeaker = speaker;
+      simState.lastText = text;
 
-    function setDialogue(speaker, text) {
-      const nameEl = document.getElementById('speakerName');
-      const msgEl = document.getElementById('dialogueMsg');
-      const uSaihara = document.getElementById('unitSaihara');
-      const uOuma = document.getElementById('unitOuma');
+      const spEl = document.getElementById('speakerLine');
+      const txEl = document.getElementById('dialogueText');
+      const uS = document.getElementById('unitSaihara');
+      const uO = document.getElementById('unitOuma');
 
-      nameEl.textContent = speaker;
-      msgEl.textContent = text;
+      spEl.textContent = speaker;
+      txEl.textContent = text;
 
-      uSaihara.classList.remove('speaking');
-      uOuma.classList.remove('speaking');
-      nameEl.classList.remove('ouma');
+      uS.classList.remove('speaking');
+      uO.classList.remove('speaking');
+      spEl.classList.remove('ouma');
 
-      if (speaker.includes('오마')) {
-        uOuma.classList.add('speaking');
-        nameEl.classList.add('ouma');
-      } else if (speaker.includes('사이하라')) {
-        uSaihara.classList.add('speaking');
+      if (speaker.includes('오마') || speaker.includes('🏁')) {
+        uO.classList.add('speaking');
+        spEl.classList.add('ouma');
+      } else if (speaker.includes('사이하라') || speaker.includes('🔎')) {
+        uS.classList.add('speaking');
       }
     }
 
-    function advanceClock() {
-      state.timeIdx += 1;
-      if (state.timeIdx >= TIMES.length) {
-        state.timeIdx = 0;
-        state.day += 1;
+    function renderHud() {
+      const displayWeek = Math.min(MAX_WEEKS, simState.week);
+      const season = getSeasonName(displayWeek);
+      document.getElementById('weekSeasonLabel').textContent = `1년차 ${displayWeek}주차 · ${season}`;
+      document.getElementById('apLabel').textContent = `⚡ 행동력 ${simState.ap}/${simState.maxAp}`;
+      document.getElementById('relStageLabel').textContent = getRelStage(simState.love, simState.trust);
+
+      document.getElementById('loveVal').textContent = `${simState.love}%`;
+      document.getElementById('loveBar').style.width = `${simState.love}%`;
+      document.getElementById('trustVal').textContent = `${simState.trust}%`;
+      document.getElementById('trustBar').style.width = `${simState.trust}%`;
+
+      document.getElementById('stLogic').textContent = simState.logic;
+      document.getElementById('stCharm').textContent = simState.charm;
+      document.getElementById('stStamina').textContent = simState.stamina;
+      document.getElementById('stMoney').textContent = `${simState.money}만`;
+      document.getElementById('sceneProgressText').textContent = `진행도 ${displayWeek} / ${MAX_WEEKS}주 · 해금 ${simState.unlockedEndings.length}/${ENDINGS.length}엔딩`;
+    }
+
+    function switchMode(mode) {
+      if (pendingChoices) {
+        alert('먼저 현재 이벤트의 선택지를 선택해 주세요.');
+        return;
       }
+      activeMode = mode;
+      document.getElementById('tabDate').classList.toggle('active', mode === 'date');
+      document.getElementById('tabLife').classList.toggle('active', mode === 'life');
+      renderActions();
     }
 
-    function clamp(v) {
-      return Math.max(0, Math.min(100, v));
-    }
-
-    // 기본 연애 행동 목록
-    function renderDefaultActions() {
-      pendingChoiceMode = false;
-      document.getElementById('actionSectionTitle').textContent = `${TIMES[state.timeIdx]} 시간 · 오마와 무엇을 할까?`;
-      document.getElementById('tapGuide').textContent = '아래에서 행동을 선택하세요';
-
-      const isNight = state.timeIdx >= 2; // 밤 또는 심야
+    function renderActions() {
       const list = document.getElementById('actionList');
+      const nextBtn = document.getElementById('nextWeekBtn');
 
-      list.innerHTML = `
-        <button type="button" class="action-btn" onclick="doDateAction('talk')">
-          <span>☕ 단둘이 마주 앉아 대화하기</span>
-          <span class="action-tag">호감도 +5 · 진심 +6</span>
-        </button>
-        <button type="button" class="action-btn" onclick="doDateAction('tease')">
-          <span>🔍 오마의 거짓말 꿰뚫어 보기</span>
-          <span class="action-tag">진심 +9 · 호감도 +4</span>
-        </button>
-        <button type="button" class="action-btn romance" onclick="doDateAction('touch')">
-          <span>🤝 슬며시 다가가 손잡고 기대기</span>
-          <span class="action-tag">호감도 +8 · 설렘</span>
-        </button>
-        ${isNight ? `
-          <button type="button" class="action-btn romance" onclick="doDateAction('midnight')">
-            <span>💋 불 꺼진 방에서 단둘이 밤 보내기</span>
-            <span class="action-tag">호감도 +12 · 심야 전용</span>
+      if (simState.week > MAX_WEEKS) {
+        nextBtn.style.display = 'none';
+        list.innerHTML = `
+          <button type="button" class="action-btn romance" onclick="openAlbumModal()">
+            <span>📖 해금된 엔딩과 1년 기록 보기</span>
+            <span class="action-tag">도감 열기</span>
           </button>
-        ` : `
-          <button type="button" class="action-btn" onclick="doDateAction('walk')">
-            <span>🌇 나란히 거리 산책하며 시간 보내기</span>
-            <span class="action-tag">호감도 +6 · 진심 +5</span>
+          <button type="button" class="action-btn" onclick="newRunConfirm()">
+            <span>🔄 1년차 1주차부터 다시 시작하기</span>
+            <span class="action-tag">새 회차</span>
           </button>
-        `}
-      `;
-    }
-
-    async function doDateAction(type) {
-      if (pendingChoiceMode) return;
-
-      if (type === 'talk') {
-        triggerEventScene(
-          '오마 코키치',
-          '“사이하라 군은 정말 성실하네~ 나랑 단둘이 있으면 지루하지 않아? 사실 나, 방금 엄청 위험한 비밀을 하나 만들었는데 궁금하지?”',
-          [
-            {
-              label: '“비밀이어도 괜찮아. 네가 하고 싶은 얘기라면 뭐든 들을게.”',
-              tag: '진심 +8',
-              love: 6,
-              trust: 8,
-              reply: '오마가 순간 말문을 잃고 눈을 깜빡이다가, 소매로 입가를 가리며 작게 웃는다.\n“치사해… 그렇게 다정하게 말하면 거짓말할 맛이 안 나잖아, 슈이치.”'
-            },
-            {
-              label: '“또 날 놀리려고 지어낸 얘기지?”',
-              tag: '호감도 +7',
-              love: 7,
-              trust: 4,
-              reply: '“니히히, 정답! 역시 내 전담 탐정님이라니까~ 그래도 반쯤은 진짜였을지도?”'
-            }
-          ]
-        );
+        `;
         return;
       }
 
-      if (type === 'tease') {
-        state.love = clamp(state.love + 4);
-        state.trust = clamp(state.trust + 9);
-        advanceClock();
-        setDialogue(
-          '사이하라 슈이치',
-          '“방금 웃으면서 시선을 피했지. 사실은 혼자 있기 싫어서 일부러 여기까지 온 거잖아, 오마 군.”\n\n오마는 귓가를 붉히며 투덜거리듯 사이하라의 옷깃을 꽉 잡았다.\n“시끄러워… 탐정 주제에 너무 예리하다니까.”'
-        );
-      } else if (type === 'walk') {
-        state.love = clamp(state.love + 6);
-        state.trust = clamp(state.trust + 5);
-        advanceClock();
-        setDialogue(
-          '오마 코키치',
-          '나란히 걷는 보폭을 맞추며 오마가 콧노래를 흥얼거린다.\n“이렇게 아무 사건도 안 일어나고 그냥 걷기만 하는 것도… 의외로 나쁘지 않네. 너랑 같이 있어서 그런가?”'
-        );
-      } else if (type === 'touch') {
-        if (state.love < 25) {
-          state.love = clamp(state.love + 5);
-          advanceClock();
-          setDialogue(
-            '오마 코키치',
-            '“우와앗, 대담해라! 탐정 군이 먼저 스킨십을 해오다니 반칙 아니야?”\n장난스럽게 놀라면서도 오마는 잡힌 손을 뿌리치지 않고 손가락을 슬며시 얽어왔다.'
-          );
-        } else {
-          state.love = clamp(state.love + 8);
-          state.trust = clamp(state.trust + 4);
-          advanceClock();
-          setDialogue(
-            '오마 코키치',
-            '사이하라의 어깨에 자연스럽게 머리를 기댄 오마가 낮고 나른한 목소리로 속삭인다.\n“따뜻하다… 조금만 더 이대로 있어 줘, 슈이치. 지금만큼은 거짓말 안 할게.”'
-          );
-        }
-      } else if (type === 'midnight') {
-        if (state.love < 45) {
-          state.love = clamp(state.love + 6);
-          advanceClock();
-          setDialogue(
-            '오마 코키치',
-            '“니히히, 아직은 조금 이르지 않아? 나를 완전히 네 편으로 만들고 싶다면 조금 더 애태워 보라구~”\n오마가 장난스럽게 윙크하며 뺨에 가볍게 입을 맞추고 물러난다.'
-          );
-        } else {
-          triggerEventScene(
-            '오마 코키치',
-            '조명이 꺼진 어두운 방, 커튼 사이로 달빛만 스며드는 침대 위에서 오마가 사이하라의 넥타이를 끌어당긴다.\n“여기엔 우리 둘뿐이야. 지금부터 내가 내뱉는 숨소리도, 이 체온도… 전부 진짜니까 똑똑히 확인해 봐.”',
-            [
-              {
-                label: '오마를 품에 끌어안고 깊게 입을 맞춘다',
-                tag: '호감도 +14',
-                love: 14,
-                trust: 8,
-                reply: '짧은 탄성과 함께 오마가 사이하라의 목덜미에 팔을 감아온다. 뜨겁고 긴 밤이 두 사람을 하나로 묶어주었다.'
-              },
-              {
-                label: '이마를 맞대고 “좋아해, 코키치”라고 진심을 고백한다',
-                tag: '진심 +14',
-                love: 12,
-                trust: 14,
-                reply: '오마의 눈동자가 촉촉하게 흔들리며, 처음으로 가면 없는 맑은 미소로 대답했다.\n“나도… 세상에서 제일 좋아해, 슈이치.”'
-              }
-            ]
-          );
-          return;
-        }
+      nextBtn.style.display = 'block';
+
+      if (pendingChoices) {
+        document.getElementById('tapHint').textContent = '선택지를 터치하세요';
+        list.innerHTML = pendingChoices.map((c, idx) => `
+          <button type="button" class="action-btn romance" onclick="chooseEventOption(${idx})">
+            <span>${escapeHtml(c.label)}</span>
+            <span class="action-tag">${escapeHtml(c.tag)}</span>
+          </button>
+        `).join('');
+        return;
       }
 
-      checkMemoryUnlock();
-      updateStatusUI();
-      renderDefaultActions();
-      await saveState();
-    }
+      document.getElementById('tapHint').textContent = '행동을 선택하세요';
 
-    function triggerEventScene(speaker, promptText, choices) {
-      pendingChoiceMode = true;
-      setDialogue(speaker, promptText);
-      document.getElementById('actionSectionTitle').textContent = '대답을 선택하세요';
-      document.getElementById('tapGuide').textContent = '선택지를 터치해 이어가기';
-
-      const list = document.getElementById('actionList');
-      list.innerHTML = choices.map((c, idx) => `
-        <button type="button" class="action-btn romance" onclick="resolveChoice(${idx})">
-          <span>${c.label}</span>
-          <span class="action-tag">${c.tag}</span>
-        </button>
-      `).join('');
-      window._activeChoices = choices;
-    }
-
-    async function resolveChoice(idx) {
-      const chosen = window._activeChoices[idx];
-      if (!chosen) return;
-
-      state.love = clamp(state.love + chosen.love);
-      state.trust = clamp(state.trust + chosen.trust);
-      advanceClock();
-
-      setDialogue('오마 코키치', chosen.reply);
-      checkMemoryUnlock();
-      updateStatusUI();
-      renderDefaultActions();
-      await saveState();
-    }
-
-    function handleDialogueNext() {
-      // 대화창 터치 시 스크롤을 선택지 쪽으로 부드럽게 안내
-      document.getElementById('actionList').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-
-    function checkMemoryUnlock() {
-      for (const m of MEMORIES) {
-        if (state.love >= m.reqLove && !state.unlockedMemories.includes(m.id)) {
-          state.unlockedMemories.push(m.id);
-          alert(`💖 새로운 연애 추억 해금!\n[${m.title}]`);
-        }
+      if (activeMode === 'date') {
+        list.innerHTML = `
+          <button type="button" class="action-btn romance" onclick="doDateAction('intimate_confess')">
+            <span>💋 오마군의 선제 스킨십 &amp; 진심 고백</span>
+            <span class="action-tag">호감도 +7 · 진심 +7 (⚡1)</span>
+          </button>
+          <button type="button" class="action-btn romance" onclick="doDateAction('approach')">
+            <span>🏁 오마군이 먼저 다가와 장난치기</span>
+            <span class="action-tag">호감도 +5 · 진심 +4 (⚡1)</span>
+          </button>
+          <button type="button" class="action-btn" onclick="doDateAction('talk')">
+            <span>💬 소파에서 티키타카 대화</span>
+            <span class="action-tag">호감도 +4 · 진심 +4 (⚡1)</span>
+          </button>
+          <button type="button" class="action-btn" onclick="doDateAction('fanta')">
+            <span>🍇 냉장고 환타 &amp; 간식 챙겨주기</span>
+            <span class="action-tag">호감도 +5 · 자금 -5만 (⚡1)</span>
+          </button>
+          <button type="button" class="action-btn" onclick="doDateAction('mystery')">
+            <span>🔍 오마군의 거짓말 추리 &amp; 찔러보기</span>
+            <span class="action-tag">진심 +6 · 호감도 +3 (⚡1)</span>
+          </button>
+          <button type="button" class="action-btn romance" onclick="doDateAction('date_out')">
+            <span>🎡 함께 외출/데이트 (매력 20↑ 보너스)</span>
+            <span class="action-tag">호감도 +7 · 자금 -12만 (⚡1)</span>
+          </button>
+        `;
+      } else {
+        list.innerHTML = `
+          <button type="button" class="action-btn" onclick="doLifeAction('case')">
+            <span>🔎 탐정 사무소 의뢰 조사</span>
+            <span class="action-tag">자금 +20만 · 추리 +3 (⚡1)</span>
+          </button>
+          <button type="button" class="action-btn" onclick="doLifeAction('charm')">
+            <span>✨ 스타일 관리 &amp; 사교 연습</span>
+            <span class="action-tag">매력 +4 · 자금 -8만 (⚡1)</span>
+          </button>
+          <button type="button" class="action-btn" onclick="doLifeAction('train')">
+            <span>🏃 야간 체력 단련 &amp; 산책</span>
+            <span class="action-tag">체력 +12 · 매력 +2 (⚡1)</span>
+          </button>
+          <button type="button" class="action-btn" onclick="doLifeAction('rest')">
+            <span>☕ 따뜻한 차 &amp; 휴식</span>
+            <span class="action-tag">체력 +30 · 추리 +1 (⚡1)</span>
+          </button>
+        `;
       }
     }
 
-    // 사진 설정 모달
-    function openPhotoModal() {
-      document.getElementById('saiharaImgUrl').value = state.saiharaImg || '';
-      document.getElementById('oumaImgUrl').value = state.oumaImg || '';
-      document.getElementById('photoModal').classList.add('open');
+    async function doDateAction(kind) {
+      if (pendingChoices) return;
+      if (simState.ap <= 0) {
+        alert('이번 주 행동력을 모두 썼습니다! [다음 주로 넘어가기]를 눌러주세요.');
+        return;
+      }
+
+      if (kind === 'fanta' && simState.money < 5) {
+        alert('자금(5만원)이 부족합니다.');
+        return;
+      }
+      if (kind === 'date_out' && simState.money < 12) {
+        alert('데이트 자금(12만원)이 부족합니다.');
+        return;
+      }
+      if (simState.stamina < 10 && kind !== 'talk' && kind !== 'approach' && kind !== 'intimate_confess') {
+        alert('체력이 너무 부족합니다. [탐정 일상 & 육성]에서 휴식해 주세요.');
+        return;
+      }
+
+      simState.ap -= 1;
+
+      if (kind === 'intimate_confess') {
+        simState.love = clamp(simState.love + 7);
+        simState.trust = clamp(simState.trust + 7);
+        simState.stamina = clamp(simState.stamina - 7);
+        const intimateScenes = [
+          '🏁 오마 코키치: 오마군이 슬며시 다가와 사이하라군 손가락을 얽어 쥔다[span_26](start_span)[span_26](end_span)[span_27](start_span)[span_27](end_span). “..사이하라쨩, 솔직히 말하면 나.. 사이하라쨩이랑 같이 있을 때가 제일 마음이 놓여. 거짓말 아니야.”\n🔎 사이하라 슈이치: “..오마군이 그렇게 말해 주니까 나도 기뻐. 손, 놓지 않을게.”',
+          '🏁 오마 코키치: 오마군이 불쑥 사이하라군 뺨에 입을 맞추고는 눈을 피하며 중얼거린다[span_28](start_span)[span_28](end_span)[span_29](start_span)[span_29](end_span). “..니시시, 방심했지? 그치만.. 사이하라쨩을 엄청 좋아하는 건 진짜니까.”\n🔎 사이하라 슈이치: “..오마군, 갑자기 그런 짓을 하면.. (살며시 오마군 손을 잡는다)”',
+          '🏁 오마 코키치: 오마군이 사이하라군 허리를 감싸 안으며 낮게 속삭인다[span_30](start_span)[span_30](end_span)[span_31](start_span)[span_31](end_span). “사이하라쨩은 늘 내 거짓말을 알아채려 하지만.. 오늘만큼은 그냥 내 옆에 꼭 붙어 있어 줘.”'
+        ];
+        updateDialogueUI('🏁 오마 코키치', intimateScenes[simState.week % intimateScenes.length]);
+      } else if (kind === 'approach') {
+        simState.love = clamp(simState.love + 5);
+        simState.trust = clamp(simState.trust + 4);
+        simState.stamina = clamp(simState.stamina - 5);
+        const approaches = [
+          '🏁 오마 코키치: “사이하라쨩~ 멍하니 뭐 해? 나랑 놀아 주려고 기다리고 있었지, 니시시~”\n🔎 사이하라 슈이치: “..오마군이 갑자기 다가오니까 놀랐잖아.”',
+          '🏁 오마 코키치: “사이하라쨩 어깨에 먼지 묻었네~ (쓱 닦으며 가까이 다가온다) 이참에 내 옆으로 자리 옮길래?”\n🔎 사이하라 슈이치: “..가깝다고, 오마군.”',
+          '🏁 오마 코키치: “사이하라쨩~ 오늘도 내 거짓말에 속아 줄 준비 됐어? ..물론 사이하라쨩을 좋아하는 건 진짜지만!”'
+        ];
+        updateDialogueUI('🏁 오마 코키치', approaches[simState.week % approaches.length]);
+      } else if (kind === 'talk') {
+        simState.love = clamp(simState.love + 4);
+        simState.trust = clamp(simState.trust + 4);
+        simState.stamina = clamp(simState.stamina - 6);
+        updateDialogueUI(
+          '🏁 오마 코키치',
+          '“사이하라쨩~ 나랑 얘기하는 게 그렇게 재밌어? 니시시, 사실 나도 사이하라쨩이랑 투닥거리는 게 제일 좋거든!”\n🔎 사이하라 슈이치: “오마군 말이 반은 장난 같지만.. 같이 있으면 시간 가는 줄 모르겠어.”'
+        );
+      } else if (kind === 'fanta') {
+        simState.money -= 5;
+        simState.love = clamp(simState.love + 5);
+        simState.trust = clamp(simState.trust + 3);
+        simState.stamina = clamp(simState.stamina - 5);
+        updateDialogueUI(
+          '🏁 오마 코키치',
+          '“우와아~ 냉장고에 환타가 가득하잖아! 사이하라쨩, 나 혹시 총통에서 퇴직하고 사이하라쨩 전속 애인으로 취직해야 하나?”\n🔎 사이하라 슈이치: “..거짓말이라도 기쁘네. 너무 많이 마시진 마, 오마군.”'
+        );
+      } else if (kind === 'mystery') {
+        const bonus = simState.logic >= 35 ? 2 : 0;
+        simState.trust = clamp(simState.trust + 6 + bonus);
+        simState.love = clamp(simState.love + 3);
+        simState.stamina = clamp(simState.stamina - 8);
+        updateDialogueUI(
+          '🔎 사이하라 슈이치',
+          `“아까 웃으면서 시선을 피했지, 오마군. 사실은 혼자 있기 싫어서 일부러 내 주변을 맴돈 거잖아.”\n🏁 오마 코키치: “..치사해. 탐정 군은 너무 예리해서 내 거짓말이 통하질 않는다니까! (호감도 +3, 진심 +${6 + bonus})”`
+        );
+      } else if (kind === 'date_out') {
+        simState.money -= 12;
+        const charmBonus = simState.charm >= 20 ? 3 : 0;
+        simState.love = clamp(simState.love + 7 + charmBonus);
+        simState.trust = clamp(simState.trust + 5);
+        simState.stamina = clamp(simState.stamina - 15);
+        updateDialogueUI(
+          '🏁 오마 코키치',
+          '“사이하라쨩이랑 같이 걸으니까 주변 사람들이 다 우리 쳐다보는 것 같지 않아? 니시시, 자랑스럽네~”\n🔎 사이하라 슈이치: “..오마군, 손 꼭 잡아. 사람 많은 곳에선 놓치면 안 되니까.”'
+        );
+      }
+
+      renderAll();
+      await saveSim();
     }
 
-    function closePhotoModal() {
-      document.getElementById('photoModal').classList.remove('open');
+    async function doLifeAction(kind) {
+      if (pendingChoices) return;
+      if (simState.ap <= 0) {
+        alert('이번 주 행동력을 모두 썼습니다! [다음 주로 넘어가기]를 눌러주세요.');
+        return;
+      }
+
+      if (kind === 'charm' && simState.money < 8) {
+        alert('자금(8만원)이 부족합니다.');
+        return;
+      }
+      if (kind === 'train' && simState.money < 5) {
+        alert('자금(5만원)이 부족합니다.');
+        return;
+      }
+      if (kind === 'case' && simState.stamina < 15) {
+        alert('체력이 부족해 의뢰 조사를 할 수 없습니다. 먼저 휴식해 주세요.');
+        return;
+      }
+
+      simState.ap -= 1;
+
+      if (kind === 'case') {
+        simState.money += 20;
+        simState.logic += 3;
+        simState.stamina = clamp(simState.stamina - 15);
+        updateDialogueUI('🔎 사이하라 슈이치', '탐정 사무소 의뢰를 깔끔하게 해결했다. 사례금 20만원을 벌었고, 추리력이 +3 올랐다.\n🏁 오마 코키치: “수고했어, 탐정 군~ 돌아왔으니까 이제 나랑 놀아 줄 차례야!”');
+      } else if (kind === 'charm') {
+        simState.money -= 8;
+        simState.charm += 4;
+        simState.stamina = clamp(simState.stamina - 8);
+        updateDialogueUI('🔎 사이하라 슈이치', '옷차림을 정돈하고 대화 요령을 익혔다. 매력 +4 상승!\n🏁 오마 코키치: “오오~ 사이하라쨩 오늘따라 멋있는데? 반해 버릴 것 같잖아~”');
+      } else if (kind === 'train') {
+        simState.money -= 5;
+        simState.stamina = clamp(simState.stamina + 12);
+        simState.charm += 2;
+        updateDialogueUI('🔎 사이하라 슈이치', '밤바람을 맞으며 체력을 다졌다. 체력 +12 회복, 매력 +2 상승.');
+      } else if (kind === 'rest') {
+        simState.stamina = clamp(simState.stamina + 30);
+        simState.logic += 1;
+        updateDialogueUI('🔎 사이하라 슈이치', '조용한 방에서 차를 마시며 푹 쉬었다. 체력 +30 회복, 추리력 +1 상승.');
+      }
+
+      renderAll();
+      await saveSim();
+    }
+
+    async function nextWeek() {
+      if (pendingChoices) {
+        alert('먼저 이벤트 선택지를 골라주세요.');
+        return;
+      }
+
+      simState.week += 1;
+      simState.ap = simState.maxAp;
+      simState.stamina = clamp(simState.stamina + 12);
+      simState.money = Math.max(0, simState.money - 4);
+
+      if (simState.week > MAX_WEEKS) {
+        const matched = ENDINGS.find(e =>
+          simState.love >= e.minLove && simState.trust >= e.minTrust
+        ) || ENDINGS[ENDINGS.length - 1];
+
+        if (!simState.unlockedEndings.includes(matched.id)) {
+          simState.unlockedEndings.push(matched.id);
+        }
+
+        updateDialogueUI(
+          '🏁×🔎 1년의 결말',
+          `[${matched.title}]\n(최종 오마군 호감도 ${simState.love}% · 진심/신뢰도 ${simState.trust}%)\n\n${matched.desc}`
+        );
+        renderAll();
+        await saveSim();
+        return;
+      }
+
+      const dueEvent = SEASON_EVENTS.find(ev =>
+        simState.week >= ev.week && !simState.triggeredSeasonIds.includes(ev.id)
+      );
+
+      if (dueEvent) {
+        simState.triggeredSeasonIds.push(dueEvent.id);
+        pendingChoices = dueEvent.choices;
+        updateDialogueUI(dueEvent.speaker, `【${dueEvent.title}】\n${dueEvent.text}`);
+      } else {
+        updateDialogueUI(
+          '🏁 오마 코키치',
+          `“벌써 ${simState.week}주차네, 사이하라쨩! 이번 주도 내가 먼저 다가갈 테니까 도망가지 마, 니시시~”`
+        );
+      }
+
+      renderAll();
+      await saveSim();
+    }
+
+    async function chooseEventOption(idx) {
+      if (!pendingChoices) return;
+      const opt = pendingChoices[idx];
+      if (!opt) return;
+
+      simState.love = clamp(simState.love + (opt.love || 0));
+      simState.trust = clamp(simState.trust + (opt.trust || 0));
+      if (opt.logic) simState.logic += opt.logic;
+
+      pendingChoices = null;
+      updateDialogueUI('🏁×🔎 이벤트 결과', opt.reply);
+      renderAll();
+      await saveSim();
+    }
+
+    function openProfileModal() {
+      document.getElementById('saiharaImgInput').value = simState.saiharaImg || '';
+      document.getElementById('oumaImgInput').value = simState.oumaImg || '';
+      document.getElementById('profileModal').classList.add('open');
+    }
+
+    function closeProfileModal() {
+      document.getElementById('profileModal').classList.remove('open');
     }
 
     async function savePhotos(e) {
       e.preventDefault();
-      state.saiharaImg = document.getElementById('saiharaImgUrl').value.trim();
-      state.oumaImg = document.getElementById('oumaImgUrl').value.trim();
+      simState.saiharaImg = document.getElementById('saiharaImgInput').value.trim();
+      simState.oumaImg = document.getElementById('oumaImgInput').value.trim();
       renderAvatars();
-      closePhotoModal();
-      await saveState();
+      closeProfileModal();
+      await saveSim();
     }
 
-    // 추억 도감 모달
-    function openMemoryModal() {
-      const list = document.getElementById('memoryList');
-      list.innerHTML = MEMORIES.map(m => {
-        const ok = state.unlockedMemories.includes(m.id);
+    function openAlbumModal() {
+      const box = document.getElementById('albumContent');
+      let html = '<h4 style="margin-bottom:8px; font-size:0.9rem;">🏆 멀티 엔딩 도감</h4>';
+      html += ENDINGS.map(en => {
+        const ok = simState.unlockedEndings.includes(en.id);
         return `
-          <div class="memory-item ${ok ? '' : 'locked'}">
-            <strong>${ok ? '💖 ' + m.title : `🔒 호감도 ${m.reqLove}% 달성 시 해금`}</strong>
-            <p style="margin-top:4px; color:var(--muted);">${ok ? m.desc : '오마와 시간을 보내며 호감도를 높여보세요.'}</p>
+          <div class="dex-item ${ok ? '' : 'locked'}">
+            <strong>${ok ? '💖 ' + escapeHtml(en.title) : '🔒 미해금 엔딩'}</strong>
+            <p style="margin-top:4px; color:var(--muted); white-space:pre-line;">${ok ? escapeHtml(en.desc) : '52주차까지 진행하며 호감도와 진심 수치를 맞춰 해금해 보세요.'}</p>
           </div>
         `;
       }).join('');
-      document.getElementById('memoryModal').classList.add('open');
+
+      html += `<h4 style="margin:14px 0 8px; font-size:0.9rem;">📅 시즌 이벤트 (${simState.triggeredSeasonIds.length}/${SEASON_EVENTS.length})</h4>`;
+      html += SEASON_EVENTS.map(ev => {
+        const ok = simState.triggeredSeasonIds.includes(ev.id);
+        return `<div class="dex-item ${ok ? '' : 'locked'}" style="padding:9px 12px;">${ok ? '✅ ' : '⬜ '}${escapeHtml(ev.title)}</div>`;
+      }).join('');
+
+      box.innerHTML = html;
+      document.getElementById('albumModal').classList.add('open');
     }
 
-    function closeMemoryModal() {
-      document.getElementById('memoryModal').classList.remove('open');
+    function closeAlbumModal() {
+      document.getElementById('albumModal').classList.remove('open');
     }
 
-    async function resetSim() {
-      if (!confirm('호감도와 날짜를 DAY 1로 초기화할까요? (등록한 사진과 해금 추억은 유지됩니다)')) return;
-      state.day = 1;
-      state.timeIdx = 1;
-      state.love = 20;
-      state.trust = 15;
-      updateStatusUI();
-      setDialogue('오마 코키치', '“니히히, 처음부터 다시 시작하는 거야? 좋아, 이번엔 또 어떤 거짓말로 놀아볼까~”');
-      renderDefaultActions();
-      closeMemoryModal();
-      await saveState();
+    function handleStageClick() {
+      document.getElementById('actionList').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
-    initApp();
+    async function newRunConfirm() {
+      if (!confirm('1년차 1주차부터 새 회차로 시작할까요? (등록한 프로필 사진과 해금 도감은 유지됩니다)')) return;
+      simState.week = 1;
+      simState.ap = 3;
+      simState.love = 15;
+      simState.trust = 15;
+      simState.logic = 20;
+      simState.charm = 15;
+      simState.stamina = 80;
+      simState.money = 60;
+      pendingChoices = null;
+      updateDialogueUI('🏁 오마 코키치', '“사이하라쨩~ 다시 1주차부터 시작이야! 이번에도 내가 먼저 다가갈 테니까 기대해, 니시시~”');
+      renderAll();
+      await saveSim();
+    }
+
+    function renderAll() {
+      renderHud();
+      renderActions();
+      updateDialogueUI(simState.lastSpeaker, simState.lastText);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    initSim();
   </script>
 </body>
 </html>
