@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>📝 메모 · ✅ 투두 · ⏳ D-Day 스튜디오</title>
+  <title>📝 메모 &amp; ⏳ D-Day</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -17,7 +17,6 @@
       --pink: #e63973;
       --pink-soft: #ffe8f0;
       --green: #0ca678;
-      --naver: #03c75a;
       --danger: #f04452;
       --radius: 16px;
     }
@@ -34,7 +33,6 @@
       --pink: #ff6b9d;
       --pink-soft: rgba(255, 107, 157, 0.16);
       --green: #20c997;
-      --naver: #19d66b;
       --danger: #ff6b6b;
     }
 
@@ -58,6 +56,7 @@
       transition: background-color 0.2s, color 0.2s;
     }
 
+    /* 스크롤해도 넘어가지 않는 상단 고정 메뉴 */
     header.sticky-nav {
       position: -webkit-sticky;
       position: sticky;
@@ -88,7 +87,7 @@
       background: var(--sub);
       border: 1px solid var(--border);
       color: var(--text);
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 700;
       padding: 6px 10px;
       border-radius: 10px;
@@ -101,15 +100,9 @@
       color: #fff;
     }
 
-    .btn-chip.naver {
-      background: var(--naver);
-      border-color: var(--naver);
-      color: #fff;
-    }
-
     .main-cat-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: 1fr 1fr;
       gap: 6px;
       background: var(--sub);
       padding: 4px;
@@ -121,9 +114,9 @@
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 0.82rem;
+      font-size: 0.86rem;
       font-weight: 800;
-      padding: 8px 8px;
+      padding: 8px 10px;
       border-radius: 9px;
       cursor: pointer;
       transition: all 0.15s;
@@ -165,6 +158,7 @@
       font-weight: 800;
     }
 
+    /* 달력 그리드 */
     .cal-nav {
       display: flex;
       justify-content: space-between;
@@ -213,27 +207,15 @@
       font-weight: 800;
     }
 
-    .dots-row {
-      display: flex;
-      gap: 3px;
-      margin-top: 3px;
-      height: 6px;
-    }
-
     .dot-memo {
       width: 5px;
       height: 5px;
       border-radius: 50%;
       background: var(--accent);
+      margin-top: 3px;
     }
 
-    .dot-todo {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--green);
-    }
-
+    /* 입력 폼 & 미디어 첨부 */
     .input-box {
       width: 100%;
       padding: 10px 12px;
@@ -278,6 +260,7 @@
       margin-bottom: 5px;
     }
 
+    /* 메모 아이템 & 미디어 임베딩 */
     .memo-list {
       display: flex;
       flex-direction: column;
@@ -372,6 +355,7 @@
       border: none;
     }
 
+    /* 메모 페이지네이션 (한 페이지당 5개) */
     .pagination-bar {
       display: flex;
       justify-content: center;
@@ -405,63 +389,7 @@
       cursor: not-allowed;
     }
 
-    /* 투두 리스트 아이템 */
-    .todo-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      background: var(--sub);
-      border-radius: 12px;
-      padding: 11px 13px;
-      margin-bottom: 8px;
-    }
-
-    .todo-item label {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      flex: 1;
-      cursor: pointer;
-      font-size: 0.9rem;
-    }
-
-    .todo-item.done label span {
-      text-decoration: line-through;
-      color: var(--muted);
-    }
-
-    /* D-Day 스타일 */
-    .dday-sub-tabs {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: none;
-    }
-
-    .dday-sub-tabs::-webkit-scrollbar {
-      display: none;
-    }
-
-    .sub-pill {
-      flex-shrink: 0;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 99px;
-      cursor: pointer;
-    }
-
-    .sub-pill.active {
-      background: var(--text);
-      color: var(--card);
-      border-color: var(--text);
-    }
-
+    /* D-Day 카드 */
     .dday-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -488,7 +416,7 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      margin-top: 4px;
+      margin-top: 5px;
       font-size: 0.8rem;
       font-weight: 700;
       color: var(--accent);
@@ -529,6 +457,7 @@
       color: var(--muted);
     }
 
+    /* 모달 */
     .modal-bg {
       position: fixed;
       inset: 0;
@@ -568,20 +497,18 @@
 </head>
 <body>
 
-  <!-- 스크롤해도 넘어가지 않는 상단 고정 메뉴바 -->
+  <!-- 스크롤해도 넘어가지 않는 상단 고정 메뉴 -->
   <header class="sticky-nav">
     <div class="nav-inner">
       <div class="top-bar">
         <div style="display:flex; align-items:center; gap:8px;">
           <a href="../index.html" class="btn-chip">← 허브</a>
           <div>
-            <strong style="font-size:0.96rem;">📝 메모 · ✅ 투두 · ⏳ D-Day</strong>
+            <strong style="font-size:0.96rem;">📝 메모 &amp; ⏳ D-Day</strong>
             <div id="syncStatus" style="font-size:0.68rem; color:var(--green); font-weight:700;">● 로컬 저장 모드</div>
           </div>
         </div>
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <a href="https://calendar.naver.com" target="_blank" rel="noopener noreferrer" class="btn-chip naver">📅 네이버 캘린더</a>
-          <button type="button" class="btn-chip" onclick="exportSelectedDateIcs()">⬇ .ics 내보내기</button>
+        <div style="display:flex; gap:6px;">
           <button type="button" class="btn-chip primary" id="headerAddDdayBtn" style="display:none;" onclick="openDdayModal()">+ D-Day 추가</button>
           <button type="button" class="btn-chip" onclick="toggleDark()">🌓</button>
         </div>
@@ -589,15 +516,12 @@
 
       <nav class="main-cat-tabs" aria-label="카테고리 메뉴">
         <button type="button" id="tabBtnMemo" class="cat-tab-btn active" onclick="switchMainCategory('memo')">📝 캘린더 메모</button>
-        <button type="button" id="tabBtnTodo" class="cat-tab-btn" onclick="switchMainCategory('todo')">✅ 투두리스트</button>
-        <button type="button" id="tabBtnDday" class="cat-tab-btn" onclick="switchMainCategory('dday')">⏳ 시험 · D-Day</button>
+        <button type="button" id="tabBtnDday" class="cat-tab-btn" onclick="switchMainCategory('dday')">⏳ D-Day</button>
       </nav>
     </div>
   </header>
 
-  <!-- =================================================================
-       카테고리 1: 멀티미디어 캘린더 메모장 (한 페이지당 5개 출력)
-       ================================================================= -->
+  <!-- 카테고리 1: 멀티미디어 캘린더 메모장 (한 페이지당 5개 출력) -->
   <main id="sectionMemo">
     <section class="card">
       <div class="cal-nav">
@@ -648,37 +572,11 @@
     </section>
   </main>
 
-  <!-- =================================================================
-       카테고리 2: 투두리스트 (날짜별 할 일 체크 & 관리)
-       ================================================================= -->
-  <main id="sectionTodo" style="display:none;">
-    <section class="card">
-      <div class="card-head">
-        <h2 id="todoDateTitle">✅ 투두리스트</h2>
-        <div style="display:flex; gap:6px;">
-          <button type="button" class="btn-chip" onclick="goToday()">오늘 날짜</button>
-          <button type="button" class="btn-chip" onclick="clearDoneTodos()">완료 항목 정리</button>
-        </div>
-      </div>
-
-      <form style="display:flex; gap:6px; margin-bottom:10px;" onsubmit="addTodoItem(event)">
-        <input type="date" id="todoDateInput" class="input-box" style="max-width:145px; margin-bottom:0;" required />
-        <input type="text" id="todoTextInput" class="input-box" style="margin-bottom:0;" placeholder="오늘 할 일(투두)을 입력하세요..." required />
-        <button type="submit" class="btn-chip primary" style="flex-shrink:0;">+ 추가</button>
-      </form>
-
-      <div id="todoStatsText" style="font-size:0.78rem; color:var(--muted); margin-bottom:8px;"></div>
-      <div id="todoList"></div>
-    </section>
-  </main>
-
-  <!-- =================================================================
-       카테고리 3: 시험 일정 & D-Day 카운트다운 보드
-       ================================================================= -->
+  <!-- 카테고리 2: D-Day 보드 -->
   <main id="sectionDday" style="display:none;">
-    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-      <div class="dday-sub-tabs" id="ddaySubTabs"></div>
-      <button type="button" class="btn-chip primary" onclick="openDdayModal()">+ 새 D-Day 등록</button>
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <strong style="font-size:0.96rem;">⏳ D-Day 목록</strong>
+      <button type="button" class="btn-chip primary" onclick="openDdayModal()">+ D-Day 추가</button>
     </div>
     <div id="ddayGrid" style="display:flex; flex-direction:column; gap:12px;"></div>
   </main>
@@ -722,21 +620,13 @@
   <div class="modal-bg" id="ddayModal" onclick="if(event.target===this) closeDdayModal()">
     <div class="modal-sheet">
       <div class="card-head">
-        <h2 id="ddayModalTitle">⏳ 새 D-Day 일정 추가</h2>
+        <h2 id="ddayModalTitle">⏳ D-Day 추가</h2>
         <button type="button" class="btn-chip" onclick="closeDdayModal()">닫기</button>
       </div>
       <form onsubmit="saveDdayForm(event)">
         <input type="hidden" id="editDdayId" />
         <div class="form-group">
-          <label>분류</label>
-          <select id="inDdayCat" class="input-box">
-            <option value="자격증/시험">📚 자격증/시험</option>
-            <option value="게임/이벤트">🎮 게임/이벤트</option>
-            <option value="기념일/일상">💖 기념일/일상</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>일정 이름</label>
+          <label>제목</label>
           <input type="text" id="inDdayTitle" class="input-box" placeholder="예: 자격증 필기 시험" required />
         </div>
         <div class="form-group">
@@ -744,8 +634,8 @@
           <input type="date" id="inDdayDate" class="input-box" required />
         </div>
         <div class="form-group">
-          <label>한 줄 메모 (장소, 시험 시간 등)</label>
-          <input type="text" id="inDdayNote" class="input-box" placeholder="예: 오전 9시 입실 · 신분증 준비" />
+          <label>메모 (선택)</label>
+          <input type="text" id="inDdayNote" class="input-box" placeholder="간단 메모" />
         </div>
         <button type="submit" class="btn-chip primary" style="width:100%; padding:12px; font-size:0.92rem;">저장하기</button>
       </form>
@@ -754,8 +644,8 @@
 
   <script>
     const TOKEN_STORAGE_KEY = 'gh_app_studio_pat_v1';
-    const GIST_FILENAME = 'my-unified-memo-todo-dday.json';
-    const GIST_DESC = 'Unified Memo, Todo & D-Day Board Data';
+    const GIST_FILENAME = 'my-simple-memo-dday.json';
+    const GIST_DESC = 'Simple Memo & D-Day Data';
     const MEMOS_PER_PAGE = 5;
 
     const githubToken = localStorage.getItem(TOKEN_STORAGE_KEY) || '';
@@ -777,7 +667,6 @@
     let selectedDate = toDateStr(todayObj);
     let showAllMemos = false;
     let memoPage = 1;
-    let activeDdayCat = '전체';
 
     let appData = {
       dark: false,
@@ -791,39 +680,24 @@
           video: ''
         }
       ],
-      todos: [
-        { id: 1, date: toDateStr(todayObj), text: '자격증 기출문제 15문제 풀기', done: false },
-        { id: 2, date: toDateStr(todayObj), text: '네이버 캘린더 일정 확인하기', done: false }
-      ],
       ddays: [
         {
           id: 1,
-          category: '자격증/시험',
-          title: '자격증 필기 시험 목표일',
+          title: '자격증 시험 목표일',
           date: futureDateStr(21),
-          note: '오전 9시 입실 · 수험표 & 신분증 지참',
-          checks: [
-            { id: 101, text: '핵심 이론 1회독 완료', done: true },
-            { id: 102, text: '최근 3개년 기출 오답 정리', done: false }
-          ]
+          note: '',
+          checks: []
         }
       ]
     };
 
     function switchMainCategory(cat) {
-      document.getElementById('tabBtnMemo').classList.toggle('active', cat === 'memo');
-      document.getElementById('tabBtnTodo').classList.toggle('active', cat === 'todo');
-      document.getElementById('tabBtnDday').classList.toggle('active', cat === 'dday');
-
-      document.getElementById('sectionMemo').style.display = cat === 'memo' ? 'flex' : 'none';
-      document.getElementById('sectionTodo').style.display = cat === 'todo' ? 'flex' : 'none';
-      document.getElementById('sectionDday').style.display = cat === 'dday' ? 'flex' : 'none';
-      document.getElementById('headerAddDdayBtn').style.display = cat === 'dday' ? 'inline-block' : 'none';
-
-      if (cat === 'todo') {
-        document.getElementById('todoDateInput').value = selectedDate;
-        renderTodos();
-      }
+      const isMemo = cat === 'memo';
+      document.getElementById('tabBtnMemo').classList.toggle('active', isMemo);
+      document.getElementById('tabBtnDday').classList.toggle('active', !isMemo);
+      document.getElementById('sectionMemo').style.display = isMemo ? 'flex' : 'none';
+      document.getElementById('sectionDday').style.display = !isMemo ? 'flex' : 'none';
+      document.getElementById('headerAddDdayBtn').style.display = !isMemo ? 'inline-block' : 'none';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -843,38 +717,6 @@
       switchMainCategory('memo');
       renderCalendar();
       renderMemos();
-    }
-
-    // 선택 날짜의 메모 & 투두를 네이버 캘린더에 가져올 수 있는 .ics 파일로 다운로드
-    function exportSelectedDateIcs() {
-      const compactDate = selectedDate.replace(/-/g, '');
-      const dayMemos = appData.memos.filter(m => m.date === selectedDate).map(m => m.text).join(' / ');
-      const dayTodos = appData.todos.filter(t => t.date === selectedDate).map(t => `[${t.done ? 'V' : ' '}] ${t.text}`).join(' / ');
-      const summaryText = dayTodos ? dayTodos.slice(0, 60) : (dayMemos ? dayMemos.slice(0, 60) : `${selectedDate} 일정`);
-      const descText = [dayTodos, dayMemos].filter(Boolean).join('\\n').replace(/\n/g, '\\n');
-
-      const ics = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//Personal App Studio//Memo Todo Dday//KO',
-        'BEGIN:VEVENT',
-        `UID:${compactDate}-${Date.now()}@appstudio`,
-        `DTSTAMP:${compactDate}T000000Z`,
-        `DTSTART;VALUE=DATE:${compactDate}`,
-        `SUMMARY:${summaryText.replace(/,/g, ' ')}`,
-        `DESCRIPTION:${descText.replace(/,/g, ' ')}`,
-        'END:VEVENT',
-        'END:VCALENDAR'
-      ].join('\r\n');
-
-      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `schedule-${selectedDate}.ics`;
-      a.click();
-      URL.revokeObjectURL(url);
-      alert(`📅 ${selectedDate} 일정(.ics) 파일을 다운로드했습니다.\n네이버 캘린더 [가져오기]에서 불러올 수 있습니다.`);
     }
 
     function handleImageUpload(event, targetInputId) {
@@ -947,7 +789,7 @@
     }
 
     async function initApp() {
-      const localRaw = localStorage.getItem('unified_memo_todo_dday_v1');
+      const localRaw = localStorage.getItem('simple_memo_dday_v1');
       if (localRaw) {
         try { appData = { ...appData, ...JSON.parse(localRaw) }; } catch (e) {}
       }
@@ -979,16 +821,13 @@
       }
 
       if (appData.dark) document.body.classList.add('dark');
-      document.getElementById('todoDateInput').value = selectedDate;
       renderCalendar();
       renderMemos();
-      renderTodos();
-      renderDdaySubTabs();
       renderDdayBoard();
     }
 
     async function saveData() {
-      localStorage.setItem('unified_memo_todo_dday_v1', JSON.stringify(appData));
+      localStorage.setItem('simple_memo_dday_v1', JSON.stringify(appData));
       if (!githubToken || !currentGistId) return;
       const st = document.getElementById('syncStatus');
       st.textContent = '↻ 저장 중...';
@@ -1011,9 +850,6 @@
       saveData();
     }
 
-    // =================================================================
-    // 카테고리 1: 캘린더 & 멀티미디어 메모장 (페이지당 5개)
-    // =================================================================
     function shiftMonth(delta) {
       const dt = new Date(viewYear, viewMonth + delta, 1);
       viewYear = dt.getFullYear();
@@ -1029,10 +865,8 @@
       showAllMemos = false;
       memoPage = 1;
       document.getElementById('viewAllToggleBtn').textContent = '전체 메모 보기';
-      document.getElementById('todoDateInput').value = selectedDate;
       renderCalendar();
       renderMemos();
-      renderTodos();
     }
 
     function toggleAllMemosView() {
@@ -1050,7 +884,6 @@
       const firstDay = new Date(viewYear, viewMonth, 1).getDay();
       const lastDate = new Date(viewYear, viewMonth + 1, 0).getDate();
       const memoDates = new Set(appData.memos.map(m => m.date));
-      const todoDates = new Set((appData.todos || []).filter(t => !t.done).map(t => t.date));
 
       let cells = [];
       for (let i = 0; i < firstDay; i++) {
@@ -1061,14 +894,10 @@
         const dStr = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
         const isSel = !showAllMemos && dStr === selectedDate;
         const hasM = memoDates.has(dStr);
-        const hasT = todoDates.has(dStr);
         cells.push(`
           <div class="day-cell ${isSel ? 'selected' : ''}" onclick="selectDay('${dStr}')">
             <span>${day}</span>
-            <div class="dots-row">
-              ${hasM ? '<span class="dot-memo"></span>' : ''}
-              ${hasT ? '<span class="dot-todo"></span>' : ''}
-            </div>
+            ${hasM ? '<span class="dot-memo"></span>' : '<span style="height:8px;"></span>'}
           </div>
         `);
       }
@@ -1080,10 +909,8 @@
       showAllMemos = false;
       memoPage = 1;
       document.getElementById('viewAllToggleBtn').textContent = '전체 메모 보기';
-      document.getElementById('todoDateInput').value = dStr;
       renderCalendar();
       renderMemos();
-      renderTodos();
     }
 
     function onMemoSearch() {
@@ -1123,7 +950,7 @@
       const pageSlice = filtered.slice(startIdx, startIdx + MEMOS_PER_PAGE);
 
       document.getElementById('memoCountSummary').textContent = totalCount > 0
-        ? `총 ${totalCount}개의 메모 (${memoPage} / ${totalPages} 페이지 · 페이지당 최대 ${MEMOS_PER_PAGE}개)`
+        ? `총 ${totalCount}개 (${memoPage} / ${totalPages} 페이지 · 페이지당 최대 ${MEMOS_PER_PAGE}개)`
         : '';
 
       const listEl = document.getElementById('memoList');
@@ -1247,74 +1074,6 @@
       await saveData();
     }
 
-    // =================================================================
-    // 카테고리 2: 투두리스트
-    // =================================================================
-    function renderTodos() {
-      const targetDate = document.getElementById('todoDateInput').value || selectedDate;
-      document.getElementById('todoDateTitle').textContent = `✅ ${targetDate} 투두리스트`;
-      const dayTodos = (appData.todos || []).filter(t => t.date === targetDate);
-      const doneCnt = dayTodos.filter(t => t.done).length;
-      document.getElementById('todoStatsText').textContent = `완료 ${doneCnt} / ${dayTodos.length}개`;
-
-      const listEl = document.getElementById('todoList');
-      if (!dayTodos.length) {
-        listEl.innerHTML = `<div style="text-align:center; padding:22px 10px; color:var(--muted); font-size:0.85rem;">이 날짜에 등록된 투두가 없습니다.</div>`;
-        return;
-      }
-
-      listEl.innerHTML = dayTodos.map(t => `
-        <div class="todo-item ${t.done ? 'done' : ''}">
-          <label>
-            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTodo(${t.id})" />
-            <span>${escapeHtml(t.text)}</span>
-          </label>
-          <button type="button" class="action-link del" onclick="deleteTodo(${t.id})">삭제</button>
-        </div>
-      `).join('');
-    }
-
-    async function addTodoItem(e) {
-      e.preventDefault();
-      const dStr = document.getElementById('todoDateInput').value || selectedDate;
-      const text = document.getElementById('todoTextInput').value.trim();
-      if (!text) return;
-      if (!appData.todos) appData.todos = [];
-      appData.todos.unshift({ id: Date.now(), date: dStr, text, done: false });
-      selectedDate = dStr;
-      document.getElementById('todoTextInput').value = '';
-      renderCalendar();
-      renderTodos();
-      await saveData();
-    }
-
-    async function toggleTodo(id) {
-      const item = (appData.todos || []).find(t => t.id === id);
-      if (!item) return;
-      item.done = !item.done;
-      renderCalendar();
-      renderTodos();
-      await saveData();
-    }
-
-    async function deleteTodo(id) {
-      appData.todos = (appData.todos || []).filter(t => t.id !== id);
-      renderCalendar();
-      renderTodos();
-      await saveData();
-    }
-
-    async function clearDoneTodos() {
-      const targetDate = document.getElementById('todoDateInput').value || selectedDate;
-      appData.todos = (appData.todos || []).filter(t => !(t.date === targetDate && t.done));
-      renderCalendar();
-      renderTodos();
-      await saveData();
-    }
-
-    // =================================================================
-    // 카테고리 3: 시험 일정 & D-Day 카운트다운 보드
-    // =================================================================
     function calcDday(dateStr) {
       const now = new Date();
       const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -1326,31 +1085,16 @@
       return { label: `D+${Math.abs(diff)}`, urgent: false };
     }
 
-    function renderDdaySubTabs() {
-      const cats = ['전체', '자격증/시험', '게임/이벤트', '기념일/일상'];
-      document.getElementById('ddaySubTabs').innerHTML = cats.map(c => `
-        <button type="button" class="sub-pill ${activeDdayCat === c ? 'active' : ''}" onclick="setDdayCat('${c}')">${c}</button>
-      `).join('');
-    }
-
-    function setDdayCat(c) {
-      activeDdayCat = c;
-      renderDdaySubTabs();
-      renderDdayBoard();
-    }
-
     function renderDdayBoard() {
-      const filtered = appData.ddays
-        .filter(item => activeDdayCat === '전체' || item.category === activeDdayCat)
-        .sort((a, b) => a.date.localeCompare(b.date));
-
+      const sorted = [...appData.ddays].sort((a, b) => a.date.localeCompare(b.date));
       const grid = document.getElementById('ddayGrid');
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="dday-card" style="text-align:center; padding:34px 16px; color:var(--muted);">등록된 D-Day 일정이 없습니다. [+ 새 D-Day 등록] 버튼을 눌러 추가해 보세요.</div>`;
+
+      if (!sorted.length) {
+        grid.innerHTML = `<div class="dday-card" style="text-align:center; padding:34px 16px; color:var(--muted);">등록된 D-Day가 없습니다. [+ D-Day 추가] 버튼을 눌러보세요.</div>`;
         return;
       }
 
-      grid.innerHTML = filtered.map(item => {
+      grid.innerHTML = sorted.map(item => {
         const info = calcDday(item.date);
         const checks = item.checks || [];
         const doneCnt = checks.filter(c => c.done).length;
@@ -1360,7 +1104,6 @@
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div>
                 <span class="dday-badge ${info.urgent ? '' : 'normal'}">${info.label}</span>
-                <span style="font-size:0.72rem; font-weight:700; padding:3px 8px; border-radius:7px; background:var(--sub); color:var(--muted); margin-left:5px;">${escapeHtml(item.category)}</span>
                 <div style="font-size:1.05rem; font-weight:800; margin-top:6px;">${escapeHtml(item.title)}</div>
                 <button type="button" class="dday-date-link" onclick="openMemoForDate('${escapeAttr(item.date)}')" title="누르면 해당 날짜 메모장으로 이동">
                   📅 ${escapeHtml(item.date)} (메모 열기)
@@ -1375,7 +1118,7 @@
 
             <div class="check-area">
               <div style="font-size:0.75rem; font-weight:700; color:var(--muted); margin-bottom:4px;">
-                ✅ 세부 준비 · 공부 체크리스트 (${doneCnt}/${checks.length})
+                ✅ 체크리스트 (${doneCnt}/${checks.length})
               </div>
               ${checks.map(ch => `
                 <div class="check-row ${ch.done ? 'done' : ''}">
@@ -1388,7 +1131,7 @@
               `).join('')}
 
               <form style="display:flex; gap:6px; margin-top:8px;" onsubmit="addDdayCheck(event, ${item.id})">
-                <input type="text" id="chkIn_${item.id}" class="input-box" style="padding:7px 10px; font-size:0.82rem; background:var(--card);" placeholder="+ 세부 할 일 / 준비물 추가" required />
+                <input type="text" id="chkIn_${item.id}" class="input-box" style="padding:7px 10px; font-size:0.82rem; background:var(--card);" placeholder="+ 할 일 추가" required />
                 <button type="submit" class="btn-chip" style="flex-shrink:0;">추가</button>
               </form>
             </div>
@@ -1401,16 +1144,14 @@
       if (editId) {
         const target = appData.ddays.find(x => x.id === editId);
         if (!target) return;
-        document.getElementById('ddayModalTitle').textContent = '✏️ D-Day 일정 수정';
+        document.getElementById('ddayModalTitle').textContent = '✏️ D-Day 수정';
         document.getElementById('editDdayId').value = target.id;
-        document.getElementById('inDdayCat').value = target.category;
         document.getElementById('inDdayTitle').value = target.title;
         document.getElementById('inDdayDate').value = target.date;
         document.getElementById('inDdayNote').value = target.note || '';
       } else {
-        document.getElementById('ddayModalTitle').textContent = '⏳ 새 D-Day 일정 추가';
+        document.getElementById('ddayModalTitle').textContent = '⏳ D-Day 추가';
         document.getElementById('editDdayId').value = '';
-        document.getElementById('inDdayCat').value = '자격증/시험';
         document.getElementById('inDdayTitle').value = '';
         document.getElementById('inDdayDate').value = futureDateStr(14);
         document.getElementById('inDdayNote').value = '';
@@ -1426,7 +1167,6 @@
       e.preventDefault();
       const editId = document.getElementById('editDdayId').value;
       const payload = {
-        category: document.getElementById('inDdayCat').value,
         title: document.getElementById('inDdayTitle').value.trim(),
         date: document.getElementById('inDdayDate').value,
         note: document.getElementById('inDdayNote').value.trim()
@@ -1451,7 +1191,7 @@
     }
 
     async function deleteDday(id) {
-      if (!confirm('이 D-Day 일정을 삭제할까요?')) return;
+      if (!confirm('이 D-Day를 삭제할까요?')) return;
       appData.ddays = appData.ddays.filter(x => x.id !== id);
       renderDdayBoard();
       await saveData();
