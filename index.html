@@ -313,8 +313,18 @@
     /* 본문 앱 카드 그리드 */
     .hub-main {
       max-width: 880px;
-      margin: 16px auto 0;
+      margin: 14px auto 0;
       padding: 0 16px;
+    }
+
+    .list-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      padding: 0 2px;
     }
 
     .app-grid {
@@ -444,6 +454,40 @@
       border-radius: var(--radius);
       border: 1px dashed var(--border-color);
       font-size: 0.92rem;
+    }
+
+    /* 하단 페이지네이션 바 */
+    .pagination-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 22px;
+    }
+
+    .page-btn {
+      min-width: 34px;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-color);
+      background: var(--surface-color);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .page-btn.active {
+      background: var(--blue-accent);
+      border-color: var(--blue-accent);
+      color: #fff;
+    }
+
+    .page-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
     }
 
     /* 우측 하단 맨 위로 이동 버튼 */
@@ -638,9 +682,11 @@
       </div>
     </div>
 
-    <!-- 앱 카드 목록 영역 -->
+    <!-- 앱 카드 목록 영역 (페이지당 최대 5개) -->
     <main class="hub-main">
+      <div class="list-summary" id="listSummary"></div>
       <div id="appGrid" class="app-grid"></div>
+      <nav class="pagination-bar" id="paginationBar" aria-label="페이지 이동"></nav>
     </main>
 
     <!-- 우측 하단 맨 위로 이동 버튼 -->
@@ -722,6 +768,7 @@
     const TITLE_CACHE_KEY = 'gh_app_studio_title_cache_v1';
     const GIST_FILENAME = 'my-app-studio-hub.json';
     const GIST_DESC = 'My Personal App Studio Hub Data';
+    const APPS_PER_PAGE = 5;
 
     let githubToken = localStorage.getItem(TOKEN_STORAGE_KEY) || '';
     let githubUserLogin = '';
@@ -729,8 +776,8 @@
     let currentFileSha = null;
     let selectedCategory = '전체';
     let searchQuery = '';
+    let currentPage = 1;
 
-    // 스크롤 위치에 따라 우측 하단 맨 위로 버튼 표시/숨김
     window.addEventListener('scroll', () => {
       const btn = document.getElementById('scrollTopBtn');
       if (!btn) return;
@@ -1001,12 +1048,13 @@
     }
 
     // =================================================================
-    // 검색 & UI 렌더링 & 메뉴/카드/브라우저 타이틀 관리
+    // 검색, 페이지네이션(5개/페이지) & UI 렌더링
     // =================================================================
     function handleHubSearch() {
       const input = document.getElementById('hubSearchInput');
       searchQuery = input.value.trim();
       document.getElementById('hubSearchClearBtn').style.display = searchQuery ? 'flex' : 'none';
+      currentPage = 1;
       renderApps();
     }
 
@@ -1014,6 +1062,7 @@
       document.getElementById('hubSearchInput').value = '';
       searchQuery = '';
       document.getElementById('hubSearchClearBtn').style.display = 'none';
+      currentPage = 1;
       renderApps();
     }
 
@@ -1061,12 +1110,44 @@
 
     function setCategory(cat) {
       selectedCategory = cat;
+      currentPage = 1;
       renderCategoryTabs();
       renderApps();
     }
 
+    function goToPage(page) {
+      currentPage = page;
+      renderApps();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderPagination(totalPages) {
+      const bar = document.getElementById('paginationBar');
+      if (totalPages <= 1) {
+        bar.innerHTML = '';
+        return;
+      }
+
+      let html = `
+        <button type="button" class="page-btn" ${currentPage === 1 ? 'disabled' : ''} onclick="goToPage(${currentPage - 1})">◀ 이전</button>
+      `;
+
+      for (let p = 1; p <= totalPages; p++) {
+        html += `
+          <button type="button" class="page-btn ${p === currentPage ? 'active' : ''}" onclick="goToPage(${p})">${p}</button>
+        `;
+      }
+
+      html += `
+        <button type="button" class="page-btn" ${currentPage === totalPages ? 'disabled' : ''} onclick="goToPage(${currentPage + 1})">다음 ▶</button>
+      `;
+
+      bar.innerHTML = html;
+    }
+
     function renderApps() {
       const grid = document.getElementById('appGrid');
+      const summaryEl = document.getElementById('listSummary');
       const q = searchQuery.toLowerCase();
 
       const filtered = hubData.apps.filter(a => {
@@ -1078,15 +1159,28 @@
         return matchCat && matchQuery;
       });
 
-      if (filtered.length === 0) {
+      const totalItems = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(totalItems / APPS_PER_PAGE));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const startIdx = (currentPage - 1) * APPS_PER_PAGE;
+      const pageItems = filtered.slice(startIdx, startIdx + APPS_PER_PAGE);
+
+      summaryEl.innerHTML = `
+        <span>총 <strong>${totalItems}</strong>개의 앱</span>
+        <span>${totalItems > 0 ? `${currentPage} / ${totalPages} 페이지` : ''}</span>
+      `;
+
+      if (pageItems.length === 0) {
         const emptyText = q
           ? `'<strong>${escapeHtml(searchQuery)}</strong>' 검색어와 일치하는 앱이 없습니다.`
           : `<strong>${escapeHtml(selectedCategory)}</strong> 메뉴에 등록된 앱이 없습니다.<br/>우측 상단 <strong>+ 앱 카드 추가</strong> 버튼을 눌러 새 앱을 연결해 보세요.`;
         grid.innerHTML = `<div class="empty-msg">${emptyText}</div>`;
+        document.getElementById('paginationBar').innerHTML = '';
         return;
       }
 
-      grid.innerHTML = filtered.map(app => {
+      grid.innerHTML = pageItems.map(app => {
         const isLocalFile = !app.url.startsWith('http://') && !app.url.startsWith('https://');
         return `
           <div class="app-card">
@@ -1112,6 +1206,8 @@
           </div>
         `;
       }).join('');
+
+      renderPagination(totalPages);
     }
 
     async function moveApp(id, direction) {
@@ -1184,6 +1280,7 @@
           id: Date.now(),
           ...appPayload
         });
+        currentPage = Math.ceil(hubData.apps.length / APPS_PER_PAGE);
       }
 
       closeAppModal();
