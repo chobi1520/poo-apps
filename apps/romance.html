@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Midnight Velvet - 성인 텍스트 연애 시뮬레이션</title>
+  <style>
+    :root {
+      --bg-deep: #0f0b14;
+      --surface-card: #1a1423;
+      --surface-elevated: #251d32;
+      --text-main: #f5f0fa;
+      --text-muted: #a699b8;
+      --accent-rose: #e63973;
+      --accent-rose-glow: rgba(230, 57, 115, 0.25);
+      --accent-gold: #e0a96d;
+      --border-subtle: #332844;
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      overflow-x: clip;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+      background: radial-gradient(circle at top, #1f162b 0%, var(--bg-deep) 75%);
+      color: var(--text-main);
+      line-height: 1.65;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 성인 연령 확인 게이트 */
+    .age-gate {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 7, 13, 0.96);
+      z-index: 300;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .age-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 32px 24px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+    }
+
+    .age-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 99px;
+      background: var(--accent-rose-glow);
+      border: 1px solid var(--accent-rose);
+      color: #ff7aa8;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .age-card h2 {
+      font-size: 1.28rem;
+      margin-bottom: 10px;
+    }
+
+    .age-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .age-btns {
+      display: flex;
+      gap: 10px;
+    }
+
+    /* 공통 버튼 */
+    .btn {
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-elevated);
+      color: var(--text-main);
+      padding: 8px 13px;
+      border-radius: 11px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.15s;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn.rose {
+      background: var(--accent-rose);
+      border-color: var(--accent-rose);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    /* 상단 고정 HUD 바 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 11, 20, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 16px;
+    }
+
+    .header-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .left-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .back-link {
+      text-decoration: none;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .game-title {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .sync-dot {
+      font-size: 0.7rem;
+      color: var(--accent-gold);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* 호감도 및 무드 스탯 바 (플레이 화면에서만 표시) */
+    .stats-bar {
+      display: none;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 10px;
+      align-items: center;
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-top: 10px;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .stat-track {
+      width: 100%;
+      height: 6px;
+      background: #2b213a;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .stat-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.35s ease;
+    }
+
+    .stat-fill.affection {
+      background: linear-gradient(90deg, #e63973, #ff7aa8);
+    }
+
+    .stat-fill.mood {
+      background: linear-gradient(90deg, #b565d8, #e0a96d);
+    }
+
+    .turn-badge {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      background: rgba(224, 169, 109, 0.12);
+      border: 1px solid rgba(224, 169, 109, 0.3);
+      padding: 4px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    /* 메인 컨테이너 */
+    main {
+      flex: 1;
+      max-width: 760px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px 16px 40px;
+    }
+
+    /* =========================================
+       1. 로비 화면 (내 캐릭터 + 공략 캐릭터 목록)
+       ========================================= */
+    .player-card {
+      background: linear-gradient(135deg, #241934 0%, #191224 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .player-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .player-badge-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--accent-rose-glow);
+      border: 1px solid rgba(230, 57, 115, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .player-name {
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .player-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .section-head h2 {
+      font-size: 1.02rem;
+      font-weight: 800;
+    }
+
+    .target-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .target-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+
+    .target-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-rose);
+    }
+
+    .target-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .target-emoji {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: var(--surface-elevated);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      flex-shrink: 0;
+    }
+
+    .target-name {
+      font-size: 1.04rem;
+      font-weight: 800;
+    }
+
+    .target-role {
+      font-size: 0.8rem;
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    .target-bio {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    .target-meta-stats {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: rgba(0, 0, 0, 0.22);
+      padding: 8px 10px;
+      border-radius: 10px;
+    }
+
+    .target-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    /* =========================================
+       2. 플레이 스테이지 화면
+       ========================================= */
+    .play-stage {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .scene-visual {
+      background: linear-gradient(145deg, #231833 0%, #161020 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      text-align: center;
+    }
+
+    .scene-location {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      background: rgba(0, 0, 0, 0.35);
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+
+    .char-avatar-emoji {
+      font-size: 3.1rem;
+      line-height: 1.1;
+      margin-bottom: 6px;
+      filter: drop-shadow(0 4px 12px rgba(230, 57, 115, 0.35));
+    }
+
+    .char-name-tag {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .char-sub-status {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .dialogue-box {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      min-height: 165px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      user-select: none;
+    }
+
+    .dialogue-box:active {
+      border-color: var(--accent-rose);
+    }
+
+    .speaker-label {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #ff7aa8;
+      margin-bottom: 8px;
+    }
+
+    .speaker-label.narration {
+      color: var(--accent-gold);
+    }
+
+    .dialogue-text {
+      font-size: 0.98rem;
+      color: var(--text-main);
+      white-space: pre-line;
+      word-break: keep-all;
+      flex: 1;
+    }
+
+    .tap-hint {
+      text-align: right;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+
+    .choices-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .choice-btn:hover, .choice-btn:active {
+      background: #302442;
+      border-color: var(--accent-rose);
+      transform: translateY(-1px);
+    }
+
+    .choice-tag {
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(230, 57, 115, 0.18);
+      color: #ff8fb7;
+      flex-shrink: 0;
+    }
+
+    .ending-card {
+      background: linear-gradient(160deg, #271836 0%, #171022 100%);
+      border: 1px solid var(--accent-rose);
+      border-radius: 20px;
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .ending-type {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .ending-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    .ending-desc {
+      font-size: 0.92rem;
+      color: #e2d8ee;
+      margin-bottom: 20px;
+      white-space: pre-line;
+      text-align: left;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 14px;
+      border-radius: 12px;
+    }
+
+    /* 모달 */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 3, 10, 0.78);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 250;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: var(--surface-card);
+      border-top: 1px solid var(--border-subtle);
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 22px 22px 0 0;
+      padding: 22px 18px 30px;
+      color: var(--text-main);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      background: #120d19;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+
+    .editor-area {
+      width: 100%;
+      min-height: 250px;
+      background: #0d0a12;
+      color: #f0e6ff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: monospace;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .ending-dex-item {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+    }
+
+    .ending-dex-item.locked {
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 성인(19+) 연령 확인 게이트 -->
+  <div id="ageGate" class="age-gate">
+    <div class="age-card">
+      <span class="age-badge">19+ ADULT INTERACTIVE NOVEL</span>
+      <h2>성인 전용 텍스트 연애 게임</h2>
+      <p>이 콘텐츠는 성인 간의 로맨스와 관능적인 대화를 다루는 픽션 텍스트 게임입니다. 만 19세 이상 성인만 이용할 수 있습니다.</p>
+      <div class="age-btns">
+        <a href="../index.html" class="btn" style="flex:1; text-decoration:none; text-align:center;">나가기</a>
+        <button type="button" class="btn rose" style="flex:2;" onclick="confirmAdult()">만 19세 이상입니다 · 입장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 상단 HUD 헤더 -->
+  <header>
+    <div class="header-inner">
+      <div class="top-nav">
+        <div class="left-nav">
+          <a href="../index.html" id="hubBackLink" class="back-link">← 허브</a>
+          <button type="button" id="lobbyBackBtn" class="back-link" style="display:none;" onclick="goToLobby()">← 캐릭터 선택</button>
+          <div>
+            <div class="game-title" id="headerTitle">Midnight Velvet</div>
+            <div class="sync-dot" id="syncStatus">● 로컬 저장 모드</div>
+          </div>
+        </div>
+        <div class="nav-actions" id="lobbyActions">
+          <button type="button" class="btn" onclick="openPlayerModal()">👤 내 캐릭터</button>
+          <button type="button" class="btn rose" onclick="openTargetModal()">+ 공략 캐릭터 추가</button>
+        </div>
+        <div class="nav-actions" id="playActions" style="display:none;">
+          <button type="button" class="btn" onclick="openDexModal()">📖 엔딩 도감</button>
+          <button type="button" class="btn" onclick="openTargetModal(activeTargetId)">✏️ 대사/시나리오</button>
+          <button type="button" class="btn" onclick="restartCurrentTarget()">처음부터</button>
+        </div>
+      </div>
+
+      <!-- 플레이 중일 때만 보이는 호감도/무드 게이지 -->
+      <div class="stats-bar" id="statsBar">
+        <div class="stat-item">
+          <div class="stat-label"><span>♥ 호감도</span><span id="affectionVal">30</span></div>
+          <div class="stat-track"><div class="stat-fill affection" id="affectionBar" style="width:30%"></div></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label"><span>✦ 무드(긴장감)</span><span id="moodVal">20</span></div>
+          <div class="stat-track"><div class="stat-fill mood" id="moodBar" style="width:20%"></div></div>
+        </div>
+        <div class="turn-badge" id="turnBadge">SCENE 1 / 4</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. 로비 화면 (내 고정 캐릭터 + 공략 캐릭터 선택/추가) -->
+    <div id="lobbyView">
+      <section class="player-card">
+        <div class="player-info">
+          <div class="player-badge-icon" id="playerEmojiDisplay">🖤</div>
+          <div>
+            <div class="player-name" id="playerNameDisplay">플레이어 (나)</div>
+            <div class="player-desc" id="playerBioDisplay">모든 시나리오에 고정으로 등장하는 내 캐릭터</div>
+          </div>
+        </div>
+        <button type="button" class="btn" onclick="openPlayerModal()">프로필 수정</button>
+      </section>
+
+      <div class="section-head">
+        <h2>💋 공략 캐릭터 선택 (<span id="targetCountLabel">1</span>명)</h2>
+        <button type="button" class="btn rose" onclick="openTargetModal()">+ 새 캐릭터</button>
+      </div>
+
+      <div class="target-grid" id="targetGrid"></div>
+    </div>
+
+    <!-- 2. 플레이 스테이지 화면 -->
+    <div id="playView" class="play-stage">
+      <section class="scene-visual">
+        <div class="scene-location" id="sceneLocation"></div>
+        <div class="char-avatar-emoji" id="charEmoji">🍷</div>
+        <div class="char-name-tag" id="charName"></div>
+        <div class="char-sub-status" id="charSubStatus"></div>
+      </section>
+
+      <section class="dialogue-box" id="dialogueBox" onclick="handleDialogueTap()">
+        <div>
+          <div class="speaker-label" id="speakerLabel"></div>
+          <div class="dialogue-text" id="dialogueText"></div>
+        </div>
+        <div class="tap-hint" id="tapHint">화면을 터치해 계속하기 ▾</div>
+      </section>
+
+      <section class="choices-wrap" id="choicesWrap"></section>
+    </div>
+  </main>
+
+  <!-- 내 캐릭터(고정 주인공) 설정 모달 -->
+  <div class="modal-bg" id="playerModal" onclick="if(event.target===this) closePlayerModal()">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>👤 내 캐릭터(고정 프로필) 설정</h3>
+        <button type="button" class="btn" onclick="closePlayerModal()">닫기</button>
+      </div>
+      <form onsubmit="savePlayerProfile(event)">
+        <div class="form-group">
+          <label>아이콘 (이모지)</label>
+          <input type="text" id="playerEmojiInput" class="form-control" value="🖤" required />
+        </div>
+        <div class="form-group">
+          <label>내 캐릭터 이름 (대화 중 {player} 위치에 자동 반영됩니다)</label>
+          <input type="text" id="playerNameInput" class="form-control" placeholder="예: 오마, 지훈, 서아" required />
+        </div>
+        <div class="form-group">
+          <label>내 캐릭터 한 줄 설정</label>
+          <input type="text" id="playerBioInput" class="form-control" placeholder="예: 차분하지만 결정적인 순간에 직진하는 성격" />
+        </div>
+        <button type="submit" class="btn rose" style="width:100%; padding:13px;">내 캐릭터 저장하기</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 공략 캐릭터 추가 / 시나리오 편집 모달 -->
+  <div class="modal-bg" id="targetModal" onclick="if(event.target===this) closeTargetModal()">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="targetModalTitle">새 공략 캐릭터 추가</h3>
+        <button type="button" class="btn" onclick="closeTargetModal()">닫기</button>
+      </div>
+      <form onsubmit="saveTargetCharacter(event)">
+        <input type="hidden" id="editTargetId" />
+
+        <div style="display:grid; grid-template-columns:80px 1fr; gap:8px;">
+          <div class="form-group">
+            <label>이모지</label>
+            <input type="text" id="targetEmojiInput" class="form-control" value="🥀" required />
+          </div>
+          <div class="form-group">
+            <label>공략 캐릭터 이름</label>
+            <input type="text" id="targetNameInput" class="form-control" placeholder="예: 서연, 사이하라, 도윤" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>직업 / 타이틀 한 줄</label>
+          <input type="text" id="targetRoleInput" class="form-control" placeholder="예: 28세 · 아트 디렉터 / 비밀스러운 선배" required />
+        </div>
+
+        <div class="form-group">
+          <label>캐릭터 소개</label>
+          <input type="text" id="targetBioInput" class="form-control" placeholder="캐릭터의 매력과 관계 설정을 적어주세요" required />
+        </div>
+
+        <div class="form-group">
+          <label>시나리오 및 엔딩 스크립트 (JSON — {player}를 쓰면 내 캐릭터 이름으로 바뀝니다)</label>
+          <textarea id="targetScenarioJson" class="editor-area"></textarea>
+        </div>
+
+        <button type="submit" class="btn rose" style="width:100%; padding:13px;">캐릭터 &amp; 시나리오 저장</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 엔딩 도감 모달 -->
+  <div class="modal-bg" id="dexModal" onclick="if(event.target===this) closeDexModal()">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="dexModalTitle">📖 해금된 엔딩 도감</h3>
+        <button type="button" class="btn" onclick="closeDexModal()">닫기</button>
+      </div>
+      <div id="dexList"></div>
+    </div>
+  </div>
+
+  <script>
+    const TOKEN_STORAGE_KEY = 'gh_app_studio_pat_v1';
+    const GIST_FILENAME = 'my-romance-game-save.json';
+    const GIST_DESC = 'Midnight Velvet Multi-Character Romance Game Data';
+
+    const githubToken = localStorage.getItem(TOKEN_STORAGE_KEY) || '';
+    let currentGistId = null;
+
+    // 기본 고정 공략 캐릭터 #1
+    const DEFAULT_TARGET_1 = {
+      id: "char_seoyeon",
+      emoji: "🍷",
+      name: "서연",
+      role: "28세 · 아트 디렉터",
+      bio: "차갑고 세련된 외면 뒤에 뜨거운 집착을 숨긴 연상의 아트 디렉터. 비 오는 밤 단둘이 남았을 때 본모습이 드러난다.",
+      scenes: [
+        {
+          location: "AM 12:40 · 비 내리는 바(Bar) 테라스",
+          emoji: "🍷",
+          subStatus: "젖은 머리카락 끝에서 옅은 향수 냄새가 감돈다",
+          lines: [
+            { speaker: "내레이션", text: "마지막 지하철이 끊긴 자정 너머, 쏟아지는 빗소리를 피해 들어온 프라이빗 바의 구석 자리." },
+            { speaker: "서연", text: "결국 막차 놓쳤네요, {player} 씨. 우산도 하나뿐인데… 이 비가 금방 그칠 것 같진 않죠?" },
+            { speaker: "서연", text: "잔을 기울이며 그녀가 {player} 쪽으로 상체를 살짝 기울인다. 셔츠 깃 사이로 붉게 달아오른 목선이 스친다." }
+          ],
+          choices: [
+            { text: "“오늘 밤은 굳이 서둘러 돌아가고 싶지 않네요.”", tag: "도발적", affection: 15, mood: 20, reply: "서연이 입꼬리를 올리며 {player}의 손등 위로 자신의 손끝을 겹친다. “솔직한 사람, 싫어하지 않아요.”" },
+            { text: "“젖은 어깨부터 닦아요. 감기 들겠어요.” (재킷을 덮어준다)", tag: "다정함", affection: 20, mood: 10, reply: "그녀가 재킷 깃을 여미며 {player}의 체온이 남은 옷깃에 코끝을 묻는다. “생각보다 훨씬 다정하네요…”" },
+            { text: "“택시가 잡힐 때까지만 한 잔 더 하죠.”", tag: "신중함", affection: 5, mood: 5, reply: "서연은 얼음이 녹아가는 위스키 잔을 가볍게 흔들며 알 듯 모를 듯 미소 짓는다." }
+          ]
+        },
+        {
+          location: "AM 01:15 · 그녀의 작업실 겸 오피스텔 앞",
+          emoji: "🌧️",
+          subStatus: "좁은 우산 아래 어깨가 맞닿을 때마다 체온이 전해진다",
+          lines: [
+            { speaker: "내레이션", text: "택시조차 잡히지 않는 빗속을 뚫고 도착한 곳은 바에서 걸어서 10분 거리의 그녀의 작업실 건물 앞이었다." },
+            { speaker: "서연", text: "이대로 돌려보내면 내가 너무 매정한 거겠죠? 잠깐 올라가서 젖은 옷이라도 말리고 가요, {player}." },
+            { speaker: "서연", text: "현관 도어락을 누르는 그녀의 손끝이 미세하게 떨린다. 문이 열리자 은은한 우드 향과 조용한 재즈 선율이 흘러나온다." }
+          ],
+          choices: [
+            { text: "문을 닫자마자 그녀의 허리를 감싸 안으며 시선을 맞춘다", tag: "직진", affection: 20, mood: 25, reply: "서연의 숨결이 얕게 흩어진다. 그녀는 거부하는 대신 {player}의 목덜미에 천천히 팔을 두른다." },
+            { text: "“폐가 되지 않을까요? 거실 소파에서 잠깐만 신세 질게요.”", tag: "배려", affection: 15, mood: 10, reply: "“괜찮아요. 사실은… 혼자 있고 싶지 않았거든요.” 그녀가 조용히 조명을 낮춘다." },
+            { text: "“옷만 마르면 바로 첫차 타고 나갈게요.”", tag: "거리유지", affection: -5, mood: -5, reply: "서연의 눈빛에 잠깐 아쉬움이 스치지만, 곧 차분한 표정으로 수건을 건넨다." }
+          ]
+        },
+        {
+          location: "AM 01:50 · 어두운 거실 소파, 간접 조명 아래",
+          emoji: "🕯️",
+          subStatus: "와인 잔이 부딪히는 소리와 빗소리만이 방 안을 채운다",
+          lines: [
+            { speaker: "내레이션", text: "젖은 셔츠를 벗어 걸어두고 헐렁한 티셔츠 차림으로 마주 앉은 두 사람. 소파의 거리는 어느새 한 뼘도 남지 않았다." },
+            { speaker: "서연", text: "아까부터 계속 내 입술만 보는 것 같은데… 기분 탓인가요, {player}?" },
+            { speaker: "서연", text: "그녀가 {player}의 턱 끝을 손가락으로 가볍게 들어 올리며 숨결이 닿을 거리까지 다가온다." }
+          ],
+          choices: [
+            { text: "대답 대신 그녀의 뒷목을 당겨 깊게 입을 맞춘다", tag: "격정", affection: 20, mood: 25, reply: "짧은 탄성과 함께 서연의 입술이 열리고, 두 사람의 호흡이 뜨겁게 뒤섞인다." },
+            { text: "그녀의 손목에 입을 맞추며 “기분 탓이 아니에요”라고 속삭인다", tag: "관능적", affection: 25, mood: 20, reply: "맥박이 뛰는 손목에 닿은 입술에 서연이 작게 몸을 떨며 {player}의 품으로 파고든다." },
+            { text: "와인 잔을 들어 건배를 청하며 분위기를 한 박자 늦춘다", tag: "여유", affection: 5, mood: 10, reply: "서연이 작게 웃음을 터뜨리며 잔을 부딪친다. “애태우는 재주가 있네요.”" }
+          ]
+        },
+        {
+          location: "AM 02:30 · 침실 문턱, 커튼 사이로 스미는 가로등 불빛",
+          emoji: "💋",
+          subStatus: "흐트러진 호흡과 얽힌 손가락이 놓아줄 줄 모른다",
+          lines: [
+            { speaker: "내레이션", text: "소파 위에서 이어진 입맞춤은 어느새 침실 문턱까지 두 사람을 이끌었다." },
+            { speaker: "서연", text: "지금 이 선을 넘으면… 내일 아침엔 그냥 아는 사이로 돌아갈 수 없어요." },
+            { speaker: "서연", text: "붉어진 눈가로 {player}를 올려다보며, 그녀가 셔츠 단추에 손을 올린 채 마지막 대답을 기다린다." }
+          ],
+          choices: [
+            { text: "그녀의 손을 이끌어 침대 위로 함께 쓰러지며 밤을 지새운다", tag: "올인", affection: 25, mood: 30, reply: "커튼이 드리워진 어둠 속에서 두 사람의 그림자가 하나로 겹쳐지고, 긴 밤이 시작된다." },
+            { text: "이마를 맞대고 “내일도, 그다음 날도 계속 보고 싶어요”라고 고백한다", tag: "진심", affection: 30, mood: 20, reply: "서연의 눈가에 촉촉한 온기가 번지며 그녀가 먼저 {player}의 옷깃을 끌어당긴다." },
+            { text: "“서연 씨가 후회하지 않을 때 다시 시작하고 싶어요.”", tag: "절제", affection: 10, mood: -10, reply: "서연은 잠시 멈칫하더니, {player}의 가슴에 이마를 기댄 채 길게 숨을 내쉰다." }
+          ]
+        }
+      ],
+      endings: [
+        {
+          id: "ending_true",
+          type: "TRUE ROMANCE ENDING",
+          title: "새벽 5시, 같은 베개 위의 온기",
+          minAffection: 85,
+          minMood: 65,
+          text: "창밖의 비가 그치고 푸른 새벽빛이 커튼 틈으로 스며들 무렵, 서연은 {player}의 팔을 베고 누운 채 손가락을 얽어온다.\n\n“원래 이렇게 집착하는 스타일 아닌데… 책임져요, {player}. 오늘 밤부터는 첫차 시간 같은 거 신경 쓰지 마요.”\n\n그녀의 따뜻한 입술이 다시 한번 쇄골 위에 닿으며 두 사람의 진짜 연애가 시작되었다."
+        },
+        {
+          id: "ending_secret",
+          type: "SECRET LOVER ENDING",
+          title: "붉은 와인보다 짙은 비밀의 밤",
+          minAffection: 60,
+          minMood: 75,
+          text: "말보다 체온이 앞섰던 뜨거운 밤이 지나고, 흐트러진 시트 위에서 서연이 나른한 미소로 {player}를 바라본다.\n\n“우리 사이에 이름 붙이는 건 조금만 미룰까요? 대신… 다음 주 금요일 밤에도 이 시간엔 비워둬요.”\n\n아슬아슬하고 비밀스러운 관계의 시작을 알리는 달콤한 속삭임이 귓가를 간지럽힌다."
+        },
+        {
+          id: "ending_sweet",
+          type: "WARM DAWN ENDING",
+          title: "우산 속의 약속, 다음 데이트의 시작",
+          minAffection: 55,
+          minMood: 0,
+          text: "밤새 나눈 대화와 조심스러운 스킨십 끝에, 두 사람은 나란히 소파에 기대어 아침을 맞이했다.\n\n현관 앞까지 배웅 나온 서연이 {player}의 옷깃을 정리해 주며 수줍게 웃는다.\n“다음엔 비 안 오는 날에 만나요. 그땐… 내가 먼저 손 잡을게요.”"
+        },
+        {
+          id: "ending_miss",
+          type: "BITTERSWEET ENDING",
+          title: "첫차와 함께 식어버린 여운",
+          minAffection: 0,
+          minMood: 0,
+          text: "새벽 첫차가 다니기 시작할 무렵, {player}는 정중히 인사를 남기고 그녀의 작업실을 나섰다.\n\n서연은 창가에서 멀어지는 뒷모습을 바라보며 식어버린 와인 잔을 내려놓았다. 조금만 더 용기를 냈다면 다른 밤이 되었을지도 모른다."
+        }
+      ]
+    };
+
+    // 전체 게임 데이터 상태 (고정 내 캐릭터 + 고정 공략 캐릭터 배열 + 캐릭터별 진행 세이브)
+    let gameData = {
+      adultVerified: false,
+      player: {
+        emoji: "🖤",
+        name: "플레이어",
+        bio: "모든 에피소드에 고정으로 등장하는 내 캐릭터"
+      },
+      targets: [JSON.parse(JSON.stringify(DEFAULT_TARGET_1))],
+      progress: {
+        // charId: { sceneIndex, lineIndex, affection, mood, unlockedEndings: [] }
+      }
+    };
+
+    let activeTargetId = null;
+    let isTyping = false;
+    let typingTimer = null;
+    let currentFullText = '';
+    let waitingChoice = false;
+    let showingReply = false;
+
+    function formatDialogue(rawText) {
+      const pName = (gameData.player && gameData.player.name) ? gameData.player.name : '플레이어';
+      return String(rawText || '').replace(/\{player\}/g, pName);
+    }
+
+    function getTargetProgress(targetId) {
+      if (!gameData.progress[targetId]) {
+        gameData.progress[targetId] = {
+          sceneIndex: 0,
+          lineIndex: 0,
+          affection: 30,
+          mood: 20,
+          unlockedEndings: []
+        };
+      }
+      return gameData.progress[targetId];
+    }
+
+    async function ghFetch(url, options = {}) {
+      const res = await fetch(url, {
+        ...options,
+        headers: {
+          'Authorization': `Bearer ${githubToken}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json',
+          ...(options.headers || {})
+        }
+      });
+      if (!res.ok) throw new Error(`GitHub API 오류 (${res.status})`);
+      return res.json();
+    }
+
+    async function initGame() {
+      const statusEl = document.getElementById('syncStatus');
+      const localRaw = localStorage.getItem('midnight_velvet_multi_v1');
+      if (localRaw) {
+        try {
+          const parsed = JSON.parse(localRaw);
+          if (parsed && Array.isArray(parsed.targets)) {
+            gameData = { ...gameData, ...parsed };
+          }
+        } catch (e) {}
+      }
+
+      if (githubToken) {
+        try {
+          const gists = await ghFetch('https://api.github.com/gists');
+          const found = gists.find(g => g.files && g.files[GIST_FILENAME]);
+          if (found) {
+            currentGistId = found.id;
+            const detail = await ghFetch(`https://api.github.com/gists/${currentGistId}`);
+            const parsed = JSON.parse(detail.files[GIST_FILENAME].content);
+            if (parsed && Array.isArray(parsed.targets) && parsed.targets.length > 0) {
+              gameData = {
+                adultVerified: Boolean(parsed.adultVerified),
+                player: parsed.player || gameData.player,
+                targets: parsed.targets,
+                progress: parsed.progress || {}
+              };
+            }
+          } else {
+            const created = await ghFetch('https://api.github.com/gists', {
+              method: 'POST',
+              body: JSON.stringify({
+                description: GIST_DESC,
+                public: false,
+                files: { [GIST_FILENAME]: { content: JSON.stringify(gameData, null, 2) } }
+              })
+            });
+            currentGistId = created.id;
+          }
+          statusEl.textContent = '● GitHub 클라우드 세이브 연동됨';
+        } catch (err) {
+          statusEl.textContent = '● 로컬 브라우저 저장 모드';
+        }
+      }
+
+      if (gameData.adultVerified) {
+        document.getElementById('ageGate').style.display = 'none';
+      }
+
+      renderLobby();
+    }
+
+    async function persistSave() {
+      localStorage.setItem('midnight_velvet_multi_v1', JSON.stringify(gameData));
+      if (!githubToken || !currentGistId) return;
+
+      const statusEl = document.getElementById('syncStatus');
+      statusEl.textContent = '↻ 저장 중...';
+      try {
+        await ghFetch(`https://api.github.com/gists/${currentGistId}`, {
+          method: 'PATCH',
+          body: JSON.stringify({
+            files: { [GIST_FILENAME]: { content: JSON.stringify(gameData, null, 2) } }
+          })
+        });
+        statusEl.textContent = '● GitHub 클라우드 세이브 연동됨';
+      } catch (e) {
+        statusEl.textContent = '⚠️ 클라우드 저장 지연';
+      }
+    }
+
+    function confirmAdult() {
+      gameData.adultVerified = true;
+      document.getElementById('ageGate').style.display = 'none';
+      persistSave();
+    }
+
+    // =================================================================
+    // 로비 화면 렌더링 & 내 캐릭터 / 공략 캐릭터 관리
+    // =================================================================
+    function goToLobby() {
+      clearInterval(typingTimer);
+      isTyping = false;
+      activeTargetId = null;
+
+      document.getElementById('lobbyView').style.display = 'block';
+      document.getElementById('playView').style.display = 'none';
+      document.getElementById('statsBar').style.display = 'none';
+      document.getElementById('hubBackLink').style.display = 'inline-block';
+      document.getElementById('lobbyBackBtn').style.display = 'none';
+      document.getElementById('lobbyActions').style.display = 'flex';
+      document.getElementById('playActions').style.display = 'none';
+      document.getElementById('headerTitle').textContent = 'Midnight Velvet';
+
+      renderLobby();
+    }
+
+    function renderLobby() {
+      document.getElementById('playerEmojiDisplay').textContent = gameData.player.emoji || '🖤';
+      document.getElementById('playerNameDisplay').textContent = gameData.player.name || '플레이어';
+      document.getElementById('playerBioDisplay').textContent = gameData.player.bio || '고정 주인공 캐릭터';
+      document.getElementById('targetCountLabel').textContent = gameData.targets.length;
+
+      const grid = document.getElementById('targetGrid');
+      grid.innerHTML = gameData.targets.map(t => {
+        const prog = getTargetProgress(t.id);
+        const totalScenes = (t.scenes || []).length;
+        const totalEndings = (t.endings || []).length;
+        const statusText = prog.sceneIndex >= totalScenes
+          ? '엔딩 완료'
+          : `SCENE ${prog.sceneIndex + 1} / ${totalScenes}`;
+
+        return `
+          <article class="target-card">
+            <div>
+              <div class="target-top">
+                <div class="target-emoji">${escapeHtml(t.emoji || '🍷')}</div>
+                <div>
+                  <div class="target-name">${escapeHtml(t.name)}</div>
+                  <div class="target-role">${escapeHtml(t.role)}</div>
+                </div>
+              </div>
+              <p class="target-bio">${escapeHtml(t.bio)}</p>
+            </div>
+
+            <div class="target-meta-stats">
+              <span>♥ 호감도 ${prog.affection}</span>
+              <span>·</span>
+              <span>✦ 무드 ${prog.mood}</span>
+              <span>·</span>
+              <span>${statusText}</span>
+              <span>·</span>
+              <span>엔딩 ${prog.unlockedEndings.length}/${totalEndings}</span>
+            </div>
+
+            <div class="target-actions">
+              <button type="button" class="btn rose" style="flex:2;" onclick="startTargetPlay('${escapeHtml(t.id)}')">
+                ${prog.sceneIndex > 0 && prog.sceneIndex < totalScenes ? '이어서 플레이' : '플레이 시작'}
+              </button>
+              <button type="button" class="btn" onclick="openTargetModal('${escapeHtml(t.id)}')">수정</button>
+              ${gameData.targets.length > 1 ? `<button type="button" class="btn" onclick="deleteTarget('${escapeHtml(t.id)}')">삭제</button>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // 내 캐릭터 프로필 모달
+    function openPlayerModal() {
+      document.getElementById('playerEmojiInput').value = gameData.player.emoji || '🖤';
+      document.getElementById('playerNameInput').value = gameData.player.name || '';
+      document.getElementById('playerBioInput').value = gameData.player.bio || '';
+      document.getElementById('playerModal').classList.add('open');
+    }
+
+    function closePlayerModal() {
+      document.getElementById('playerModal').classList.remove('open');
+    }
+
+    async function savePlayerProfile(e) {
+      e.preventDefault();
+      gameData.player = {
+        emoji: document.getElementById('playerEmojiInput').value.trim() || '🖤',
+        name: document.getElementById('playerNameInput').value.trim() || '플레이어',
+        bio: document.getElementById('playerBioInput').value.trim()
+      };
+      closePlayerModal();
+      renderLobby();
+      await persistSave();
+    }
+
+    // 새 공략 캐릭터 템플릿 생성기
+    function buildTemplateScript(charName) {
+      return {
+        scenes: [
+          {
+            location: "PM 11:30 · 조명이 낮아진 단골 라운지",
+            emoji: "🥂",
+            subStatus: `${charName}의 시선이 집요하게 {player}에게 머문다`,
+            lines: [
+              { speaker: "내레이션", text: `사람들이 하나둘 빠져나간 늦은 밤, ${charName}이(가) {player}의 맞은편 자리에 앉는다.` },
+              { speaker: charName, text: "오늘따라 유난히 늦게까지 남아 있네요, {player}. 혹시 나 기다린 거예요?" }
+            ],
+            choices: [
+              { text: "“맞아요. 단둘이 이야기할 시간을 기다리고 있었어요.”", tag: "직진", affection: 20, mood: 20, reply: `${charName}이(가) 낮게 웃으며 {player} 쪽으로 잔을 밀어낸다. “기다린 보람이 있게 해줘야겠네.”` },
+              { text: "“그냥 밤 공기가 좋아서 조금 더 앉아 있었어요.”", tag: "여유", affection: 10, mood: 10, reply: `${charName}이(가) 고개를 갸웃하며 흥미롭다는 듯 미소 짓는다.` }
+            ]
+          },
+          {
+            location: "AM 01:10 · 단둘만 남은 조용한 공간",
+            emoji: "🔥",
+            subStatus: "숨소리마저 선명하게 들릴 만큼 거리가 가까워졌다",
+            lines: [
+              { speaker: charName, text: "이제 더 이상 둘러대지 말아요, {player}. 지금 무슨 생각 하는지 다 보이니까." }
+            ],
+            choices: [
+              { text: "망설임 없이 손을 뻗어 끌어안는다", tag: "격정", affection: 30, mood: 35, reply: "뜨거운 체온이 맞닿으며 두 사람 사이의 마지막 경계가 무너진다." },
+              { text: "조용히 눈을 맞추며 진심을 전한다", tag: "진심", affection: 35, mood: 20, reply: `${charName}의 눈빛이 깊게 흔들리며 {player}의 손을 꽉 맞잡는다.` }
+            ]
+          }
+        ],
+        endings: [
+          {
+            id: "end_true",
+            type: "TRUE ROMANCE ENDING",
+            title: `${charName}과(와) 함께 맞이한 뜨거운 새벽`,
+            minAffection: 70,
+            minMood: 60,
+            text: `밤새 이어진 달콤한 속삭임 끝에, ${charName}은(는) {player}의 곁을 절대 떠나지 않겠다고 약속했다.`
+          },
+          {
+            id: "end_normal",
+            type: "SWEET DAWN ENDING",
+            title: "설레는 여운이 남은 첫날밤",
+            minAffection: 0,
+            minMood: 0,
+            text: `아쉬움을 뒤로한 채 다음 만남을 기약하며, ${charName}과(와) {player}의 새로운 이야기가 시작되었다.`
+          }
+        ]
+      };
+    }
+
+    function openTargetModal(editId = null) {
+      if (editId) {
+        const target = gameData.targets.find(t => t.id === editId);
+        if (!target) return;
+        document.getElementById('targetModalTitle').textContent = `공략 캐릭터 수정 (${target.name})`;
+        document.getElementById('editTargetId').value = target.id;
+        document.getElementById('targetEmojiInput').value = target.emoji;
+        document.getElementById('targetNameInput').value = target.name;
+        document.getElementById('targetRoleInput').value = target.role;
+        document.getElementById('targetBioInput').value = target.bio;
+        document.getElementById('targetScenarioJson').value = JSON.stringify({
+          scenes: target.scenes,
+          endings: target.endings
+        }, null, 2);
+      } else {
+        document.getElementById('targetModalTitle').textContent = '새 공략 캐릭터 추가하기';
+        document.getElementById('editTargetId').value = '';
+        document.getElementById('targetEmojiInput').value = '🥀';
+        document.getElementById('targetNameInput').value = '';
+        document.getElementById('targetRoleInput').value = '';
+        document.getElementById('targetBioInput').value = '';
+        document.getElementById('targetScenarioJson').value = JSON.stringify(buildTemplateScript('상대방'), null, 2);
+      }
+      document.getElementById('targetModal').classList.add('open');
+    }
+
+    function closeTargetModal() {
+      document.getElementById('targetModal').classList.remove('open');
+    }
+
+    async function saveTargetCharacter(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editTargetId').value;
+      const emoji = document.getElementById('targetEmojiInput').value.trim() || '🍷';
+      const name = document.getElementById('targetNameInput').value.trim();
+      const role = document.getElementById('targetRoleInput').value.trim();
+      const bio = document.getElementById('targetBioInput').value.trim();
+
+      let parsedScript;
+      try {
+        parsedScript = JSON.parse(document.getElementById('targetScenarioJson').value);
+        if (!Array.isArray(parsedScript.scenes) || !Array.isArray(parsedScript.endings)) {
+          throw new Error('Invalid structure');
+        }
+      } catch (err) {
+        alert('시나리오 JSON 형식이 올바르지 않습니다. scenes와 endings 구조를 확인해 주세요.');
+        return;
+      }
+
+      if (editId) {
+        const idx = gameData.targets.findIndex(t => t.id === editId);
+        if (idx !== -1) {
+          gameData.targets[idx] = {
+            ...gameData.targets[idx],
+            emoji,
+            name,
+            role,
+            bio,
+            scenes: parsedScript.scenes,
+            endings: parsedScript.endings
+          };
+        }
+      } else {
+        const newId = 'char_' + Date.now();
+        gameData.targets.push({
+          id: newId,
+          emoji,
+          name,
+          role,
+          bio,
+          scenes: parsedScript.scenes,
+          endings: parsedScript.endings
+        });
+      }
+
+      closeTargetModal();
+      await persistSave();
+
+      if (activeTargetId && editId === activeTargetId) {
+        renderPlayScene();
+      } else {
+        renderLobby();
+      }
+    }
+
+    async function deleteTarget(targetId) {
+      if (gameData.targets.length <= 1) {
+        alert('최소 1명의 공략 캐릭터는 남겨두어야 합니다.');
+        return;
+      }
+      if (!confirm('이 공략 캐릭터와 진행 기록을 삭제할까요?')) return;
+      gameData.targets = gameData.targets.filter(t => t.id !== targetId);
+      delete gameData.progress[targetId];
+      renderLobby();
+      await persistSave();
+    }
+
+    // =================================================================
+    // 플레이 스테이지 진행 로직
+    // =================================================================
+    function startTargetPlay(targetId) {
+      activeTargetId = targetId;
+      showingReply = false;
+      waitingChoice = false;
+
+      const target = gameData.targets.find(t => t.id === targetId);
+      if (!target) return;
+
+      document.getElementById('lobbyView').style.display = 'none';
+      document.getElementById('playView').style.display = 'flex';
+      document.getElementById('statsBar').style.display = 'grid';
+      document.getElementById('hubBackLink').style.display = 'none';
+      document.getElementById('lobbyBackBtn').style.display = 'inline-block';
+      document.getElementById('lobbyActions').style.display = 'none';
+      document.getElementById('playActions').style.display = 'flex';
+      document.getElementById('headerTitle').textContent = `${target.name} 루트`;
+
+      renderPlayScene();
+    }
+
+    function clampStat(val) {
+      return Math.max(0, Math.min(100, val));
+    }
+
+    function updateHud(target, prog) {
+      document.getElementById('affectionVal').textContent = prog.affection;
+      document.getElementById('affectionBar').style.width = `${prog.affection}%`;
+      document.getElementById('moodVal').textContent = prog.mood;
+      document.getElementById('moodBar').style.width = `${prog.mood}%`;
+
+      const totalScenes = target.scenes.length;
+      const curNum = Math.min(totalScenes, prog.sceneIndex + 1);
+      document.getElementById('turnBadge').textContent = `SCENE ${curNum} / ${totalScenes}`;
+    }
+
+    function typeText(speaker, rawText) {
+      clearInterval(typingTimer);
+      const speakerEl = document.getElementById('speakerLabel');
+      const textEl = document.getElementById('dialogueText');
+
+      speakerEl.textContent = formatDialogue(speaker);
+      speakerEl.className = speaker === '내레이션' ? 'speaker-label narration' : 'speaker-label';
+
+      currentFullText = formatDialogue(rawText);
+      textEl.textContent = '';
+      isTyping = true;
+
+      let idx = 0;
+      typingTimer = setInterval(() => {
+        idx += 1;
+        textEl.textContent = currentFullText.slice(0, idx);
+        if (idx >= currentFullText.length) {
+          clearInterval(typingTimer);
+          isTyping = false;
+        }
+      }, 22);
+    }
+
+    function renderPlayScene() {
+      const target = gameData.targets.find(t => t.id === activeTargetId);
+      if (!target) return;
+      const prog = getTargetProgress(target.id);
+
+      updateHud(target, prog);
+
+      // 엔딩 도달 시
+      if (prog.sceneIndex >= target.scenes.length) {
+        renderEnding(target, prog);
+        return;
+      }
+
+      // 플레이 화면 구조 복원 (엔딩 카드 이후 재시작 시 대비)
+      const playView = document.getElementById('playView');
+      if (!document.getElementById('dialogueBox')) {
+        playView.innerHTML = `
+          <section class="scene-visual">
+            <div class="scene-location" id="sceneLocation"></div>
+            <div class="char-avatar-emoji" id="charEmoji"></div>
+            <div class="char-name-tag" id="charName"></div>
+            <div class="char-sub-status" id="charSubStatus"></div>
+          </section>
+          <section class="dialogue-box" id="dialogueBox" onclick="handleDialogueTap()">
+            <div>
+              <div class="speaker-label" id="speakerLabel"></div>
+              <div class="dialogue-text" id="dialogueText"></div>
+            </div>
+            <div class="tap-hint" id="tapHint">화면을 터치해 계속하기 ▾</div>
+          </section>
+          <section class="choices-wrap" id="choicesWrap"></section>
+        `;
+      }
+
+      const scene = target.scenes[prog.sceneIndex];
+      document.getElementById('sceneLocation').textContent = scene.location;
+      document.getElementById('charEmoji').textContent = scene.emoji || target.emoji;
+      document.getElementById('charName').textContent = `${target.name} · ${target.role}`;
+      document.getElementById('charSubStatus').textContent = formatDialogue(scene.subStatus || '');
+
+      const lineObj = scene.lines[prog.lineIndex] || scene.lines[scene.lines.length - 1];
+      typeText(lineObj.speaker, lineObj.text);
+
+      const choicesWrap = document.getElementById('choicesWrap');
+      const tapHint = document.getElementById('tapHint');
+
+      if (prog.lineIndex >= scene.lines.length - 1) {
+        waitingChoice = true;
+        tapHint.textContent = '아래 선택지 중 하나를 선택하세요';
+        choicesWrap.innerHTML = scene.choices.map((c, i) => `
+          <button type="button" class="choice-btn" onclick="selectChoice(${i})">
+            <span>${escapeHtml(formatDialogue(c.text))}</span>
+            <span class="choice-tag">${escapeHtml(c.tag || '선택')}</span>
+          </button>
+        `).join('');
+      } else {
+        waitingChoice = false;
+        tapHint.textContent = '화면을 터치해 계속하기 ▾';
+        choicesWrap.innerHTML = '';
+      }
+    }
+
+    function handleDialogueTap() {
+      const target = gameData.targets.find(t => t.id === activeTargetId);
+      if (!target) return;
+      const prog = getTargetProgress(target.id);
+
+      if (isTyping) {
+        clearInterval(typingTimer);
+        document.getElementById('dialogueText').textContent = currentFullText;
+        isTyping = false;
+        return;
+      }
+
+      if (showingReply) {
+        showingReply = false;
+        prog.sceneIndex += 1;
+        prog.lineIndex = 0;
+        persistSave();
+        renderPlayScene();
+        return;
+      }
+
+      if (waitingChoice) return;
+
+      const scene = target.scenes[prog.sceneIndex];
+      if (!scene) return;
+
+      if (prog.lineIndex < scene.lines.length - 1) {
+        prog.lineIndex += 1;
+        persistSave();
+        renderPlayScene();
+      }
+    }
+
+    function selectChoice(choiceIdx) {
+      const target = gameData.targets.find(t => t.id === activeTargetId);
+      if (!target) return;
+      const prog = getTargetProgress(target.id);
+
+      if (isTyping) {
+        clearInterval(typingTimer);
+        isTyping = false;
+      }
+
+      const scene = target.scenes[prog.sceneIndex];
+      const chosen = scene.choices[choiceIdx];
+      if (!chosen) return;
+
+      prog.affection = clampStat(prog.affection + Number(chosen.affection || 0));
+      prog.mood = clampStat(prog.mood + Number(chosen.mood || 0));
+      updateHud(target, prog);
+
+      waitingChoice = false;
+      showingReply = true;
+      document.getElementById('choicesWrap').innerHTML = '';
+      document.getElementById('tapHint').textContent = '화면을 터치해 다음 장면으로 ▸';
+      typeText('반응', chosen.reply);
+      persistSave();
+    }
+
+    function renderEnding(target, prog) {
+      const matched = target.endings.find(e =>
+        prog.affection >= Number(e.minAffection || 0) &&
+        prog.mood >= Number(e.minMood || 0)
+      ) || target.endings[target.endings.length - 1];
+
+      if (!prog.unlockedEndings.includes(matched.id)) {
+        prog.unlockedEndings.push(matched.id);
+        persistSave();
+      }
+
+      const playView = document.getElementById('playView');
+      playView.innerHTML = `
+        <div class="ending-card">
+          <div class="ending-type">${escapeHtml(matched.type)}</div>
+          <h2 class="ending-title">${escapeHtml(formatDialogue(matched.title))}</h2>
+          <p style="font-size:0.82rem; color:var(--accent-gold); margin-bottom:14px;">
+            최종 호감도 ${prog.affection} · 최종 무드 ${prog.mood}
+          </p>
+          <div class="ending-desc">${escapeHtml(formatDialogue(matched.text))}</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn" style="flex:1; padding:12px;" onclick="goToLobby()">캐릭터 선택</button>
+            <button type="button" class="btn" style="flex:1; padding:12px;" onclick="openDexModal()">📖 도감 (${prog.unlockedEndings.length}/${target.endings.length})</button>
+            <button type="button" class="btn rose" style="flex:1; padding:12px;" onclick="restartCurrentTarget()">다시 하기</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function restartCurrentTarget() {
+      const target = gameData.targets.find(t => t.id === activeTargetId);
+      if (!target) return;
+      const prog = getTargetProgress(target.id);
+
+      if (prog.sceneIndex > 0 && prog.sceneIndex < target.scenes.length) {
+        if (!confirm('현재 진행을 초기화하고 첫 장면부터 다시 시작할까요?')) return;
+      }
+
+      prog.sceneIndex = 0;
+      prog.lineIndex = 0;
+      prog.affection = 30;
+      prog.mood = 20;
+      showingReply = false;
+      waitingChoice = false;
+      persistSave();
+      renderPlayScene();
+    }
+
+    // 엔딩 도감 모달
+    function openDexModal() {
+      const target = gameData.targets.find(t => t.id === activeTargetId);
+      if (!target) return;
+      const prog = getTargetProgress(target.id);
+
+      document.getElementById('dexModalTitle').textContent = `📖 ${target.name} 엔딩 도감`;
+      document.getElementById('dexList').innerHTML = target.endings.map(e => {
+        const unlocked = prog.unlockedEndings.includes(e.id);
+        return `
+          <div class="ending-dex-item ${unlocked ? '' : 'locked'}">
+            <div style="font-size:0.74rem; color:var(--accent-gold); font-weight:700;">
+              ${unlocked ? escapeHtml(e.type) : '🔒 미해금 엔딩'}
+            </div>
+            <div style="font-size:0.96rem; font-weight:800; margin:3px 0;">
+              ${unlocked ? escapeHtml(formatDialogue(e.title)) : '??? (다른 선택지를 골라 해금하세요)'}
+            </div>
+            ${unlocked ? `<div style="font-size:0.82rem; color:var(--text-muted); margin-top:6px; white-space:pre-line;">${escapeHtml(formatDialogue(e.text))}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+      document.getElementById('dexModal').classList.add('open');
+    }
+
+    function closeDexModal() {
+      document.getElementById('dexModal').classList.remove('open');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    initGame();
+  </script>
+</body>
+</html>
