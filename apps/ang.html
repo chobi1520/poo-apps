@@ -13,7 +13,6 @@
       --accent-blue: #3182f6;
       --accent-indigo: #4f46e5;
       --border-color: #e5e8eb;
-      --radius: 14px;
     }
 
     * {
@@ -36,7 +35,6 @@
       flex-direction: column;
     }
 
-    /* 상단 고정 컨트롤 바 */
     header {
       background: var(--surface-color);
       border-bottom: 1px solid var(--border-color);
@@ -75,10 +73,8 @@
     .page-title {
       font-size: 0.98rem;
       font-weight: 800;
-      letter-spacing: -0.02em;
     }
 
-    /* 뷰 전환 탭 */
     .mode-tabs {
       display: flex;
       background: var(--bg-color);
@@ -97,13 +93,11 @@
       padding: 6px 11px;
       border-radius: 8px;
       cursor: pointer;
-      transition: all 0.15s;
     }
 
     .mode-btn.active {
       background: var(--accent-indigo);
       color: #fff;
-      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.25);
     }
 
     .right-actions {
@@ -124,14 +118,12 @@
       text-decoration: none;
     }
 
-    /* 메인 아이프레임 워크스페이스 */
     main {
       flex: 1;
       display: flex;
       width: 100%;
       height: 100%;
       overflow: hidden;
-      position: relative;
     }
 
     .pane {
@@ -140,7 +132,6 @@
       display: flex;
       flex-direction: column;
       background: #fff;
-      position: relative;
       min-width: 0;
     }
 
@@ -174,7 +165,6 @@
       background: #fff;
     }
 
-    /* 모바일에서 분할 모드 선택 시 상하 50:50 분할 */
     @media (max-width: 768px) {
       main.split-mode {
         flex-direction: column;
@@ -185,7 +175,6 @@
       }
     }
 
-    /* 설정 모달 */
     .modal-bg {
       position: fixed;
       inset: 0;
@@ -204,7 +193,7 @@
     .modal-card {
       background: #fff;
       width: 100%;
-      max-width: 480px;
+      max-width: 500px;
       border-radius: 18px;
       padding: 22px 18px;
     }
@@ -218,7 +207,7 @@
       font-size: 0.82rem;
       color: var(--text-secondary);
       margin-bottom: 14px;
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
     .input-box {
@@ -226,7 +215,7 @@
       padding: 10px 12px;
       border: 1px solid var(--border-color);
       border-radius: 10px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       margin-bottom: 12px;
     }
 
@@ -269,28 +258,26 @@
     <!-- 1. 앙스타 계산기 패널 -->
     <section class="pane" id="paneCalc">
       <div class="pane-subbar">
-        <span>🎵 <strong>앙스타!! Music 계산기</strong> (s-asakoto)</span>
+        <span>🎵 <strong>앙스타!! Music 계산기</strong></span>
         <a href="https://s-asakoto.github.io/es-calc/music.html?lang=ko" target="_blank" rel="noopener noreferrer">새 창으로 열기 ↗</a>
       </div>
       <iframe
         id="calcFrame"
         src="https://s-asakoto.github.io/es-calc/music.html?lang=ko"
         title="앙스타 이벤트 계산기"
-        loading="lazy"
       ></iframe>
     </section>
 
     <!-- 2. 구글 시트 공략 패널 -->
     <section class="pane" id="paneSheet">
       <div class="pane-subbar">
-        <span>📑 <strong>공략 데이터 시트</strong> (권한 필요 시 구글 로그인)</span>
-        <a id="sheetExternalLink" href="https://docs.google.com/spreadsheets/d/1CQfTWVZnS_1sYknnFBvqM8ovT7X3ajb2qJDkKubl9ZY/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer">시트 원본 열기 ↗</a>
+        <span>📑 <strong>공략 데이터 시트</strong> (흰 화면이면 [웹에 게시] 링크 등록)</span>
+        <a id="sheetExternalLink" href="https://docs.google.com/spreadsheets/d/1CQfTWVZnS_1sYknnFBvqM8ovT7X3ajb2qJDkKubl9ZY/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer">시트 편집(새창) ↗</a>
       </div>
       <iframe
         id="sheetFrame"
-        src="https://docs.google.com/spreadsheets/d/1CQfTWVZnS_1sYknnFBvqM8ovT7X3ajb2qJDkKubl9ZY/htmlembed?widget=true&headers=false"
+        src="https://docs.google.com/spreadsheets/d/1CQfTWVZnS_1sYknnFBvqM8ovT7X3ajb2qJDkKubl9ZY/preview"
         title="앙스타 공략 구글 시트"
-        loading="lazy"
       ></iframe>
     </section>
   </main>
@@ -300,10 +287,10 @@
     <div class="modal-card">
       <h3>📑 공략 구글 시트 주소 설정</h3>
       <p>
-        다른 공략 시트로 교체하고 싶다면 구글 시트 공유 링크를 붙여넣으세요. 자동으로 임베드 전용 주소로 변환되어 브라우저 및 GitHub에 저장됩니다.
+        구글 시트 상단 <strong>[파일 → 공유 → 웹에 게시]</strong>를 누른 뒤 생성된 <code>.../pubhtml</code> 주소를 붙여넣으면 흰 화면 없이 즉시 표시됩니다.
       </p>
       <form onsubmit="saveSheetUrl(event)">
-        <input type="url" id="sheetUrlInput" class="input-box" placeholder="https://docs.google.com/spreadsheets/d/..." required />
+        <input type="url" id="sheetUrlInput" class="input-box" placeholder="https://docs.google.com/spreadsheets/d/e/.../pubhtml" required />
         <div style="display:flex; gap:8px;">
           <button type="button" class="btn-sm" style="flex:1; padding:11px;" onclick="closeConfigModal()">취소</button>
           <button type="submit" class="btn-primary" style="flex:2;">적용 및 저장</button>
@@ -317,31 +304,35 @@
     const GIST_FILENAME = 'my-enstars-guide-config.json';
     const GIST_DESC = 'Enstars Guide & Calculator Config';
 
-    const DEFAULT_SHEET_RAW = 'https://docs.google.com/spreadsheets/d/1CQfTWVZnS_1sYknnFBvqM8ovT7X3ajb2qJDkKubl9ZY/edit?usp=drivesdk';
+    const DEFAULT_SHEET_EDIT_URL = 'https://docs.google.com/spreadsheets/d/1CQfTWVZnS_1sYknnFBvqM8ovT7X3ajb2qJDkKubl9ZY/edit?usp=drivesdk';
     const CALC_URL = 'https://s-asakoto.github.io/es-calc/music.html?lang=ko';
 
     const githubToken = localStorage.getItem(TOKEN_STORAGE_KEY) || '';
     let currentGistId = null;
 
     let guideConfig = {
-      sheetRawUrl: localStorage.getItem('enstars_sheet_url_v1') || DEFAULT_SHEET_RAW,
-      layoutMode: localStorage.getItem('enstars_layout_mode_v1') || (window.innerWidth <= 768 ? 'calc' : 'split')
+      sheetRawUrl: localStorage.getItem('enstars_sheet_url_v2') || DEFAULT_SHEET_EDIT_URL,
+      layoutMode: localStorage.getItem('enstars_layout_mode_v1') || (window.innerWidth <= 768 ? 'sheet' : 'split')
     };
 
-    // 구글 시트 일반 링크(/edit...)를 웹 임베드 링크(/htmlembed...)로 자동 변환
+    // 웹에 게시(/pubhtml) 링크는 그대로 쓰고, 일반(/edit) 링크는 /preview로 변환
     function toEmbedSheetUrl(rawUrl) {
-      const match = rawUrl.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
-      if (match && match[1]) {
-        return `https://docs.google.com/spreadsheets/d/${match[1]}/htmlembed?widget=true&headers=false`;
+      const clean = rawUrl.trim();
+      if (clean.includes('/pubhtml') || clean.includes('/pub?')) {
+        return clean.includes('?') ? `${clean}&widget=true&headers=false` : `${clean}?widget=true&headers=false`;
       }
-      return rawUrl;
+      const match = clean.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+      if (match && match[1]) {
+        return `https://docs.google.com/spreadsheets/d/${match[1]}/preview`;
+      }
+      return clean;
     }
 
     function applySheetUrl(rawUrl) {
       guideConfig.sheetRawUrl = rawUrl;
-      localStorage.setItem('enstars_sheet_url_v1', rawUrl);
+      localStorage.setItem('enstars_sheet_url_v2', rawUrl);
       document.getElementById('sheetFrame').src = toEmbedSheetUrl(rawUrl);
-      document.getElementById('sheetExternalLink').href = rawUrl;
+      document.getElementById('sheetExternalLink').href = DEFAULT_SHEET_EDIT_URL;
     }
 
     function setLayoutMode(mode) {
@@ -372,10 +363,8 @@
     }
 
     function reloadFrames() {
-      const calcFrame = document.getElementById('calcFrame');
-      const sheetFrame = document.getElementById('sheetFrame');
-      calcFrame.src = CALC_URL;
-      sheetFrame.src = toEmbedSheetUrl(guideConfig.sheetRawUrl);
+      document.getElementById('calcFrame').src = CALC_URL;
+      document.getElementById('sheetFrame').src = toEmbedSheetUrl(guideConfig.sheetRawUrl);
     }
 
     function openConfigModal() {
