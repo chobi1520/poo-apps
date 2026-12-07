@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>푸딩허브</title>
+  <title>나만의 앱 스튜디오</title>
   <style>
     :root {
       --bg-color: #f4f6f9;
@@ -23,6 +23,10 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      overflow-x: clip;
     }
 
     body {
@@ -124,9 +128,26 @@
     /* 2. 메인 대시보드 화면 */
     .hub-wrap {
       display: none;
+      padding-bottom: 90px;
+    }
+
+    /* 상단 고정 헤더 영역 (상단 바 + 검색창 + 카테고리 탭) */
+    .sticky-header-group {
+      position: -webkit-sticky;
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(244, 246, 249, 0.95);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+      padding: 12px 16px 10px;
+    }
+
+    .sticky-inner {
       max-width: 880px;
       margin: 0 auto;
-      padding: 18px 16px 80px;
     }
 
     .top-bar {
@@ -134,12 +155,12 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       background: var(--surface-color);
-      padding: 14px 18px;
+      padding: 12px 16px;
       border-radius: var(--radius);
       border: 1px solid var(--border-color);
-      margin-bottom: 16px;
+      margin-bottom: 10px;
     }
 
     .profile-area {
@@ -149,8 +170,8 @@
     }
 
     .avatar {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       background: var(--border-color);
     }
@@ -163,7 +184,7 @@
     }
 
     .user-name {
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 700;
     }
 
@@ -176,7 +197,7 @@
     }
 
     .sync-status {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: #0ca678;
       font-weight: 600;
     }
@@ -188,12 +209,12 @@
     }
 
     .btn-sm {
-      padding: 8px 12px;
+      padding: 7px 11px;
       border-radius: 10px;
       border: 1px solid var(--border-color);
       background: var(--bg-color);
       color: var(--text-primary);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -210,19 +231,58 @@
       color: #fff;
     }
 
+    /* 상단 고정 앱 검색창 */
+    .hub-search-wrap {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .hub-search-input {
+      width: 100%;
+      padding: 9px 34px 9px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      background: var(--surface-color);
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .hub-search-input:focus {
+      border-color: var(--blue-accent);
+    }
+
+    .hub-search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      border: none;
+      border-radius: 50%;
+      background: #cbd5e1;
+      color: #fff;
+      font-size: 11px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
     /* 카테고리 탭 바 */
     .category-bar-wrap {
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 16px;
     }
 
     .category-tabs {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 4px;
+      padding-bottom: 2px;
       scrollbar-width: none;
       flex: 1;
     }
@@ -233,12 +293,12 @@
 
     .tab-btn {
       flex-shrink: 0;
-      padding: 8px 15px;
+      padding: 7px 14px;
       border-radius: 20px;
       border: 1px solid var(--border-color);
       background: #fff;
       color: var(--text-secondary);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s;
@@ -250,7 +310,13 @@
       border-color: var(--text-primary);
     }
 
-    /* 앱 카드 그리드 */
+    /* 본문 앱 카드 그리드 */
+    .hub-main {
+      max-width: 880px;
+      margin: 16px auto 0;
+      padding: 0 16px;
+    }
+
     .app-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
@@ -320,6 +386,13 @@
       line-height: 1.45;
     }
 
+    mark {
+      background-color: #fff3bf;
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
     /* 카드 하단 편집 컨트롤 바 */
     .card-controls {
       display: flex;
@@ -373,6 +446,34 @@
       font-size: 0.92rem;
     }
 
+    /* 우측 하단 맨 위로 이동 버튼 */
+    .scroll-top-btn {
+      position: fixed;
+      right: 18px;
+      bottom: 22px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(25, 31, 40, 0.88);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+      z-index: 140;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .scroll-top-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
     /* 공통 모달 */
     .modal-bg {
       position: fixed;
@@ -381,7 +482,7 @@
       display: none;
       align-items: flex-end;
       justify-content: center;
-      z-index: 100;
+      z-index: 200;
     }
 
     .modal-bg.open {
@@ -502,32 +603,48 @@
 
   <!-- 2. 연동 완료 후 메인 허브 화면 -->
   <div id="hubWrap" class="hub-wrap">
-    <header class="top-bar">
-      <div class="profile-area">
-        <img id="userAvatar" class="avatar" src="" alt="프로필" />
-        <div>
-          <div class="studio-title-wrap" onclick="editStudioTitle()" title="클릭해서 사이트 및 브라우저 탭 이름 변경">
-            <span id="studioTitle" class="user-name">나만의 앱 스튜디오</span>
-            <span class="edit-hint">이름변경</span>
+    <!-- 상단 고정 영역 (상단 바 + 앱 검색창 + 카테고리 탭) -->
+    <div class="sticky-header-group">
+      <div class="sticky-inner">
+        <header class="top-bar">
+          <div class="profile-area">
+            <img id="userAvatar" class="avatar" src="" alt="프로필" />
+            <div>
+              <div class="studio-title-wrap" onclick="editStudioTitle()" title="클릭해서 사이트 및 브라우저 탭 이름 변경">
+                <span id="studioTitle" class="user-name">나만의 앱 스튜디오</span>
+                <span class="edit-hint">이름변경</span>
+              </div>
+              <div id="syncStatus" class="sync-status">● GitHub 동기화됨</div>
+            </div>
           </div>
-          <div id="syncStatus" class="sync-status">● GitHub 동기화됨</div>
+          <div class="top-actions">
+            <button class="btn-sm dark" onclick="openCodeEditor('')">💻 코드 에디터</button>
+            <button class="btn-sm" onclick="openCatModal()">⚙️ 메뉴 편집</button>
+            <button class="btn-sm primary" onclick="openAppModal()">+ 앱 카드 추가</button>
+            <button class="btn-sm" onclick="logout()">로그아웃</button>
+          </div>
+        </header>
+
+        <!-- 앱 검색창 -->
+        <div class="hub-search-wrap">
+          <input type="text" id="hubSearchInput" class="hub-search-input" placeholder="앱 이름, 설명, 메뉴 검색..." oninput="handleHubSearch()" />
+          <button type="button" id="hubSearchClearBtn" class="hub-search-clear" onclick="clearHubSearch()" aria-label="검색어 지우기">✕</button>
+        </div>
+
+        <!-- 카테고리 필터 탭 -->
+        <div class="category-bar-wrap">
+          <div class="category-tabs" id="categoryTabs"></div>
         </div>
       </div>
-      <div class="top-actions">
-        <button class="btn-sm dark" onclick="openCodeEditor('')">💻 코드 에디터</button>
-        <button class="btn-sm" onclick="openCatModal()">⚙️ 메뉴 편집</button>
-        <button class="btn-sm primary" onclick="openAppModal()">+ 앱 카드 추가</button>
-        <button class="btn-sm" onclick="logout()">로그아웃</button>
-      </div>
-    </header>
-
-    <!-- 카테고리 필터 탭 -->
-    <div class="category-bar-wrap">
-      <div class="category-tabs" id="categoryTabs"></div>
     </div>
 
-    <!-- 앱 카드 목록 -->
-    <div id="appGrid" class="app-grid"></div>
+    <!-- 앱 카드 목록 영역 -->
+    <main class="hub-main">
+      <div id="appGrid" class="app-grid"></div>
+    </main>
+
+    <!-- 우측 하단 맨 위로 이동 버튼 -->
+    <button type="button" id="scrollTopBtn" class="scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="맨 위로 이동">↑</button>
   </div>
 
   <!-- 내장 코드 에디터 모달 -->
@@ -611,8 +728,19 @@
     let currentGistId = null;
     let currentFileSha = null;
     let selectedCategory = '전체';
+    let searchQuery = '';
 
-    // 페이지 열리자마자 캐시된 브라우저 타이틀 즉시 적용
+    // 스크롤 위치에 따라 우측 하단 맨 위로 버튼 표시/숨김
+    window.addEventListener('scroll', () => {
+      const btn = document.getElementById('scrollTopBtn');
+      if (!btn) return;
+      if (window.scrollY > 180) {
+        btn.classList.add('visible');
+      } else {
+        btn.classList.remove('visible');
+      }
+    }, { passive: true });
+
     const cachedTitle = localStorage.getItem(TITLE_CACHE_KEY);
     if (cachedTitle) {
       document.title = cachedTitle;
@@ -873,8 +1001,30 @@
     }
 
     // =================================================================
-    // UI 렌더링 & 메뉴/카드/브라우저 타이틀 관리
+    // 검색 & UI 렌더링 & 메뉴/카드/브라우저 타이틀 관리
     // =================================================================
+    function handleHubSearch() {
+      const input = document.getElementById('hubSearchInput');
+      searchQuery = input.value.trim();
+      document.getElementById('hubSearchClearBtn').style.display = searchQuery ? 'flex' : 'none';
+      renderApps();
+    }
+
+    function clearHubSearch() {
+      document.getElementById('hubSearchInput').value = '';
+      searchQuery = '';
+      document.getElementById('hubSearchClearBtn').style.display = 'none';
+      renderApps();
+    }
+
+    function highlightText(text, query) {
+      const safe = escapeHtml(text);
+      if (!query) return safe;
+      const escapedQ = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`(${escapedQ})`, 'gi');
+      return safe.replace(regex, '<mark>$1</mark>');
+    }
+
     function applyTitle(newTitle) {
       document.getElementById('studioTitle').textContent = newTitle;
       document.title = newTitle;
@@ -917,12 +1067,22 @@
 
     function renderApps() {
       const grid = document.getElementById('appGrid');
-      const filtered = selectedCategory === '전체'
-        ? hubData.apps
-        : hubData.apps.filter(a => a.category === selectedCategory);
+      const q = searchQuery.toLowerCase();
+
+      const filtered = hubData.apps.filter(a => {
+        const matchCat = selectedCategory === '전체' || a.category === selectedCategory;
+        const matchQuery = !q ||
+          (a.name && a.name.toLowerCase().includes(q)) ||
+          (a.desc && a.desc.toLowerCase().includes(q)) ||
+          (a.category && a.category.toLowerCase().includes(q));
+        return matchCat && matchQuery;
+      });
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="empty-msg"><strong>${escapeHtml(selectedCategory)}</strong> 메뉴에 등록된 앱이 없습니다.<br/>우측 상단 <strong>+ 앱 카드 추가</strong> 버튼을 눌러 새 앱을 연결해 보세요.</div>`;
+        const emptyText = q
+          ? `'<strong>${escapeHtml(searchQuery)}</strong>' 검색어와 일치하는 앱이 없습니다.`
+          : `<strong>${escapeHtml(selectedCategory)}</strong> 메뉴에 등록된 앱이 없습니다.<br/>우측 상단 <strong>+ 앱 카드 추가</strong> 버튼을 눌러 새 앱을 연결해 보세요.`;
+        grid.innerHTML = `<div class="empty-msg">${emptyText}</div>`;
         return;
       }
 
@@ -933,10 +1093,10 @@
             <a href="${escapeHtml(app.url)}" class="card-link-area">
               <div class="card-top">
                 <div class="app-icon">${escapeHtml(app.icon)}</div>
-                <span class="cat-tag">${escapeHtml(app.category || '기타')}</span>
+                <span class="cat-tag">${highlightText(app.category || '기타', searchQuery)}</span>
               </div>
-              <div class="app-title">${escapeHtml(app.name)}</div>
-              <p class="app-desc">${escapeHtml(app.desc)}</p>
+              <div class="app-title">${highlightText(app.name, searchQuery)}</div>
+              <p class="app-desc">${highlightText(app.desc, searchQuery)}</p>
             </a>
             <div class="card-controls">
               <div class="order-btns">
