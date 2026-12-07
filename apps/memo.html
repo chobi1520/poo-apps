@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>캘린더 연동 메모장</title>
+  <style>
+    :root {
+      --bg-color: #f4f6f9;
+      --surface-color: #ffffff;
+      --text-primary: #191f28;
+      --text-secondary: #6b7684;
+      --accent-color: #3182f6;
+      --accent-light: #e8f3ff;
+      --border-color: #e5e8eb;
+      --danger-color: #f04452;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      line-height: 1.55;
+      padding-bottom: 90px;
+    }
+
+    body.widget-mode {
+      background-color: #eef2f7;
+      padding-bottom: 32px;
+    }
+
+    /* 비로그인 안내 */
+    .auth-notice {
+      display: none;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .notice-card {
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 28px 22px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .notice-card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .notice-card p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .btn-primary-link {
+      display: inline-block;
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--accent-color);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* 상단 헤더 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 16px;
+    }
+
+    .header-inner {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .left-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .back-btn {
+      text-decoration: none;
+      background: var(--bg-color);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    .header-top h1 {
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .sync-status {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #0ca678;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--border-color);
+      background: var(--bg-color);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .btn.active-toggle {
+      background: var(--text-primary);
+      color: #fff;
+      border-color: var(--text-primary);
+    }
+
+    .btn.primary {
+      background: var(--accent-color);
+      color: #fff;
+      border-color: var(--accent-color);
+    }
+
+    /* 뷰 전환 탭 & 카테고리 필터 */
+    .filter-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .view-tabs {
+      display: flex;
+      gap: 6px;
+    }
+
+    .cat-chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .cat-chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      flex-shrink: 0;
+      padding: 5px 12px;
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      background: #fff;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--text-primary);
+      color: #fff;
+      border-color: var(--text-primary);
+    }
+
+    /* 메인 컨테이너 */
+    main {
+      max-width: 820px;
+      margin: 16px auto 0;
+      padding: 0 16px;
+    }
+
+    /* 위젯 모드 카드 */
+    .widget-box {
+      display: none;
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    body.widget-mode .widget-box {
+      display: block;
+    }
+
+    .widget-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .widget-date {
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .widget-sub {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    /* 캘린더 영역 */
+    .calendar-box {
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .cal-month-title {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+
+    .cal-dow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      padding: 4px 0;
+    }
+
+    .cal-day {
+      min-height: 54px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: var(--bg-color);
+      padding: 5px 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 3px;
+      font-size: 0.82rem;
+    }
+
+    .cal-day.empty {
+      background: transparent;
+      cursor: default;
+    }
+
+    .cal-day.today {
+      border-color: var(--accent-color);
+      font-weight: 700;
+    }
+
+    .cal-day.selected {
+      background: var(--accent-color);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .cal-dots {
+      display: flex;
+      gap: 2px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .cal-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-color);
+    }
+
+    .cal-day.selected .cal-dot {
+      background: #fff;
+    }
+
+    .selected-date-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* 메모 카드 */
+    .memo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .memo-card {
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .memo-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .memo-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-cat {
+      background: var(--accent-light);
+      color: var(--accent-color);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .badge-date {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .memo-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .text-action {
+      background: none;
+      border: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .text-action:hover {
+      color: var(--accent-color);
+    }
+
+    .text-action.danger:hover {
+      color: var(--danger-color);
+    }
+
+    .memo-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .memo-text {
+      font-size: 0.92rem;
+      color: #333d4b;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 10px;
+    }
+
+    /* 임베딩 영역 */
+    .embed-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--bg-color);
+      border: 1px solid var(--border-color);
+      color: var(--accent-color);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      word-break: break-all;
+      margin-bottom: 10px;
+    }
+
+    .embed-media {
+      margin-top: 8px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      background: #000;
+    }
+
+    .embed-media img {
+      display: block;
+      width: 100%;
+      max-height: 420px;
+      object-fit: contain;
+      background: #f8fafc;
+    }
+
+    .video-frame-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+    }
+
+    .video-frame-wrap iframe,
+    .embed-media video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .embed-media video {
+      position: static;
+      display: block;
+      max-height: 360px;
+    }
+
+    .empty-box {
+      background: var(--surface-color);
+      border: 1px dashed var(--border-color);
+      border-radius: var(--radius);
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    /* 작성/수정 모달 */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 200;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: #fff;
+      width: 100%;
+      max-width: 640px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 22px 22px 0 0;
+      padding: 22px 18px 30px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      background: #fff;
+    }
+
+    textarea.form-control {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent-color);
+      color: #fff;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="authNotice" class="auth-notice">
+    <div class="notice-card">
+      <h2>GitHub 로그인이 필요합니다</h2>
+      <p>메인 허브에서 먼저 GitHub 토큰으로 로그인하시면 메모와 캘린더가 자동으로 동기화됩니다.</p>
+      <a href="../index.html" class="btn-primary-link">메인 허브로 이동하기</a>
+    </div>
+  </div>
+
+  <div id="appContainer" style="display:none;">
+    <header>
+      <div class="header-inner">
+        <div class="header-top">
+          <div class="left-group">
+            <a href="../index.html" class="back-btn">← 허브</a>
+            <div>
+              <h1>캘린더 메모장</h1>
+              <div id="syncStatus" class="sync-status">● GitHub 동기화 중...</div>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button type="button" id="widgetToggleBtn" class="btn" onclick="toggleWidgetMode()">📱 위젯 모드</button>
+            <button type="button" class="btn primary" onclick="openMemoModal()">+ 새 메모</button>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <div class="view-tabs">
+            <button type="button" id="tabList" class="chip active" onclick="switchView('list')">목록</button>
+            <button type="button" id="tabCalendar" class="chip" onclick="switchView('calendar')">캘린더</button>
+          </div>
+          <div class="cat-chips" id="categoryChips"></div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- 스마트폰 홈 화면 바로가기용 위젯 뷰 -->
+      <section class="widget-box" id="widgetSection">
+        <div class="widget-head">
+          <div>
+            <div class="widget-date" id="widgetTodayLabel">오늘 일정 &amp; 메모</div>
+            <div class="widget-sub">홈 화면에 추가해 두고 오늘 기록을 빠르게 확인하세요</div>
+          </div>
+          <button type="button" class="btn primary" onclick="openMemoModal(getTodayStr())">+ 오늘 추가</button>
+        </div>
+        <div id="widgetList" class="memo-list"></div>
+      </section>
+
+      <!-- 캘린더 뷰 -->
+      <section class="calendar-box" id="calendarSection" style="display:none;">
+        <div class="cal-header">
+          <button type="button" class="btn" onclick="changeMonth(-1)">◀ 이전 달</button>
+          <div class="cal-month-title" id="calMonthLabel"></div>
+          <button type="button" class="btn" onclick="changeMonth(1)">다음 달 ▶</button>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+      </section>
+
+      <!-- 선택된 날짜 표시 바 (캘린더 뷰일 때 표시) -->
+      <div class="selected-date-bar" id="selectedDateBar" style="display:none;">
+        <strong id="selectedDateLabel"></strong>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn" onclick="clearSelectedDate()">전체 날짜 보기</button>
+          <button type="button" class="btn primary" onclick="openMemoModal(selectedDate)">+ 이 날짜에 추가</button>
+        </div>
+      </div>
+
+      <!-- 메모 카드 목록 -->
+      <section class="memo-list" id="memoList"></section>
+    </main>
+  </div>
+
+  <!-- 메모 작성 / 수정 모달 -->
+  <div class="modal-bg" id="memoModal" onclick="if(event.target===this) closeMemoModal()">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 id="memoModalTitle">새 메모 작성</h2>
+        <button type="button" class="btn" onclick="closeMemoModal()">닫기</button>
+      </div>
+      <form onsubmit="saveMemo(event)">
+        <input type="hidden" id="editMemoId" />
+
+        <div class="form-group">
+          <label>날짜</label>
+          <input type="date" id="inputDate" class="form-control" required />
+        </div>
+
+        <div class="form-group">
+          <label>카테고리 (기존 선택 또는 새 이름 입력)</label>
+          <input type="text" id="inputCategory" class="form-control" list="catSuggestions" placeholder="예: 일정, 일상, 아이디어, 영상" required />
+          <datalist id="catSuggestions"></datalist>
+        </div>
+
+        <div class="form-group">
+          <label>제목</label>
+          <input type="text" id="inputTitle" class="form-control" placeholder="메모 또는 일정 제목" required />
+        </div>
+
+        <div class="form-group">
+          <label>내용</label>
+          <textarea id="inputContent" class="form-control" placeholder="메모 내용을 입력하세요..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>링크 URL (선택)</label>
+          <input type="url" id="inputLink" class="form-control" placeholder="https://example.com" />
+        </div>
+
+        <div class="form-group">
+          <label>이미지 URL 또는 파일 선택 (선택)</label>
+          <input type="text" id="inputImage" class="form-control" placeholder="https://.../image.jpg" style="margin-bottom:6px;" />
+          <input type="file" id="inputImageFile" accept="image/*" class="form-control" onchange="handleImageFile(event)" />
+        </div>
+
+        <div class="form-group">
+          <label>동영상 URL — YouTube, Vimeo 또는 .mp4 링크 (선택)</label>
+          <input type="url" id="inputVideo" class="form-control" placeholder="https://youtu.be/... 또는 https://.../video.mp4" />
+        </div>
+
+        <button type="submit" class="submit-btn">GitHub에 저장하기</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const TOKEN_STORAGE_KEY = 'gh_app_studio_pat_v1';
+    const GIST_FILENAME = 'my-memo-calendar-data.json';
+    const GIST_DESC = 'My Calendar Linked Memo Data';
+
+    const githubToken = localStorage.getItem(TOKEN_STORAGE_KEY) || '';
+    let currentGistId = null;
+
+    let memos = [];
+    let selectedCategory = '전체';
+    let currentView = 'list';
+    let selectedDate = '';
+    let calYear = new Date().getFullYear();
+    let calMonth = new Date().getMonth(); // 0~11
+
+    function getTodayStr() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    async function ghFetch(url, options = {}) {
+      const res = await fetch(url, {
+        ...options,
+        headers: {
+          'Authorization': `Bearer ${githubToken}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json',
+          ...(options.headers || {})
+        }
+      });
+      if (!res.ok) throw new Error(`GitHub API 오류 (${res.status})`);
+      return res.json();
+    }
+
+    async function initMemoApp() {
+      if (!githubToken) {
+        document.getElementById('authNotice').style.display = 'flex';
+        return;
+      }
+      document.getElementById('appContainer').style.display = 'block';
+      const statusEl = document.getElementById('syncStatus');
+
+      try {
+        const gists = await ghFetch('https://api.github.com/gists');
+        const found = gists.find(g => g.files && g.files[GIST_FILENAME]);
+
+        if (found) {
+          currentGistId = found.id;
+          const detail = await ghFetch(`https://api.github.com/gists/${currentGistId}`);
+          const parsed = JSON.parse(detail.files[GIST_FILENAME].content);
+          memos = Array.isArray(parsed) ? parsed : [];
+        } else {
+          memos = [
+            {
+              id: Date.now(),
+              date: getTodayStr(),
+              category: '일정',
+              title: '캘린더 & 미디어 메모장 시작하기',
+              content: '새 메모 버튼을 눌러 날짜, 카테고리, 링크, 이미지, 동영상을 자유롭게 기록해 보세요.',
+              link: '',
+              image: '',
+              video: ''
+            }
+          ];
+          const created = await ghFetch('https://api.github.com/gists', {
+            method: 'POST',
+            body: JSON.stringify({
+              description: GIST_DESC,
+              public: false,
+              files: {
+                [GIST_FILENAME]: { content: JSON.stringify(memos, null, 2) }
+              }
+            })
+          });
+          currentGistId = created.id;
+        }
+
+        statusEl.textContent = '● GitHub 동기화됨';
+        statusEl.style.color = '#0ca678';
+        renderAll();
+      } catch (err) {
+        statusEl.textContent = '⚠️ 연동 오류 (허브에서 재로그인 필요)';
+        statusEl.style.color = '#f04452';
+      }
+    }
+
+    async function syncToGithub() {
+      if (!currentGistId) return;
+      const statusEl = document.getElementById('syncStatus');
+      statusEl.textContent = '↻ 저장 중...';
+      statusEl.style.color = '#3182f6';
+
+      try {
+        await ghFetch(`https://api.github.com/gists/${currentGistId}`, {
+          method: 'PATCH',
+          body: JSON.stringify({
+            files: {
+              [GIST_FILENAME]: { content: JSON.stringify(memos, null, 2) }
+            }
+          })
+        });
+        statusEl.textContent = '● GitHub 동기화됨';
+        statusEl.style.color = '#0ca678';
+      } catch (err) {
+        statusEl.textContent = '⚠️ 저장 실패';
+        statusEl.style.color = '#f04452';
+      }
+    }
+
+    function toggleWidgetMode() {
+      const active = document.body.classList.toggle('widget-mode');
+      document.getElementById('widgetToggleBtn').classList.toggle('active-toggle', active);
+      renderWidget();
+    }
+
+    function switchView(view) {
+      currentView = view;
+      document.getElementById('tabList').classList.toggle('active', view === 'list');
+      document.getElementById('tabCalendar').classList.toggle('active', view === 'calendar');
+      document.getElementById('calendarSection').style.display = view === 'calendar' ? 'block' : 'none';
+      if (view !== 'calendar') {
+        selectedDate = '';
+      }
+      renderAll();
+    }
+
+    function renderCategoryChips() {
+      const cats = ['전체', ...new Set(memos.map(m => m.category).filter(Boolean))];
+      if (!cats.includes(selectedCategory)) selectedCategory = '전체';
+
+      document.getElementById('categoryChips').innerHTML = cats.map(c => `
+        <button type="button" class="chip ${selectedCategory === c ? 'active' : ''}" onclick="selectCategory('${escapeHtml(c)}')">
+          ${escapeHtml(c)}
+        </button>
+      `).join('');
+
+      document.getElementById('catSuggestions').innerHTML = cats
+        .filter(c => c !== '전체')
+        .map(c => `<option value="${escapeHtml(c)}">`)
+        .join('');
+    }
+
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      renderAll();
+    }
+
+    function changeMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) {
+        calMonth = 11;
+        calYear -= 1;
+      } else if (calMonth > 11) {
+        calMonth = 0;
+        calYear += 1;
+      }
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      const label = document.getElementById('calMonthLabel');
+      const grid = document.getElementById('calGrid');
+      label.textContent = `${calYear}년 ${calMonth + 1}월`;
+
+      const dows = ['일', '월', '화', '수', '목', '금', '토'];
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const lastDate = new Date(calYear, calMonth + 1, 0).getDate();
+      const todayStr = getTodayStr();
+
+      let html = dows.map(d => `<div class="cal-dow">${d}</div>`).join('');
+
+      for (let i = 0; i < firstDay; i++) {
+        html += `<div class="cal-day empty"></div>`;
+      }
+
+      for (let day = 1; day <= lastDate; day++) {
+        const mStr = String(calMonth + 1).padStart(2, '0');
+        const dStr = String(day).padStart(2, '0');
+        const dateStr = `${calYear}-${mStr}-${dStr}`;
+
+        const dayMemos = memos.filter(m =>
+          m.date === dateStr && (selectedCategory === '전체' || m.category === selectedCategory)
+        );
+
+        const dots = dayMemos.slice(0, 4).map(() => `<span class="cal-dot"></span>`).join('');
+        const classes = ['cal-day'];
+        if (dateStr === todayStr) classes.push('today');
+        if (dateStr === selectedDate) classes.push('selected');
+
+        html += `
+          <button type="button" class="${classes.join(' ')}" onclick="pickCalendarDate('${dateStr}')">
+            <span>${day}</span>
+            <span class="cal-dots">${dots}</span>
+          </button>
+        `;
+      }
+
+      grid.innerHTML = html;
+
+      const dateBar = document.getElementById('selectedDateBar');
+      if (selectedDate) {
+        dateBar.style.display = 'flex';
+        document.getElementById('selectedDateLabel').textContent = `${selectedDate} 기록`;
+      } else {
+        dateBar.style.display = 'none';
+      }
+    }
+
+    function pickCalendarDate(dateStr) {
+      selectedDate = (selectedDate === dateStr) ? '' : dateStr;
+      renderCalendar();
+      renderMemoList();
+    }
+
+    function clearSelectedDate() {
+      selectedDate = '';
+      renderCalendar();
+      renderMemoList();
+    }
+
+    function getVideoEmbedHtml(url) {
+      if (!url) return '';
+      const clean = url.trim();
+
+      // YouTube 링크 변환
+      const ytMatch = clean.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/);
+      if (ytMatch) {
+        return `
+          <div class="embed-media">
+            <div class="video-frame-wrap">
+              <iframe src="https://www.youtube.com/embed/${ytMatch[1]}" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>
+        `;
+      }
+
+      // Vimeo 링크 변환
+      const vimeoMatch = clean.match(/vimeo\.com\/(\d+)/);
+      if (vimeoMatch) {
+        return `
+          <div class="embed-media">
+            <div class="video-frame-wrap">
+              <iframe src="https://player.vimeo.com/video/${vimeoMatch[1]}" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>
+        `;
+      }
+
+      // 일반 동영상 파일
+      return `
+        <div class="embed-media">
+          <video src="${escapeAttr(clean)}" controls playsinline preload="metadata"></video>
+        </div>
+      `;
+    }
+
+    function renderMemoCardHtml(item, compact = false) {
+      const linkHtml = item.link
+        ? `<a href="${escapeAttr(item.link)}" target="_blank" rel="noopener noreferrer" class="embed-link">🔗 ${escapeHtml(item.link)}</a>`
+        : '';
+
+      const imageHtml = (!compact && item.image)
+        ? `<div class="embed-media"><img src="${escapeAttr(item.image)}" alt="${escapeAttr(item.title)}" loading="lazy" /></div>`
+        : '';
+
+      const videoHtml = (!compact && item.video)
+        ? getVideoEmbedHtml(item.video)
+        : '';
+
+      return `
+        <article class="memo-card">
+          <div class="memo-meta">
+            <div class="memo-badges">
+              <span class="badge-cat">${escapeHtml(item.category || '일반')}</span>
+              <span class="badge-date">${escapeHtml(item.date)}</span>
+            </div>
+            <div class="memo-actions">
+              <button type="button" class="text-action" onclick="openMemoModal(null, ${item.id})">수정</button>
+              <button type="button" class="text-action danger" onclick="deleteMemo(${item.id})">삭제</button>
+            </div>
+          </div>
+          <h3 class="memo-title">${escapeHtml(item.title)}</h3>
+          ${item.content ? `<p class="memo-text">${escapeHtml(item.content)}</p>` : ''}
+          ${linkHtml}
+          ${imageHtml}
+          ${videoHtml}
+        </article>
+      `;
+    }
+
+    function renderWidget() {
+      const todayStr = getTodayStr();
+      document.getElementById('widgetTodayLabel').textContent = `오늘 (${todayStr}) 일정 & 메모`;
+      const todayItems = memos.filter(m => m.date === todayStr);
+      const container = document.getElementById('widgetList');
+      if (todayItems.length === 0) {
+        container.innerHTML = `<div class="empty-box">오늘 등록된 메모나 일정이 없습니다.</div>`;
+      } else {
+        container.innerHTML = todayItems.map(item => renderMemoCardHtml(item, true)).join('');
+      }
+    }
+
+    function renderMemoList() {
+      const listEl = document.getElementById('memoList');
+      let filtered = memos.filter(item => {
+        const matchCat = selectedCategory === '전체' || item.category === selectedCategory;
+        const matchDate = !selectedDate || item.date === selectedDate;
+        return matchCat && matchDate;
+      });
+
+      filtered.sort((a, b) => {
+        if (b.date !== a.date) return b.date.localeCompare(a.date);
+        return b.id - a.id;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="empty-box">표시할 메모가 없습니다. <strong>+ 새 메모</strong> 버튼으로 추가해 보세요.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => renderMemoCardHtml(item, false)).join('');
+    }
+
+    function renderAll() {
+      renderCategoryChips();
+      if (currentView === 'calendar') {
+        renderCalendar();
+      }
+      renderWidget();
+      renderMemoList();
+    }
+
+    function openMemoModal(presetDate = null, editId = null) {
+      if (editId) {
+        const target = memos.find(m => m.id === editId);
+        if (!target) return;
+        document.getElementById('memoModalTitle').textContent = '메모 수정하기';
+        document.getElementById('editMemoId').value = target.id;
+        document.getElementById('inputDate').value = target.date;
+        document.getElementById('inputCategory').value = target.category;
+        document.getElementById('inputTitle').value = target.title;
+        document.getElementById('inputContent').value = target.content || '';
+        document.getElementById('inputLink').value = target.link || '';
+        document.getElementById('inputImage').value = target.image || '';
+        document.getElementById('inputVideo').value = target.video || '';
+      } else {
+        document.getElementById('memoModalTitle').textContent = '새 메모 작성';
+        document.getElementById('editMemoId').value = '';
+        document.getElementById('inputDate').value = presetDate || selectedDate || getTodayStr();
+        document.getElementById('inputCategory').value = selectedCategory !== '전체' ? selectedCategory : '일상';
+        document.getElementById('inputTitle').value = '';
+        document.getElementById('inputContent').value = '';
+        document.getElementById('inputLink').value = '';
+        document.getElementById('inputImage').value = '';
+        document.getElementById('inputVideo').value = '';
+      }
+      document.getElementById('inputImageFile').value = '';
+      document.getElementById('memoModal').classList.add('open');
+    }
+
+    function closeMemoModal() {
+      document.getElementById('memoModal').classList.remove('open');
+    }
+
+    function handleImageFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      if (file.size > 700 * 1024) {
+        alert('이미지 파일이 700KB를 넘습니다. 동기화 속도를 위해 작은 이미지를 선택하거나 이미지 URL을 입력해 주세요.');
+        event.target.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById('inputImage').value = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function saveMemo(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editMemoId').value;
+      const payload = {
+        date: document.getElementById('inputDate').value,
+        category: document.getElementById('inputCategory').value.trim() || '일반',
+        title: document.getElementById('inputTitle').value.trim(),
+        content: document.getElementById('inputContent').value.trim(),
+        link: document.getElementById('inputLink').value.trim(),
+        image: document.getElementById('inputImage').value.trim(),
+        video: document.getElementById('inputVideo').value.trim()
+      };
+
+      if (editId) {
+        const idx = memos.findIndex(m => m.id === Number(editId));
+        if (idx !== -1) {
+          memos[idx] = { ...memos[idx], ...payload };
+        }
+      } else {
+        memos.unshift({
+          id: Date.now(),
+          ...payload
+        });
+      }
+
+      closeMemoModal();
+      renderAll();
+      await syncToGithub();
+    }
+
+    async function deleteMemo(id) {
+      if (!confirm('이 메모를 삭제할까요?')) return;
+      memos = memos.filter(m => m.id !== id);
+      renderAll();
+      await syncToGithub();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function escapeAttr(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    initMemoApp();
+  </script>
+</body>
+</html>
