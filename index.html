@@ -361,18 +361,25 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       margin-bottom: 12px;
     }
 
+    /* 이모지 2~3개도 한 줄에 깔끔하게 들어가도록 크기 및 줄바꿈 조정 */
     .app-icon {
-      width: 44px;
-      height: 44px;
+      min-width: 44px;
+      width: auto;
+      height: 42px;
+      padding: 0 10px;
       border-radius: 12px;
       background: var(--blue-light);
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.35rem;
+      font-size: 1.05rem;
+      line-height: 1;
+      white-space: nowrap;
+      letter-spacing: -0.02em;
     }
 
     .cat-tag {
@@ -382,6 +389,7 @@
       border-radius: 6px;
       background: var(--bg-color);
       color: var(--text-secondary);
+      flex-shrink: 0;
     }
 
     .app-title {
@@ -728,8 +736,8 @@
         <label class="field-label">메뉴(카테고리)</label>
         <select id="appCatInput" class="select-box"></select>
 
-        <label class="field-label">아이콘 (이모지)</label>
-        <input type="text" id="appIconInput" class="input-box" placeholder="예: 🗂️, 🎮, 🎲" value="📱" required />
+        <label class="field-label">아이콘 (이모지 1~3개 입력 가능)</label>
+        <input type="text" id="appIconInput" class="input-box" placeholder="예: 🕵️🃏, 💎, 🗂️" value="📱" required />
 
         <label class="field-label">앱 이름</label>
         <input type="text" id="appNameInput" class="input-box" placeholder="예: 기록 아카이브 뷰어" required />
@@ -934,9 +942,6 @@
       }
     }
 
-    // =================================================================
-    // 내장 코드 에디터 (GitHub Contents API 연동)
-    // =================================================================
     function normalizeRepoPath(rawUrl) {
       let clean = rawUrl.trim().replace(/^\.\//, '').replace(/^\//, '');
       if (clean.endsWith('/')) clean += 'index.html';
@@ -1047,9 +1052,6 @@
       }
     }
 
-    // =================================================================
-    // 검색, 페이지네이션(5개/페이지) & UI 렌더링
-    // =================================================================
     function handleHubSearch() {
       const input = document.getElementById('hubSearchInput');
       searchQuery = input.value.trim();
