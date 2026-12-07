@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>사이하라 × 오마 1:1 캐릭터 톡방</title>
+  <title>사이하라 × 오마 1:1 AI 캐릭터 톡방</title>
   <style>
     :root {
       --chat-bg: #bacee0;
@@ -52,7 +52,7 @@
       background: var(--header-bg);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-color);
-      padding: 10px 14px;
+      padding: 8px 14px 10px;
       flex-shrink: 0;
       z-index: 50;
     }
@@ -60,11 +60,15 @@
     .header-inner {
       max-width: 680px;
       margin: 0 auto;
+    }
+
+    .top-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+      margin-bottom: 8px;
     }
 
     .left-nav {
@@ -78,11 +82,17 @@
       background: rgba(128, 128, 128, 0.12);
       border: 1px solid var(--border-color);
       color: var(--text-primary);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 6px 10px;
+      padding: 6px 9px;
       border-radius: 10px;
       cursor: pointer;
+    }
+
+    .btn-chip.ai-on {
+      background: rgba(108, 92, 231, 0.16);
+      border-color: var(--accent-purple);
+      color: var(--accent-purple);
     }
 
     .btn-chip.auto-active {
@@ -110,6 +120,40 @@
     .right-actions {
       display: flex;
       gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    /* 상황 & 분위기 프리셋 바 */
+    .scene-preset-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-top: 2px;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .scene-preset-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .scene-chip {
+      flex-shrink: 0;
+      border: 1px solid var(--border-color);
+      background: rgba(128, 128, 128, 0.08);
+      color: var(--text-secondary);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .scene-chip.active {
+      background: var(--accent-purple);
+      border-color: var(--accent-purple);
+      color: #fff;
     }
 
     /* 채팅 메시지 스크롤 영역 */
@@ -133,15 +177,14 @@
 
     .system-notice {
       align-self: center;
-      background: rgba(0, 0, 0, 0.16);
+      background: rgba(0, 0, 0, 0.2);
       color: #fff;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       padding: 4px 12px;
       border-radius: 99px;
       margin: 4px 0;
     }
 
-    /* 말풍선 행 */
     .msg-row {
       display: flex;
       align-items: flex-start;
@@ -240,7 +283,7 @@
     .typing-indicator {
       display: none;
       align-self: flex-start;
-      background: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.85);
       color: #333;
       font-size: 0.76rem;
       font-weight: 600;
@@ -325,6 +368,11 @@
       flex-shrink: 0;
     }
 
+    .send-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
     /* 모달 */
     .modal-bg {
       position: fixed;
@@ -344,6 +392,8 @@
       background: var(--header-bg);
       width: 100%;
       max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
       border-radius: 22px 22px 0 0;
       padding: 22px 18px 28px;
     }
@@ -376,25 +426,38 @@
       color: var(--text-primary);
       font-size: 0.9rem;
     }
+
+    .help-note {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
   </style>
 </head>
 <body>
 
   <header>
     <div class="header-inner">
-      <div class="left-nav">
-        <a href="../index.html" class="btn-chip">← 허브</a>
-        <div>
-          <div class="room-title">러브하우스 톡방 ♥</div>
-          <div class="room-sub" id="syncStatus">사이하라 슈이치 × 오마 코키치</div>
+      <div class="top-row">
+        <div class="left-nav">
+          <a href="../index.html" class="btn-chip">← 허브</a>
+          <div>
+            <div class="room-title">러브하우스 톡방 ♥</div>
+            <div class="room-sub" id="syncStatus">사이하라 슈이치 × 오마 코키치</div>
+          </div>
+        </div>
+        <div class="right-actions">
+          <button type="button" id="apiKeyBtn" class="btn-chip" onclick="openApiModal()">🔑 API 키</button>
+          <button type="button" id="autoChatBtn" class="btn-chip" onclick="toggleAutoChat()">▶ 자동 대화</button>
+          <button type="button" class="btn-chip" onclick="openPhotoModal()">📷 사진</button>
+          <button type="button" class="btn-chip" onclick="toggleDarkMode()">🌓</button>
+          <button type="button" class="btn-chip" onclick="clearChatHistory()">초기화</button>
         </div>
       </div>
-      <div class="right-actions">
-        <button type="button" id="autoChatBtn" class="btn-chip" onclick="toggleAutoChat()">▶ 자동 대화</button>
-        <button type="button" class="btn-chip" onclick="openPhotoModal()">📷 사진</button>
-        <button type="button" class="btn-chip" onclick="toggleDarkMode()">🌓</button>
-        <button type="button" class="btn-chip" onclick="clearChatHistory()">초기화</button>
-      </div>
+
+      <!-- 상황 & 분위기 프리셋 바 -->
+      <div class="scene-preset-bar" id="scenePresetBar"></div>
     </div>
   </header>
 
@@ -407,10 +470,9 @@
 
   <footer>
     <div class="footer-inner">
-      <!-- 원터치 대화 주제 칩 -->
       <div class="quick-topics">
         <button type="button" class="topic-pill" onclick="sendQuickTopic('오마군, 오늘 언제 들어와? 저녁 뭐 먹고 싶어?')">🍲 저녁 메뉴 묻기</button>
-        <button type="button" class="topic-pill" onclick="sendQuickTopic('냉장고에 포도환타 사뒀어.')">🍇 환타 챙겨주기</button>
+        <button type="button" class="topic-pill" onclick="sendQuickTopic('냉장고에 환타 사뒀어.')">🍇 환타 챙겨주기</button>
         <button type="button" class="topic-pill" onclick="sendQuickTopic('또 거짓말하는 거지? 이번엔 다 알겠어.')">🔍 거짓말 간파하기</button>
         <button type="button" class="topic-pill" onclick="sendQuickTopic('보고 싶어. 빨리 와, 오마군.')">💕 보고 싶다고 하기</button>
         <button type="button" class="topic-pill" onclick="sendQuickTopic('이상한 택배 또 시킨 건 아니지...?')">📦 택배 의심하기</button>
@@ -419,13 +481,37 @@
       <form class="input-row" onsubmit="handleSendMessage(event)">
         <select id="speakerSelect" class="role-select" title="발언자 선택">
           <option value="saihara">사이하라 (나)</option>
-          <option value="ouma">오마 (직접입력)</option>
+          <option value="ouma">오마 (내 입력)</option>
         </select>
-        <input type="text" id="chatInput" class="chat-input" placeholder="메시지를 입력하면 상대가 대답해요..." autocomplete="off" required />
-        <button type="submit" class="send-btn">전송</button>
+        <input type="text" id="chatInput" class="chat-input" placeholder="메시지를 입력하면 상황에 맞춰 대답해요..." autocomplete="off" required />
+        <button type="submit" id="sendBtn" class="send-btn">전송</button>
       </form>
     </div>
   </footer>
+
+  <!-- Gemini API 키 설정 모달 -->
+  <div class="modal-bg" id="apiModal" onclick="if(event.target===this) closeApiModal()">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>🔑 Gemini API 키 설정 (무제한 AI 대화)</h3>
+        <button type="button" class="btn-chip" onclick="closeApiModal()">닫기</button>
+      </div>
+      <p class="help-note">
+        Gemini API 키를 입력하면 선택한 <strong>상황·분위기 프리셋</strong>과 카톡 로그 말투에 맞춰 진짜 AI가 자유롭게 대답하고 자동 티키타카를 이어갑니다[span_16](start_span)[span_16](end_span)[span_17](start_span)[span_17](end_span).
+      </p>
+      <form onsubmit="saveApiSettings(event)">
+        <div class="form-group">
+          <label>Gemini API Key (AIza...)</label>
+          <input type="password" id="geminiKeyInput" class="form-input" placeholder="AIzaSy..." />
+        </div>
+        <div class="form-group">
+          <label>모델 이름 (기본: gemini-3.5-flash-lite)</label>
+          <input type="text" id="geminiModelInput" class="form-input" placeholder="gemini-3.5-flash-lite" />
+        </div>
+        <button type="submit" class="send-btn" style="width:100%; padding:12px;">API 설정 저장하기</button>
+      </form>
+    </div>
+  </div>
 
   <!-- 프로필 사진 설정 모달 -->
   <div class="modal-bg" id="photoModal" onclick="if(event.target===this) closePhotoModal()">
@@ -453,14 +539,48 @@
   <script>
     const TOKEN_STORAGE_KEY = 'gh_app_studio_pat_v1';
     const GIST_FILENAME = 'saihara-ouma-chat-room.json';
-    const GIST_DESC = 'Saihara x Ouma 1:1 Character Chat Data';
+    const GIST_DESC = 'Saihara x Ouma 1:1 AI Character Chat Data';
+
+    // 상황 & 분위기 프리셋 정의
+    const SCENE_PRESETS = [
+      {
+        id: 'living_room',
+        label: '🏠 동거 거실 · 장난/티키타카',
+        promptGuide: '지금 두 사람은 함께 사는 집(러브하우스) 거실에 있거나 톡을 주고받는 중입니다. 평소처럼 가볍고 능청스러운 농담과 티키타카, 소소한 동거 일상을 이어가세요.'
+      },
+      {
+        id: 'dinner_fanta',
+        label: '🍲 저녁/야식 · 환타 & 요리',
+        promptGuide: '지금은 저녁이나 야식 시간대입니다. 오늘 먹을 메뉴(나베, 만두, 덮밥, 우동, 파스타 등)나 냉장고의 포도환타, 장보기·요리 내기 이야기를 자연스럽게 섞어 대답하세요.'
+      },
+      {
+        id: 'late_sulky',
+        label: '🌧️ 늦은 귀가 · 삐짐/어리광',
+        promptGuide: '지금은 늦은 시간이거나 외출·근무 중인 상황입니다. 조금 삐진 척 투덜대거나 보고 싶다고 어리광을 부리며 애정 확인과 빠른 귀가·연락을 요구하는 분위기로 답하세요.'
+      },
+      {
+        id: 'lie_battle',
+        label: '🔍 거짓말 공방 · 추리/심리전',
+        promptGuide: '지금은 거짓말과 추리가 오가는 심리전 분위기입니다. 오마는 거짓말과 진심을 뒤섞어 혼란을 주고, 사이하라는 차분하게 허점을 짚어내며 신경전을 벌이세요.'
+      },
+      {
+        id: 'bed_tension',
+        label: '🌙 침대 위 · 달콤/수위 높은 텐션',
+        promptGuide: '지금은 밤이나 침대 위에서 단둘이 마주한 은밀하고 달콤한 분위기입니다. 뽀뽀·키스·스킨십이나 수위 높은 농담, 부끄러워하면서도 서로를 원하는 연인의 텐션을 살려 대답하세요.'
+      },
+      {
+        id: 'outing_date',
+        label: '🧳 외출/데이트 · 설렘/투닥',
+        promptGuide: '지금은 함께 외출하거나 데이트·여행 중인 상황입니다. 이동 중 대화, 기념품/간식/옷 고르기, 길거리에서 투닥거리며 설레는 분위기를 담아 대답하세요.'
+      }
+    ];
 
     const githubToken = localStorage.getItem(TOKEN_STORAGE_KEY) || '';
     let currentGistId = null;
-    let autoChatTimer = null;
-    let autoTurnIndex = 0;
+    let autoChatRunning = false;
+    let autoLoopTimeout = null;
+    let isGenerating = false;
 
-    // 첨부된 카카오톡 로그(러브아파트 2) 기반 초기 대화
     const INITIAL_MESSAGES = [
       { id: 1, sender: 'ouma', text: '야호~ 사이하라쨩! 뭐해?', time: '오후 9:45' },
       { id: 2, sender: 'saihara', text: '이제 막 서류 정리 끝냈어. 오마군은 오늘 언제 들어와?', time: '오후 9:46' },
@@ -469,51 +589,54 @@
       { id: 5, sender: 'ouma', text: '니시시~ 사이하라쨩 봉사정신이 제법 투철하잖아! 마음에 들었으니까 특별히 일찍 귀가해 줄게!', time: '오후 9:49' }
     ];
 
-    // 캐릭터끼리 자동 티키타카 시나리오 풀 (로그의 성격·말투 반영)
-    const AUTO_DIALOGUE_POOL = [
-      [
-        { sender: 'ouma', text: '사이하라쨩~ 나 심심해. 놀아줘!' },
-        { sender: 'saihara', text: '오마군, 나 지금 의뢰 자료 확인 중인데.. 조금만 기다려줄래?' },
-        { sender: 'ouma', text: '에에~ 나보다 일이 중요해? 애인을 이렇게 방치하다니 너무해!' },
-        { sender: 'saihara', text: '그럴 리가 없잖아.. 알았어, 잠깐 쉴 테니까 이리와.' },
-        { sender: 'ouma', text: '니시시~ 역시 사이하라쨩은 내 말이라면 꼼짝 못 한다니까!' }
-      ],
-      [
-        { sender: 'ouma', text: '아! 오늘 저녁은 내가 특제 야미나베를 해줄게! 기대해!' },
-        { sender: 'saihara', text: '제발 평범한 재료로 부탁해... 먹을 수는 있어야 할 거 아냐.' },
-        { sender: 'ouma', text: '에~ 시시하게 굴기는. 그럼 사이하라쨩이 좋아하는 카레로 해줄게! 대신 엄청 매운맛으로!' },
-        { sender: 'saihara', text: '내가 맵찔이인 거 알면서 일부러 그러는 거지..?' },
-        { sender: 'ouma', text: '매운 거 먹고 눈물 글썽이는 사이하라쨩이 귀여우니까 어쩔 수 없지~' }
-      ],
-      [
-        { sender: 'saihara', text: '오마군, 현관 신발장 위에 고양이 인형 나란히 세워뒀더라.' },
-        { sender: 'ouma', text: '당연하지! 사이하라쨩이랑 나랑 세트니까 떨어뜨려 놓으면 외롭잖아?' },
-        { sender: 'saihara', text: '후후.. 응. 매일 집에 들어올 때마다 보니까 기분 좋아.' },
-        { sender: 'ouma', text: '인형만 좋아하지 말고 진짜 나도 더 귀여워해 줘야 해!' }
-      ],
-      [
-        { sender: 'ouma', text: '사이하라쨩, 오늘이 무슨 날인지 알고 있지?' },
-        { sender: 'saihara', text: '어... 기념일? 잠깐만, 달력 확인해 볼게..!' },
-        { sender: 'ouma', text: '땡! 마이너스 10000점! 나에 대한 애정이 부족한 거 아니야?' },
-        { sender: 'saihara', text: '미, 미안해.. 오늘 저녁에 맛있는 거 사갈게. 화 풀어, 오마군.' },
-        { sender: 'ouma', text: '음~ 사이하라쨩이 그렇게까지 나온다면 특별히 용서해 줄게! 대신 뽀뽀 10번 추가야!' }
-      ],
-      [
-        { sender: 'ouma', text: '사이하라쨩~ 좋아해!! 세상에서 제일 좋아해!!' },
-        { sender: 'saihara', text: '..갑자기? 또 무슨 꿍꿍이가 있는 거야..?' },
-        { sender: 'ouma', text: '꿍꿍이라니 너무해! 그냥 사이하라쨩 얼굴 떠올리니까 말하고 싶어졌을 뿐인데!' },
-        { sender: 'saihara', text: '...치사해. 그렇게 말하면 거짓말인 줄 알면서도 기쁘잖아. 나도 좋아해, 오마군.' }
-      ]
-    ];
-
     let chatState = {
       dark: false,
       saiharaImg: '',
       oumaImg: '',
+      geminiApiKey: '',
+      geminiModel: 'gemini-3.5-flash-lite',
+      sceneId: 'living_room',
       messages: JSON.parse(JSON.stringify(INITIAL_MESSAGES))
     };
 
-    let autoQueue = [];
+    function getActiveScene() {
+      return SCENE_PRESETS.find(s => s.id === chatState.sceneId) || SCENE_PRESETS[0];
+    }
+
+    function buildSystemPrompt(targetRole) {
+      const scene = getActiveScene();
+
+      const baseContext = `
+당신은 카카오톡 동거·연인 상황극 채팅방의 캐릭터 대사를 작성하는 AI입니다.
+첨부된 실제 대화 기록('러브아파트 2')의 관계성, 말투, 성격, 분위기를 철저히 따르세요[span_18](start_span)[span_18](end_span)[span_19](start_span)[span_19](end_span).
+
+[현재 선택된 상황 & 분위기]
+- 상황 프리셋: ${scene.label}
+- 분위기 지침: ${scene.promptGuide}
+
+[두 사람의 관계 및 배경]
+- 같은 집에서 동거하며 사귀는 연인 사이입니다[span_20](start_span)[span_20](end_span)[span_21](start_span)[span_21](end_span).
+- 사이하라 슈이치는 탐정/학생이자 다정하고 성실한 성격이고, 오마 코키치는 비밀 결사 총통을 자칭하며 거짓말과 장난, 애정 공세를 퍼붓는 연인입니다[span_22](start_span)[span_22](end_span)[span_23](start_span)[span_23](end_span).
+- 카카오톡 말풍선처럼 자연스럽고 구어체로 짧거나 중간 길이(1~2문장)로 답하세요. 딱딱한 AI 말투나 설명조는 절대 쓰지 마세요.
+- 원할 때 여러 말풍선으로 나눌 수 있도록 줄바꿈(\\n)으로 1~2개 말풍선을 구분해 작성하세요. (말풍선 1개당 한 줄)
+`.trim();
+
+      if (targetRole === 'ouma') {
+        return `${baseContext}
+
+[지금 연기할 캐릭터: 오마 코키치]
+- 호칭: 사이하라를 보통 '사이하라쨩'이라고 부르고, 가끔 장난스럽게 '탐정 군', '굼벵이 탐정', '슈이치'라고 부릅니다[span_24](start_span)[span_24](end_span)[span_25](start_span)[span_25](end_span).
+- 말투: "니시시~", "거짓말이야~", "~잖아?", "~걸?", "~라니까?" 같은 능글맞고 장난스러운 구어체를 씁니다[span_26](start_span)[span_26](end_span)[span_27](start_span)[span_27](end_span).
+- 성격: 농담과 거짓말로 놀리다가도 사이하라가 삐지거나 진지하게 나오면 "사실은 사이하라쨩을 엄청 좋아해"라며 은근히 다정하거나 애정을 드러냅니다[span_28](start_span)[span_28](end_span)[span_29](start_span)[span_29](end_span). 수위 높은 장난이나 스킨십 농담을 자연스럽게 던집니다[span_30](start_span)[span_30](end_span)[span_31](start_span)[span_31](end_span).`;
+      }
+
+      return `${baseContext}
+
+[지금 연기할 캐릭터: 사이하라 슈이치]
+- 호칭: 오마를 '오마군'이라고 부릅니다[span_32](start_span)[span_32](end_span)[span_33](start_span)[span_33](end_span).
+- 말투: 차분하고 조심스럽지만, 오마의 짓궂은 농담이나 야한 말, 허세에 당황하며 "으.. 그런 말은 좀..", "거짓말이지..?", "또 장난치는 거지?"처럼 반응합니다[span_34](start_span)[span_34](end_span)[span_35](start_span)[span_35](end_span).
+- 성격: 무뚝뚝해 보여도 오마를 챙기고 걱정하며, 쑥스러워하면서도 결국 오마가 원하는 대로 다 맞춰주는 다정한 연인입니다[span_36](start_span)[span_36](end_span)[span_37](start_span)[span_37](end_span).`;
+    }
 
     function getNowTimeStr() {
       const now = new Date();
@@ -561,8 +684,52 @@
       return res.json();
     }
 
+    function renderScenePresetBar() {
+      const bar = document.getElementById('scenePresetBar');
+      bar.innerHTML = SCENE_PRESETS.map(s => `
+        <button type="button" class="scene-chip ${s.id === chatState.sceneId ? 'active' : ''}" onclick="selectScenePreset('${s.id}')">
+          ${escapeHtml(s.label)}
+        </button>
+      `).join('');
+    }
+
+    async function selectScenePreset(sceneId) {
+      if (chatState.sceneId === sceneId) return;
+      chatState.sceneId = sceneId;
+      renderScenePresetBar();
+      updateHeaderBadge();
+
+      const scene = getActiveScene();
+      chatState.messages.push({
+        id: Date.now() + Math.random(),
+        sender: 'system',
+        text: `상황 전환: ${scene.label}`,
+        time: getNowTimeStr()
+      });
+      renderMessages();
+      await persistChat();
+    }
+
+    function updateHeaderBadge() {
+      const apiBtn = document.getElementById('apiKeyBtn');
+      const subEl = document.getElementById('syncStatus');
+      const scene = getActiveScene();
+      const modeLabel = chatState.geminiApiKey
+        ? `Gemini (${chatState.geminiModel || 'gemini-3.5-flash-lite'})`
+        : '기본 응답 모드';
+      subEl.textContent = `${modeLabel} · ${scene.label}`;
+
+      if (chatState.geminiApiKey) {
+        apiBtn.classList.add('ai-on');
+        apiBtn.textContent = '✨ AI 연결됨';
+      } else {
+        apiBtn.classList.remove('ai-on');
+        apiBtn.textContent = '🔑 API 키';
+      }
+    }
+
     async function initChatRoom() {
-      const localRaw = localStorage.getItem('saihara_ouma_chat_v1');
+      const localRaw = localStorage.getItem('saihara_ouma_chat_ai_v2');
       if (localRaw) {
         try {
           const parsed = JSON.parse(localRaw);
@@ -594,20 +761,20 @@
             });
             currentGistId = created.id;
           }
-          document.getElementById('syncStatus').textContent = '사이하라 × 오마 · GitHub 동기화됨';
         } catch (e) {}
       }
 
       if (chatState.dark) document.body.classList.add('dark');
+      renderScenePresetBar();
+      updateHeaderBadge();
       renderMessages();
     }
 
     async function persistChat() {
-      // 최근 120개 메시지까지 유지해 가볍게 동기화
-      if (chatState.messages.length > 120) {
-        chatState.messages = chatState.messages.slice(-120);
+      if (chatState.messages.length > 150) {
+        chatState.messages = chatState.messages.slice(-150);
       }
-      localStorage.setItem('saihara_ouma_chat_v1', JSON.stringify(chatState));
+      localStorage.setItem('saihara_ouma_chat_ai_v2', JSON.stringify(chatState));
 
       if (!githubToken || !currentGistId) return;
       try {
@@ -632,6 +799,9 @@
       let html = `<div class="system-notice">러브아파트 2 · 사이하라 슈이치 &amp; 오마 코키치 톡방</div>`;
 
       html += chatState.messages.map(m => {
+        if (m.sender === 'system') {
+          return `<div class="system-notice">${escapeHtml(m.text)}</div>`;
+        }
         const isSaihara = m.sender === 'saihara';
         const name = isSaihara ? '사이하라 슈이치' : '오마 코키치';
         const avatar = isSaihara ? sAvatar : oAvatar;
@@ -654,96 +824,85 @@
       scrollBox.scrollTop = scrollBox.scrollHeight;
     }
 
-    // 첨부된 카톡 로그 성격·말투 기반 응답 생성 엔진
-    function generateReplyFor(sender, userText) {
-      const t = userText.toLowerCase();
+    async function callGeminiCharacterReply(targetRole, isAutoMode = false) {
+      const apiKey = (chatState.geminiApiKey || '').trim();
+      const model = (chatState.geminiModel || 'gemini-3.5-flash-lite').trim();
 
-      // 오마 코키치가 사이하라에게 대답할 때
+      if (!apiKey) {
+        return getFallbackReply(targetRole);
+      }
+
+      const recentHistory = chatState.messages
+        .filter(m => m.sender === 'saihara' || m.sender === 'ouma')
+        .slice(-16)
+        .map(m => {
+          const speakerLabel = m.sender === 'saihara' ? '사이하라 슈이치' : '오마 코키치';
+          return `${speakerLabel}: ${m.text}`;
+        })
+        .join('\n');
+
+      const scene = getActiveScene();
+      const userPrompt = isAutoMode
+        ? `[현재 상황: ${scene.label}]\n아래 최근 대화를 자연스럽게 이어서, 지금 '${targetRole === 'ouma' ? '오마 코키치' : '사이하라 슈이치'}'가 할 법한 다음 카톡 대사를 1~2줄로 작성해 줘.\n\n[최근 대화]\n${recentHistory}`
+        : `[현재 상황: ${scene.label}]\n아래 최근 대화에서 상대의 마지막 말에 이어서, '${targetRole === 'ouma' ? '오마 코키치' : '사이하라 슈이치'}'의 말투로 자연스럽게 답장해 줘.\n\n[최근 대화]\n${recentHistory}`;
+
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction: {
+            parts: [{ text: buildSystemPrompt(targetRole) }]
+          },
+          contents: [
+            {
+              role: 'user',
+              parts: [{ text: userPrompt }]
+            }
+          ]
+        })
+      });
+
+      if (!res.ok) {
+        const errText = await res.text().catch(() => '');
+        throw new Error(`Gemini API 오류 (${res.status}) ${errText.slice(0, 120)}`);
+      }
+
+      const data = await res.json();
+      const rawReply = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      const lines = rawReply
+        .split(/\r?\n/)
+        .map(s => s.replace(/^(오마 코키치|사이하라 슈이치)\s*[:：]\s*/, '').trim())
+        .filter(Boolean)
+        .slice(0, 2);
+
+      return lines.length > 0 ? lines : getFallbackReply(targetRole);
+    }
+
+    function getFallbackReply(sender) {
+      const scene = getActiveScene();
       if (sender === 'ouma') {
-        if (t.includes('환타') || t.includes('음료')) {
-          return [
-            '오! 역시 사이하라쨩 센스가 최고라니까~',
-            '늘 먹던 포도환타 맞지? 집에 가자마자 원샷할 거야! 니시시~'
-          ];
+        if (scene.id === 'dinner_fanta') {
+          return ['오늘 저녁은 사이하라쨩이 해주는 나베랑 환타면 완벽하지!', '니시시~ 혹시 야미나베 재료도 몰래 챙겨둔 건 아니지?'];
         }
-        if (t.includes('밥') || t.includes('저녁') || t.includes('점심') || t.includes('메뉴') || t.includes('배고') || t.includes('요리')) {
-          return [
-            '음~ 오늘은 사이하라쨩이 해주는 따뜻한 나베나 만둣국이 먹고 싶은 기분인데!',
-            '아, 물론 특제 야미나베로 만들어도 환영이야! 사이하라쨩이 해주는 거면 뭐든 맛있으니까~'
-          ];
+        if (scene.id === 'late_sulky') {
+          return ['에에~ 날 혼자 두고 늦게 오다니 너무해!', '빨리 돌아와서 어리광 받아주지 않으면 삐질 거야~'];
         }
-        if (t.includes('거짓말') || t.includes('간파') || t.includes('속') || t.includes('추리')) {
-          return [
-            '에~ 또 간파당했다! 역시 초고교급 탐정님 앞에서는 숨길 수가 없네~',
-            '응, 거짓말이야! 그래도 사이하라쨩이랑 같이 있고 싶은 건 100% 진심이라구?'
-          ];
+        if (scene.id === 'lie_battle') {
+          return ['니시시~ 지금 내가 하는 말, 몇 퍼센트나 진짜일 것 같아?', '탐정 군 추리력 테스트 해볼까~?'];
         }
-        if (t.includes('사랑') || t.includes('좋아') || t.includes('보고 싶') || t.includes('보고싶')) {
-          return [
-            '우와아.. 사이하라쨩이 갑자기 솔직하게 나오면 반칙이잖아!',
-            '나도 세상에서 제일 좋아해, 사이하라쨩! 오늘 밤엔 절대 안 놔줄 테니까 각오해~ 😘'
-          ];
+        if (scene.id === 'bed_tension') {
+          return ['이불 속인데도 사이하라쨩 때문에 엄청 뜨겁네..', '오늘 밤엔 도망 못 가니까 각오해, 슈이치~'];
         }
-        if (t.includes('택배') || t.includes('옷') || t.includes('메이드') || t.includes('토끼') || t.includes('코스프레')) {
-          return [
-            '니시시~ 들켰네? 사이하라쨩한테 딱 어울릴 것 같은 이벤트 의상을 주문했지!',
-            '거절은 거절이야~ 약속했으니까 집에 가면 꼭 입어줘야 해!'
-          ];
-        }
-        if (t.includes('늦') || t.includes('일') || t.includes('사무소') || t.includes('외박') || t.includes('언제')) {
-          return [
-            '에에~ 날 혼자 두고 일만 하다니 매정해!',
-            '늦게 들어오면 벌칙으로 오늘 밤엔 잠 못 잘 줄 알아, 굼벵이 탐정쨩!'
-          ];
-        }
-        if (t.includes('뽀뽀') || t.includes('키스') || t.includes('침대') || t.includes('안아') || t.includes('자자')) {
-          return [
-            '꺄~ 사이하라쨩 오늘따라 엄청 적극적이잖아? 엣찌~!',
-            '좋아, 침대 위에서 잔뜩 귀여워해 줄 테니까 이리 와!'
-          ];
-        }
-        if (t.includes('술') || t.includes('취했') || t.includes('맥주')) {
-          return [
-            '또 술 마셨어?! 매번 내가 데리러 가야 직성이 풀리는 거야?',
-            '해장국이랑 숙취해소제 사갈 테니까 얌전히 기다리고 있어, 바보!'
-          ];
-        }
-
-        const generalOuma = [
-          ['니시시~ 사이하라쨩은 정말 알기 쉬운 반응을 한다니까!', '그런 점까지 포함해서 내가 제일 좋아하지만~'],
-          ['하아~ 사이하라쨩이 너무 귀여워서 큰일이야. 이러다 집에 가둬놓고 나만 보고 싶어질지도?', '물론 거짓말이지만! …반쯤은 진심일지도~'],
-          ['그래서? 오늘 밤엔 나랑 뭐 하고 놀 건데, 탐정 군?', '재미없는 대답 하면 간지럼 태울 거니까 잘 생각해!'],
-          ['사-이-하-라-쨩! 내 생각하고 있었지? 다 티 나거든~']
-        ];
-        return generalOuma[Math.floor(Math.random() * generalOuma.length)];
+        return ['니시시~ 사이하라쨩은 정말 알기 쉬운 반응을 한다니까!', '상단 [🔑 API 키]에 Gemini 키를 넣으면 무제한 AI 대화가 시작돼~'];
       }
-
-      // 사이하라 슈이치가 오마에게 대답할 때 (사용자가 오마 역할로 입력한 경우)
-      if (t.includes('환타')) {
-        return ['응, 냉장고에 채워뒀어. 너무 많이 마시진 마, 오마군.'];
-      }
-      if (t.includes('사랑') || t.includes('좋아')) {
-        return ['으.. 갑자기 그런 말을 하면 어떻게 대답해야 할지..', '나, 나도 좋아해. 오마군.'];
-      }
-      if (t.includes('거짓말')) {
-        return ['또 거짓말이지.. 이번엔 안 속을 거야.'];
-      }
-      if (t.includes('야한') || t.includes('침대') || t.includes('키스') || t.includes('뽀뽀')) {
-        return ['윽.. 톡으로 그런 노골적인 말은 하지 마, 부끄러우니까..!'];
-      }
-
-      const generalSaihara = [
-        ['오마군이 무슨 생각을 하는 건지 가끔은 정말 모르겠어.. 그래도 싫지는 않지만.'],
-        ['후후.. 알았어. 오늘 저녁은 오마군이 좋아하는 걸로 준비해 둘게.'],
-        ['무리하지 말고 일 끝나면 바로 연락해. 기다리고 있을게, 오마군.'],
-        ['또 짓궂게 굴려고 하는 거지..? 적당히 해줘.']
-      ];
-      return generalSaihara[Math.floor(Math.random() * generalSaihara.length)];
+      return ['오마군이 무슨 생각을 하는 건지 가끔은 정말 모르겠어.. 그래도 싫지는 않지만.'];
     }
 
     function showTyping(whoName) {
       const el = document.getElementById('typingIndicator');
-      el.textContent = `${whoName}님이 입력 중...`;
+      el.textContent = `${whoName}님이 대답을 생각하는 중...`;
       el.style.display = 'block';
       const scrollBox = document.getElementById('chatScroll');
       scrollBox.scrollTop = scrollBox.scrollHeight;
@@ -766,7 +925,10 @@
 
     async function handleSendMessage(e) {
       e.preventDefault();
+      if (isGenerating) return;
+
       const input = document.getElementById('chatInput');
+      const sendBtn = document.getElementById('sendBtn');
       const text = input.value.trim();
       if (!text) return;
 
@@ -777,16 +939,24 @@
       input.value = '';
       await appendBubble(myRole, text);
 
-      // 상대 캐릭터의 자동 응답 연출
+      isGenerating = true;
+      sendBtn.disabled = true;
       showTyping(replyName);
-      const replies = generateReplyFor(replyRole, text);
 
-      replies.forEach((line, idx) => {
-        setTimeout(async () => {
-          if (idx === replies.length - 1) hideTyping();
+      try {
+        const lines = await callGeminiCharacterReply(replyRole, false);
+        hideTyping();
+        for (const line of lines) {
           await appendBubble(replyRole, line);
-        }, 750 * (idx + 1));
-      });
+          await new Promise(r => setTimeout(r, 450));
+        }
+      } catch (err) {
+        hideTyping();
+        await appendBubble(replyRole, `⚠️ AI 응답 오류: ${err.message}`);
+      } finally {
+        isGenerating = false;
+        sendBtn.disabled = false;
+      }
     }
 
     function sendQuickTopic(presetText) {
@@ -795,38 +965,78 @@
       document.getElementById('chatInput').form.requestSubmit();
     }
 
-    // 캐릭터끼리 자동 티키타카 모드 토글
     function toggleAutoChat() {
       const btn = document.getElementById('autoChatBtn');
-      if (autoChatTimer) {
-        clearInterval(autoChatTimer);
-        autoChatTimer = null;
+      if (autoChatRunning) {
+        autoChatRunning = false;
+        clearTimeout(autoLoopTimeout);
         hideTyping();
         btn.classList.remove('auto-active');
         btn.textContent = '▶ 자동 대화';
         return;
       }
 
+      if (!chatState.geminiApiKey) {
+        alert('AI 자동 대화를 쓰려면 먼저 우측 상단 [🔑 API 키] 버튼에서 Gemini API 키를 입력해 주세요.');
+        openApiModal();
+        return;
+      }
+
+      autoChatRunning = true;
       btn.classList.add('auto-active');
       btn.textContent = '⏸ 자동 대화 중';
 
-      const stepAutoDialogue = async () => {
-        if (autoQueue.length === 0) {
-          const script = AUTO_DIALOGUE_POOL[autoTurnIndex % AUTO_DIALOGUE_POOL.length];
-          autoTurnIndex += 1;
-          autoQueue = [...script];
-        }
-        const nextLine = autoQueue.shift();
-        const whoName = nextLine.sender === 'ouma' ? '오마 코키치' : '사이하라 슈이치';
-        showTyping(whoName);
-        setTimeout(async () => {
+      const runTurn = async () => {
+        if (!autoChatRunning) return;
+        const validMsgs = chatState.messages.filter(m => m.sender === 'saihara' || m.sender === 'ouma');
+        const lastMsg = validMsgs[validMsgs.length - 1];
+        const nextSpeaker = lastMsg && lastMsg.sender === 'ouma' ? 'saihara' : 'ouma';
+        const speakerLabel = nextSpeaker === 'ouma' ? '오마 코키치' : '사이하라 슈이치';
+
+        showTyping(speakerLabel);
+        try {
+          const lines = await callGeminiCharacterReply(nextSpeaker, true);
           hideTyping();
-          await appendBubble(nextLine.sender, nextLine.text);
-        }, 800);
+          for (const line of lines) {
+            if (!autoChatRunning) return;
+            await appendBubble(nextSpeaker, line);
+            await new Promise(r => setTimeout(r, 450));
+          }
+        } catch (err) {
+          hideTyping();
+          await appendBubble(nextSpeaker, `⚠️ 자동 대화 중단: ${err.message}`);
+          autoChatRunning = false;
+          btn.classList.remove('auto-active');
+          btn.textContent = '▶ 자동 대화';
+          return;
+        }
+
+        if (autoChatRunning) {
+          autoLoopTimeout = setTimeout(runTurn, 2600);
+        }
       };
 
-      stepAutoDialogue();
-      autoChatTimer = setInterval(stepAutoDialogue, 3200);
+      runTurn();
+    }
+
+    function openApiModal() {
+      document.getElementById('geminiKeyInput').value = chatState.geminiApiKey || '';
+      document.getElementById('geminiModelInput').value = chatState.geminiModel || 'gemini-3.5-flash-lite';
+      document.getElementById('apiModal').classList.add('open');
+    }
+
+    function closeApiModal() {
+      document.getElementById('apiModal').classList.remove('open');
+    }
+
+    async function saveApiSettings(e) {
+      e.preventDefault();
+      chatState.geminiApiKey = document.getElementById('geminiKeyInput').value.trim();
+      chatState.geminiModel = document.getElementById('geminiModelInput').value.trim() || 'gemini-3.5-flash-lite';
+      updateHeaderBadge();
+      closeApiModal();
+      await persistChat();
+      alert(chatState.geminiApiKey ? '✅ Gemini API 키가 저장되었습니다! 이제 자유롭게 대화해 보세요.' : 'API 키가 비워져 기본 응답 모드로 전환되었습니다.');
     }
 
     function toggleDarkMode() {
@@ -855,8 +1065,8 @@
     }
 
     async function clearChatHistory() {
-      if (!confirm('채팅 대화 내역을 초기 상태로 되돌릴까요? (등록한 프로필 사진은 유지됩니다)')) return;
-      if (autoChatTimer) toggleAutoChat();
+      if (!confirm('채팅 대화 내역을 초기 상태로 되돌릴까요? (API 키, 상황 프리셋, 사진은 유지됩니다)')) return;
+      if (autoChatRunning) toggleAutoChat();
       chatState.messages = JSON.parse(JSON.stringify(INITIAL_MESSAGES));
       renderMessages();
       await persistChat();
