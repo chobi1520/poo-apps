@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>데일리 루틴 &amp; 집중 타이머</title>
+  <style>
+    :root {
+      --bg-color: #f4f6f9;
+      --surface-color: #ffffff;
+      --text-primary: #191f28;
+      --text-secondary: #6b7684;
+      --accent-blue: #3182f6;
+      --accent-blue-light: #e8f3ff;
+      --accent-green: #0ca678;
+      --accent-green-light: #e6fcf5;
+      --border-color: #e5e8eb;
+      --danger-color: #f04452;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      overflow-x: clip;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      line-height: 1.5;
+      padding-bottom: 90px;
+    }
+
+    /* 상단 고정 헤더 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 16px;
+    }
+
+    .header-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .left-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .back-btn {
+      text-decoration: none;
+      background: var(--bg-color);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    .header-top h1 {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .sync-status {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-green);
+    }
+
+    .btn {
+      border: 1px solid var(--border-color);
+      background: var(--bg-color);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .btn.primary {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #fff;
+    }
+
+    /* 날짜 선택 바 */
+    .date-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-color);
+      padding: 6px 10px;
+      border-radius: 12px;
+    }
+
+    .date-label {
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .date-arrow {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 16px auto 0;
+      padding: 0 16px;
+    }
+
+    /* 달성률 & 집중 요약 카드 */
+    .progress-card {
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .pct-badge {
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: var(--accent-blue-light);
+      color: var(--accent-blue);
+    }
+
+    .pct-badge.done {
+      background: var(--accent-green-light);
+      color: var(--accent-green);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 11px;
+      background: var(--bg-color);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-blue);
+      border-radius: 99px;
+      transition: width 0.3s ease, background-color 0.25s;
+    }
+
+    .progress-fill.done {
+      background: var(--accent-green);
+    }
+
+    .progress-sub {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    /* 포모도로 집중 타이머 카드 */
+    .timer-card {
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .timer-presets {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .preset-chip {
+      padding: 5px 11px;
+      border-radius: 99px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-color);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .preset-chip.active {
+      background: var(--text-primary);
+      color: #fff;
+      border-color: var(--text-primary);
+    }
+
+    .timer-clock {
+      font-size: 2.35rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+      margin: 6px 0 12px;
+      color: var(--text-primary);
+    }
+
+    .timer-controls {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* 루틴 추가 입력 바 */
+    .add-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .input-box {
+      flex: 1;
+      padding: 11px 13px;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      background: var(--surface-color);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .input-box:focus {
+      border-color: var(--accent-blue);
+    }
+
+    /* 루틴 체크 리스트 */
+    .routine-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .routine-item {
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 13px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.15s;
+    }
+
+    .routine-item.checked {
+      background: #f8fafc;
+      border-color: #d3f9d8;
+    }
+
+    .routine-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .check-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+
+    .routine-item.checked .check-circle {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+    }
+
+    .routine-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .routine-item.checked .routine-title {
+      text-decoration: line-through;
+      color: var(--text-secondary);
+    }
+
+    .del-btn {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    .del-btn:hover {
+      color: var(--danger-color);
+    }
+
+    .empty-box {
+      background: var(--surface-color);
+      border: 1px dashed var(--border-color);
+      border-radius: var(--radius);
+      padding: 36px 16px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="left-group">
+          <a href="../index.html" class="back-btn">← 허브</a>
+          <div>
+            <h1>데일리 루틴 &amp; 타이머</h1>
+            <div id="syncStatus" class="sync-status">● 로컬 저장 모드</div>
+          </div>
+        </div>
+        <button type="button" class="btn" onclick="jumpToday()">오늘로 이동</button>
+      </div>
+
+      <div class="date-nav">
+        <button type="button" class="date-arrow" onclick="shiftDate(-1)">◀ 어제</button>
+        <span class="date-label" id="currentDateLabel"></span>
+        <button type="button" class="date-arrow" onclick="shiftDate(1)">내일 ▶</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 일일 달성률 카드 -->
+    <section class="progress-card">
+      <div class="progress-top">
+        <strong style="font-size:0.94rem;">✅ 오늘의 루틴 달성률</strong>
+        <span class="pct-badge" id="pctBadge">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-sub">
+        <span id="doneCountText">완료 0 / 0개</span>
+        <span id="focusTimeText">⏱️ 오늘 집중 시간: 0분</span>
+      </div>
+    </section>
+
+    <!-- 집중 타이머 카드 -->
+    <section class="timer-card">
+      <div class="timer-presets">
+        <button type="button" class="preset-chip active" onclick="setTimerPreset(25, this)">집중 25분</button>
+        <button type="button" class="preset-chip" onclick="setTimerPreset(10, this)">짧은 몰입 10분</button>
+        <button type="button" class="preset-chip" onclick="setTimerPreset(5, this)">휴식 5분</button>
+      </div>
+      <div class="timer-clock" id="timerDisplay">25:00</div>
+      <div class="timer-controls">
+        <button type="button" id="timerStartBtn" class="btn primary" style="padding:9px 20px;" onclick="toggleTimer()">▶ 시작</button>
+        <button type="button" class="btn" style="padding:9px 16px;" onclick="resetTimer()">초기화</button>
+      </div>
+    </section>
+
+    <!-- 새 고정 루틴 추가 폼 -->
+    <form class="add-row" onsubmit="addRoutine(event)">
+      <input type="text" id="newRoutineInput" class="input-box" placeholder="매일 반복할 루틴 입력 (예: 앙스타 일퀘, 물 1L, 스트레칭)" required />
+      <button type="submit" class="btn primary" style="padding:0 16px; flex-shrink:0;">+ 추가</button>
+    </form>
+
+    <!-- 루틴 목록 -->
+    <section class="routine-list" id="routineList"></section>
+  </main>
+
+  <script>
+    const TOKEN_STORAGE_KEY = 'gh_app_studio_pat_v1';
+    const GIST_FILENAME = 'my-routine-tracker-data.json';
+    const GIST_DESC = 'Daily Routine & Focus Timer Data';
+
+    const githubToken = localStorage.getItem(TOKEN_STORAGE_KEY) || '';
+    let currentGistId = null;
+
+    let routineState = {
+      routines: [
+        { id: 1, title: "물 한 컵 마시고 하루 시작하기" },
+        { id: 2, title: "게임 일일 미션 & 이벤트 BP 소모" },
+        { id: 3, title: "자기 전 10분 가벼운 스트레칭" }
+      ],
+      logs: {
+        // "2026-12-08": { completedIds: [1], focusMinutes: 25 }
+      }
+    };
+
+    let selectedDateStr = getOffsetDateStr(0);
+
+    // 타이머 상태
+    let presetMinutes = 25;
+    let remainingSeconds = 25 * 60;
+    let timerInterval = null;
+
+    function getOffsetDateStr(offsetDays) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function formatKoreanDate(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const dows = ['일', '월', '화', '수', '목', '금', '토'];
+      const todayTag = dateStr === getOffsetDateStr(0) ? ' (오늘)' : '';
+      return `${y}년 ${m}월 ${d}일 (${dows[dt.getDay()]})${todayTag}`;
+    }
+
+    function getDayLog(dateStr) {
+      if (!routineState.logs[dateStr]) {
+        routineState.logs[dateStr] = { completedIds: [], focusMinutes: 0 };
+      }
+      return routineState.logs[dateStr];
+    }
+
+    async function ghFetch(url, options = {}) {
+      const res = await fetch(url, {
+        ...options,
+        headers: {
+          'Authorization': `Bearer ${githubToken}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json',
+          ...(options.headers || {})
+        }
+      });
+      if (!res.ok) throw new Error('GitHub API Error');
+      return res.json();
+    }
+
+    async function initRoutineApp() {
+      const statusEl = document.getElementById('syncStatus');
+      const localRaw = localStorage.getItem('my_routine_local_v1');
+      if (localRaw) {
+        try { routineState = { ...routineState, ...JSON.parse(localRaw) }; } catch (e) {}
+      }
+
+      if (githubToken) {
+        try {
+          const gists = await ghFetch('https://api.github.com/gists');
+          const found = gists.find(g => g.files && g.files[GIST_FILENAME]);
+          if (found) {
+            currentGistId = found.id;
+            const detail = await ghFetch(`https://api.github.com/gists/${currentGistId}`);
+            const parsed = JSON.parse(detail.files[GIST_FILENAME].content);
+            if (parsed && Array.isArray(parsed.routines)) {
+              routineState = {
+                routines: parsed.routines,
+                logs: parsed.logs || {}
+              };
+            }
+          } else {
+            const created = await ghFetch('https://api.github.com/gists', {
+              method: 'POST',
+              body: JSON.stringify({
+                description: GIST_DESC,
+                public: false,
+                files: { [GIST_FILENAME]: { content: JSON.stringify(routineState, null, 2) } }
+              })
+            });
+            currentGistId = created.id;
+          }
+          statusEl.textContent = '● GitHub 동기화됨';
+        } catch (err) {
+          statusEl.textContent = '● 로컬 저장 모드';
+        }
+      }
+
+      renderAll();
+    }
+
+    async function syncRoutineData() {
+      localStorage.setItem('my_routine_local_v1', JSON.stringify(routineState));
+      if (!githubToken || !currentGistId) return;
+      const statusEl = document.getElementById('syncStatus');
+      statusEl.textContent = '↻ 저장 중...';
+      try {
+        await ghFetch(`https://api.github.com/gists/${currentGistId}`, {
+          method: 'PATCH',
+          body: JSON.stringify({
+            files: { [GIST_FILENAME]: { content: JSON.stringify(routineState, null, 2) } }
+          })
+        });
+        statusEl.textContent = '● GitHub 동기화됨';
+      } catch (e) {
+        statusEl.textContent = '⚠️ 저장 지연';
+      }
+    }
+
+    function shiftDate(delta) {
+      const [y, m, d] = selectedDateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + delta);
+      selectedDateStr = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+      renderAll();
+    }
+
+    function jumpToday() {
+      selectedDateStr = getOffsetDateStr(0);
+      renderAll();
+    }
+
+    function renderAll() {
+      document.getElementById('currentDateLabel').textContent = formatKoreanDate(selectedDateStr);
+
+      const log = getDayLog(selectedDateStr);
+      const total = routineState.routines.length;
+      const doneCount = routineState.routines.filter(r => log.completedIds.includes(r.id)).length;
+      const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+      const badge = document.getElementById('pctBadge');
+      const fill = document.getElementById('progressFill');
+      badge.textContent = `${pct}%`;
+      fill.style.width = `${pct}%`;
+
+      badge.classList.toggle('done', total > 0 && doneCount === total);
+      fill.classList.toggle('done', total > 0 && doneCount === total);
+
+      document.getElementById('doneCountText').textContent = `완료 ${doneCount} / ${total}개`;
+      document.getElementById('focusTimeText').textContent = `⏱️ 집중 시간: ${log.focusMinutes || 0}분`;
+
+      const listEl = document.getElementById('routineList');
+      if (total === 0) {
+        listEl.innerHTML = `<div class="empty-box">등록된 루틴이 없습니다. 위 입력창에서 매일 체크할 항목을 추가해 보세요.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = routineState.routines.map(item => {
+        const isChecked = log.completedIds.includes(item.id);
+        return `
+          <div class="routine-item ${isChecked ? 'checked' : ''}">
+            <div class="routine-left" onclick="toggleRoutine(${item.id})">
+              <div class="check-circle">${isChecked ? '✓' : ''}</div>
+              <div class="routine-title">${escapeHtml(item.title)}</div>
+            </div>
+            <button type="button" class="del-btn" onclick="deleteRoutine(${item.id})">삭제</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function toggleRoutine(id) {
+      const log = getDayLog(selectedDateStr);
+      const idx = log.completedIds.indexOf(id);
+      if (idx === -1) {
+        log.completedIds.push(id);
+      } else {
+        log.completedIds.splice(idx, 1);
+      }
+      renderAll();
+      await syncRoutineData();
+    }
+
+    async function addRoutine(e) {
+      e.preventDefault();
+      const input = document.getElementById('newRoutineInput');
+      const title = input.value.trim();
+      if (!title) return;
+
+      routineState.routines.push({
+        id: Date.now(),
+        title
+      });
+      input.value = '';
+      renderAll();
+      await syncRoutineData();
+    }
+
+    async function deleteRoutine(id) {
+      if (!confirm('이 루틴 항목을 모든 날짜 목록에서 삭제할까요?')) return;
+      routineState.routines = routineState.routines.filter(r => r.id !== id);
+      renderAll();
+      await syncRoutineData();
+    }
+
+    // 포모도로 타이머 제어
+    function updateTimerDisplay() {
+      const mins = String(Math.floor(remainingSeconds / 60)).padStart(2, '0');
+      const secs = String(remainingSeconds % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${mins}:${secs}`;
+    }
+
+    function setTimerPreset(minutes, btnEl) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      document.getElementById('timerStartBtn').textContent = '▶ 시작';
+
+      presetMinutes = minutes;
+      remainingSeconds = minutes * 60;
+      updateTimerDisplay();
+
+      document.querySelectorAll('.preset-chip').forEach(c => c.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+    }
+
+    function toggleTimer() {
+      const startBtn = document.getElementById('timerStartBtn');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        startBtn.textContent = '▶ 계속';
+        return;
+      }
+
+      startBtn.textContent = '⏸ 일시정지';
+      timerInterval = setInterval(async () => {
+        remainingSeconds -= 1;
+        updateTimerDisplay();
+
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          startBtn.textContent = '▶ 시작';
+
+          const log = getDayLog(selectedDateStr);
+          log.focusMinutes = (log.focusMinutes || 0) + presetMinutes;
+          remainingSeconds = presetMinutes * 60;
+          updateTimerDisplay();
+          renderAll();
+          await syncRoutineData();
+          alert(`⏰ ${presetMinutes}분 타이머가 완료되었습니다!`);
+        }
+      }, 1000);
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      remainingSeconds = presetMinutes * 60;
+      document.getElementById('timerStartBtn').textContent = '▶ 시작';
+      updateTimerDisplay();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    initRoutineApp();
+  </script>
+</body>
+</html>
