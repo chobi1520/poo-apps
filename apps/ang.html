@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>앙스타!! 통합 공략 &amp; 이벤트 계산기</title>
+  <style>
+    :root {
+      --bg-color: #f4f6f9;
+      --surface-color: #ffffff;
+      --text-primary: #191f28;
+      --text-secondary: #6b7684;
+      --accent-blue: #3182f6;
+      --accent-indigo: #4f46e5;
+      --border-color: #e5e8eb;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 상단 고정 컨트롤 바 */
+    header {
+      background: var(--surface-color);
+      border-bottom: 1px solid var(--border-color);
+      padding: 10px 14px;
+      flex-shrink: 0;
+      z-index: 50;
+    }
+
+    .header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .left-area {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .back-btn {
+      text-decoration: none;
+      background: var(--bg-color);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    .page-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    /* 뷰 전환 탭 */
+    .mode-tabs {
+      display: flex;
+      background: var(--bg-color);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      gap: 3px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .mode-btn.active {
+      background: var(--accent-indigo);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.25);
+    }
+
+    .right-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .btn-sm {
+      border: 1px solid var(--border-color);
+      background: var(--bg-color);
+      color: var(--text-primary);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 6px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    /* 메인 아이프레임 워크스페이스 */
+    main {
+      flex: 1;
+      display: flex;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .pane {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      position: relative;
+      min-width: 0;
+    }
+
+    .pane + .pane {
+      border-left: 2px solid var(--border-color);
+    }
+
+    .pane-subbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 12px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .pane-subbar a {
+      color: var(--accent-blue);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      flex: 1;
+      background: #fff;
+    }
+
+    /* 모바일에서 분할 모드 선택 시 상하 50:50 분할 */
+    @media (max-width: 768px) {
+      main.split-mode {
+        flex-direction: column;
+      }
+      main.split-mode .pane + .pane {
+        border-left: none;
+        border-top: 2px solid var(--border-color);
+      }
+    }
+
+    /* 설정 모달 */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.48);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 480px;
+      border-radius: 18px;
+      padding: 22px 18px;
+    }
+
+    .modal-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .modal-card p {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .input-box {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent-indigo);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="left-area">
+        <a href="../index.html" class="back-btn">← 허브</a>
+        <div class="page-title">💎 앙스타!! 공략 허브</div>
+      </div>
+
+      <div class="mode-tabs">
+        <button type="button" id="btnCalcOnly" class="mode-btn" onclick="setLayoutMode('calc')">📊 계산기만</button>
+        <button type="button" id="btnSheetOnly" class="mode-btn" onclick="setLayoutMode('sheet')">📑 공략 시트만</button>
+        <button type="button" id="btnSplit" class="mode-btn active" onclick="setLayoutMode('split')">⚡ 동시 보기</button>
+      </div>
+
+      <div class="right-actions">
+        <button type="button" class="btn-sm" onclick="reloadFrames()">↻ 새로고침</button>
+        <button type="button" class="btn-sm" onclick="openConfigModal()">⚙️ 시트 링크</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="workspace" class="split-mode">
+    <!-- 1. 앙스타 계산기 패널 -->
+    <section class="pane" id="paneCalc">
+      <div class="pane-subbar">
+        <span>🎵 <strong>앙스타!! Music 계산기</strong> (s-asakoto)</span>
+        <a href="https://s-asakoto.github.io/es-calc/music.html?lang=ko" target="_blank" rel="noopener noreferrer">새 창으로 열기 ↗</a>
+      </div>
+      <iframe
+        id="calcFrame"
+        src="https://s-asakoto.github.io/es-calc/music.html?lang=ko"
+        title="앙스타 이벤트 계산기"
+        loading="lazy"
+      ></iframe>
+    </section>
+
+    <!-- 2. 구글 시트 공략 패널 -->
+    <section class="pane" id="paneSheet">
+      <div class="pane-subbar">
+        <span>📑 <strong>공략 데이터 시트</strong> (권한 필요 시 구글 로그인)</span>
+        <a id="sheetExternalLink" href="https://docs.google.com/spreadsheets/d/1CQfTWVZnS_1sYknnFBvqM8ovT7X3ajb2qJDkKubl9ZY/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer">시트 원본 열기 ↗</a>
+      </div>
+      <iframe
+        id="sheetFrame"
+        src="https://docs.google.com/spreadsheets/d/1CQfTWVZnS_1sYknnFBvqM8ovT7X3ajb2qJDkKubl9ZY/htmlembed?widget=true&headers=false"
+        title="앙스타 공략 구글 시트"
+        loading="lazy"
+      ></iframe>
+    </section>
+  </main>
+
+  <!-- 구글 시트 링크 변경 모달 -->
+  <div class="modal-bg" id="configModal" onclick="if(event.target===this) closeConfigModal()">
+    <div class="modal-card">
+      <h3>📑 공략 구글 시트 주소 설정</h3>
+      <p>
+        다른 공략 시트로 교체하고 싶다면 구글 시트 공유 링크를 붙여넣으세요. 자동으로 임베드 전용 주소로 변환되어 브라우저 및 GitHub에 저장됩니다.
+      </p>
+      <form onsubmit="saveSheetUrl(event)">
+        <input type="url" id="sheetUrlInput" class="input-box" placeholder="https://docs.google.com/spreadsheets/d/..." required />
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn-sm" style="flex:1; padding:11px;" onclick="closeConfigModal()">취소</button>
+          <button type="submit" class="btn-primary" style="flex:2;">적용 및 저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const TOKEN_STORAGE_KEY = 'gh_app_studio_pat_v1';
+    const GIST_FILENAME = 'my-enstars-guide-config.json';
+    const GIST_DESC = 'Enstars Guide & Calculator Config';
+
+    const DEFAULT_SHEET_RAW = 'https://docs.google.com/spreadsheets/d/1CQfTWVZnS_1sYknnFBvqM8ovT7X3ajb2qJDkKubl9ZY/edit?usp=drivesdk';
+    const CALC_URL = 'https://s-asakoto.github.io/es-calc/music.html?lang=ko';
+
+    const githubToken = localStorage.getItem(TOKEN_STORAGE_KEY) || '';
+    let currentGistId = null;
+
+    let guideConfig = {
+      sheetRawUrl: localStorage.getItem('enstars_sheet_url_v1') || DEFAULT_SHEET_RAW,
+      layoutMode: localStorage.getItem('enstars_layout_mode_v1') || (window.innerWidth <= 768 ? 'calc' : 'split')
+    };
+
+    // 구글 시트 일반 링크(/edit...)를 웹 임베드 링크(/htmlembed...)로 자동 변환
+    function toEmbedSheetUrl(rawUrl) {
+      const match = rawUrl.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+      if (match && match[1]) {
+        return `https://docs.google.com/spreadsheets/d/${match[1]}/htmlembed?widget=true&headers=false`;
+      }
+      return rawUrl;
+    }
+
+    function applySheetUrl(rawUrl) {
+      guideConfig.sheetRawUrl = rawUrl;
+      localStorage.setItem('enstars_sheet_url_v1', rawUrl);
+      document.getElementById('sheetFrame').src = toEmbedSheetUrl(rawUrl);
+      document.getElementById('sheetExternalLink').href = rawUrl;
+    }
+
+    function setLayoutMode(mode) {
+      guideConfig.layoutMode = mode;
+      localStorage.setItem('enstars_layout_mode_v1', mode);
+
+      const workspace = document.getElementById('workspace');
+      const paneCalc = document.getElementById('paneCalc');
+      const paneSheet = document.getElementById('paneSheet');
+
+      document.getElementById('btnCalcOnly').classList.toggle('active', mode === 'calc');
+      document.getElementById('btnSheetOnly').classList.toggle('active', mode === 'sheet');
+      document.getElementById('btnSplit').classList.toggle('active', mode === 'split');
+
+      if (mode === 'calc') {
+        workspace.classList.remove('split-mode');
+        paneCalc.style.display = 'flex';
+        paneSheet.style.display = 'none';
+      } else if (mode === 'sheet') {
+        workspace.classList.remove('split-mode');
+        paneCalc.style.display = 'none';
+        paneSheet.style.display = 'flex';
+      } else {
+        workspace.classList.add('split-mode');
+        paneCalc.style.display = 'flex';
+        paneSheet.style.display = 'flex';
+      }
+    }
+
+    function reloadFrames() {
+      const calcFrame = document.getElementById('calcFrame');
+      const sheetFrame = document.getElementById('sheetFrame');
+      calcFrame.src = CALC_URL;
+      sheetFrame.src = toEmbedSheetUrl(guideConfig.sheetRawUrl);
+    }
+
+    function openConfigModal() {
+      document.getElementById('sheetUrlInput').value = guideConfig.sheetRawUrl;
+      document.getElementById('configModal').classList.add('open');
+    }
+
+    function closeConfigModal() {
+      document.getElementById('configModal').classList.remove('open');
+    }
+
+    async function saveSheetUrl(e) {
+      e.preventDefault();
+      const newUrl = document.getElementById('sheetUrlInput').value.trim();
+      if (!newUrl) return;
+      applySheetUrl(newUrl);
+      closeConfigModal();
+      await syncToGithub();
+    }
+
+    async function ghFetch(url, options = {}) {
+      const res = await fetch(url, {
+        ...options,
+        headers: {
+          'Authorization': `Bearer ${githubToken}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json',
+          ...(options.headers || {})
+        }
+      });
+      if (!res.ok) throw new Error('GitHub API Error');
+      return res.json();
+    }
+
+    async function initEnstarsGuide() {
+      applySheetUrl(guideConfig.sheetRawUrl);
+      setLayoutMode(guideConfig.layoutMode);
+
+      if (!githubToken) return;
+      try {
+        const gists = await ghFetch('https://api.github.com/gists');
+        const found = gists.find(g => g.files && g.files[GIST_FILENAME]);
+        if (found) {
+          currentGistId = found.id;
+          const detail = await ghFetch(`https://api.github.com/gists/${currentGistId}`);
+          const parsed = JSON.parse(detail.files[GIST_FILENAME].content);
+          if (parsed && parsed.sheetRawUrl && parsed.sheetRawUrl !== guideConfig.sheetRawUrl) {
+            applySheetUrl(parsed.sheetRawUrl);
+          }
+        } else {
+          const created = await ghFetch('https://api.github.com/gists', {
+            method: 'POST',
+            body: JSON.stringify({
+              description: GIST_DESC,
+              public: false,
+              files: { [GIST_FILENAME]: { content: JSON.stringify(guideConfig, null, 2) } }
+            })
+          });
+          currentGistId = created.id;
+        }
+      } catch (e) {}
+    }
+
+    async function syncToGithub() {
+      if (!githubToken || !currentGistId) return;
+      try {
+        await ghFetch(`https://api.github.com/gists/${currentGistId}`, {
+          method: 'PATCH',
+          body: JSON.stringify({
+            files: { [GIST_FILENAME]: { content: JSON.stringify(guideConfig, null, 2) } }
+          })
+        });
+      } catch (e) {}
+    }
+
+    initEnstarsGuide();
+  </script>
+</body>
+</html>
