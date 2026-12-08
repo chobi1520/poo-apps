@@ -34,7 +34,7 @@
     }
 
     html {
-      font-size: 16px;
+      font-size: 24px; /* 기존 16px 대비 1.5배 확대 */
       overflow-y: scroll;
     }
 
@@ -68,7 +68,7 @@
     .login-card {
       background: var(--card-bg);
       width: 100%;
-      max-width: 390px;
+      max-width: 440px;
       padding: 32px 24px;
       border-radius: var(--radius-card);
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
@@ -150,11 +150,11 @@
       margin-bottom: 12px;
     }
 
-    /* 메인 허브 컨테이너 (여백 2배 확대) */
+    /* 메인 허브 컨테이너 */
     .hub-wrap {
       display: none;
       width: 100%;
-      max-width: 1100px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 36px 20px 100px;
       overflow-x: clip;
@@ -162,7 +162,7 @@
 
     .layout-grid {
       display: grid;
-      grid-template-columns: 260px minmax(0, 1fr);
+      grid-template-columns: 290px minmax(0, 1fr);
       gap: 36px;
       align-items: start;
       width: 100%;
@@ -230,21 +230,21 @@
       justify-content: center;
       align-items: center;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 12px;
+      gap: 8px;
+      margin-top: 14px;
     }
 
-    /* 아이콘 버튼 크기 완전 통일 (36px x 36px) */
+    /* 아이콘 버튼 크기 통일 */
     .red-sq-btn {
-      width: 36px;
-      height: 36px;
-      flex: 0 0 36px;
+      width: 1.95rem;
+      height: 1.95rem;
+      flex: 0 0 1.95rem;
       padding: 0;
-      border-radius: 9px;
+      border-radius: 10px;
       border: none;
       background: var(--point-red);
       color: #ffffff;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 800;
       line-height: 1;
       font-family: inherit;
@@ -262,8 +262,8 @@
     .red-sq-btn.wide {
       width: auto;
       flex: 0 0 auto;
-      padding: 0 12px;
-      font-size: 0.78rem;
+      padding: 0 0.7rem;
+      font-size: 0.76rem;
       gap: 4px;
     }
 
@@ -272,8 +272,8 @@
       justify-content: center;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 12px;
-      padding-top: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
       border-top: 1px solid var(--border-light);
     }
 
@@ -294,22 +294,33 @@
       border-color: var(--point-red);
     }
 
-    /* 접기/펼치기 CATEGORY 카드 */
+    /* 접기/펼치기 CATEGORY 카드 + 옆에 배치된 편집 아이콘 */
     .category-card {
       background: var(--card-bg);
       border-radius: var(--radius-card);
-      padding: 14px 16px;
+      padding: 16px 18px;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
       width: 100%;
     }
 
-    .category-toggle-header {
-      width: 100%;
-      border: none;
-      background: transparent;
+    .category-header-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .category-left-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .category-toggle-btn {
+      border: none;
+      background: transparent;
       font-size: 0.84rem;
       font-weight: 800;
       letter-spacing: 0.08em;
@@ -317,15 +328,50 @@
       font-family: inherit;
       cursor: pointer;
       padding: 2px 0;
+      text-align: left;
+    }
+
+    .cat-edit-icon-btn {
+      width: 1.45rem;
+      height: 1.45rem;
+      flex: 0 0 1.45rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+      background: var(--card-soft);
+      color: var(--text-sub);
+      font-size: 0.74rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .cat-edit-icon-btn:hover {
+      border-color: var(--point-red);
+      background: color-mix(in srgb, var(--point-red) 10%, transparent);
+    }
+
+    .category-arrow-btn {
+      border: none;
+      background: transparent;
+      color: var(--point-red);
+      font-size: 0.88rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      padding: 2px 4px;
+      flex-shrink: 0;
     }
 
     .category-collapsible {
-      margin-top: 10px;
-      padding-top: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
       border-top: 1px solid var(--border-light);
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
     }
 
     .category-card.collapsed .category-collapsible {
@@ -337,7 +383,7 @@
       align-items: center;
       justify-content: space-between;
       width: 100%;
-      padding: 6px 9px;
+      padding: 7px 10px;
       border: none;
       border-radius: 8px;
       background: transparent;
@@ -350,7 +396,7 @@
     }
 
     .tab-btn.sub-cat {
-      padding-left: 14px;
+      padding-left: 16px;
       color: var(--text-sub);
     }
 
@@ -371,7 +417,7 @@
       flex-shrink: 0;
     }
 
-    /* 우측 컬럼 (카드 사이 간격 2배 확대) */
+    /* 우측 컬럼 */
     .right-col {
       display: flex;
       flex-direction: column;
@@ -387,7 +433,7 @@
       position: relative;
       background: var(--card-bg);
       border-radius: 14px;
-      height: 46px;
+      height: 2.55rem;
       width: 100%;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
       overflow: hidden;
@@ -396,11 +442,11 @@
     .hub-search-input {
       width: 100%;
       height: 100%;
-      padding: 0 82px 0 16px;
+      padding: 0 4.2rem 0 0.85rem;
       border: none;
       background: transparent;
       color: var(--text-main);
-      font-size: 16px;
+      font-size: 0.88rem;
       font-weight: 700;
       outline: none;
       font-family: inherit;
@@ -412,16 +458,16 @@
 
     .hub-search-clear {
       position: absolute;
-      right: 48px;
+      right: 2.55rem;
       top: 50%;
       transform: translateY(-50%);
       border: none;
       background: var(--card-soft);
       color: var(--text-sub);
-      width: 24px;
-      height: 24px;
+      width: 1.3rem;
+      height: 1.3rem;
       border-radius: 50%;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 800;
       cursor: pointer;
       display: none;
@@ -435,16 +481,16 @@
 
     .search-submit-btn {
       position: absolute;
-      right: 6px;
+      right: 0.35rem;
       top: 50%;
       transform: translateY(-50%);
-      width: 36px;
-      height: 34px;
+      width: 1.95rem;
+      height: 1.85rem;
       border-radius: 10px;
       border: none;
       background: var(--point-red);
       color: #ffffff;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       cursor: pointer;
     }
 
@@ -479,7 +525,7 @@
 
     .red-bar {
       width: 5px;
-      height: 20px;
+      height: 1.1rem;
       border-radius: 3px;
       background: var(--point-red);
       flex-shrink: 0;
@@ -501,7 +547,7 @@
     /* 앱 카드 그리드 */
     .app-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(225px, 100%), 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
       gap: 18px;
       width: 100%;
     }
@@ -510,7 +556,7 @@
       background: var(--card-bg);
       border: 1px solid var(--border-light);
       border-radius: 14px;
-      padding: 13px;
+      padding: 15px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -529,20 +575,20 @@
       text-decoration: none;
       color: inherit;
       display: block;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       cursor: pointer;
       width: 100%;
       min-width: 0;
     }
 
     .app-thumb-box {
-      height: 104px;
+      height: 112px;
       border-radius: 10px;
       background: var(--card-soft);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       position: relative;
       width: 100%;
     }
@@ -554,12 +600,12 @@
 
     .cat-tag {
       position: absolute;
-      top: 7px;
-      right: 7px;
-      max-width: calc(100% - 14px);
+      top: 8px;
+      right: 8px;
+      max-width: calc(100% - 16px);
       font-size: 0.68rem;
       font-weight: 800;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
       background: color-mix(in srgb, var(--point-red) 12%, transparent);
       color: var(--point-red);
@@ -572,7 +618,7 @@
       font-size: 0.96rem;
       font-weight: 800;
       color: var(--point-red);
-      margin-bottom: 3px;
+      margin-bottom: 4px;
       overflow-wrap: anywhere;
       word-break: break-word;
     }
@@ -704,7 +750,7 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      padding-top: 8px;
+      padding-top: 10px;
       border-top: 1px solid var(--border-light);
       gap: 4px;
       width: 100%;
@@ -713,7 +759,7 @@
     .order-btns, .edit-btns {
       display: flex;
       flex-wrap: wrap;
-      gap: 3px;
+      gap: 4px;
     }
 
     .mini-btn {
@@ -724,7 +770,7 @@
       font-size: 0.68rem;
       font-weight: 700;
       font-family: inherit;
-      padding: 3px 6px;
+      padding: 4px 7px;
       cursor: pointer;
     }
 
@@ -765,8 +811,8 @@
     }
 
     .page-btn {
-      min-width: 30px;
-      height: 30px;
+      min-width: 1.55rem;
+      height: 1.55rem;
       padding: 0 8px;
       border: none;
       border-radius: 8px;
@@ -816,26 +862,26 @@
     }
 
     .dock-font-btn {
-      width: 32px;
-      height: 26px;
+      width: 34px;
+      height: 28px;
       border-radius: 7px;
       border: none;
       background: #2b2b2b;
       color: #ffffff;
-      font-size: 0.7rem;
+      font-size: 12px;
       font-weight: 800;
       font-family: inherit;
       cursor: pointer;
     }
 
     .dock-arrow-btn {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       border: none;
       background: #ffffff;
       color: #333333;
-      font-size: 0.9rem;
+      font-size: 15px;
       font-weight: 800;
       display: flex;
       align-items: center;
@@ -844,7 +890,7 @@
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
     }
 
-    /* 모바일 반응형 (여백 2배 확대) */
+    /* 모바일 반응형 */
     @media (max-width: 820px) {
       .hub-wrap {
         padding: 24px 14px 90px;
@@ -898,7 +944,7 @@
       background: var(--card-bg);
       color: var(--text-main);
       width: 100%;
-      max-width: 500px;
+      max-width: 540px;
       max-height: 90vh;
       overflow-y: auto;
       border-radius: var(--radius-card);
@@ -1024,7 +1070,7 @@
       background: #1a1b1e;
       color: #f1f3f5;
       font-family: "SFMono-Regular", Consolas, monospace;
-      font-size: 0.84rem;
+      font-size: 14px;
       line-height: 1.55;
       resize: none;
       outline: none;
@@ -1112,7 +1158,6 @@
               <button type="button" class="red-sq-btn wide" onclick="openAppModal()">+ 앱 추가</button>
               <button type="button" class="red-sq-btn" onclick="openCustomModal()" title="꾸미기">🎨</button>
               <button type="button" class="red-sq-btn" onclick="openCodeEditor('')" title="코드 에디터">💻</button>
-              <button type="button" class="red-sq-btn" onclick="openCatModal()" title="카테고리 편집">⚙️</button>
             </div>
 
             <div class="manage-mini-bar">
@@ -1122,12 +1167,17 @@
           </div>
         </section>
 
-        <!-- 접기/펼치기 CATEGORY 카드 -->
+        <!-- 접기/펼치기 CATEGORY 카드 (카테고리 편집 아이콘을 바로 옆에 배치) -->
         <nav id="categoryCard" class="category-card collapsed" aria-label="카테고리 메뉴">
-          <button type="button" class="category-toggle-header" onclick="toggleCategoryCollapse()">
-            <span>CATEGORY</span>
-            <span id="catCollapseArrow">▸</span>
-          </button>
+          <div class="category-header-bar">
+            <div class="category-left-group">
+              <button type="button" class="category-toggle-btn" onclick="toggleCategoryCollapse()">CATEGORY</button>
+              <button type="button" class="cat-edit-icon-btn" onclick="openCatModal()" title="카테고리 편집" aria-label="카테고리 편집">⚙️</button>
+            </div>
+            <button type="button" class="category-arrow-btn" onclick="toggleCategoryCollapse()" aria-label="카테고리 접기/펼치기">
+              <span id="catCollapseArrow">▸</span>
+            </button>
+          </div>
           <div class="category-collapsible" id="categoryTabs"></div>
         </nav>
       </aside>
@@ -1300,6 +1350,7 @@
     const GIST_FILENAME = 'my-app-studio-hub.json';
     const GIST_DESC = 'My Personal App Studio Hub Data';
     const APPS_PER_PAGE = 6;
+    const BASE_FONT_PX = 24; // 기존 16px의 1.5배
 
     const THEME_PRESETS = {
       crimson:  { outer: '#3f3f3f', card: '#ffffff', text: '#222222', point: '#9e0b0f' },
@@ -1506,14 +1557,14 @@
     }
 
     function applyFontScale() {
-      document.documentElement.style.fontSize = `${(16 * fontScale) / 100}px`;
+      document.documentElement.style.fontSize = `${(BASE_FONT_PX * fontScale) / 100}px`;
       const label = document.getElementById('fontScaleLabel');
       if (label) label.textContent = `${fontScale}%`;
       localStorage.setItem(FONT_SCALE_KEY, String(fontScale));
     }
 
     function changeFontSize(step) {
-      fontScale = Math.min(135, Math.max(85, fontScale + step * 5));
+      fontScale = Math.min(135, Math.max(75, fontScale + step * 5));
       applyFontScale();
     }
 
