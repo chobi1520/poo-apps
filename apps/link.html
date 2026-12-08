@@ -404,20 +404,48 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 6px;
       padding: 7px 12px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       color: var(--accent-color);
       background: var(--accent-soft);
       border-bottom: 1px solid var(--border-color);
     }
 
+    .playlist-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pl-ctrl-btn {
+      border: 1px solid rgba(49, 130, 246, 0.35);
+      background: #ffffff;
+      color: var(--accent-color);
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
     .playlist-open-link {
       color: var(--accent-color);
       text-decoration: none;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       white-space: nowrap;
+      margin-left: 4px;
+    }
+
+    .playlist-notice {
+      padding: 6px 12px;
+      font-size: 0.74rem;
+      color: #b45309;
+      background: #fef3c7;
+      border-bottom: 1px solid var(--border-color);
+      display: none;
     }
 
     .video-responsive {
@@ -425,16 +453,33 @@
       padding-bottom: 56.25%;
       height: 0;
       overflow: hidden;
-      background: #000;
+      background: #111;
     }
 
-    .video-responsive iframe {
+    .video-responsive iframe,
+    .video-responsive > div {
       position: absolute;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
       border: 0;
+    }
+
+    .playlist-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+      background: #1a1d24;
+      color: #f3f4f6;
+      gap: 10px;
+      font-size: 0.82rem;
+      line-height: 1.5;
     }
 
     .raw-embed-wrap {
@@ -658,7 +703,7 @@
         <img id="composerAvatar" class="user-avatar" src="" alt="프로필" onclick="openProfileModal()" title="클릭해서 아이콘 이미지 변경" />
         <div class="composer-fields">
           <textarea id="postTextInput" class="composer-textarea" placeholder="지금 저장하고 싶은 생각이나 짧은 메모를 남겨보세요..."></textarea>
-          <input type="text" id="postEmbedInput" class="embed-input-box" placeholder="🔗 웹사이트 URL, 유튜브 영상/재생목록 링크, SNS 임베드 코드 붙여넣기" />
+          <input type="text" id="postEmbedInput" class="embed-input-box" placeholder="🔗 웹사이트 URL, 유튜브 영상/재생목록 링크(공개·일부공개), SNS 임베드 코드" />
           <div class="composer-footer">
             <div class="composer-meta-inputs">
               <select id="postCatSelect" class="cat-select-sm"></select>
@@ -712,7 +757,7 @@
     </div>
   </div>
 
-  <!-- 아이콘 이미지 & 프로필 설정 모달 (디자인 기능 제거됨) -->
+  <!-- 아이콘 이미지 & 프로필 설정 모달 -->
   <div class="modal-bg" id="profileModal" onclick="if(event.target===this) closeProfileModal(false)">
     <div class="modal-card">
       <h3>🖼️ 아이콘 이미지 & 프로필 설정</h3>
@@ -757,6 +802,33 @@
     let currentPage = 1;
     let searchKeyword = '';
     let tempAvatarValue = '';
+    let ytPlayers = {};
+    let ytApiReady = false;
+    let ytInitQueue = [];
+
+    // YouTube IFrame Player API 비동기 로드 (재생목록 곡 스킵 및 오류 감지용)
+    window.onYouTubeIframeAPIReady = function () {
+      ytApiReady = true;
+      while (ytInitQueue.length > 0) {
+        const fn = ytInitQueue.shift();
+        try { fn(); } catch (e) {}
+      }
+    };
+
+    (function loadYouTubeIframeAPI() {
+      if (document.querySelector('script[src*="youtube.com/iframe_api"]')) return;
+      const tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      document.head.appendChild(tag);
+    })();
+
+    function runWhenYtReady(fn) {
+      if (ytApiReady && window.YT && window.YT.Player) {
+        fn();
+      } else {
+        ytInitQueue.push(fn);
+      }
+    }
 
     let feedData = {
       title: '푸딩피드 🍮',
@@ -905,7 +977,7 @@
       }
     }
 
-    function renderEmbedContent(rawInput) {
+    function renderEmbedContent(rawInput, postId) {
       if (!rawInput || !rawInput.trim()) return '';
       const val = rawInput.trim();
 
@@ -914,23 +986,24 @@
         return `<div class="embed-box"><div class="raw-embed-wrap">${val}</div></div>`;
       }
 
-      // 2. 유튜브 재생목록 및 단일 영상 / Shorts (YouTube Music·모바일 링크 포함)
+      // 2. 유튜브 재생목록 및 단일 영상 / Shorts
       const yt = parseYouTubeUrl(val);
       if (yt) {
-        const iframeAttrs = 'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"';
-
         if (yt.listId) {
-          const embedSrc = yt.videoId
-            ? `https://www.youtube.com/embed/${yt.videoId}?list=${encodeURIComponent(yt.listId)}&rel=0`
-            : `https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(yt.listId)}&rel=0`;
+          const domId = `yt_pl_${postId}`;
           return `
             <div class="embed-box">
               <div class="playlist-banner">
-                <span>📑 YouTube 재생목록 플레이어</span>
-                <a href="${escapeHtml(yt.originalUrl)}" target="_blank" rel="noopener noreferrer" class="playlist-open-link">유튜브에서 열기 ↗</a>
+                <span>📑 YouTube 재생목록</span>
+                <div class="playlist-controls">
+                  <button type="button" class="pl-ctrl-btn" onclick="controlPlaylist('${domId}', 'prev')">⏮ 이전</button>
+                  <button type="button" class="pl-ctrl-btn" onclick="controlPlaylist('${domId}', 'next')">⏭ 다음</button>
+                  <a href="${escapeHtml(yt.originalUrl)}" target="_blank" rel="noopener noreferrer" class="playlist-open-link">유튜브 ↗</a>
+                </div>
               </div>
-              <div class="video-responsive">
-                <iframe src="${embedSrc}" title="YouTube Playlist" ${iframeAttrs}></iframe>
+              <div id="${domId}_notice" class="playlist-notice"></div>
+              <div class="video-responsive" id="${domId}_wrap">
+                <div id="${domId}" class="yt-playlist-target" data-list-id="${escapeHtml(yt.listId)}" data-video-id="${escapeHtml(yt.videoId || '')}" data-orig-url="${escapeHtml(yt.originalUrl)}"></div>
               </div>
             </div>`;
         }
@@ -938,7 +1011,7 @@
         return `
           <div class="embed-box">
             <div class="video-responsive">
-              <iframe src="https://www.youtube.com/embed/${yt.videoId}?rel=0" title="YouTube Video" ${iframeAttrs}></iframe>
+              <iframe src="https://www.youtube.com/embed/${yt.videoId}?rel=0&playsinline=1" title="YouTube Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
           </div>`;
       }
@@ -949,7 +1022,7 @@
         return `
           <div class="embed-box">
             <div class="video-responsive">
-              <iframe src="https://player.vimeo.com/video/${vimeoMatch[1]}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+              <iframe src="https://player.vimeo.com/video/${vimeoMatch[1]}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
             </div>
           </div>`;
       }
@@ -983,6 +1056,109 @@
       } catch (e) {
         return `<div class="embed-box" style="padding:10px 14px; font-size:0.85rem;">${escapeHtml(val)}</div>`;
       }
+    }
+
+    function controlPlaylist(domId, action) {
+      const player = ytPlayers[domId];
+      if (!player) return;
+      try {
+        if (action === 'prev' && player.previousVideo) player.previousVideo();
+        if (action === 'next' && player.nextVideo) player.nextVideo();
+      } catch (e) {}
+    }
+
+    function showPlaylistFallback(domId, origUrl, reasonText) {
+      const wrap = document.getElementById(`${domId}_wrap`);
+      if (!wrap) return;
+      wrap.innerHTML = `
+        <div class="playlist-fallback">
+          <div>⚠️ ${escapeHtml(reasonText)}</div>
+          <div style="font-size:0.75rem; color:#9ca3af;">유튜브 재생목록 공개 설정이 <strong>‘공개’</strong> 또는 <strong>‘일부 공개’</strong>인지 확인해 주세요.</div>
+          <a href="${escapeHtml(origUrl)}" target="_blank" rel="noopener noreferrer" class="btn-pill accent" style="text-decoration:none; margin-top:4px;">유튜브 앱/새 창에서 재생하기 ↗</a>
+        </div>
+      `;
+    }
+
+    function mountPlaylistPlayers() {
+      Object.values(ytPlayers).forEach(p => {
+        try { if (p && p.destroy) p.destroy(); } catch (e) {}
+      });
+      ytPlayers = {};
+
+      const targets = document.querySelectorAll('.yt-playlist-target');
+      if (!targets.length) return;
+
+      runWhenYtReady(() => {
+        targets.forEach(el => {
+          const domId = el.id;
+          const listId = el.getAttribute('data-list-id');
+          const videoId = el.getAttribute('data-video-id');
+          const origUrl = el.getAttribute('data-orig-url');
+          const noticeEl = document.getElementById(`${domId}_notice`);
+          let skipCount = 0;
+
+          // 비공개(WL/LL) 또는 믹스(RD) 목록 사전 안내
+          if (listId === 'WL' || listId === 'LL') {
+            showPlaylistFallback(domId, origUrl, '‘나중에 볼 동영상’ 및 ‘좋아요 표시한 동영상’은 유튜브 정책상 외부 재생이 지원되지 않습니다.');
+            return;
+          }
+
+          const config = {
+            width: '100%',
+            height: '100%',
+            playerVars: {
+              listType: 'playlist',
+              list: listId,
+              rel: 0,
+              playsinline: 1
+            },
+            events: {
+              onReady: function (e) {
+                setTimeout(() => {
+                  try {
+                    const list = e.target.getPlaylist();
+                    if (Array.isArray(list) && list.length === 0) {
+                      showPlaylistFallback(domId, origUrl, '비공개 재생목록이거나 불러올 수 있는 영상이 없습니다.');
+                    }
+                  } catch (err) {}
+                }, 1800);
+              },
+              onStateChange: function (e) {
+                if (e.data === 1 && noticeEl) {
+                  noticeEl.style.display = 'none';
+                }
+              },
+              onError: function (e) {
+                const code = e.data;
+                // 101, 150: 뮤직비디오 등 저작권자가 외부 임베드를 막아둔 곡 -> 다음 곡으로 자동 스킵
+                if ((code === 101 || code === 150 || code === 100) && skipCount < 15) {
+                  skipCount++;
+                  if (noticeEl) {
+                    noticeEl.textContent = `⏭ 외부 재생이 제한된 곡(${skipCount}번째)을 건너뛰고 다음 곡을 불러오는 중입니다...`;
+                    noticeEl.style.display = 'block';
+                  }
+                  try {
+                    e.target.nextVideo();
+                    return;
+                  } catch (err) {}
+                }
+
+                showPlaylistFallback(
+                  domId,
+                  origUrl,
+                  '외부 재생이 차단된 재생목록이거나 비공개 목록입니다.'
+                );
+              }
+            }
+          };
+
+          if (videoId) {
+            config.videoId = videoId;
+          }
+
+          ytPlayers[domId] = new YT.Player(domId, config);
+        });
+      });
     }
 
     function reloadExternalEmbedScripts() {
@@ -1269,7 +1445,7 @@
           </div>
 
           ${post.text ? `<div class="post-text">${escapeHtml(post.text)}</div>` : ''}
-          ${post.embed ? renderEmbedContent(post.embed) : ''}
+          ${post.embed ? renderEmbedContent(post.embed, post.id) : ''}
 
           ${post.tags && post.tags.length > 0 ? `
             <div>
@@ -1280,6 +1456,7 @@
       `).join('');
 
       renderPagination(totalPages);
+      mountPlaylistPlayers();
       reloadExternalEmbedScripts();
     }
 
