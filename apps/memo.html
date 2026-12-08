@@ -29,7 +29,8 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    html {
+      font-size: 19px;
       overflow-x: clip;
     }
 
@@ -38,7 +39,8 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding-bottom: 48px;
+      padding-bottom: 56px;
+      overflow-x: clip;
     }
 
     /* 상단 고정 메뉴 */
@@ -74,7 +76,7 @@
 
     .top-title-text {
       display: block;
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       font-weight: 800;
       white-space: nowrap;
       overflow: hidden;
@@ -95,7 +97,7 @@
       color: var(--text);
       font-size: 0.78rem;
       font-weight: 700;
-      padding: 6px 10px;
+      padding: 6px 11px;
       border-radius: 10px;
       cursor: pointer;
       white-space: nowrap;
@@ -111,6 +113,12 @@
       background: var(--accent);
       border-color: var(--accent);
       color: #fff;
+    }
+
+    .btn-chip.active-filter {
+      background: var(--pink-soft);
+      border-color: var(--pink);
+      color: var(--pink);
     }
 
     .main-cat-tabs {
@@ -167,7 +175,7 @@
     }
 
     .card-head h2 {
-      font-size: 0.98rem;
+      font-size: 1rem;
       font-weight: 800;
     }
 
@@ -200,7 +208,7 @@
       border: 1px solid var(--border);
       background: var(--sub);
       color: var(--text);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-family: inherit;
       outline: none;
     }
@@ -238,7 +246,7 @@
     }
 
     .upload-status {
-      font-size: 0.73rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--accent);
       margin-top: 4px;
@@ -568,6 +576,11 @@
       color: var(--accent);
     }
 
+    .dday-badge.past {
+      background: var(--sub);
+      color: var(--muted);
+    }
+
     .check-area {
       background: var(--sub);
       border-radius: 12px;
@@ -723,10 +736,10 @@
       <div class="cal-grid" id="calDaysGrid" style="margin-top:4px;"></div>
     </section>
 
-    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-      <strong style="font-size:0.96rem;" id="ddayFilterLabel">⏳ 전체 D-Day 목록</strong>
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+      <strong style="font-size:0.96rem;" id="ddayFilterLabel">⏳ 예정 D-Day 목록</strong>
       <div style="display:flex; gap:6px; flex-shrink:0;">
-        <button type="button" class="btn-chip" id="ddayShowAllBtn" onclick="toggleDdayDateFilter()">전체 보기</button>
+        <button type="button" class="btn-chip" id="ddayPastToggleBtn" onclick="togglePastDdayView()">지난 일정 보기</button>
         <button type="button" class="btn-chip primary" onclick="openDdayModal()">+ D-Day 추가</button>
       </div>
     </div>
@@ -833,14 +846,70 @@
 
   <script>
     const TOKEN_STORAGE_KEY = 'gh_app_studio_pat_v1';
+    const FONT_SCALE_KEY = 'gh_app_studio_font_scale_v3';
     const IMGBB_KEY_STORAGE = 'imgbb_free_api_key_v1';
     const GIST_FILENAME = 'my-short-blog-and-dday.json';
     const GIST_DESC = 'Short Blog Feed & D-Day Calendar Data';
     const POSTS_PER_PAGE = 5;
+    const BASE_MEMO_FONT_PX = 19;
 
     const githubToken = localStorage.getItem(TOKEN_STORAGE_KEY) || '';
     let imgbbApiKey = localStorage.getItem(IMGBB_KEY_STORAGE) || '';
     let currentGistId = null;
+    let lastAppliedFontScale = null;
+
+    function notifyParentFrameResize() {
+      if (window.parent && window.parent !== window) {
+        try {
+          const frameEl = window.parent.document.getElementById('embeddedAppFrame');
+          if (frameEl && document.body) {
+            const h = Math.max(
+              document.body.scrollHeight || 0,
+              document.documentElement.scrollHeight || 0
+            );
+            if (h > 0) frameEl.style.height = (h + 24) + 'px';
+          }
+        } catch (e) {}
+      }
+    }
+
+    function syncHubFontScale() {
+      let rawScale = Number(localStorage.getItem(FONT_SCALE_KEY)) || 0;
+      if (!rawScale && window.parent && window.parent !== window) {
+        try {
+          rawScale = Number(window.parent.localStorage.getItem(FONT_SCALE_KEY)) || 100;
+        } catch (e) {
+          rawScale = 100;
+        }
+      }
+      if (!rawScale) rawScale = 100;
+
+      const clampedScale = Math.min(135, Math.max(75, rawScale));
+      if (clampedScale === lastAppliedFontScale) return;
+
+      lastAppliedFontScale = clampedScale;
+      document.documentElement.style.fontSize = `${(BASE_MEMO_FONT_PX * clampedScale) / 100}px`;
+      requestAnimationFrame(notifyParentFrameResize);
+      setTimeout(notifyParentFrameResize, 120);
+    }
+
+    syncHubFontScale();
+    window.addEventListener('storage', (e) => {
+      if (!e.key || e.key === FONT_SCALE_KEY) {
+        lastAppliedFontScale = null;
+        syncHubFontScale();
+      }
+    });
+    setInterval(syncHubFontScale, 250);
+
+    if (window.ResizeObserver) {
+      window.addEventListener('DOMContentLoaded', () => {
+        if (document.body) {
+          const ro = new ResizeObserver(notifyParentFrameResize);
+          ro.observe(document.body);
+        }
+      });
+    }
 
     function toDateStr(dt) {
       return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
@@ -856,6 +925,7 @@
     let viewYear = todayObj.getFullYear();
     let viewMonth = todayObj.getMonth();
     let selectedDdayDate = null;
+    let showPastDdays = false;
     let postPage = 1;
     let viewingPostId = null;
 
@@ -891,6 +961,7 @@
       if (open) {
         document.getElementById('postTitleInput').focus();
       }
+      setTimeout(notifyParentFrameResize, 60);
     }
 
     function openLightbox(src) {
@@ -992,6 +1063,7 @@
       document.getElementById('sectionPostDetail').style.display = 'none';
       document.getElementById('sectionDday').style.display = !isMemo ? 'flex' : 'none';
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(notifyParentFrameResize, 80);
     }
 
     function openPostDetail(postId) {
@@ -1045,6 +1117,7 @@
       `;
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(notifyParentFrameResize, 80);
     }
 
     function backToPostList() {
@@ -1179,6 +1252,11 @@
         const found = (appData.ddays || []).find(d => String(d.id) === String(ddayIdParam));
         switchMainCategory('dday');
         if (found) {
+          const info = calcDday(found.date);
+          if (info.isPast) {
+            showPastDdays = true;
+            renderDdayBoard();
+          }
           setTimeout(() => {
             const cardEl = document.getElementById(`ddayCard_${found.id}`);
             if (!cardEl) return;
@@ -1313,6 +1391,7 @@
       }).join('');
 
       renderPostPagination(totalPages);
+      setTimeout(notifyParentFrameResize, 60);
     }
 
     function renderPostPagination(totalPages) {
@@ -1426,10 +1505,12 @@
       viewYear = dt.getFullYear();
       viewMonth = dt.getMonth();
       renderCalendar();
+      setTimeout(notifyParentFrameResize, 60);
     }
 
-    function toggleDdayDateFilter() {
+    function togglePastDdayView() {
       selectedDdayDate = null;
+      showPastDdays = !showPastDdays;
       renderCalendar();
       renderDdayBoard();
     }
@@ -1471,31 +1552,55 @@
     function calcDday(dateStr) {
       const now = new Date();
       const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const [y, m, d] = dateStr.split('-').map(Number);
-      const targetMid = new Date(y, m - 1, d);
+      const [y, m, d] = (dateStr || '').split('-').map(Number);
+      const targetMid = new Date(y, (m || 1) - 1, d || 1);
       const diff = Math.round((targetMid - todayMid) / (1000 * 60 * 60 * 24));
-      if (diff === 0) return { label: 'D-DAY', urgent: true };
-      if (diff > 0) return { label: `D-${diff}`, urgent: diff <= 14 };
-      return { label: `D+${Math.abs(diff)}`, urgent: false };
+      if (diff === 0) return { label: 'D-DAY', urgent: true, isPast: false, diff: 0 };
+      if (diff > 0) return { label: `D-${diff}`, urgent: diff <= 14, isPast: false, diff };
+      return { label: `D+${Math.abs(diff)}`, urgent: false, isPast: true, diff };
     }
 
     function renderDdayBoard() {
-      const filtered = appData.ddays
-        .filter(item => !selectedDdayDate || item.date === selectedDdayDate)
-        .sort((a, b) => a.date.localeCompare(b.date));
-
-      document.getElementById('ddayFilterLabel').textContent = selectedDdayDate
-        ? `⏳ ${selectedDdayDate} D-Day`
-        : '⏳ 전체 D-Day 목록';
-
+      const toggleBtn = document.getElementById('ddayPastToggleBtn');
+      const labelEl = document.getElementById('ddayFilterLabel');
       const grid = document.getElementById('ddayGrid');
+
+      let filtered = [];
+      if (selectedDdayDate) {
+        filtered = appData.ddays
+          .filter(item => item.date === selectedDdayDate)
+          .sort((a, b) => a.date.localeCompare(b.date));
+        labelEl.textContent = `⏳ ${selectedDdayDate} D-Day`;
+        toggleBtn.textContent = '지난 일정 보기';
+        toggleBtn.classList.remove('active-filter');
+      } else if (showPastDdays) {
+        filtered = appData.ddays
+          .filter(item => calcDday(item.date).isPast)
+          .sort((a, b) => b.date.localeCompare(a.date));
+        labelEl.textContent = '🕰️ 지난 D-Day 목록';
+        toggleBtn.textContent = '예정 일정 보기';
+        toggleBtn.classList.add('active-filter');
+      } else {
+        filtered = appData.ddays
+          .filter(item => !calcDday(item.date).isPast)
+          .sort((a, b) => a.date.localeCompare(b.date));
+        labelEl.textContent = '⏳ 예정 D-Day 목록';
+        toggleBtn.textContent = '지난 일정 보기';
+        toggleBtn.classList.remove('active-filter');
+      }
+
       if (!filtered.length) {
-        grid.innerHTML = `<div class="dday-card" style="text-align:center; padding:30px 16px; color:var(--muted);">표시할 D-Day가 없습니다.</div>`;
+        const emptyMsg = selectedDdayDate
+          ? '선택한 날짜에 등록된 D-Day가 없습니다.'
+          : (showPastDdays ? '지난 D-Day 일정이 없습니다.' : '예정된 D-Day 일정이 없습니다.');
+        grid.innerHTML = `<div class="dday-card" style="text-align:center; padding:30px 16px; color:var(--muted);">${emptyMsg}</div>`;
+        setTimeout(notifyParentFrameResize, 60);
         return;
       }
 
       grid.innerHTML = filtered.map(item => {
         const info = calcDday(item.date);
+        const badgeClass = info.isPast ? 'past' : (info.urgent ? '' : 'normal');
         const checks = item.checks || [];
         const doneCnt = checks.filter(c => c.done).length;
 
@@ -1503,7 +1608,7 @@
           <article class="dday-card" id="ddayCard_${item.id}">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div>
-                <span class="dday-badge ${info.urgent ? '' : 'normal'}">${info.label}</span>
+                <span class="dday-badge ${badgeClass}">${info.label}</span>
                 <div style="font-size:1.05rem; font-weight:800; margin-top:6px;">${escapeHtml(item.title)}</div>
                 <div style="font-size:0.8rem; color:var(--muted); margin-top:2px;">📅 ${escapeHtml(item.date)}${item.note ? ' · ' + escapeHtml(item.note) : ''}</div>
               </div>
@@ -1535,6 +1640,8 @@
           </article>
         `;
       }).join('');
+
+      setTimeout(notifyParentFrameResize, 60);
     }
 
     function openDdayModal(editId = null) {
