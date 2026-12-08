@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="robots" content="noindex, nofollow" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>푸딩허브🍮</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/innks/NanumSquareRound@master/nanumsquareround.min.css" />
   <style>
@@ -225,20 +228,25 @@
     .quick-icon-row {
       display: flex;
       justify-content: center;
+      align-items: center;
       flex-wrap: wrap;
       gap: 6px;
       margin-top: 12px;
     }
 
+    /* 아이콘 버튼 크기 완전 통일 (36px x 36px) */
     .red-sq-btn {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
+      flex: 0 0 36px;
+      padding: 0;
       border-radius: 9px;
       border: none;
       background: var(--point-red);
       color: #ffffff;
-      font-size: 0.84rem;
+      font-size: 0.95rem;
       font-weight: 800;
+      line-height: 1;
       font-family: inherit;
       display: inline-flex;
       align-items: center;
@@ -250,10 +258,12 @@
       background: var(--point-red-hover);
     }
 
+    /* '+ 앱 추가' 버튼만 텍스트 길이에 맞게 가로 확장 */
     .red-sq-btn.wide {
       width: auto;
-      padding: 0 11px;
-      font-size: 0.76rem;
+      flex: 0 0 auto;
+      padding: 0 12px;
+      font-size: 0.78rem;
       gap: 4px;
     }
 
@@ -1093,7 +1103,7 @@
 
             <div class="quick-icon-row">
               <button type="button" class="red-sq-btn wide" onclick="openAppModal()">+ 앱 추가</button>
-              <button type="button" class="red-sq-btn wide" onclick="openCustomModal()">🎨</button>
+              <button type="button" class="red-sq-btn" onclick="openCustomModal()" title="꾸미기">🎨</button>
               <button type="button" class="red-sq-btn" onclick="openCodeEditor('')" title="코드 에디터">💻</button>
               <button type="button" class="red-sq-btn" onclick="openCatModal()" title="카테고리 편집">⚙️</button>
             </div>
@@ -1620,10 +1630,14 @@
       }
     }
 
-    /* 다른 웹앱들의 Gist 데이터를 백그라운드에서 불러와 중복 없이 통합 검색 인덱스 생성 */
+    /* 현재 사용 중인 활성 웹앱 데이터만 불러와 중복 없이 통합 검색 인덱스 생성 */
     async function buildDeepSearchIndex(gists) {
       const nextIndex = [];
-      const processedFiles = new Set([GIST_FILENAME, 'pudding-hub-config.json']);
+      const activeFiles = new Set([
+        'my-short-blog-and-dday.json',
+        'my-pudding-bookmarks.json'
+      ]);
+      const processedFiles = new Set();
       const seenItems = new Set();
 
       const pushUnique = (item) => {
@@ -1633,25 +1647,28 @@
         nextIndex.push(item);
       };
 
-      for (const g of (gists || [])) {
+      const sortedGists = [...(gists || [])].sort((a, b) =>
+        new Date(b.updated_at || 0) - new Date(a.updated_at || 0)
+      );
+
+      for (const g of sortedGists) {
         if (!g.files) continue;
-        const candidateNames = Object.keys(g.files).filter(
-          n => n.endsWith('.json') && !processedFiles.has(n)
-        );
+        const candidateNames = Object.keys(g.files).filter(n => {
+          const lower = n.toLowerCase();
+          return activeFiles.has(lower) && !processedFiles.has(lower);
+        });
         if (candidateNames.length === 0) continue;
 
         try {
           const detail = await ghFetch(`https://api.github.com/gists/${g.id}`);
           for (const [fname, fileObj] of Object.entries(detail.files || {})) {
-            if (!fname.endsWith('.json') || processedFiles.has(fname) || !fileObj.content) continue;
-            processedFiles.add(fname);
+            const lower = fname.toLowerCase();
+            if (!activeFiles.has(lower) || processedFiles.has(lower) || !fileObj.content) continue;
+            processedFiles.add(lower);
 
             const parsed = JSON.parse(fileObj.content);
-            // 허브 설정 구조(apps + categories)를 가진 파일은 상단 앱 카드 검색과 중복되므로 제외
-            if (Array.isArray(parsed.apps) && Array.isArray(parsed.categories)) continue;
 
-            // 1) 일기 & D-Day (memo.html)
-            if (fname === 'my-short-blog-and-dday.json') {
+            if (lower === 'my-short-blog-and-dday.json') {
               (parsed.posts || []).forEach(p => {
                 pushUnique({
                   appHint: 'memo',
@@ -1668,9 +1685,7 @@
                   text: `${d.date || ''} ${d.note || ''}`.trim()
                 });
               });
-            }
-            // 2) SNS 북마크 (bookmark/index.html)
-            else if (fname === 'my-pudding-bookmarks.json') {
+            } else if (lower === 'my-pudding-bookmarks.json') {
               (parsed.posts || []).forEach(p => {
                 const tags = Array.isArray(p.tags) ? p.tags.join(' ') : '';
                 pushUnique({
@@ -1678,25 +1693,6 @@
                   badge: `🍮 북마크 · ${p.category || '기타'}`,
                   title: (p.text || '').split('\n')[0].slice(0, 40) || p.embed || '북마크',
                   text: `${p.text || ''} ${p.embed || ''} ${tags}`.trim()
-                });
-              });
-            }
-            // 3) 그 외 Gist를 쓰는 다른 웹앱들 자동 포함
-            else {
-              Object.values(parsed).forEach(val => {
-                if (!Array.isArray(val)) return;
-                val.forEach(item => {
-                  if (!item || typeof item !== 'object') return;
-                  const title = item.title || item.name || item.subject || '';
-                  const body = item.body || item.text || item.memo || item.desc || item.content || '';
-                  if (title || body) {
-                    pushUnique({
-                      appHint: fname.replace('.json', ''),
-                      badge: `📄 ${fname.replace('.json', '')}`,
-                      title: String(title || body).slice(0, 40),
-                      text: String(body || title)
-                    });
-                  }
                 });
               });
             }
@@ -1894,7 +1890,6 @@
         const doc = iframeEl.contentDocument || iframeEl.contentWindow.document;
         if (!doc) return;
 
-        // 1. 내부 스크롤바, 중복 플로팅 버튼, 과한 상단 여백 제거
         const style = doc.createElement('style');
         style.textContent = `
           html, body {
@@ -1915,7 +1910,6 @@
         `;
         doc.head.appendChild(style);
 
-        // 2. 텍스트에 '허브'가 들어간 뒤로가기 버튼 자동 숨김 (예: '← 허브')
         doc.querySelectorAll('a, button').forEach(el => {
           const txt = (el.textContent || '').trim();
           if (txt === '← 허브' || txt === '허브' || txt === '허브로' || txt.includes('← 허브')) {
@@ -1923,7 +1917,6 @@
           }
         });
 
-        // 3. 내용 길이에 맞춰 iframe 높이 실시간 자동 조절 (이중 스크롤 제거)
         const syncHeight = () => {
           const h = Math.max(
             doc.body ? doc.body.scrollHeight : 0,
@@ -2008,7 +2001,6 @@
         return matchCat && matchQuery;
       });
 
-      // 검색어가 있을 때 웹앱 내부 콘텐츠 결과도 함께 조회
       let deepHtml = '';
       let deepCount = 0;
       if (q && deepSearchIndex.length > 0) {
