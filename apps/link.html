@@ -71,22 +71,13 @@
       flex: 1;
     }
 
-    .header-avatar {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1px solid var(--border-color);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
     .page-title {
-      font-size: 1.04rem;
+      font-size: 1.06rem;
       font-weight: 800;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      cursor: pointer;
     }
 
     .sync-badge {
@@ -180,7 +171,7 @@
       padding: 0 16px;
     }
 
-    /* SNS 스타일 빠른 글쓰기 카드 */
+    /* 빠른 글쓰기 카드 */
     .composer-card {
       background: var(--surface-color);
       border: 1px solid var(--border-color);
@@ -190,38 +181,41 @@
       margin-bottom: 18px;
     }
 
-    .composer-top {
-      display: flex;
-      gap: 12px;
-    }
-
-    .user-avatar {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: var(--bg-color);
+    .title-input-box {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 11px;
       border: 1px solid var(--border-color);
-      flex-shrink: 0;
-      object-fit: cover;
-      cursor: pointer;
+      background: var(--bg-color);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      font-weight: 700;
+      outline: none;
+      margin-bottom: 8px;
+      font-family: inherit;
     }
 
-    .composer-fields {
-      flex: 1;
-      min-width: 0;
+    .title-input-box:focus {
+      border-color: var(--accent-color);
     }
 
     .composer-textarea {
       width: 100%;
       min-height: 64px;
-      border: none;
-      background: transparent;
+      padding: 8px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-color);
       color: var(--text-primary);
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       resize: vertical;
       outline: none;
       margin-bottom: 8px;
+    }
+
+    .composer-textarea:focus {
+      border-color: var(--accent-color);
     }
 
     .embed-input-box, .select-input {
@@ -287,7 +281,7 @@
       gap: 16px;
     }
 
-    /* 개별 SNS 북마크 포스트 카드 */
+    /* 개별 북마크 포스트 카드 */
     .post-card {
       background: var(--surface-color);
       border: 1px solid var(--border-color);
@@ -302,50 +296,43 @@
     .post-header {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .post-author-info {
-      display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 10px;
+    }
+
+    .post-title-area {
       min-width: 0;
+      flex: 1;
     }
 
-    .post-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1px solid var(--border-color);
-      flex-shrink: 0;
-    }
-
-    .post-author-row {
+    .post-title-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       flex-wrap: wrap;
     }
 
-    .post-author-name {
-      font-size: 0.9rem;
-      font-weight: 700;
+    .post-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      word-break: break-word;
     }
 
     .post-cat-badge {
       font-size: 0.7rem;
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 6px;
       background: var(--accent-soft);
       color: var(--accent-color);
+      flex-shrink: 0;
     }
 
     .post-time {
       font-size: 0.74rem;
       color: var(--text-secondary);
+      margin-top: 2px;
     }
 
     .post-actions {
@@ -375,7 +362,7 @@
     }
 
     .post-text {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       white-space: pre-wrap;
       word-break: break-word;
     }
@@ -621,24 +608,6 @@
       margin: 12px 0 6px;
     }
 
-    /* 아이콘 이미지 설정 박스 */
-    .avatar-setting-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .avatar-preview-lg {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--accent-color);
-      flex-shrink: 0;
-      background: var(--bg-color);
-    }
-
     /* 카테고리 관리 리스트 */
     .cat-manage-list {
       display: flex;
@@ -677,18 +646,16 @@
     <div class="header-inner">
       <div class="top-row">
         <div class="brand-area">
-          <img id="headerAvatar" class="header-avatar" src="" alt="아이콘" onclick="openProfileModal()" title="클릭해서 아이콘 이미지 변경" />
-          <span class="page-title" id="feedTitle">푸딩피드 🍮</span>
+          <span class="page-title" id="feedTitle" onclick="editFeedTitle()" title="클릭해서 피드 이름 수정">푸딩피드 🍮</span>
           <span class="sync-badge" id="syncBadge">● 연결 중</span>
         </div>
         <div class="header-btns">
           <button type="button" class="btn-pill" onclick="openCatModal()">⚙️ 카테고리</button>
-          <button type="button" class="btn-pill" onclick="openProfileModal()">🖼️ 아이콘 설정</button>
         </div>
       </div>
 
       <div class="search-row">
-        <input type="text" id="searchInput" class="search-input" placeholder="메모 내용, #태그, 링크 검색..." oninput="handleSearch()" />
+        <input type="text" id="searchInput" class="search-input" placeholder="제목, 내용, #태그, 링크 검색..." oninput="handleSearch()" />
       </div>
 
       <!-- 카테고리 필터 탭 -->
@@ -697,21 +664,17 @@
   </header>
 
   <main class="container">
-    <!-- SNS 글쓰기 / 북마크 등록 영역 -->
+    <!-- 글쓰기 / 북마크 등록 영역 -->
     <section class="composer-card">
-      <div class="composer-top">
-        <img id="composerAvatar" class="user-avatar" src="" alt="프로필" onclick="openProfileModal()" title="클릭해서 아이콘 이미지 변경" />
-        <div class="composer-fields">
-          <textarea id="postTextInput" class="composer-textarea" placeholder="지금 저장하고 싶은 생각이나 짧은 메모를 남겨보세요..."></textarea>
-          <input type="text" id="postEmbedInput" class="embed-input-box" placeholder="🔗 웹사이트 URL, 유튜브 영상/재생목록 링크(공개·일부공개), SNS 임베드 코드" />
-          <div class="composer-footer">
-            <div class="composer-meta-inputs">
-              <select id="postCatSelect" class="cat-select-sm"></select>
-              <input type="text" id="postTagInput" class="tag-input" placeholder="#태그 (쉼표로 구분)" />
-            </div>
-            <button type="button" class="btn-pill accent" onclick="createBookmark()">게시하기</button>
-          </div>
+      <input type="text" id="postTitleInput" class="title-input-box" placeholder="제목을 입력하세요..." />
+      <textarea id="postTextInput" class="composer-textarea" placeholder="지금 저장하고 싶은 생각이나 짧은 메모를 남겨보세요..."></textarea>
+      <input type="text" id="postEmbedInput" class="embed-input-box" placeholder="🔗 웹사이트 URL, 유튜브 영상/재생목록 링크(공개·일부공개), SNS 임베드 코드" />
+      <div class="composer-footer">
+        <div class="composer-meta-inputs">
+          <select id="postCatSelect" class="cat-select-sm"></select>
+          <input type="text" id="postTagInput" class="tag-input" placeholder="#태그 (쉼표로 구분)" />
         </div>
+        <button type="button" class="btn-pill accent" onclick="createBookmark()">게시하기</button>
       </div>
     </section>
 
@@ -729,8 +692,10 @@
       <input type="hidden" id="editPostId" />
       <p class="section-label">카테고리</p>
       <select id="editCatSelect" class="select-input"></select>
+      <p class="section-label">제목</p>
+      <input type="text" id="editTitleInput" class="title-input-box" placeholder="제목을 입력하세요" />
       <p class="section-label">내용</p>
-      <textarea id="editTextInput" class="composer-textarea" style="border:1px solid var(--border-color); border-radius:11px; padding:10px;" placeholder="내용을 입력하세요"></textarea>
+      <textarea id="editTextInput" class="composer-textarea" placeholder="내용을 입력하세요"></textarea>
       <p class="section-label">링크 / 재생목록 / 임베드 코드</p>
       <input type="text" id="editEmbedInput" class="embed-input-box" placeholder="URL 또는 임베드 코드" />
       <p class="section-label">태그</p>
@@ -757,56 +722,20 @@
     </div>
   </div>
 
-  <!-- 아이콘 이미지 & 프로필 설정 모달 -->
-  <div class="modal-bg" id="profileModal" onclick="if(event.target===this) closeProfileModal(false)">
-    <div class="modal-card">
-      <h3>🖼️ 아이콘 이미지 & 프로필 설정</h3>
-
-      <p class="section-label">프로필 아이콘 이미지</p>
-      <div class="avatar-setting-row">
-        <img id="profileAvatarPreview" class="avatar-preview-lg" src="" alt="미리보기" />
-        <div style="flex:1; min-width:0;">
-          <input type="text" id="profileAvatarUrlInput" class="embed-input-box" style="margin-bottom:6px;" placeholder="이미지 주소(URL) 붙여넣기" oninput="previewAvatarUrl(this.value)" />
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <label class="btn-pill" style="display:inline-block;">
-              📁 사진 파일 선택
-              <input type="file" accept="image/*" style="display:none;" onchange="handleAvatarFileUpload(event)" />
-            </label>
-            <button type="button" class="btn-pill" onclick="resetAvatarToGithub()">GitHub 기본 아이콘</button>
-          </div>
-        </div>
-      </div>
-
-      <p class="section-label">피드 이름 & 작성자 닉네임</p>
-      <div style="display:flex; gap:8px; margin-bottom:14px;">
-        <input type="text" id="profileTitleInput" class="embed-input-box" style="margin-bottom:0;" placeholder="피드 이름 (예: 푸딩피드 🍮)" />
-        <input type="text" id="profileNicknameInput" class="embed-input-box" style="margin-bottom:0;" placeholder="내 닉네임" />
-      </div>
-
-      <div style="display:flex; justify-content:flex-end; gap:8px;">
-        <button type="button" class="btn-pill" onclick="closeProfileModal(false)">취소</button>
-        <button type="button" class="btn-pill accent" onclick="closeProfileModal(true)">저장하기</button>
-      </div>
-    </div>
-  </div>
-
   <script>
     const TOKEN_STORAGE_KEY = 'gh_app_studio_pat_v1';
     const BOOKMARK_GIST_FILENAME = 'my-pudding-bookmarks.json';
     const ITEMS_PER_PAGE = 10;
 
     let githubToken = localStorage.getItem(TOKEN_STORAGE_KEY) || '';
-    let githubDefaultUser = { login: '나', avatar: '' };
     let bookmarkGistId = null;
     let selectedCategory = '전체';
     let currentPage = 1;
     let searchKeyword = '';
-    let tempAvatarValue = '';
     let ytPlayers = {};
     let ytApiReady = false;
     let ytInitQueue = [];
 
-    // YouTube IFrame Player API 비동기 로드 (재생목록 곡 스킵 및 오류 감지용)
     window.onYouTubeIframeAPIReady = function () {
       ytApiReady = true;
       while (ytInitQueue.length > 0) {
@@ -832,8 +761,6 @@
 
     let feedData = {
       title: '푸딩피드 🍮',
-      nickname: '',
-      customAvatar: '',
       categories: ['영상', '웹사이트', 'SNS', '기타'],
       posts: []
     };
@@ -861,9 +788,6 @@
       }
 
       try {
-        const user = await ghFetch('https://api.github.com/user');
-        githubDefaultUser = { login: user.login, avatar: user.avatar_url };
-
         const gists = await ghFetch('https://api.github.com/gists');
         const found = gists.find(g => g.files && g.files[BOOKMARK_GIST_FILENAME]);
 
@@ -874,8 +798,6 @@
 
           feedData = {
             title: parsed.title || '푸딩피드 🍮',
-            nickname: parsed.nickname || '',
-            customAvatar: parsed.customAvatar || '',
             categories: Array.isArray(parsed.categories) && parsed.categories.length > 0
               ? parsed.categories
               : ['영상', '웹사이트', 'SNS', '기타'],
@@ -899,7 +821,7 @@
 
         badge.textContent = '● 동기화됨';
         badge.style.color = '#0ca678';
-        applyProfileUI();
+        applyTitleUI();
         renderCategoryUI();
         renderFeed();
       } catch (err) {
@@ -931,20 +853,17 @@
       }
     }
 
-    function getActiveAvatar() {
-      return feedData.customAvatar || githubDefaultUser.avatar;
-    }
-
-    function getActiveNickname() {
-      return feedData.nickname || githubDefaultUser.login;
-    }
-
-    function applyProfileUI() {
+    function applyTitleUI() {
       document.getElementById('feedTitle').textContent = feedData.title;
       document.title = feedData.title;
-      const avatarSrc = getActiveAvatar();
-      document.getElementById('headerAvatar').src = avatarSrc;
-      document.getElementById('composerAvatar').src = avatarSrc;
+    }
+
+    async function editFeedTitle() {
+      const next = prompt('새 피드 이름을 입력하세요:', feedData.title);
+      if (!next || !next.trim() || next.trim() === feedData.title) return;
+      feedData.title = next.trim();
+      applyTitleUI();
+      await syncBookmarks();
     }
 
     /* 유튜브 재생목록 / 단일영상 / Shorts / SNS / 웹사이트 임베드 파서 */
@@ -981,12 +900,10 @@
       if (!rawInput || !rawInput.trim()) return '';
       const val = rawInput.trim();
 
-      // 1. 사용자가 직접 <iframe> 또는 SNS <blockquote> 임베드 코드를 붙여넣은 경우
       if (val.startsWith('<') && (val.includes('<iframe') || val.includes('<blockquote'))) {
         return `<div class="embed-box"><div class="raw-embed-wrap">${val}</div></div>`;
       }
 
-      // 2. 유튜브 재생목록 및 단일 영상 / Shorts
       const yt = parseYouTubeUrl(val);
       if (yt) {
         if (yt.listId) {
@@ -1016,7 +933,6 @@
           </div>`;
       }
 
-      // 3. 비메오(Vimeo) 자동 임베드
       const vimeoMatch = val.match(/vimeo\.com\/(\d+)/);
       if (vimeoMatch) {
         return `
@@ -1027,7 +943,6 @@
           </div>`;
       }
 
-      // 4. X (트위터) 링크 자동 임베드
       if (/^https?:\/\/(www\.)?(twitter\.com|x\.com)\/.+\/status\/\d+/.test(val)) {
         const tweetUrl = val.replace('x.com', 'twitter.com');
         return `
@@ -1038,7 +953,6 @@
           </div>`;
       }
 
-      // 5. 일반 웹사이트 URL 카드
       try {
         const urlObj = new URL(val.startsWith('http') ? val : `https://${val}`);
         const faviconUrl = `https://www.google.com/s2/favicons?sz=64&domain=${urlObj.hostname}`;
@@ -1097,7 +1011,6 @@
           const noticeEl = document.getElementById(`${domId}_notice`);
           let skipCount = 0;
 
-          // 비공개(WL/LL) 또는 믹스(RD) 목록 사전 안내
           if (listId === 'WL' || listId === 'LL') {
             showPlaylistFallback(domId, origUrl, '‘나중에 볼 동영상’ 및 ‘좋아요 표시한 동영상’은 유튜브 정책상 외부 재생이 지원되지 않습니다.');
             return;
@@ -1130,7 +1043,6 @@
               },
               onError: function (e) {
                 const code = e.data;
-                // 101, 150: 뮤직비디오 등 저작권자가 외부 임베드를 막아둔 곡 -> 다음 곡으로 자동 스킵
                 if ((code === 101 || code === 150 || code === 100) && skipCount < 15) {
                   skipCount++;
                   if (noticeEl) {
@@ -1287,26 +1199,38 @@
       return raw.split(',').map(t => t.trim().replace(/^#/, '')).filter(Boolean);
     }
 
+    function getPostDisplayTitle(post) {
+      if (post.title && post.title.trim()) return post.title.trim();
+      if (post.text && post.text.trim()) {
+        const firstLine = post.text.trim().split('\n')[0];
+        return firstLine.length > 36 ? firstLine.slice(0, 36) + '...' : firstLine;
+      }
+      return post.category || '북마크';
+    }
+
     async function createBookmark() {
       const category = document.getElementById('postCatSelect').value || feedData.categories[0];
+      const title = document.getElementById('postTitleInput').value.trim();
       const text = document.getElementById('postTextInput').value.trim();
       const embed = document.getElementById('postEmbedInput').value.trim();
       const tags = parseTags(document.getElementById('postTagInput').value);
 
-      if (!text && !embed) {
-        alert('내용이나 링크(임베드 코드) 중 하나는 입력해 주세요.');
+      if (!title && !text && !embed) {
+        alert('제목, 내용, 링크 중 하나는 입력해 주세요.');
         return;
       }
 
       feedData.posts.unshift({
         id: Date.now(),
         category,
+        title,
         text,
         embed,
         tags,
         createdAt: new Date().toISOString()
       });
 
+      document.getElementById('postTitleInput').value = '';
       document.getElementById('postTextInput').value = '';
       document.getElementById('postEmbedInput').value = '';
       document.getElementById('postTagInput').value = '';
@@ -1327,6 +1251,7 @@
       editCatSelect.value = feedData.categories.includes(post.category) ? post.category : feedData.categories[0];
 
       document.getElementById('editPostId').value = post.id;
+      document.getElementById('editTitleInput').value = post.title || '';
       document.getElementById('editTextInput').value = post.text || '';
       document.getElementById('editEmbedInput').value = post.embed || '';
       document.getElementById('editTagInput').value = (post.tags || []).join(', ');
@@ -1343,18 +1268,20 @@
       if (idx === -1) return;
 
       const category = document.getElementById('editCatSelect').value;
+      const title = document.getElementById('editTitleInput').value.trim();
       const text = document.getElementById('editTextInput').value.trim();
       const embed = document.getElementById('editEmbedInput').value.trim();
       const tags = parseTags(document.getElementById('editTagInput').value);
 
-      if (!text && !embed) {
-        alert('내용이나 링크 중 하나는 남겨두어야 합니다.');
+      if (!title && !text && !embed) {
+        alert('제목, 내용, 링크 중 하나는 남겨두어야 합니다.');
         return;
       }
 
       feedData.posts[idx] = {
         ...feedData.posts[idx],
         category,
+        title,
         text,
         embed,
         tags,
@@ -1395,8 +1322,6 @@
 
     function renderFeed() {
       const listEl = document.getElementById('feedList');
-      const avatarSrc = getActiveAvatar();
-      const authorName = getActiveNickname();
 
       const filtered = feedData.posts.filter(post => {
         const postCat = post.category || feedData.categories[0];
@@ -1408,7 +1333,8 @@
           const targetTag = searchKeyword.slice(1);
           return (post.tags || []).some(t => t.toLowerCase().includes(targetTag));
         }
-        return (post.text || '').toLowerCase().includes(searchKeyword) ||
+        return (post.title || '').toLowerCase().includes(searchKeyword) ||
+               (post.text || '').toLowerCase().includes(searchKeyword) ||
                (post.embed || '').toLowerCase().includes(searchKeyword) ||
                (post.tags || []).some(t => t.toLowerCase().includes(searchKeyword));
       });
@@ -1420,40 +1346,40 @@
       const pageItems = filtered.slice(start, start + ITEMS_PER_PAGE);
 
       if (pageItems.length === 0) {
-        listEl.innerHTML = `<div class="empty-box">표시할 북마크가 없습니다.<br/>링크, 유튜브 영상, 재생목록, SNS 임베드 코드를 붙여넣어 피드를 채워보세요!</div>`;
+        listEl.innerHTML = `<div class="empty-box">표시할 북마크가 없습니다.<br/>제목과 함께 링크, 유튜브 영상, 재생목록, SNS 임베드 코드를 붙여넣어 피드를 채워보세요!</div>`;
         document.getElementById('paginationBar').innerHTML = '';
         return;
       }
 
-      listEl.innerHTML = pageItems.map(post => `
-        <article class="post-card">
-          <div class="post-header">
-            <div class="post-author-info">
-              <img class="post-avatar" src="${escapeHtml(avatarSrc)}" alt="" />
-              <div>
-                <div class="post-author-row">
-                  <span class="post-author-name">${escapeHtml(authorName)}</span>
+      listEl.innerHTML = pageItems.map(post => {
+        const displayTitle = getPostDisplayTitle(post);
+        return `
+          <article class="post-card">
+            <div class="post-header">
+              <div class="post-title-area">
+                <div class="post-title-row">
+                  <span class="post-title">${escapeHtml(displayTitle)}</span>
                   <span class="post-cat-badge">${escapeHtml(post.category || feedData.categories[0])}</span>
                 </div>
                 <div class="post-time">${formatDate(post.createdAt)}${post.updatedAt ? ' · 수정됨' : ''}</div>
               </div>
+              <div class="post-actions">
+                <button type="button" class="icon-btn" onclick="openEditModal(${post.id})">수정</button>
+                <button type="button" class="icon-btn danger" onclick="deleteBookmark(${post.id})">삭제</button>
+              </div>
             </div>
-            <div class="post-actions">
-              <button type="button" class="icon-btn" onclick="openEditModal(${post.id})">수정</button>
-              <button type="button" class="icon-btn danger" onclick="deleteBookmark(${post.id})">삭제</button>
-            </div>
-          </div>
 
-          ${post.text ? `<div class="post-text">${escapeHtml(post.text)}</div>` : ''}
-          ${post.embed ? renderEmbedContent(post.embed, post.id) : ''}
+            ${post.text ? `<div class="post-text">${escapeHtml(post.text)}</div>` : ''}
+            ${post.embed ? renderEmbedContent(post.embed, post.id) : ''}
 
-          ${post.tags && post.tags.length > 0 ? `
-            <div>
-              ${post.tags.map(t => `<span class="post-tag" onclick="filterByTag('${escapeHtml(t)}')">#${escapeHtml(t)}</span>`).join('')}
-            </div>
-          ` : ''}
-        </article>
-      `).join('');
+            ${post.tags && post.tags.length > 0 ? `
+              <div>
+                ${post.tags.map(t => `<span class="post-tag" onclick="filterByTag('${escapeHtml(t)}')">#${escapeHtml(t)}</span>`).join('')}
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
 
       renderPagination(totalPages);
       mountPlaylistPlayers();
@@ -1478,70 +1404,6 @@
       currentPage = p;
       renderFeed();
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    /* 아이콘 이미지 & 프로필 설정 */
-    function openProfileModal() {
-      tempAvatarValue = feedData.customAvatar || '';
-      document.getElementById('profileTitleInput').value = feedData.title;
-      document.getElementById('profileNicknameInput').value = feedData.nickname || '';
-      document.getElementById('profileAvatarUrlInput').value = tempAvatarValue.startsWith('data:') ? '' : tempAvatarValue;
-      document.getElementById('profileAvatarPreview').src = tempAvatarValue || githubDefaultUser.avatar;
-      document.getElementById('profileModal').classList.add('open');
-    }
-
-    async function closeProfileModal(shouldSave) {
-      document.getElementById('profileModal').classList.remove('open');
-      if (!shouldSave) return;
-
-      const nextTitle = document.getElementById('profileTitleInput').value.trim();
-      const nextNick = document.getElementById('profileNicknameInput').value.trim();
-      if (nextTitle) feedData.title = nextTitle;
-      feedData.nickname = nextNick;
-      feedData.customAvatar = tempAvatarValue;
-
-      applyProfileUI();
-      renderFeed();
-      await syncBookmarks();
-    }
-
-    function previewAvatarUrl(url) {
-      tempAvatarValue = url.trim();
-      document.getElementById('profileAvatarPreview').src = tempAvatarValue || githubDefaultUser.avatar;
-    }
-
-    function handleAvatarFileUpload(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          const canvas = document.createElement('canvas');
-          const size = 160;
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext('2d');
-
-          const minSide = Math.min(img.width, img.height);
-          const sx = (img.width - minSide) / 2;
-          const sy = (img.height - minSide) / 2;
-          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
-
-          tempAvatarValue = canvas.toDataURL('image/jpeg', 0.82);
-          document.getElementById('profileAvatarUrlInput').value = '';
-          document.getElementById('profileAvatarPreview').src = tempAvatarValue;
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function resetAvatarToGithub() {
-      tempAvatarValue = '';
-      document.getElementById('profileAvatarUrlInput').value = '';
-      document.getElementById('profileAvatarPreview').src = githubDefaultUser.avatar;
     }
 
     function escapeHtml(str) {
