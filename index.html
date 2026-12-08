@@ -221,7 +221,6 @@
       </div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
         <button type="button" class="btn-chip primary" onclick="openEditorModal()">💻 코드 에디터</button>
-        <button type="button" class="btn-chip" id="btnBulkNoindex" onclick="applyNoindexToAllPages()">🛡️ 전체 noindex</button>
         <button type="button" class="btn-chip" onclick="openAddAppModal()">+ 앱 추가</button>
         <button type="button" class="btn-chip" onclick="openTokenModal()">🔑 토큰</button>
         <button type="button" class="btn-chip" onclick="toggleDark()">🌓</button>
@@ -403,7 +402,7 @@
 
     function renderApps() {
       const grid = document.getElementById('appGrid');
-      grid.innerHTML = appsList.map(app => `
+      grid.innerHTML = appsList.map((app, idx) => `
         <a href="${escapeAttr(app.path)}" class="app-card">
           <div>
             <div class="app-title">${escapeHtml(app.title)}</div>
@@ -466,69 +465,6 @@
       return new TextDecoder().decode(bytes);
     }
 
-    // 저장소 내 모든 .html 파일을 자동으로 찾아 noindex 태그 일괄 삽입
-    async function applyNoindexToAllPages() {
-      if (!ghToken) {
-        alert('먼저 상단 [🔑 토큰] 버튼에서 GitHub 토큰을 등록해 주세요.');
-        return;
-      }
-      if (!confirm(`'${repoPath}' 저장소 안의 모든 HTML 파일에 검색 차단(noindex) 태그를 일괄 추가할까요?`)) return;
-
-      const btn = document.getElementById('btnBulkNoindex');
-      const prevText = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = '↻ 적용 중...';
-
-      try {
-        const repoInfo = await ghFetch(`https://api.github.com/repos/${repoPath}`);
-        const branch = repoInfo.default_branch || 'main';
-        const treeData = await ghFetch(`https://api.github.com/repos/${repoPath}/git/trees/${branch}?recursive=1`);
-
-        const htmlFiles = (treeData.tree || []).filter(item => item.type === 'blob' && item.path.toLowerCase().endsWith('.html'));
-        const updatedList = [];
-        const skippedList = [];
-
-        for (const file of htmlFiles) {
-          const fileData = await ghFetch(`https://api.github.com/repos/${repoPath}/contents/${file.path}`);
-          const rawHtml = base64ToUtf8(fileData.content);
-
-          if (/name=["']robots["']/i.test(rawHtml) && /noindex/i.test(rawHtml)) {
-            skippedList.push(file.path);
-            continue;
-          }
-
-          let patchedHtml = rawHtml;
-          const tagLine = '  <meta name="robots" content="noindex, nofollow" />';
-          if (/<head[^>]*>/i.test(rawHtml)) {
-            patchedHtml = rawHtml.replace(/(<head[^>]*>)/i, `$1\n${tagLine}`);
-          } else {
-            patchedHtml = `${tagLine}\n${rawHtml}`;
-          }
-
-          await ghFetch(`https://api.github.com/repos/${repoPath}/contents/${file.path}`, {
-            method: 'PUT',
-            body: JSON.stringify({
-              message: `Add noindex meta tag to ${file.path}`,
-              content: utf8ToBase64(patchedHtml),
-              sha: fileData.sha
-            })
-          });
-          updatedList.push(file.path);
-        }
-
-        alert(
-          `✅ 일괄 적용이 완료되었습니다!\n\n` +
-          `• 새로 추가됨 (${updatedList.length}개): ${updatedList.length ? updatedList.join(', ') : '없음'}\n` +
-          `• 이미 적용되어 건너뜀 (${skippedList.length}개): ${skippedList.length ? skippedList.join(', ') : '없음'}`
-        );
-      } catch (e) {
-        alert('⚠️ 일괄 적용 중 오류가 발생했습니다. 토큰의 repo 권한과 저장소 경로를 확인해 주세요.');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = prevText;
-      }
-    }
-
     async function loadFileFromGitHub() {
       if (!ghToken) {
         alert('먼저 상단 [🔑 토큰] 버튼에서 GitHub 토큰을 등록해 주세요.');
@@ -560,6 +496,7 @@
       }
 
       try {
+        // 최신 sha 조회 (기존 파일 덮어쓰기 충돌 방지)
         let shaToUse = currentFileSha;
         try {
           const check = await ghFetch(`https://api.github.com/repos/${repoPath}/contents/${path}`);
