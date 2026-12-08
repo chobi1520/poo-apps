@@ -11,16 +11,17 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/innks/NanumSquareRound@master/nanumsquareround.min.css" />
   <style>
     :root {
-      --bg-outer: #3f3f3f;
+      --aqua-splash: #85CED1;
+      --bg-outer: #85CED1;
       --card-bg: #ffffff;
-      --card-soft: #f7f7f7;
-      --text-main: #222222;
-      --text-sub: #7a7a7a;
-      --text-muted: #a3a3a3;
-      --point-red: #9e0b0f;
-      --point-red-hover: #7d070a;
-      --border-light: #ececec;
-      --danger-red: #c92a2a;
+      --card-soft: #f2f9fa;
+      --text-main: #163238;
+      --text-sub: #4f6f75;
+      --text-muted: #7f9ca1;
+      --point-red: #1b8a94;
+      --point-red-hover: #146c74;
+      --border-light: #dfeff1;
+      --danger-red: #d6394c;
       --radius-card: 18px;
       --font-main: 'NanumSquareRound', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
     }
@@ -71,7 +72,7 @@
       max-width: 440px;
       padding: 32px 24px;
       border-radius: var(--radius-card);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 10px 28px rgba(18, 68, 74, 0.16);
       text-align: center;
     }
 
@@ -182,14 +183,14 @@
       background: var(--card-bg);
       border-radius: var(--radius-card);
       overflow: hidden;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 8px 24px rgba(18, 68, 74, 0.12);
       text-align: center;
       width: 100%;
     }
 
     .profile-banner {
       height: 112px;
-      background: linear-gradient(135deg, #2c2c2c 0%, #592628 55%, var(--point-red) 100%);
+      background: linear-gradient(135deg, #1b8a94 0%, #56bcc2 52%, #85CED1 100%);
       background-size: cover;
       background-position: center;
     }
@@ -206,7 +207,7 @@
       object-fit: cover;
       border: 4px solid var(--card-bg);
       background: var(--card-soft);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 3px 10px rgba(18, 68, 74, 0.14);
     }
 
     .user-name {
@@ -297,7 +298,7 @@
       background: var(--card-bg);
       border-radius: var(--radius-card);
       padding: 16px 18px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 8px 24px rgba(18, 68, 74, 0.12);
       width: 100%;
     }
 
@@ -348,7 +349,7 @@
 
     .cat-edit-icon-btn:hover {
       border-color: var(--point-red);
-      background: color-mix(in srgb, var(--point-red) 10%, transparent);
+      background: color-mix(in srgb, var(--point-red) 12%, transparent);
     }
 
     .category-arrow-btn {
@@ -403,7 +404,7 @@
     }
 
     .tab-btn.active {
-      background: color-mix(in srgb, var(--point-red) 12%, transparent);
+      background: color-mix(in srgb, #85CED1 26%, transparent);
       color: var(--point-red);
       font-weight: 800;
     }
@@ -433,7 +434,7 @@
       border-radius: 14px;
       height: 2.55rem;
       width: 100%;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 8px 24px rgba(18, 68, 74, 0.12);
       overflow: hidden;
     }
 
@@ -497,7 +498,7 @@
       background: var(--card-bg);
       border-radius: var(--radius-card);
       padding: 22px 22px 26px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 8px 24px rgba(18, 68, 74, 0.12);
       width: 100%;
       max-width: 100%;
       overflow-x: clip;
@@ -561,12 +562,13 @@
       width: 100%;
       max-width: 100%;
       min-width: 0;
-      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
     }
 
     .app-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.07);
+      border-color: #85CED1;
+      box-shadow: 0 6px 16px rgba(27, 138, 148, 0.12);
     }
 
     .card-link-area {
@@ -605,7 +607,7 @@
       font-weight: 800;
       padding: 2px 9px;
       border-radius: 999px;
-      background: color-mix(in srgb, var(--point-red) 12%, transparent);
+      background: color-mix(in srgb, #85CED1 28%, transparent);
       color: var(--point-red);
       overflow: hidden;
       text-overflow: ellipsis;
@@ -631,7 +633,7 @@
 
     mark {
       display: inline;
-      background-color: color-mix(in srgb, var(--point-red) 16%, transparent);
+      background-color: color-mix(in srgb, #85CED1 35%, transparent);
       color: var(--point-red);
       padding: 0 2px;
       border-radius: 3px;
@@ -687,7 +689,7 @@
       font-weight: 800;
       padding: 2px 8px;
       border-radius: 999px;
-      background: color-mix(in srgb, var(--point-red) 12%, transparent);
+      background: color-mix(in srgb, #85CED1 28%, transparent);
       color: var(--point-red);
       margin-bottom: 4px;
     }
@@ -779,7 +781,7 @@
 
     .mini-btn.code {
       color: var(--point-red);
-      background: color-mix(in srgb, var(--point-red) 10%, transparent);
+      background: color-mix(in srgb, #85CED1 25%, transparent);
       border-color: transparent;
     }
 
@@ -864,7 +866,7 @@
       height: 28px;
       border-radius: 7px;
       border: none;
-      background: #2b2b2b;
+      background: #163238;
       color: #ffffff;
       font-size: 12px;
       font-weight: 800;
@@ -878,14 +880,14 @@
       border-radius: 50%;
       border: none;
       background: #ffffff;
-      color: #333333;
+      color: #163238;
       font-size: 15px;
       font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 3px 10px rgba(18, 68, 74, 0.2);
     }
 
     /* 모바일 반응형 */
@@ -926,7 +928,7 @@
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.55);
+      background: rgba(15, 42, 46, 0.5);
       display: none;
       align-items: center;
       justify-content: center;
@@ -947,7 +949,7 @@
       overflow-y: auto;
       border-radius: var(--radius-card);
       padding: 22px 20px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 12px 32px rgba(18, 68, 74, 0.25);
     }
 
     .modal-card.editor-modal {
@@ -986,7 +988,7 @@
       width: 96px;
       height: 48px;
       border-radius: 8px;
-      background: linear-gradient(135deg, #2c2c2c, var(--point-red));
+      background: linear-gradient(135deg, #1b8a94, #85CED1);
       background-size: cover;
       background-position: center;
       flex-shrink: 0;
@@ -1244,13 +1246,13 @@
         </div>
       </div>
 
-      <label class="field-label">테마 프리셋</label>
+      <label class="field-label">테마 프리셋 (2027 팬톤 올해의 컬러: 아쿠아 스플래시)</label>
       <div class="preset-grid">
-        <button type="button" class="preset-btn" onclick="applyPreset('crimson')">🍷 크림슨</button>
+        <button type="button" class="preset-btn" onclick="applyPreset('aquasplash')">💧 아쿠아스플래시</button>
         <button type="button" class="preset-btn" onclick="applyPreset('pudding')">🍮 푸딩크림</button>
+        <button type="button" class="preset-btn" onclick="applyPreset('crimson')">🍷 크림슨</button>
         <button type="button" class="preset-btn" onclick="applyPreset('berry')">🍓 베리핑크</button>
         <button type="button" class="preset-btn" onclick="applyPreset('ocean')">🌊 딥오션</button>
-        <button type="button" class="preset-btn" onclick="applyPreset('forest')">🌿 포레스트</button>
         <button type="button" class="preset-btn" onclick="applyPreset('charcoal')">🖤 차콜다크</button>
       </div>
 
@@ -1343,20 +1345,21 @@
     const TOKEN_STORAGE_KEY = 'gh_app_studio_pat_v1';
     const TITLE_CACHE_KEY = 'gh_app_studio_title_cache_v2';
     const FONT_SCALE_KEY = 'gh_app_studio_font_scale_v3';
-    const APPEARANCE_CACHE_KEY = 'gh_app_studio_appearance_v1';
+    const APPEARANCE_CACHE_KEY = 'gh_app_studio_appearance_v2_aquasplash';
     const CAT_COLLAPSED_KEY = 'gh_app_studio_cat_collapsed_v1';
     const GIST_FILENAME = 'my-app-studio-hub.json';
     const GIST_DESC = 'My Personal App Studio Hub Data';
     const APPS_PER_PAGE = 6;
     const BASE_FONT_PX = 24;
 
+    // 2027 팬톤 올해의 컬러: PANTONE 14-4812 Aqua Splash (#85CED1)
     const THEME_PRESETS = {
-      crimson:  { outer: '#3f3f3f', card: '#ffffff', text: '#222222', point: '#9e0b0f' },
-      pudding:  { outer: '#e9dfd3', card: '#fffdf9', text: '#36291e', point: '#b85d19' },
-      berry:    { outer: '#4a2d36', card: '#ffffff', text: '#2e1a21', point: '#c92a5d' },
-      ocean:    { outer: '#243442', card: '#ffffff', text: '#1a2630', point: '#1c6ea4' },
-      forest:   { outer: '#28362e', card: '#ffffff', text: '#1b2620', point: '#2d6a4f' },
-      charcoal: { outer: '#18191c', card: '#23252a', text: '#f1f2f5', point: '#e05252' }
+      aquasplash: { outer: '#85CED1', card: '#ffffff', text: '#163238', point: '#1b8a94' },
+      pudding:    { outer: '#e9dfd3', card: '#fffdf9', text: '#36291e', point: '#b85d19' },
+      crimson:    { outer: '#3f3f3f', card: '#ffffff', text: '#222222', point: '#9e0b0f' },
+      berry:      { outer: '#4a2d36', card: '#ffffff', text: '#2e1a21', point: '#c92a5d' },
+      ocean:      { outer: '#243442', card: '#ffffff', text: '#1a2630', point: '#1c6ea4' },
+      charcoal:   { outer: '#18191c', card: '#23252a', text: '#f1f2f5', point: '#e05252' }
     };
 
     let githubToken = localStorage.getItem(TOKEN_STORAGE_KEY) || '';
@@ -1389,23 +1392,30 @@
     let appearance = (() => {
       try {
         const saved = JSON.parse(localStorage.getItem(APPEARANCE_CACHE_KEY));
-        if (saved && saved.colors) return saved;
+        if (saved && saved.colors && saved.themeTag === 'aquasplash-2027') return saved;
       } catch (e) {}
       return {
+        themeTag: 'aquasplash-2027',
         bannerUrl: '',
         avatarUrl: '',
-        colors: { ...THEME_PRESETS.crimson }
+        colors: { ...THEME_PRESETS.aquasplash }
       };
     })();
 
     function hexToRgb(hex) {
-      const clean = (hex || '#222222').replace('#', '');
+      const clean = (hex || '#163238').replace('#', '');
       const num = parseInt(clean, 16);
       return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
     }
 
+    function darkenHex(hex, amount = 26) {
+      const { r, g, b } = hexToRgb(hex);
+      const clamp = v => Math.max(0, Math.min(255, v - amount));
+      return '#' + [clamp(r), clamp(g), clamp(b)].map(v => v.toString(16).padStart(2, '0')).join('');
+    }
+
     function applyAppearance() {
-      const c = appearance.colors || THEME_PRESETS.crimson;
+      const c = appearance.colors || THEME_PRESETS.aquasplash;
       const rgb = hexToRgb(c.text);
       const isDarkCard = (hexToRgb(c.card).r * 299 + hexToRgb(c.card).g * 587 + hexToRgb(c.card).b * 114) / 1000 < 128;
 
@@ -1414,16 +1424,17 @@
       root.style.setProperty('--card-bg', c.card);
       root.style.setProperty('--card-soft', isDarkCard ? `rgba(${rgb.r},${rgb.g},${rgb.b},0.06)` : `rgba(${rgb.r},${rgb.g},${rgb.b},0.04)`);
       root.style.setProperty('--text-main', c.text);
-      root.style.setProperty('--text-sub', `rgba(${rgb.r},${rgb.g},${rgb.b},0.65)`);
-      root.style.setProperty('--text-muted', `rgba(${rgb.r},${rgb.g},${rgb.b},0.45)`);
+      root.style.setProperty('--text-sub', `rgba(${rgb.r},${rgb.g},${rgb.b},0.68)`);
+      root.style.setProperty('--text-muted', `rgba(${rgb.r},${rgb.g},${rgb.b},0.48)`);
       root.style.setProperty('--point-red', c.point);
-      root.style.setProperty('--border-light', `rgba(${rgb.r},${rgb.g},${rgb.b},0.1)`);
+      root.style.setProperty('--point-red-hover', darkenHex(c.point, 22));
+      root.style.setProperty('--border-light', `rgba(${rgb.r},${rgb.g},${rgb.b},0.12)`);
 
       const bannerEl = document.getElementById('profileBanner');
       if (bannerEl) {
         bannerEl.style.backgroundImage = appearance.bannerUrl
           ? `url("${appearance.bannerUrl.replace(/"/g, '&quot;')}")`
-          : `linear-gradient(135deg, #2c2c2c 0%, #592628 55%, ${c.point} 100%)`;
+          : `linear-gradient(135deg, ${c.point} 0%, #56bcc2 52%, #85CED1 100%)`;
       }
 
       const avatarEl = document.getElementById('userAvatar');
@@ -1445,7 +1456,7 @@
       const pBanner = document.getElementById('previewBannerBox');
       pBanner.style.backgroundImage = appearance.bannerUrl
         ? `url("${appearance.bannerUrl.replace(/"/g, '&quot;')}")`
-        : `linear-gradient(135deg, #2c2c2c, ${appearance.colors.point})`;
+        : `linear-gradient(135deg, ${appearance.colors.point}, #85CED1)`;
 
       document.getElementById('previewAvatarImg').src = appearance.avatarUrl || githubDefaultAvatar || '';
       document.getElementById('pickerOuter').value = appearance.colors.outer;
@@ -1461,7 +1472,7 @@
       const pBanner = document.getElementById('previewBannerBox');
       pBanner.style.backgroundImage = appearance.bannerUrl
         ? `url("${appearance.bannerUrl.replace(/"/g, '&quot;')}")`
-        : `linear-gradient(135deg, #2c2c2c, ${appearance.colors.point})`;
+        : `linear-gradient(135deg, ${appearance.colors.point}, #85CED1)`;
       applyAppearance();
     }
 
@@ -1549,6 +1560,7 @@
         hubData.title = nextTitle;
         applyTitle(hubData.title);
       }
+      appearance.themeTag = 'aquasplash-2027';
       hubData.appearance = { ...appearance, colors: { ...appearance.colors } };
       applyAppearance();
       if (currentGistId) await syncToGithub();
@@ -1649,18 +1661,30 @@
           currentGistId = existingGist.id;
           const detail = await ghFetch(`https://api.github.com/gists/${currentGistId}`);
           const parsed = JSON.parse(detail.files[GIST_FILENAME].content);
+          const savedApp = parsed.appearance || {};
+          const needsAquaUpgrade = savedApp.themeTag !== 'aquasplash-2027';
+
           hubData = {
             title: parsed.title || '푸딩허브🍮',
-            appearance: parsed.appearance || appearance,
+            appearance: savedApp,
             categories: Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : ['기록', '웹게임', '기타'],
             apps: Array.isArray(parsed.apps) ? parsed.apps : []
           };
+
           appearance = {
-            bannerUrl: hubData.appearance.bannerUrl || '',
-            avatarUrl: hubData.appearance.avatarUrl || '',
-            colors: { ...THEME_PRESETS.crimson, ...(hubData.appearance.colors || {}) }
+            themeTag: 'aquasplash-2027',
+            bannerUrl: savedApp.bannerUrl || '',
+            avatarUrl: savedApp.avatarUrl || '',
+            colors: needsAquaUpgrade
+              ? { ...THEME_PRESETS.aquasplash }
+              : { ...THEME_PRESETS.aquasplash, ...(savedApp.colors || {}) }
           };
+          hubData.appearance = { ...appearance, colors: { ...appearance.colors } };
           applyAppearance();
+
+          if (needsAquaUpgrade) {
+            syncToGithub();
+          }
         } else {
           const created = await ghFetch('https://api.github.com/gists', {
             method: 'POST',
