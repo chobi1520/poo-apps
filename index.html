@@ -139,28 +139,27 @@
     /* 메인 허브 컨테이너 */
     .hub-wrap {
       display: none;
-      max-width: 1060px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 28px 18px 90px;
+      padding: 24px 18px 90px;
     }
 
     .layout-grid {
       display: grid;
-      grid-template-columns: 270px 1fr;
-      gap: 20px;
+      grid-template-columns: 260px 1fr;
+      gap: 18px;
       align-items: start;
     }
 
-    /* 좌측 컬럼 */
+    /* 좌측 사이드바 */
     .left-col {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
       position: sticky;
-      top: 20px;
+      top: 18px;
     }
 
-    /* 프로필 카드 (헤더 배너 이미지 + 오버랩 프로필 이미지 + 이름 + 퀵버튼) */
     .profile-card {
       background: var(--card-bg);
       border-radius: var(--radius-card);
@@ -170,22 +169,20 @@
     }
 
     .profile-banner {
-      height: 118px;
+      height: 112px;
       background: linear-gradient(135deg, #2c2c2c 0%, #592628 55%, var(--point-red) 100%);
       background-size: cover;
       background-position: center;
-      position: relative;
     }
 
     .profile-body {
-      padding: 0 18px 20px;
-      margin-top: -42px;
-      position: relative;
+      padding: 0 16px 18px;
+      margin-top: -40px;
     }
 
     .avatar {
-      width: 84px;
-      height: 84px;
+      width: 80px;
+      height: 80px;
       border-radius: 50%;
       object-fit: cover;
       border: 4px solid var(--card-bg);
@@ -193,19 +190,16 @@
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
     }
 
-    .studio-title-wrap {
-      margin-top: 8px;
-    }
-
     .user-name {
-      font-size: 1.14rem;
+      font-size: 1.1rem;
       font-weight: 800;
       color: var(--text-main);
       display: block;
+      margin-top: 6px;
     }
 
     .user-sub {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--text-sub);
       display: block;
       margin-top: 2px;
@@ -215,46 +209,43 @@
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 14px;
+      gap: 6px;
+      margin-top: 12px;
     }
 
     .red-sq-btn {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 9px;
       border: none;
       background: var(--point-red);
       color: #ffffff;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 800;
       font-family: inherit;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: background 0.15s, transform 0.12s;
     }
 
     .red-sq-btn:hover {
       background: var(--point-red-hover);
-      transform: translateY(-1px);
     }
 
     .red-sq-btn.wide {
       width: auto;
-      padding: 0 12px;
-      font-size: 0.78rem;
+      padding: 0 11px;
+      font-size: 0.76rem;
       gap: 4px;
     }
 
     .manage-mini-bar {
       display: flex;
       justify-content: center;
-      flex-wrap: wrap;
-      gap: 5px;
+      gap: 6px;
       margin-top: 12px;
-      padding-top: 12px;
+      padding-top: 10px;
       border-top: 1px solid var(--border-light);
     }
 
@@ -264,7 +255,7 @@
       border: 1px solid var(--border-light);
       background: var(--card-soft);
       color: var(--text-sub);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       font-family: inherit;
       cursor: pointer;
@@ -275,27 +266,41 @@
       border-color: var(--point-red);
     }
 
-    /* 좌측 CATEGORY 카드 */
+    /* 접기/펼치기 가능한 CATEGORY 카드 */
     .category-card {
       background: var(--card-bg);
       border-radius: var(--radius-card);
-      padding: 20px 18px;
+      padding: 14px 16px;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
     }
 
-    .category-card-title {
-      text-align: center;
-      font-size: 0.9rem;
+    .category-toggle-header {
+      width: 100%;
+      border: none;
+      background: transparent;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       color: var(--point-red);
-      margin-bottom: 14px;
+      font-family: inherit;
+      cursor: pointer;
+      padding: 2px 0;
     }
 
-    .category-tabs {
+    .category-collapsible {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-light);
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
+    }
+
+    .category-card.collapsed .category-collapsible {
+      display: none;
     }
 
     .tab-btn {
@@ -303,12 +308,12 @@
       align-items: center;
       justify-content: space-between;
       width: 100%;
-      padding: 7px 10px;
+      padding: 6px 9px;
       border: none;
-      border-radius: 9px;
+      border-radius: 8px;
       background: transparent;
       color: var(--text-main);
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 700;
       font-family: inherit;
       text-align: left;
@@ -316,7 +321,7 @@
     }
 
     .tab-btn.sub-cat {
-      padding-left: 16px;
+      padding-left: 14px;
       color: var(--text-sub);
     }
 
@@ -331,7 +336,7 @@
     }
 
     .tab-count {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
       font-weight: 400;
     }
@@ -340,7 +345,7 @@
     .right-col {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       min-width: 0;
     }
 
@@ -348,7 +353,7 @@
     .search-card {
       background: var(--card-bg);
       border-radius: 14px;
-      padding: 6px 6px 6px 16px;
+      padding: 6px 6px 6px 15px;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -362,7 +367,6 @@
       color: var(--text-main);
       font-size: 0.86rem;
       font-weight: 700;
-      letter-spacing: 0.03em;
       outline: none;
       font-family: inherit;
     }
@@ -382,49 +386,37 @@
     }
 
     .search-submit-btn {
-      width: 38px;
-      height: 36px;
+      width: 36px;
+      height: 34px;
       border-radius: 10px;
       border: none;
       background: var(--point-red);
       color: #ffffff;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       cursor: pointer;
       flex-shrink: 0;
     }
 
-    .search-submit-btn:hover {
-      background: var(--point-red-hover);
-    }
-
-    /* 검색창 아래 유지되는 상단 메뉴 바 (카테고리 탭 + 페이지 전환 탭) */
+    /* 간략화된 상단 메뉴 바 (전체 + 각 페이지 바로가기만 표시) */
     .top-subnav-card {
       background: var(--card-bg);
       border-radius: 14px;
-      padding: 10px 14px;
+      padding: 8px 12px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+      gap: 6px;
       overflow-x: auto;
       scrollbar-width: none;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
     }
 
     .top-subnav-card::-webkit-scrollbar {
       display: none;
     }
 
-    .subnav-pills {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: nowrap;
-    }
-
     .subnav-pill {
       flex-shrink: 0;
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
       border: 1px solid var(--border-light);
       background: var(--card-soft);
@@ -433,7 +425,6 @@
       font-weight: 800;
       font-family: inherit;
       cursor: pointer;
-      transition: all 0.14s ease;
     }
 
     .subnav-pill:hover {
@@ -447,23 +438,11 @@
       color: #ffffff;
     }
 
-    .subnav-pill.page-pill {
-      background: transparent;
-      border-style: dashed;
-      color: var(--text-main);
-    }
-
-    .subnav-pill.page-pill.active {
-      border-style: solid;
-      background: var(--point-red);
-      color: #ffffff;
-    }
-
-    /* 메인 보드 카드 (검색창 + 상단 메뉴 아래 전환되는 영역) */
+    /* 메인 보드 카드 */
     .main-board-card {
       background: var(--card-bg);
       border-radius: var(--radius-card);
-      padding: 22px 20px 26px;
+      padding: 20px 20px 24px;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
     }
 
@@ -473,88 +452,84 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .board-title-wrap {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
     }
 
     .red-bar {
       width: 5px;
-      height: 22px;
+      height: 20px;
       border-radius: 3px;
       background: var(--point-red);
     }
 
     .current-cat-heading {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 800;
       color: var(--text-main);
     }
 
     .list-summary {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--text-sub);
     }
 
     /* 앱 카드 그리드 */
     .app-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 14px;
     }
 
     .app-card {
       background: var(--card-bg);
       border: 1px solid var(--border-light);
-      border-radius: 15px;
-      padding: 14px;
+      border-radius: 14px;
+      padding: 13px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
 
     .app-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.07);
     }
 
     .card-link-area {
       text-decoration: none;
       color: inherit;
       display: block;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       cursor: pointer;
     }
 
     .app-thumb-box {
-      height: 112px;
-      border-radius: 11px;
+      height: 104px;
+      border-radius: 10px;
       background: var(--card-soft);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       position: relative;
-      overflow: hidden;
     }
 
     .app-icon {
-      font-size: 2rem;
+      font-size: 1.9rem;
       line-height: 1;
     }
 
     .cat-tag {
       position: absolute;
-      top: 8px;
-      right: 8px;
+      top: 7px;
+      right: 7px;
       font-size: 0.68rem;
       font-weight: 800;
       padding: 2px 8px;
@@ -564,15 +539,14 @@
     }
 
     .app-title {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 800;
       color: var(--point-red);
-      margin-bottom: 4px;
-      line-height: 1.35;
+      margin-bottom: 3px;
     }
 
     .app-desc {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--text-sub);
       line-height: 1.45;
     }
@@ -584,40 +558,39 @@
       border-radius: 3px;
     }
 
-    /* 선택된 하위 페이지 임베드 뷰어 */
+    /* 선택된 페이지 임베드 뷰어 (이중 스크롤 방지용 넉넉한 높이) */
     .embedded-page-frame-wrap {
       border: 1px solid var(--border-light);
       border-radius: 14px;
       overflow: hidden;
-      background: var(--card-soft);
+      background: var(--card-bg);
     }
 
     .embedded-page-toolbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 9px 14px;
+      padding: 8px 12px;
       background: var(--card-soft);
       border-bottom: 1px solid var(--border-light);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       gap: 8px;
       flex-wrap: wrap;
     }
 
     .embedded-page-iframe {
       width: 100%;
-      min-height: 720px;
+      height: 1250px;
       border: none;
       display: block;
       background: var(--card-bg);
     }
 
-    /* 카드 하단 관리 버튼 */
     .card-controls {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-top: 9px;
+      padding-top: 8px;
       border-top: 1px solid var(--border-light);
       gap: 4px;
     }
@@ -658,20 +631,19 @@
     .empty-msg {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 46px 18px;
+      padding: 44px 18px;
       color: var(--text-sub);
       background: var(--card-soft);
       border-radius: 14px;
       font-size: 0.86rem;
     }
 
-    /* 하단 페이지네이션 */
     .pagination-bar {
       display: flex;
       justify-content: center;
       align-items: center;
       gap: 6px;
-      margin-top: 24px;
+      margin-top: 22px;
     }
 
     .page-btn {
@@ -686,11 +658,6 @@
       font-weight: 800;
       font-family: inherit;
       cursor: pointer;
-    }
-
-    .page-btn:hover {
-      background: var(--card-soft);
-      color: var(--text-main);
     }
 
     .page-btn.active {
@@ -741,7 +708,6 @@
       font-weight: 800;
       font-family: inherit;
       cursor: pointer;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
     }
 
     .dock-arrow-btn {
@@ -760,7 +726,6 @@
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
     }
 
-    /* 모바일 반응형 */
     @media (max-width: 820px) {
       .hub-wrap {
         padding: 16px 12px 80px;
@@ -768,33 +733,15 @@
 
       .layout-grid {
         grid-template-columns: 1fr;
-        gap: 14px;
+        gap: 12px;
       }
 
       .left-col {
         position: static;
       }
 
-      .category-tabs {
-        flex-direction: row;
-        overflow-x: auto;
-        scrollbar-width: none;
-        padding-bottom: 2px;
-      }
-
-      .category-tabs::-webkit-scrollbar {
-        display: none;
-      }
-
-      .tab-btn {
-        width: auto;
-        flex-shrink: 0;
-        padding: 6px 11px !important;
-        background: var(--card-soft);
-      }
-
-      .tab-btn.sub-cat {
-        padding-left: 11px;
+      .embedded-page-iframe {
+        height: 1050px;
       }
     }
 
@@ -894,11 +841,6 @@
       font-weight: 800;
       font-family: inherit;
       cursor: pointer;
-      text-align: center;
-    }
-
-    .preset-btn:hover {
-      border-color: var(--point-red);
     }
 
     .color-picker-grid {
@@ -1011,7 +953,7 @@
   <!-- 2. 메인 허브 화면 -->
   <div id="hubWrap" class="hub-wrap">
 
-    <!-- 스크롤 시 우측 상단에 나타나는 플로팅 버튼 (A+ A- / ∧ / ∨) -->
+    <!-- 우측 상단 플로팅 버튼 (A+ A- / ∧ / ∨) -->
     <div id="floatingDock" class="floating-dock" aria-label="글씨 크기 및 스크롤 이동">
       <div class="dock-font-pair">
         <button type="button" class="dock-font-btn" onclick="changeFontSize(1)" title="글씨 크게">A+</button>
@@ -1022,9 +964,8 @@
     </div>
 
     <div class="layout-grid">
-      <!-- 좌측 사이드바 카드들 -->
+      <!-- 좌측 사이드바 -->
       <aside class="left-col">
-        <!-- 프로필 카드 -->
         <section class="profile-card">
           <div id="profileBanner" class="profile-banner"></div>
           <div class="profile-body">
@@ -1034,12 +975,11 @@
               <span class="user-sub" id="syncStatus">● 동기화됨</span>
             </div>
 
-            <!-- 빨간 퀵 버튼 그룹 (검색차단 제거됨) -->
             <div class="quick-icon-row">
-              <button type="button" class="red-sq-btn wide" onclick="openAppModal()" title="새 앱 카드 추가">+ 앱 추가</button>
-              <button type="button" class="red-sq-btn wide" onclick="openCustomModal()" title="제목, 테마색, 헤더/프로필 이미지 한 번에 꾸미기">🎨 꾸미기</button>
-              <button type="button" class="red-sq-btn" onclick="openCodeEditor('')" title="내장 코드 에디터">💻</button>
-              <button type="button" class="red-sq-btn" onclick="openCatModal()" title="카테고리 메뉴 편집">⚙️</button>
+              <button type="button" class="red-sq-btn wide" onclick="openAppModal()">+ 앱 추가</button>
+              <button type="button" class="red-sq-btn wide" onclick="openCustomModal()">🎨 꾸미기</button>
+              <button type="button" class="red-sq-btn" onclick="openCodeEditor('')" title="코드 에디터">💻</button>
+              <button type="button" class="red-sq-btn" onclick="openCatModal()" title="카테고리 편집">⚙️</button>
             </div>
 
             <div class="manage-mini-bar">
@@ -1049,24 +989,27 @@
           </div>
         </section>
 
-        <!-- 좌측 CATEGORY 카드 -->
-        <nav class="category-card" aria-label="카테고리 메뉴">
-          <div class="category-card-title">CATEGORY</div>
-          <div class="category-tabs" id="categoryTabs"></div>
+        <!-- 접기/펼치기 CATEGORY 카드 -->
+        <nav id="categoryCard" class="category-card collapsed" aria-label="카테고리 메뉴">
+          <button type="button" class="category-toggle-header" onclick="toggleCategoryCollapse()">
+            <span>CATEGORY</span>
+            <span id="catCollapseArrow">▸</span>
+          </button>
+          <div class="category-collapsible" id="categoryTabs"></div>
         </nav>
       </aside>
 
       <!-- 우측 메인 컬럼 -->
       <main class="right-col">
-        <!-- 검색바 카드 -->
+        <!-- 검색바 -->
         <div class="search-card">
           <input type="text" id="hubSearchInput" class="hub-search-input" placeholder="SEARCH" oninput="handleHubSearch()" />
           <button type="button" id="hubSearchClearBtn" class="hub-search-clear" onclick="clearHubSearch()" aria-label="검색어 지우기">✕</button>
           <button type="button" class="search-submit-btn" onclick="handleHubSearch()" aria-label="검색">🔍</button>
         </div>
 
-        <!-- 검색창 아래 상단 메뉴 유지 바 (카테고리 메뉴 + 연결된 페이지 메뉴) -->
-        <nav class="top-subnav-card" id="topSubnavBar" aria-label="상단 메뉴"></nav>
+        <!-- 간략화된 상단 페이지 메뉴 -->
+        <nav class="top-subnav-card" id="topSubnavBar" aria-label="페이지 메뉴"></nav>
 
         <!-- 검색창 + 상단 메뉴 아래 전환되는 콘텐츠 보드 -->
         <section class="main-board-card">
@@ -1085,8 +1028,8 @@
     </div>
   </div>
 
-  <!-- 통합 꾸미기 모달 (제목 + 테마색 + 헤더 배너 이미지 + 프로필 이미지 한 번에 설정) -->
-  <div id="customModal" class="modal-bg" onclick="if(event.target===this) closeCustomModal()">
+  <!-- 통합 꾸미기 모달 -->
+  <div id="customModal" class="modal-bg" onclick="if(event.target===this) closeCustomModal(false)">
     <div class="modal-card">
       <h3>🎨 허브 제목 · 테마색 · 헤더/프로필 이미지 설정</h3>
 
@@ -1097,7 +1040,7 @@
       <div class="media-preview-box">
         <div id="previewBannerBox" class="banner-thumb-preview"></div>
         <div style="flex:1; min-width:0;">
-          <input type="text" id="customBannerUrlInput" class="input-box" style="margin-bottom:6px;" placeholder="헤더 이미지 URL (비워두면 기본 그라데이션)" oninput="previewBannerUrl(this.value)" />
+          <input type="text" id="customBannerUrlInput" class="input-box" style="margin-bottom:6px;" placeholder="헤더 이미지 URL" oninput="previewBannerUrl(this.value)" />
           <div style="display:flex; gap:6px;">
             <label class="ghost-action-btn" style="cursor:pointer;">
               📁 헤더 사진 선택
@@ -1112,7 +1055,7 @@
       <div class="media-preview-box">
         <img id="previewAvatarImg" class="avatar-thumb-preview" src="" alt="프로필 미리보기" />
         <div style="flex:1; min-width:0;">
-          <input type="text" id="customAvatarUrlInput" class="input-box" style="margin-bottom:6px;" placeholder="프로필 이미지 URL (비워두면 GitHub 프로필)" oninput="previewAvatarUrl(this.value)" />
+          <input type="text" id="customAvatarUrlInput" class="input-box" style="margin-bottom:6px;" placeholder="프로필 이미지 URL" oninput="previewAvatarUrl(this.value)" />
           <div style="display:flex; gap:6px;">
             <label class="ghost-action-btn" style="cursor:pointer;">
               📁 프로필 사진 선택
@@ -1135,22 +1078,10 @@
 
       <label class="field-label">내 마음대로 테마색 고르기</label>
       <div class="color-picker-grid">
-        <label class="color-picker-item">
-          <span>바깥 배경색</span>
-          <input type="color" id="pickerOuter" oninput="updateCustomColor('outer', this.value)" />
-        </label>
-        <label class="color-picker-item">
-          <span>카드 배경색</span>
-          <input type="color" id="pickerCard" oninput="updateCustomColor('card', this.value)" />
-        </label>
-        <label class="color-picker-item">
-          <span>글자색</span>
-          <input type="color" id="pickerText" oninput="updateCustomColor('text', this.value)" />
-        </label>
-        <label class="color-picker-item">
-          <span>포인트 컬러</span>
-          <input type="color" id="pickerPoint" oninput="updateCustomColor('point', this.value)" />
-        </label>
+        <label class="color-picker-item"><span>바깥 배경색</span><input type="color" id="pickerOuter" oninput="updateCustomColor('outer', this.value)" /></label>
+        <label class="color-picker-item"><span>카드 배경색</span><input type="color" id="pickerCard" oninput="updateCustomColor('card', this.value)" /></label>
+        <label class="color-picker-item"><span>글자색</span><input type="color" id="pickerText" oninput="updateCustomColor('text', this.value)" /></label>
+        <label class="color-picker-item"><span>포인트 컬러</span><input type="color" id="pickerPoint" oninput="updateCustomColor('point', this.value)" /></label>
       </div>
 
       <div style="display:flex; gap:8px; margin-top:6px;">
@@ -1199,7 +1130,7 @@
         <input type="text" id="appIconInput" class="input-box" placeholder="예: 🍮, 🗂️, 🃏" value="📱" required />
 
         <label class="field-label">앱 이름</label>
-        <input type="text" id="appNameInput" class="input-box" placeholder="예: 나만의 SNS 북마크" required />
+        <input type="text" id="appNameInput" class="input-box" placeholder="예: 북마크" required />
 
         <label class="field-label">간단한 설명</label>
         <input type="text" id="appDescInput" class="input-box" placeholder="어떤 기능을 하는 앱인지 적어주세요" required />
@@ -1222,7 +1153,7 @@
       <div id="catManageList" class="cat-manage-list"></div>
 
       <form class="add-cat-row" onsubmit="handleAddCategory(event)">
-        <input type="text" id="newCatInput" class="input-box" placeholder="새 카테고리 이름 (예: 북마크, 독서)" required />
+        <input type="text" id="newCatInput" class="input-box" placeholder="새 카테고리 이름" required />
         <button type="submit" class="btn-red" style="width:auto; padding:0 16px; flex-shrink:0;">추가</button>
       </form>
 
@@ -1235,6 +1166,7 @@
     const TITLE_CACHE_KEY = 'gh_app_studio_title_cache_v2';
     const FONT_SCALE_KEY = 'gh_app_studio_font_scale_v3';
     const APPEARANCE_CACHE_KEY = 'gh_app_studio_appearance_v1';
+    const CAT_COLLAPSED_KEY = 'gh_app_studio_cat_collapsed_v1';
     const GIST_FILENAME = 'my-app-studio-hub.json';
     const GIST_DESC = 'My Personal App Studio Hub Data';
     const APPS_PER_PAGE = 6;
@@ -1254,10 +1186,25 @@
     let currentGistId = null;
     let currentFileSha = null;
     let selectedCategory = '전체';
-    let activeEmbeddedApp = null; // null이면 카테고리 카드 목록, 객체면 검색창 아래 해당 페이지 뷰어 표시
+    let activeEmbeddedApp = null;
     let searchQuery = '';
     let currentPage = 1;
     let fontScale = Number(localStorage.getItem(FONT_SCALE_KEY)) || 100;
+    let isCatCollapsed = localStorage.getItem(CAT_COLLAPSED_KEY) !== 'false';
+
+    function applyCatCollapseState() {
+      const card = document.getElementById('categoryCard');
+      const arrow = document.getElementById('catCollapseArrow');
+      if (!card || !arrow) return;
+      card.classList.toggle('collapsed', isCatCollapsed);
+      arrow.textContent = isCatCollapsed ? '▸' : '▾';
+    }
+
+    function toggleCategoryCollapse() {
+      isCatCollapsed = !isCatCollapsed;
+      localStorage.setItem(CAT_COLLAPSED_KEY, String(isCatCollapsed));
+      applyCatCollapseState();
+    }
 
     let appearance = (() => {
       try {
@@ -1274,11 +1221,7 @@
     function hexToRgb(hex) {
       const clean = (hex || '#222222').replace('#', '');
       const num = parseInt(clean, 16);
-      return {
-        r: (num >> 16) & 255,
-        g: (num >> 8) & 255,
-        b: num & 255
-      };
+      return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
     }
 
     function applyAppearance() {
@@ -1298,11 +1241,9 @@
 
       const bannerEl = document.getElementById('profileBanner');
       if (bannerEl) {
-        if (appearance.bannerUrl) {
-          bannerEl.style.backgroundImage = `url("${appearance.bannerUrl.replace(/"/g, '&quot;')}")`;
-        } else {
-          bannerEl.style.backgroundImage = `linear-gradient(135deg, #2c2c2c 0%, #592628 55%, ${c.point} 100%)`;
-        }
+        bannerEl.style.backgroundImage = appearance.bannerUrl
+          ? `url("${appearance.bannerUrl.replace(/"/g, '&quot;')}")`
+          : `linear-gradient(135deg, #2c2c2c 0%, #592628 55%, ${c.point} 100%)`;
       }
 
       const avatarEl = document.getElementById('userAvatar');
@@ -1316,7 +1257,6 @@
 
     applyAppearance();
 
-    /* 통합 꾸미기 모달 열기/닫기 */
     function openCustomModal() {
       document.getElementById('customTitleInput').value = hubData.title;
       document.getElementById('customBannerUrlInput').value = appearance.bannerUrl.startsWith('data:') ? '' : appearance.bannerUrl;
@@ -1328,7 +1268,6 @@
         : `linear-gradient(135deg, #2c2c2c, ${appearance.colors.point})`;
 
       document.getElementById('previewAvatarImg').src = appearance.avatarUrl || githubDefaultAvatar || '';
-
       document.getElementById('pickerOuter').value = appearance.colors.outer;
       document.getElementById('pickerCard').value = appearance.colors.card;
       document.getElementById('pickerText').value = appearance.colors.text;
@@ -1339,8 +1278,7 @@
 
     function previewBannerUrl(val) {
       appearance.bannerUrl = val.trim();
-      const pBanner = document.getElementById('previewBannerBox');
-      pBanner.style.backgroundImage = appearance.bannerUrl
+      document.getElementById('previewBannerBox').style.backgroundImage = appearance.bannerUrl
         ? `url("${appearance.bannerUrl.replace(/"/g, '&quot;')}")`
         : `linear-gradient(135deg, #2c2c2c, ${appearance.colors.point})`;
       applyAppearance();
@@ -1357,18 +1295,14 @@
       reader.onload = e => {
         const img = new Image();
         img.onload = () => {
-          let w = img.width;
-          let h = img.height;
+          let w = img.width, h = img.height;
           if (w > maxW || h > maxH) {
             const ratio = Math.min(maxW / w, maxH / h);
-            w = Math.round(w * ratio);
-            h = Math.round(h * ratio);
+            w = Math.round(w * ratio); h = Math.round(h * ratio);
           }
           const canvas = document.createElement('canvas');
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
           cb(canvas.toDataURL('image/jpeg', quality));
         };
         img.src = e.target.result;
@@ -1401,7 +1335,6 @@
     function clearBannerImage() {
       appearance.bannerUrl = '';
       document.getElementById('customBannerUrlInput').value = '';
-      document.getElementById('previewBannerBox').style.backgroundImage = `linear-gradient(135deg, #2c2c2c, ${appearance.colors.point})`;
       applyAppearance();
     }
 
@@ -1429,7 +1362,6 @@
     async function closeCustomModal(shouldSave) {
       document.getElementById('customModal').classList.remove('open');
       if (!shouldSave) return;
-
       const nextTitle = document.getElementById('customTitleInput').value.trim();
       if (nextTitle) {
         hubData.title = nextTitle;
@@ -1437,12 +1369,9 @@
       }
       hubData.appearance = { ...appearance, colors: { ...appearance.colors } };
       applyAppearance();
-      if (currentGistId) {
-        await syncToGithub();
-      }
+      if (currentGistId) await syncToGithub();
     }
 
-    /* 글씨 크기 조절 */
     function applyFontScale() {
       document.documentElement.style.fontSize = `${(16 * fontScale) / 100}px`;
       const label = document.getElementById('fontScaleLabel');
@@ -1464,12 +1393,7 @@
 
     window.addEventListener('scroll', () => {
       const dock = document.getElementById('floatingDock');
-      if (!dock) return;
-      if (window.scrollY > 80) {
-        dock.classList.add('visible');
-      } else {
-        dock.classList.remove('visible');
-      }
+      if (dock) dock.classList.toggle('visible', window.scrollY > 80);
     }, { passive: true });
 
     function scrollToTop() {
@@ -1481,17 +1405,12 @@
     }
 
     const cachedTitle = localStorage.getItem(TITLE_CACHE_KEY);
-    if (cachedTitle) {
-      document.title = cachedTitle;
-    }
+    if (cachedTitle) document.title = cachedTitle;
 
     function detectRepoName() {
       const host = window.location.hostname;
       const pathParts = window.location.pathname.split('/').filter(Boolean);
-      if (host.endsWith('.github.io')) {
-        if (pathParts.length > 0) return pathParts[0];
-        return host;
-      }
+      if (host.endsWith('.github.io')) return pathParts.length > 0 ? pathParts[0] : host;
       return '';
     }
 
@@ -1500,30 +1419,9 @@
       appearance: appearance,
       categories: ['기록', '웹게임', '기타'],
       apps: [
-        {
-          id: 1,
-          category: '기록',
-          icon: '🗂️',
-          name: '기록 아카이브 뷰어',
-          desc: '카테고리 필터와 키워드 검색으로 내 메모와 기록을 모아보는 뷰어',
-          url: './archive/index.html'
-        },
-        {
-          id: 2,
-          category: '웹게임',
-          icon: '🎮',
-          name: '미니 웹게임 (준비 중)',
-          desc: '코드 에디터에서 ./game/index.html 파일을 만들면 바로 실행됩니다',
-          url: './game/index.html'
-        },
-        {
-          id: 3,
-          category: '기타',
-          icon: '🎲',
-          name: '랜덤 결정 룰렛 (준비 중)',
-          desc: '오늘의 선택을 도와주는 가벼운 미니 도구 공간',
-          url: './tool/index.html'
-        }
+        { id: 1, category: '기록', icon: '🗂️', name: '기록 아카이브 뷰어', desc: '메모와 기록을 모아보는 뷰어', url: './archive/index.html' },
+        { id: 2, category: '웹게임', icon: '🎮', name: '미니 웹게임', desc: '가벼운 미니 게임 공간', url: './game/index.html' },
+        { id: 3, category: '기타', icon: '🎲', name: '랜덤 결정 룰렛', desc: '오늘의 선택을 도와주는 도구', url: './tool/index.html' }
       ]
     };
 
@@ -1567,9 +1465,7 @@
           hubData = {
             title: parsed.title || '푸딩허브🍮',
             appearance: parsed.appearance || appearance,
-            categories: Array.isArray(parsed.categories) && parsed.categories.length > 0
-              ? parsed.categories
-              : ['기록', '웹게임', '기타'],
+            categories: Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : ['기록', '웹게임', '기타'],
             apps: Array.isArray(parsed.apps) ? parsed.apps : []
           };
           appearance = {
@@ -1579,17 +1475,12 @@
           };
           applyAppearance();
         } else {
-          hubData.title = '푸딩허브🍮';
           const created = await ghFetch('https://api.github.com/gists', {
             method: 'POST',
             body: JSON.stringify({
               description: GIST_DESC,
               public: false,
-              files: {
-                [GIST_FILENAME]: {
-                  content: JSON.stringify(hubData, null, 2)
-                }
-              }
+              files: { [GIST_FILENAME]: { content: JSON.stringify(hubData, null, 2) } }
             })
           });
           currentGistId = created.id;
@@ -1600,7 +1491,7 @@
         renderAll();
       } catch (err) {
         localStorage.removeItem(TOKEN_STORAGE_KEY);
-        errorBox.textContent = '연결에 실패했습니다. 토큰이 올바른지, repo와 gist 권한이 체크되어 있는지 확인해 주세요.';
+        errorBox.textContent = '연결에 실패했습니다. 토큰과 repo/gist 권한을 확인해 주세요.';
         errorBox.style.display = 'block';
       } finally {
         loginBtn.disabled = false;
@@ -1610,17 +1501,10 @@
     async function syncToGithub() {
       const statusEl = document.getElementById('syncStatus');
       statusEl.textContent = '↻ 저장 중...';
-
       try {
         await ghFetch(`https://api.github.com/gists/${currentGistId}`, {
           method: 'PATCH',
-          body: JSON.stringify({
-            files: {
-              [GIST_FILENAME]: {
-                content: JSON.stringify(hubData, null, 2)
-              }
-            }
-          })
+          body: JSON.stringify({ files: { [GIST_FILENAME]: { content: JSON.stringify(hubData, null, 2) } } })
         });
         statusEl.textContent = '● 동기화됨';
       } catch (err) {
@@ -1649,16 +1533,13 @@
     }
 
     async function openCodeEditor(rawPath = '') {
-      const repoName = detectRepoName() || prompt('코드를 저장할 GitHub 저장소 이름을 입력하세요 (예: my-apps):');
+      const repoName = detectRepoName() || prompt('GitHub 저장소 이름을 입력하세요:');
       if (!repoName) return;
       window._targetRepo = repoName;
-
       document.getElementById('detectedRepoLabel').textContent = `${githubUserLogin}/${repoName}`;
-      const cleanPath = rawPath ? normalizeRepoPath(rawPath) : 'index.html';
-      document.getElementById('editorFilePath').value = cleanPath;
+      document.getElementById('editorFilePath').value = rawPath ? normalizeRepoPath(rawPath) : 'index.html';
       document.getElementById('editorCodeArea').value = '';
       currentFileSha = null;
-
       document.getElementById('codeModal').classList.add('open');
       await loadRepoFile(true);
     }
@@ -1669,14 +1550,10 @@
 
     async function loadRepoFile(silentIfMissing = false) {
       const path = normalizeRepoPath(document.getElementById('editorFilePath').value);
-      if (!path) {
-        alert('파일 경로를 입력해 주세요. (예: bookmark/index.html)');
-        return;
-      }
+      if (!path) return;
       document.getElementById('editorFilePath').value = path;
       const area = document.getElementById('editorCodeArea');
       area.value = '파일을 불러오는 중...';
-
       try {
         const data = await ghFetch(`https://api.github.com/repos/${githubUserLogin}/${window._targetRepo}/contents/${path}`);
         currentFileSha = data.sha;
@@ -1684,9 +1561,7 @@
       } catch (err) {
         currentFileSha = null;
         area.value = '';
-        if (!silentIfMissing) {
-          alert('아직 존재하지 않는 새 파일입니다. 아래 검은 창에 새 HTML 코드를 붙여넣고 [GitHub에 배포 저장]을 누르면 파일이 새로 생성됩니다.');
-        }
+        if (!silentIfMissing) alert('새 파일입니다. 코드를 입력하고 저장하면 생성됩니다.');
       }
     }
 
@@ -1694,40 +1569,21 @@
       const path = normalizeRepoPath(document.getElementById('editorFilePath').value);
       const code = document.getElementById('editorCodeArea').value;
       const saveBtn = document.getElementById('saveCodeBtn');
-
-      if (!path) {
-        alert('저장할 파일 경로를 입력하세요.');
-        return;
-      }
-      if (!code.trim()) {
-        alert('저장할 코드 내용이 비어 있습니다.');
-        return;
-      }
-
+      if (!path || !code.trim()) return;
       saveBtn.disabled = true;
       saveBtn.textContent = 'GitHub에 업로드 중...';
-
       try {
         try {
           const latest = await ghFetch(`https://api.github.com/repos/${githubUserLogin}/${window._targetRepo}/contents/${path}`);
           currentFileSha = latest.sha;
-        } catch (e) {
-          currentFileSha = null;
-        }
-
-        const body = {
-          message: `Update ${path} via App Studio`,
-          content: utf8ToBase64(code)
-        };
+        } catch (e) { currentFileSha = null; }
+        const body = { message: `Update ${path} via PuddingHub`, content: utf8ToBase64(code) };
         if (currentFileSha) body.sha = currentFileSha;
-
         const res = await ghFetch(`https://api.github.com/repos/${githubUserLogin}/${window._targetRepo}/contents/${path}`, {
-          method: 'PUT',
-          body: JSON.stringify(body)
+          method: 'PUT', body: JSON.stringify(body)
         });
-
         currentFileSha = res.content.sha;
-        alert(`✅ '${path}' 저장 완료!\nGitHub Pages에 반영되기까지 약 1분 정도 걸립니다.`);
+        alert(`✅ '${path}' 저장 완료! 약 1분 뒤 반영됩니다.`);
       } catch (err) {
         alert(`⚠️ 저장 실패: ${err.message}`);
       } finally {
@@ -1759,8 +1615,7 @@
       const safe = escapeHtml(text);
       if (!query) return safe;
       const escapedQ = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const regex = new RegExp(`(${escapedQ})`, 'gi');
-      return safe.replace(regex, '<mark>$1</mark>');
+      return safe.replace(new RegExp(`(${escapedQ})`, 'gi'), '<mark>$1</mark>');
     }
 
     function applyTitle(newTitle) {
@@ -1772,6 +1627,7 @@
     function renderAll() {
       applyTitle(hubData.title);
       applyAppearance();
+      applyCatCollapseState();
       renderCategoryTabs();
       renderTopSubnav();
       renderBoard();
@@ -1780,43 +1636,33 @@
     function renderCategoryTabs() {
       const tabsEl = document.getElementById('categoryTabs');
       const allTabs = ['전체', ...hubData.categories];
-      if (!allTabs.includes(selectedCategory)) {
-        selectedCategory = '전체';
-      }
+      if (!allTabs.includes(selectedCategory)) selectedCategory = '전체';
 
       tabsEl.innerHTML = allTabs.map(cat => {
         const isRoot = cat === '전체';
-        const count = isRoot
-          ? hubData.apps.length
-          : hubData.apps.filter(a => a.category === cat).length;
-        const labelText = isRoot ? '분류 전체보기' : escapeHtml(cat);
+        const count = isRoot ? hubData.apps.length : hubData.apps.filter(a => a.category === cat).length;
         const isActive = !activeEmbeddedApp && selectedCategory === cat;
-
         return `
           <button class="tab-btn ${isRoot ? '' : 'sub-cat'} ${isActive ? 'active' : ''}" onclick="setCategory('${escapeHtml(cat)}')">
-            <span>${labelText}</span>
+            <span>${isRoot ? '분류 전체보기' : escapeHtml(cat)}</span>
             <span class="tab-count">(${count})</span>
           </button>
         `;
       }).join('');
     }
 
-    /* 검색창 아래 상단 메뉴(카테고리 + 등록된 페이지 바로가기) 렌더링 */
+    /* 상단 메뉴: 중복 카테고리를 빼고 [전체] + [각 앱 페이지]만 간략하게 표시 */
     function renderTopSubnav() {
       const navEl = document.getElementById('topSubnavBar');
-      const cats = ['전체', ...hubData.categories];
+      const allActive = !activeEmbeddedApp && selectedCategory === '전체';
+      const allBtn = `<button type="button" class="subnav-pill ${allActive ? 'active' : ''}" onclick="setCategory('전체')">전체</button>`;
 
-      const catPills = cats.map(cat => {
-        const isActive = !activeEmbeddedApp && selectedCategory === cat;
-        return `<button type="button" class="subnav-pill ${isActive ? 'active' : ''}" onclick="setCategory('${escapeHtml(cat)}')">${escapeHtml(cat)}</button>`;
-      }).join('');
-
-      const pagePills = hubData.apps.map(app => {
+      const appBtns = hubData.apps.map(app => {
         const isActive = activeEmbeddedApp && activeEmbeddedApp.id === app.id;
-        return `<button type="button" class="subnav-pill page-pill ${isActive ? 'active' : ''}" onclick="openAppPage(${app.id})">${escapeHtml(app.icon)} ${escapeHtml(app.name)}</button>`;
+        return `<button type="button" class="subnav-pill ${isActive ? 'active' : ''}" onclick="openAppPage(${app.id})">${escapeHtml(app.name)}</button>`;
       }).join('');
 
-      navEl.innerHTML = `<div class="subnav-pills">${catPills}${pagePills}</div>`;
+      navEl.innerHTML = `${allBtn}${appBtns}`;
     }
 
     function setCategory(cat) {
@@ -1828,17 +1674,13 @@
       renderBoard();
     }
 
-    /* 메뉴(앱) 클릭 시 상단 메뉴는 유지하고 검색창 아래 화면을 해당 페이지로 전환 */
     function openAppPage(appId) {
       const target = hubData.apps.find(a => a.id === appId);
       if (!target) return;
-
-      const isExternal = target.url.startsWith('http://') || target.url.startsWith('https://');
-      if (isExternal) {
+      if (target.url.startsWith('http://') || target.url.startsWith('https://')) {
         window.open(target.url, '_blank', 'noopener,noreferrer');
         return;
       }
-
       activeEmbeddedApp = target;
       renderCategoryTabs();
       renderTopSubnav();
@@ -1857,21 +1699,11 @@
         bar.innerHTML = '';
         return;
       }
-
-      let html = `
-        <button type="button" class="page-btn" ${currentPage === 1 ? 'disabled' : ''} onclick="goToPage(${currentPage - 1})">&lt;</button>
-      `;
-
+      let html = `<button type="button" class="page-btn" ${currentPage === 1 ? 'disabled' : ''} onclick="goToPage(${currentPage - 1})">&lt;</button>`;
       for (let p = 1; p <= totalPages; p++) {
-        html += `
-          <button type="button" class="page-btn ${p === currentPage ? 'active' : ''}" onclick="goToPage(${p})">${p}</button>
-        `;
+        html += `<button type="button" class="page-btn ${p === currentPage ? 'active' : ''}" onclick="goToPage(${p})">${p}</button>`;
       }
-
-      html += `
-        <button type="button" class="page-btn" ${currentPage === totalPages ? 'disabled' : ''} onclick="goToPage(${currentPage + 1})">&gt;</button>
-      `;
-
+      html += `<button type="button" class="page-btn" ${currentPage === totalPages ? 'disabled' : ''} onclick="goToPage(${currentPage + 1})">&gt;</button>`;
       bar.innerHTML = html;
     }
 
@@ -1880,19 +1712,18 @@
       const summaryEl = document.getElementById('listSummary');
       const headingEl = document.getElementById('currentCatHeading');
 
-      // 상단 메뉴에서 특정 페이지가 선택된 경우: 검색창 아래 영역에 해당 페이지 표시
       if (activeEmbeddedApp) {
-        headingEl.textContent = `${activeEmbeddedApp.icon} ${activeEmbeddedApp.name}`;
+        headingEl.textContent = activeEmbeddedApp.name;
         summaryEl.textContent = activeEmbeddedApp.url;
         document.getElementById('paginationBar').innerHTML = '';
 
         areaEl.innerHTML = `
           <div class="embedded-page-frame-wrap">
             <div class="embedded-page-toolbar">
-              <span><strong>${escapeHtml(activeEmbeddedApp.category || '페이지')}</strong> · ${escapeHtml(activeEmbeddedApp.desc)}</span>
+              <span>${escapeHtml(activeEmbeddedApp.desc)}</span>
               <div style="display:flex; gap:6px;">
-                <button type="button" class="mini-btn" onclick="setCategory('${escapeHtml(selectedCategory)}')">← 목록으로</button>
-                <a href="${escapeHtml(activeEmbeddedApp.url)}" class="mini-btn code" style="text-decoration:none;">전체화면 열기 ↗</a>
+                <button type="button" class="mini-btn" onclick="setCategory('전체')">← 전체 목록</button>
+                <a href="${escapeHtml(activeEmbeddedApp.url)}" class="mini-btn code" style="text-decoration:none;">새 창으로 열기 ↗</a>
               </div>
             </div>
             <iframe src="${escapeHtml(activeEmbeddedApp.url)}" class="embedded-page-iframe" title="${escapeHtml(activeEmbeddedApp.name)}"></iframe>
@@ -1916,26 +1747,15 @@
       if (currentPage > totalPages) currentPage = totalPages;
 
       headingEl.textContent = selectedCategory === '전체' ? '분류 전체보기' : selectedCategory;
+      summaryEl.textContent = totalItems > 0 ? `총 ${totalItems}개 · ${currentPage}/${totalPages} 페이지` : '';
+
+      if (pageItemsEmpty(filtered, q, areaEl)) return;
 
       const startIdx = (currentPage - 1) * APPS_PER_PAGE;
       const pageItems = filtered.slice(startIdx, startIdx + APPS_PER_PAGE);
 
-      summaryEl.textContent = totalItems > 0
-        ? `총 ${totalItems}개 · ${currentPage}/${totalPages} 페이지`
-        : ``;
-
-      if (pageItems.length === 0) {
-        const emptyText = q
-          ? `'<strong>${escapeHtml(searchQuery)}</strong>' 검색어와 일치하는 항목이 없습니다.`
-          : `<strong>${escapeHtml(selectedCategory)}</strong> 카테고리에 등록된 앱이 없습니다.<br/>좌측 <strong>+ 앱 추가</strong> 버튼을 눌러 새 앱을 연결해 보세요.`;
-        areaEl.innerHTML = `<div class="app-grid"><div class="empty-msg">${emptyText}</div></div>`;
-        document.getElementById('paginationBar').innerHTML = '';
-        return;
-      }
-
       const cardsHtml = pageItems.map(app => {
         const isLocalFile = !app.url.startsWith('http://') && !app.url.startsWith('https://');
-
         return `
           <div class="app-card">
             <div onclick="openAppPage(${app.id})" class="card-link-area">
@@ -1948,8 +1768,8 @@
             </div>
             <div class="card-controls">
               <div class="order-btns">
-                <button type="button" class="mini-btn" onclick="moveApp(${app.id}, -1)" title="앞으로 이동">◀</button>
-                <button type="button" class="mini-btn" onclick="moveApp(${app.id}, 1)" title="뒤로 이동">▶</button>
+                <button type="button" class="mini-btn" onclick="moveApp(${app.id}, -1)">◀</button>
+                <button type="button" class="mini-btn" onclick="moveApp(${app.id}, 1)">▶</button>
               </div>
               <div class="edit-btns">
                 ${isLocalFile ? `<button type="button" class="mini-btn code" onclick="openCodeEditor('${escapeHtml(app.url)}')">코드수정</button>` : ''}
@@ -1965,16 +1785,22 @@
       renderPagination(totalPages);
     }
 
+    function pageItemsEmpty(filtered, q, areaEl) {
+      if (filtered.length > 0) return false;
+      const emptyText = q
+        ? `'<strong>${escapeHtml(searchQuery)}</strong>' 검색어와 일치하는 항목이 없습니다.`
+        : `<strong>${escapeHtml(selectedCategory)}</strong> 카테고리에 등록된 앱이 없습니다.`;
+      areaEl.innerHTML = `<div class="app-grid"><div class="empty-msg">${emptyText}</div></div>`;
+      document.getElementById('paginationBar').innerHTML = '';
+      return true;
+    }
+
     async function moveApp(id, direction) {
       const idx = hubData.apps.findIndex(a => a.id === id);
       if (idx === -1) return;
       const targetIdx = idx + direction;
       if (targetIdx < 0 || targetIdx >= hubData.apps.length) return;
-
-      const temp = hubData.apps[idx];
-      hubData.apps[idx] = hubData.apps[targetIdx];
-      hubData.apps[targetIdx] = temp;
-
+      [hubData.apps[idx], hubData.apps[targetIdx]] = [hubData.apps[targetIdx], hubData.apps[idx]];
       renderTopSubnav();
       renderBoard();
       await syncToGithub();
@@ -1982,10 +1808,7 @@
 
     function openAppModal(editId = null) {
       const catSelect = document.getElementById('appCatInput');
-      catSelect.innerHTML = hubData.categories.map(c =>
-        `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`
-      ).join('');
-
+      catSelect.innerHTML = hubData.categories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
       if (editId) {
         const target = hubData.apps.find(a => a.id === editId);
         if (!target) return;
@@ -1999,15 +1822,12 @@
       } else {
         document.getElementById('appModalTitle').textContent = '새 앱 카드 추가하기';
         document.getElementById('editAppId').value = '';
-        if (selectedCategory !== '전체' && hubData.categories.includes(selectedCategory)) {
-          catSelect.value = selectedCategory;
-        }
+        if (selectedCategory !== '전체' && hubData.categories.includes(selectedCategory)) catSelect.value = selectedCategory;
         document.getElementById('appIconInput').value = '📱';
         document.getElementById('appNameInput').value = '';
         document.getElementById('appDescInput').value = '';
         document.getElementById('appUrlInput').value = '';
       }
-
       document.getElementById('appModal').classList.add('open');
     }
 
@@ -2025,20 +1845,13 @@
         desc: document.getElementById('appDescInput').value.trim(),
         url: document.getElementById('appUrlInput').value.trim()
       };
-
       if (editId) {
         const idx = hubData.apps.findIndex(a => a.id === Number(editId));
-        if (idx !== -1) {
-          hubData.apps[idx] = { ...hubData.apps[idx], ...appPayload };
-        }
+        if (idx !== -1) hubData.apps[idx] = { ...hubData.apps[idx], ...appPayload };
       } else {
-        hubData.apps.push({
-          id: Date.now(),
-          ...appPayload
-        });
+        hubData.apps.push({ id: Date.now(), ...appPayload });
         currentPage = Math.ceil(hubData.apps.length / APPS_PER_PAGE);
       }
-
       closeAppModal();
       renderAll();
       await syncToGithub();
@@ -2047,9 +1860,7 @@
     async function deleteApp(id) {
       if (!confirm('이 앱 카드를 목록에서 삭제할까요?')) return;
       hubData.apps = hubData.apps.filter(a => a.id !== id);
-      if (activeEmbeddedApp && activeEmbeddedApp.id === id) {
-        activeEmbeddedApp = null;
-      }
+      if (activeEmbeddedApp && activeEmbeddedApp.id === id) activeEmbeddedApp = null;
       renderAll();
       await syncToGithub();
     }
@@ -2064,8 +1875,7 @@
     }
 
     function renderCatManageList() {
-      const listEl = document.getElementById('catManageList');
-      listEl.innerHTML = hubData.categories.map((cat, idx) => `
+      document.getElementById('catManageList').innerHTML = hubData.categories.map((cat, idx) => `
         <div class="cat-manage-item">
           <span>${escapeHtml(cat)}</span>
           <div style="display:flex; gap:6px;">
@@ -2080,65 +1890,42 @@
       e.preventDefault();
       const input = document.getElementById('newCatInput');
       const name = input.value.trim();
-      if (!name) return;
-      if (hubData.categories.includes(name)) {
-        alert('이미 존재하는 메뉴 이름입니다.');
-        return;
-      }
+      if (!name || hubData.categories.includes(name)) return;
       hubData.categories.push(name);
       input.value = '';
       renderCatManageList();
       renderCategoryTabs();
-      renderTopSubnav();
       await syncToGithub();
     }
 
     async function renameCategory(idx) {
       const oldName = hubData.categories[idx];
-      const newName = prompt('새 메뉴 이름을 입력하세요:', oldName);
-      if (!newName || !newName.trim() || newName.trim() === oldName) return;
-      const trimmed = newName.trim();
-      if (hubData.categories.includes(trimmed)) {
-        alert('이미 존재하는 메뉴 이름입니다.');
-        return;
-      }
-
+      const nextName = prompt('새 메뉴 이름을 입력하세요:', oldName);
+      if (!nextName || !nextName.trim() || nextName.trim() === oldName) return;
+      const trimmed = nextName.trim();
+      if (hubData.categories.includes(trimmed)) return;
       hubData.categories[idx] = trimmed;
-      hubData.apps.forEach(app => {
-        if (app.category === oldName) app.category = trimmed;
-      });
+      hubData.apps.forEach(app => { if (app.category === oldName) app.category = trimmed; });
       if (selectedCategory === oldName) selectedCategory = trimmed;
-
       renderCatManageList();
       renderAll();
       await syncToGithub();
     }
 
     async function removeCategory(idx) {
-      if (hubData.categories.length <= 1) {
-        alert('최소 1개의 메뉴는 남겨두어야 합니다.');
-        return;
-      }
+      if (hubData.categories.length <= 1) return;
       const targetName = hubData.categories[idx];
-      if (!confirm(`'${targetName}' 메뉴를 삭제할까요?\n(해당 메뉴에 속한 앱은 첫 번째 메뉴로 이동됩니다.)`)) return;
-
+      if (!confirm(`'${targetName}' 메뉴를 삭제할까요?`)) return;
       hubData.categories.splice(idx, 1);
       const fallbackCat = hubData.categories[0];
-      hubData.apps.forEach(app => {
-        if (app.category === targetName) app.category = fallbackCat;
-      });
-
+      hubData.apps.forEach(app => { if (app.category === targetName) app.category = fallbackCat; });
       renderCatManageList();
       renderAll();
       await syncToGithub();
     }
 
     function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
     function logout() {
@@ -2151,9 +1938,7 @@
       initWithToken(document.getElementById('tokenInput').value);
     });
 
-    if (githubToken) {
-      initWithToken(githubToken);
-    }
+    if (githubToken) initWithToken(githubToken);
   </script>
 </body>
 </html>
