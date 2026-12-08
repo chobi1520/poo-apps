@@ -150,6 +150,15 @@
       padding: 16px;
     }
 
+    @media (max-width: 520px) {
+      main {
+        padding: 0 10px;
+      }
+      .card.embed-card {
+        padding: 12px 8px;
+      }
+    }
+
     .card-head {
       display: flex;
       justify-content: space-between;
@@ -340,14 +349,23 @@
       cursor: pointer;
     }
 
-    /* 이중 스크롤 방지 임베드 프레임 */
-    .embed-frame {
+    /* 모바일 잘림 방지 임베드 래퍼 */
+    .iframe-responsive-wrap {
       width: 100%;
-      height: 1650px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       border: 1px solid var(--border);
       border-radius: 12px;
       background: #fff;
+    }
+
+    .embed-frame {
+      width: 100%;
+      height: 1750px;
+      border: none;
+      background: #fff;
       display: block;
+      transform-origin: top left;
     }
   </style>
 </head>
@@ -440,39 +458,43 @@
     </section>
   </main>
 
-  <!-- 2. 이벤트 계산기 웹사이트 -->
+  <!-- 2. 이벤트 계산기 웹사이트 (스마트폰 화면 자동 축소 맞춤) -->
   <main id="sec-event" style="display:none;">
-    <section class="card">
-      <div class="card-head">
+    <section class="card embed-card">
+      <div class="card-head" style="padding: 0 6px;">
         <h2>🎯 이벤트 계산기</h2>
         <a href="https://s-asakoto.github.io/es-calc/music.html?lang=ko" target="_blank" rel="noopener noreferrer" class="btn-chip primary">새 탭에서 열기 ↗</a>
       </div>
 
-      <iframe
-        class="embed-frame"
-        scrolling="no"
-        src="https://s-asakoto.github.io/es-calc/music.html?lang=ko"
-        title="앙스타 이벤트 계산기"
-        loading="lazy">
-      </iframe>
+      <div class="iframe-responsive-wrap" id="eventWrap">
+        <iframe
+          id="eventFrame"
+          class="embed-frame"
+          src="https://s-asakoto.github.io/es-calc/music.html?lang=ko"
+          title="앙스타 이벤트 계산기"
+          loading="lazy">
+        </iframe>
+      </div>
     </section>
   </main>
 
   <!-- 3. 효율곡 구글 시트 -->
   <main id="sec-song" style="display:none;">
-    <section class="card">
-      <div class="card-head">
+    <section class="card embed-card">
+      <div class="card-head" style="padding: 0 6px;">
         <h2>🎵 효율곡 시트</h2>
         <a href="https://docs.google.com/spreadsheets/d/1CQfTWVZnS_1sYknnFBvqM8ovT7X3ajb2qJDkKubl9ZY/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="btn-chip primary">구글 시트 앱으로 열기 ↗</a>
       </div>
 
-      <iframe
-        class="embed-frame"
-        scrolling="no"
-        src="https://docs.google.com/spreadsheets/d/1CQfTWVZnS_1sYknnFBvqM8ovT7X3ajb2qJDkKubl9ZY/preview"
-        title="앙스타 효율곡 구글 시트"
-        loading="lazy">
-      </iframe>
+      <div class="iframe-responsive-wrap" id="songWrap">
+        <iframe
+          id="songFrame"
+          class="embed-frame"
+          src="https://docs.google.com/spreadsheets/d/1CQfTWVZnS_1sYknnFBvqM8ovT7X3ajb2qJDkKubl9ZY/preview"
+          title="앙스타 효율곡 구글 시트"
+          loading="lazy">
+        </iframe>
+      </div>
     </section>
   </main>
 
@@ -494,12 +516,58 @@
       gachaLogs: []
     };
 
+    // 스마트폰에서 폭이 넓은 계산기/시트가 잘리지 않도록 컨테이너 폭에 맞춰 비율 자동 조정
+    function fitMobileEmbeds() {
+      const targetDesktopWidth = 640;
+
+      const eventWrap = document.getElementById('eventWrap');
+      const eventFrame = document.getElementById('eventFrame');
+      if (eventWrap && eventFrame && eventWrap.offsetParent !== null) {
+        const availW = eventWrap.clientWidth;
+        if (availW < targetDesktopWidth) {
+          const scale = availW / targetDesktopWidth;
+          const rawH = 1950;
+          eventFrame.style.width = `${targetDesktopWidth}px`;
+          eventFrame.style.height = `${rawH}px`;
+          eventFrame.style.transform = `scale(${scale})`;
+          eventWrap.style.height = `${Math.ceil(rawH * scale)}px`;
+        } else {
+          eventFrame.style.width = '100%';
+          eventFrame.style.height = '1750px';
+          eventFrame.style.transform = 'none';
+          eventWrap.style.height = 'auto';
+        }
+      }
+
+      const songWrap = document.getElementById('songWrap');
+      const songFrame = document.getElementById('songFrame');
+      if (songWrap && songFrame && songWrap.offsetParent !== null) {
+        const availW = songWrap.clientWidth;
+        if (availW < targetDesktopWidth) {
+          const scale = availW / targetDesktopWidth;
+          const rawH = 1600;
+          songFrame.style.width = `${targetDesktopWidth}px`;
+          songFrame.style.height = `${rawH}px`;
+          songFrame.style.transform = `scale(${scale})`;
+          songWrap.style.height = `${Math.ceil(rawH * scale)}px`;
+        } else {
+          songFrame.style.width = '100%';
+          songFrame.style.height = '1550px';
+          songFrame.style.transform = 'none';
+          songWrap.style.height = 'auto';
+        }
+      }
+    }
+
+    window.addEventListener('resize', fitMobileEmbeds);
+
     function switchTab(tab) {
       ['gacha', 'event', 'song'].forEach(t => {
         const cap = t.charAt(0).toUpperCase() + t.slice(1);
         document.getElementById(`tab${cap}`).classList.toggle('active', t === tab);
         document.getElementById(`sec-${t}`).style.display = t === tab ? 'flex' : 'none';
       });
+      fitMobileEmbeds();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -563,6 +631,7 @@
 
       calcGacha();
       renderGachaLogs();
+      fitMobileEmbeds();
     }
 
     let saveTimer = null;
@@ -655,7 +724,6 @@
     function renderGachaLogs() {
       const logs = appState.gachaLogs || [];
 
-      // 고유 스카우트/배너 목록 추출 및 배너별 누적 연수 집계
       const bannerPullMap = new Map();
       logs.forEach(item => {
         const name = (item.banner || '').trim();
@@ -668,12 +736,10 @@
         selectedBannerFilter = '전체';
       }
 
-      // 입력칸 datalist 자동완성 갱신
       document.getElementById('bannerSuggestions').innerHTML = uniqueBanners
         .map(b => `<option value="${escapeAttr(b)}"></option>`)
         .join('');
 
-      // 배너별 모아보기 필터 칩 렌더링
       const filterBar = document.getElementById('bannerFilterBar');
       if (!uniqueBanners.length) {
         filterBar.innerHTML = '';
