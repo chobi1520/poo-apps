@@ -348,7 +348,7 @@
       </div>
 
       <div class="info-note" id="geminiNoteText">
-        ℹ️ Gemini API 키는 반드시 <strong><code>AIzaSy...</code></strong>로 시작해야 합니다. 보안 정책상 실시간 잔여 토큰 그래프는 <strong>[실시간 사용량(AI Studio)]</strong> 페이지에서 직접 확인할 수 있습니다.
+        ℹ️ Google AI Studio에서 발급한 Gemini API 키(<code>AQ...</code> 또는 <code>AIza...</code>)를 등록하면 연결 상태와 사용 가능한 모델 수를 바로 점검합니다. 상세 토큰 사용량은 <strong>[실시간 사용량(AI Studio)]</strong> 버튼에서 확인하세요.
       </div>
     </section>
 
@@ -392,8 +392,8 @@
         <label class="form-label">GitHub Personal Access Token (PAT)</label>
         <input type="password" id="inGhToken" class="input-box" placeholder="ghp_... 또는 github_pat_..." />
 
-        <label class="form-label">Gemini API Key (AIzaSy...로 시작)</label>
-        <input type="password" id="inGeminiKey" class="input-box" placeholder="AIzaSy..." />
+        <label class="form-label">Gemini API Key (AQ... 또는 AIza...)</label>
+        <input type="password" id="inGeminiKey" class="input-box" placeholder="AQ.Ab8... 또는 AIzaSy..." />
 
         <label class="form-label">ImgBB 무료 API Key</label>
         <input type="password" id="inImgbbKey" class="input-box" placeholder="ImgBB API 키 입력" />
@@ -530,17 +530,14 @@
         return;
       }
 
-      if (!geminiKey.startsWith('AIza')) {
-        pill.textContent = '⚠️ 키 형식 오류';
-        pill.className = 'status-pill err';
-        countEl.textContent = 'AIzaSy... 키 필요';
-        noteEl.innerHTML = '⚠️ 입력하신 키가 <code>AIzaSy...</code>로 시작하지 않습니다. Google AI Studio에서 발급한 API 키를 입력해 주세요.';
-        return;
-      }
-
       pill.textContent = '↻ 확인 중...';
       try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(geminiKey)}`);
+        // AQ... 신형 키와 AIza... 구형 키 모두 지원하는 x-goog-api-key 헤더 방식으로 조회
+        const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models', {
+          headers: {
+            'x-goog-api-key': geminiKey
+          }
+        });
         const data = await res.json();
         if (res.ok && Array.isArray(data.models)) {
           const genModels = data.models.filter(m => (m.supportedGenerationMethods || []).includes('generateContent'));
