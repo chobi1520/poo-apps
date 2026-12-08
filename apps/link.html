@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>푸딩피드🍮 </title>
+  <title>푸딩피드 🍮 - 나만의 SNS 북마크</title>
   <style>
     :root {
       --bg-color: #f4f6f9;
@@ -171,7 +171,7 @@
       padding: 0 16px;
     }
 
-    /* 빠른 글쓰기 카드 */
+    /* 글쓰기 카드 */
     .composer-card {
       background: var(--surface-color);
       border: 1px solid var(--border-color);
@@ -291,6 +291,12 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .post-card.highlight-post {
+      border-color: var(--accent-color);
+      box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
     .post-header {
@@ -779,6 +785,43 @@
       return res.json();
     }
 
+    function handleDeepLinkFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const postIdParam = params.get('postId');
+      if (!postIdParam) return;
+
+      const idx = feedData.posts.findIndex(p => String(p.id) === String(postIdParam));
+      if (idx === -1) return;
+
+      const targetPost = feedData.posts[idx];
+      selectedCategory = '전체';
+      searchKeyword = '';
+      document.getElementById('searchInput').value = '';
+      currentPage = Math.floor(idx / ITEMS_PER_PAGE) + 1;
+
+      renderCategoryUI();
+      renderFeed();
+
+      setTimeout(() => {
+        const cardEl = document.getElementById(`bmPost_${targetPost.id}`);
+        if (!cardEl) return;
+        cardEl.classList.add('highlight-post');
+
+        if (window.parent && window.parent !== window) {
+          try {
+            const frameEl = window.parent.document.getElementById('embeddedAppFrame');
+            if (frameEl) {
+              const frameTop = frameEl.getBoundingClientRect().top + window.parent.scrollY;
+              const cardTop = cardEl.getBoundingClientRect().top;
+              window.parent.scrollTo({ top: Math.max(0, frameTop + cardTop - 24), behavior: 'smooth' });
+              return;
+            }
+          } catch (e) {}
+        }
+        cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 220);
+    }
+
     async function initApp() {
       const badge = document.getElementById('syncBadge');
       if (!githubToken) {
@@ -824,6 +867,7 @@
         applyTitleUI();
         renderCategoryUI();
         renderFeed();
+        handleDeepLinkFromUrl();
       } catch (err) {
         badge.textContent = '⚠️ 연결 오류';
         badge.style.color = '#f04452';
@@ -1354,7 +1398,7 @@
       listEl.innerHTML = pageItems.map(post => {
         const displayTitle = getPostDisplayTitle(post);
         return `
-          <article class="post-card">
+          <article class="post-card" id="bmPost_${post.id}">
             <div class="post-header">
               <div class="post-title-area">
                 <div class="post-title-row">
