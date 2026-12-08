@@ -202,6 +202,14 @@
       margin-bottom: 5px;
     }
 
+    .upload-status {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 4px;
+      min-height: 16px;
+    }
+
     /* 짧은 블로그 피드 스타일 */
     .post-list {
       display: flex;
@@ -513,7 +521,8 @@
             <div id="syncStatus" style="font-size:0.68rem; color:var(--green); font-weight:700;">● 로컬 저장 모드</div>
           </div>
         </div>
-        <div style="display:flex; gap:6px;">
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn-chip" onclick="openImgbbModal()">🖼️ 이미지 API 설정</button>
           <button type="button" class="btn-chip primary" id="headerAddDdayBtn" style="display:none;" onclick="openDdayModal()">+ D-Day 추가</button>
           <button type="button" class="btn-chip" onclick="toggleDark()">🌓</button>
         </div>
@@ -531,7 +540,7 @@
     <section class="card">
       <div class="card-head">
         <h2>✍️ 새 짧은 글 쓰기</h2>
-        <span style="font-size:0.75rem; color:var(--muted);">포스타입·네이버 블로그 복사 지원</span>
+        <span style="font-size:0.75rem; color:var(--muted);" id="imgHostHint">사진 선택 시 자동 URL 변환</span>
       </div>
 
       <form onsubmit="addPost(event)">
@@ -541,9 +550,10 @@
 
         <div class="attach-grid">
           <div class="attach-box">
-            <label>🖼️ 이미지 첨부 (파일 선택 또는 URL)</label>
-            <input type="text" id="postImgUrl" class="input-box" style="margin-bottom:6px; padding:7px 9px; font-size:0.8rem;" placeholder="https://이미지주소..." />
-            <input type="file" id="postImgFile" accept="image/*" style="font-size:0.75rem; width:100%;" onchange="handleImageUpload(event, 'postImgUrl')" />
+            <label>🖼️ 이미지 업로드 → 자동 링크 변환</label>
+            <input type="text" id="postImgUrl" class="input-box" style="margin-bottom:6px; padding:7px 9px; font-size:0.8rem;" placeholder="사진 선택 시 https://i.ibb.co/... 자동 입력" />
+            <input type="file" id="postImgFile" accept="image/*" style="font-size:0.75rem; width:100%;" onchange="uploadImageToImgbb(event, 'postImgUrl', 'createUploadStatus')" />
+            <div class="upload-status" id="createUploadStatus"></div>
           </div>
 
           <div class="attach-box">
@@ -590,6 +600,29 @@
     <div id="ddayGrid" style="display:flex; flex-direction:column; gap:12px;"></div>
   </main>
 
+  <!-- ImgBB API 키 설정 모달 -->
+  <div class="modal-bg" id="imgbbModal" onclick="if(event.target===this) closeImgbbModal()">
+    <div class="modal-sheet">
+      <div class="card-head">
+        <h2>🖼️ ImgBB 무료 이미지 링크 API 설정</h2>
+        <button type="button" class="btn-chip" onclick="closeImgbbModal()">닫기</button>
+      </div>
+      <p style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;">
+        <strong>api.imgbb.com</strong>에서 무료 가입 후 <strong>Get API key</strong>로 받은 키를 한 번만 저장해 두면, 사진을 고를 때마다 자동으로 영구 이미지 링크(<code>https://i.ibb.co/...</code>)로 변환됩니다. (키가 없어도 기기 내 압축 이미지로 자동 첨부됩니다.)
+      </p>
+      <form onsubmit="saveImgbbKey(event)">
+        <div class="form-group">
+          <label>ImgBB API Key</label>
+          <input type="text" id="imgbbKeyInput" class="input-box" placeholder="예: 8a9b1c2d3e4f5g6h..." />
+        </div>
+        <div style="display:flex; gap:8px;">
+          <a href="https://api.imgbb.com/" target="_blank" rel="noopener noreferrer" class="btn-chip" style="text-align:center; padding:11px; flex:1;">🔑 API 키 발급받기</a>
+          <button type="submit" class="btn-chip primary" style="padding:11px; flex:1; font-size:0.9rem;">저장하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- 짧은 글 수정 모달 -->
   <div class="modal-bg" id="editPostModal" onclick="if(event.target===this) closeEditPostModal()">
     <div class="modal-sheet">
@@ -612,9 +645,10 @@
           <input type="text" id="editPostTags" class="input-box" />
         </div>
         <div class="form-group">
-          <label>🖼️ 이미지 URL 또는 새 사진 선택 (비우면 삭제)</label>
+          <label>🖼️ 이미지 URL 또는 새 사진 업로드 (비우면 삭제)</label>
           <input type="text" id="editPostImg" class="input-box" style="margin-bottom:6px;" placeholder="https://..." />
-          <input type="file" accept="image/*" style="font-size:0.78rem;" onchange="handleImageUpload(event, 'editPostImg')" />
+          <input type="file" accept="image/*" style="font-size:0.78rem;" onchange="uploadImageToImgbb(event, 'editPostImg', 'editUploadStatus')" />
+          <div class="upload-status" id="editUploadStatus"></div>
         </div>
         <div class="form-group">
           <label>🔗 링크 URL</label>
@@ -657,11 +691,13 @@
 
   <script>
     const TOKEN_STORAGE_KEY = 'gh_app_studio_pat_v1';
+    const IMGBB_KEY_STORAGE = 'imgbb_free_api_key_v1';
     const GIST_FILENAME = 'my-short-blog-and-dday.json';
     const GIST_DESC = 'Short Blog Feed & D-Day Calendar Data';
     const POSTS_PER_PAGE = 5;
 
     const githubToken = localStorage.getItem(TOKEN_STORAGE_KEY) || '';
+    let imgbbApiKey = localStorage.getItem(IMGBB_KEY_STORAGE) || '';
     let currentGistId = null;
 
     function toDateStr(dt) {
@@ -687,7 +723,7 @@
           id: 1,
           date: toDateStr(todayObj),
           title: '짧은 블로그처럼 쓰는 오늘의 메모',
-          body: '글을 적고 [블로그 복사]를 누르면 포스타입이나 네이버 블로그 에디터에 바로 붙여넣을 수 있도록 복사됩니다.',
+          body: '상단 [🖼️ 이미지 API 설정]에 ImgBB 무료 API 키를 한 번만 입력해 두면, 사진 선택 시 자동으로 영구 이미지 URL이 생성됩니다.',
           tags: '블로그, 메모, 기록',
           img: '',
           link: '',
@@ -704,6 +740,89 @@
         }
       ]
     };
+
+    function updateImgbbHint() {
+      const hint = document.getElementById('imgHostHint');
+      if (hint) {
+        hint.textContent = imgbbApiKey
+          ? '✅ ImgBB 자동 링크 변환 활성됨'
+          : '💡 상단 [이미지 API 설정] 시 영구 URL 자동 변환';
+      }
+    }
+
+    function openImgbbModal() {
+      document.getElementById('imgbbKeyInput').value = imgbbApiKey;
+      document.getElementById('imgbbModal').classList.add('open');
+    }
+
+    function closeImgbbModal() {
+      document.getElementById('imgbbModal').classList.remove('open');
+    }
+
+    function saveImgbbKey(e) {
+      e.preventDefault();
+      imgbbApiKey = document.getElementById('imgbbKeyInput').value.trim();
+      localStorage.setItem(IMGBB_KEY_STORAGE, imgbbApiKey);
+      updateImgbbHint();
+      closeImgbbModal();
+      alert(imgbbApiKey ? '✅ ImgBB API 키가 저장되었습니다! 이제 사진을 고르면 자동으로 URL이 생성됩니다.' : 'API 키가 비워졌습니다.');
+    }
+
+    // ImgBB API로 이미지 직접 업로드 → 영구 Direct Link 반환 (키 미설정 시 로컬 압축 fallback)
+    async function uploadImageToImgbb(event, targetInputId, statusElId) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const statusEl = document.getElementById(statusElId);
+
+      // ImgBB API 키가 있으면 서버로 업로드해 직접 URL 획득
+      if (imgbbApiKey) {
+        if (statusEl) statusEl.textContent = '⏳ 이미지 링크 생성 중...';
+        try {
+          const formData = new FormData();
+          formData.append('image', file);
+
+          const res = await fetch(`https://api.imgbb.com/1/upload?key=${encodeURIComponent(imgbbApiKey)}`, {
+            method: 'POST',
+            body: formData
+          });
+          const data = await res.json();
+
+          if (data && data.success && data.data && data.data.url) {
+            document.getElementById(targetInputId).value = data.data.url;
+            if (statusEl) statusEl.textContent = '✅ 영구 이미지 URL 생성 완료!';
+            return;
+          } else {
+            throw new Error(data?.error?.message || '업로드 실패');
+          }
+        } catch (err) {
+          if (statusEl) statusEl.textContent = '⚠️ API 업로드 실패 — 기기 내 압축 이미지로 대체합니다.';
+        }
+      }
+
+      // API 키가 없거나 실패 시 브라우저 내 리사이즈 Data URL로 저장
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const max = 720;
+          let w = img.width, h = img.height;
+          if (w > max || h > max) {
+            if (w > h) { h = Math.round((h * max) / w); w = max; }
+            else { w = Math.round((w * max) / h); h = max; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          document.getElementById(targetInputId).value = canvas.toDataURL('image/jpeg', 0.82);
+          if (statusEl && !imgbbApiKey) {
+            statusEl.textContent = '📎 기기 내 이미지 첨부됨 (외부 URL 필요 시 상단 API 설정)';
+          }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
 
     function switchMainCategory(cat) {
       const isMemo = cat === 'memo';
@@ -725,7 +844,6 @@
         .join(' ');
     }
 
-    // 포스타입 · 네이버 블로그용 클립보드 복사 (HTML 서식 + 플레인 텍스트 동시 지원)
     async function copyForBlog(postId) {
       const p = appData.posts.find(x => x.id === postId);
       if (!p) return;
@@ -769,7 +887,7 @@
         } else {
           await navigator.clipboard.writeText(plainLines);
         }
-        alert('📋 포스타입·네이버 블로그용으로 복사되었습니다! 에디터에서 붙여넣기(Ctrl+V / 길게 눌러 붙여넣기) 하세요.');
+        alert('📋 포스타입·네이버 블로그용으로 복사되었습니다! 에디터에서 붙여넣기 하세요.');
       } catch (err) {
         const ta = document.createElement('textarea');
         ta.value = plainLines;
@@ -779,29 +897,6 @@
         document.body.removeChild(ta);
         alert('📋 블로그용 텍스트가 복사되었습니다!');
       }
-    }
-
-    function handleImageUpload(event, targetInputId) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          const max = 720;
-          let w = img.width, h = img.height;
-          if (w > max || h > max) {
-            if (w > h) { h = Math.round((h * max) / w); w = max; }
-            else { w = Math.round((w * max) / h); h = max; }
-          }
-          const canvas = document.createElement('canvas');
-          canvas.width = w; canvas.height = h;
-          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-          document.getElementById(targetInputId).value = canvas.toDataURL('image/jpeg', 0.82);
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
     }
 
     function buildVideoEmbedHtml(rawUrl) {
@@ -851,6 +946,7 @@
     }
 
     async function initApp() {
+      updateImgbbHint();
       const localRaw = localStorage.getItem('short_blog_dday_v1');
       if (localRaw) {
         try { appData = { ...appData, ...JSON.parse(localRaw) }; } catch (e) {}
@@ -1016,6 +1112,7 @@
       document.getElementById('postTagsInput').value = '';
       document.getElementById('postImgUrl').value = '';
       document.getElementById('postImgFile').value = '';
+      document.getElementById('createUploadStatus').textContent = '';
       document.getElementById('postLinkUrl').value = '';
       document.getElementById('postVideoUrl').value = '';
 
@@ -1032,6 +1129,7 @@
       document.getElementById('editPostBody').value = target.body || '';
       document.getElementById('editPostTags').value = target.tags || '';
       document.getElementById('editPostImg').value = target.img || '';
+      document.getElementById('editUploadStatus').textContent = '';
       document.getElementById('editPostLink').value = target.link || '';
       document.getElementById('editPostVideo').value = target.video || '';
       document.getElementById('editPostModal').classList.add('open');
