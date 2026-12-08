@@ -26,14 +26,17 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html, body {
+      overflow-x: clip;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
       background-color: var(--bg-color);
       color: var(--text-primary);
       line-height: 1.55;
       min-height: 100vh;
-      transition: background-color 0.2s, color 0.2s;
-      padding-bottom: 80px;
+      padding-bottom: 48px;
     }
 
     /* 상단 고정 네비게이션 */
@@ -55,7 +58,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       gap: 8px;
       margin-bottom: 10px;
     }
@@ -64,41 +67,40 @@
       display: flex;
       align-items: center;
       gap: 8px;
-    }
-
-    .back-btn {
-      text-decoration: none;
-      background: var(--accent-soft);
-      color: var(--accent-color);
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 10px;
+      min-width: 0;
+      flex: 1;
     }
 
     .header-avatar {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       object-fit: cover;
       border: 1px solid var(--border-color);
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .page-title {
-      font-size: 1.06rem;
+      font-size: 1.04rem;
       font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .sync-badge {
       font-size: 0.72rem;
       font-weight: 600;
       color: #0ca678;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .header-btns {
       display: flex;
       gap: 6px;
+      flex-shrink: 0;
     }
 
     .btn-pill {
@@ -110,6 +112,7 @@
       font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .btn-pill.accent {
@@ -175,10 +178,6 @@
       max-width: 680px;
       margin: 16px auto 0;
       padding: 0 16px;
-    }
-
-    .container.grid-layout {
-      max-width: 960px;
     }
 
     /* SNS 스타일 빠른 글쓰기 카드 */
@@ -281,23 +280,11 @@
       outline: none;
     }
 
-    /* 피드 목록 레이아웃 */
+    /* 피드 목록 */
     .feed-list {
       display: flex;
       flex-direction: column;
       gap: 16px;
-    }
-
-    .container.grid-layout .feed-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
-      gap: 16px;
-    }
-
-    @media (max-width: 600px) {
-      .container.grid-layout .feed-list {
-        grid-template-columns: 1fr;
-      }
     }
 
     /* 개별 SNS 북마크 포스트 카드 */
@@ -405,7 +392,7 @@
       cursor: pointer;
     }
 
-    /* 임베딩 영역 스타일 */
+    /* 임베딩 영역 */
     .embed-box {
       border-radius: 12px;
       overflow: hidden;
@@ -415,8 +402,9 @@
 
     .playlist-banner {
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       padding: 7px 12px;
       font-size: 0.76rem;
       font-weight: 700;
@@ -425,11 +413,19 @@
       border-bottom: 1px solid var(--border-color);
     }
 
+    .playlist-open-link {
+      color: var(--accent-color);
+      text-decoration: none;
+      font-size: 0.74rem;
+      white-space: nowrap;
+    }
+
     .video-responsive {
       position: relative;
       padding-bottom: 56.25%;
       height: 0;
       overflow: hidden;
+      background: #000;
     }
 
     .video-responsive iframe {
@@ -580,74 +576,22 @@
       margin: 12px 0 6px;
     }
 
-    .theme-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .theme-option {
-      padding: 9px 10px;
-      border-radius: 11px;
-      border: 2px solid var(--border-color);
-      background: var(--bg-color);
-      color: var(--text-primary);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: left;
-    }
-
-    .theme-option.active {
-      border-color: var(--accent-color);
-      background: var(--accent-soft);
-    }
-
-    /* 커스텀 컬러 피커 그리드 */
-    .color-picker-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .color-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border-color);
-      background: var(--bg-color);
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-
-    .color-item input[type="color"] {
-      width: 30px;
-      height: 26px;
-      border: none;
-      background: none;
-      cursor: pointer;
-      padding: 0;
-    }
-
     /* 아이콘 이미지 설정 박스 */
     .avatar-setting-row {
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
 
     .avatar-preview-lg {
-      width: 54px;
-      height: 54px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid var(--accent-color);
       flex-shrink: 0;
+      background: var(--bg-color);
     }
 
     /* 카테고리 관리 리스트 */
@@ -685,17 +629,16 @@
 
   <!-- 상단 고정 헤더 -->
   <header class="sticky-header">
-    <div class="header-inner" id="headerInner">
+    <div class="header-inner">
       <div class="top-row">
         <div class="brand-area">
-          <a href="../index.html" class="back-btn">← 허브</a>
-          <img id="headerAvatar" class="header-avatar" src="" alt="아이콘" onclick="openDesignModal()" title="클릭해서 아이콘 및 디자인 변경" />
+          <img id="headerAvatar" class="header-avatar" src="" alt="아이콘" onclick="openProfileModal()" title="클릭해서 아이콘 이미지 변경" />
           <span class="page-title" id="feedTitle">푸딩피드 🍮</span>
           <span class="sync-badge" id="syncBadge">● 연결 중</span>
         </div>
         <div class="header-btns">
           <button type="button" class="btn-pill" onclick="openCatModal()">⚙️ 카테고리</button>
-          <button type="button" class="btn-pill" onclick="openDesignModal()">🎨 디자인</button>
+          <button type="button" class="btn-pill" onclick="openProfileModal()">🖼️ 아이콘 설정</button>
         </div>
       </div>
 
@@ -708,11 +651,11 @@
     </div>
   </header>
 
-  <main class="container" id="mainContainer">
+  <main class="container">
     <!-- SNS 글쓰기 / 북마크 등록 영역 -->
     <section class="composer-card">
       <div class="composer-top">
-        <img id="composerAvatar" class="user-avatar" src="" alt="프로필" onclick="openDesignModal()" title="클릭해서 내 아이콘 변경" />
+        <img id="composerAvatar" class="user-avatar" src="" alt="프로필" onclick="openProfileModal()" title="클릭해서 아이콘 이미지 변경" />
         <div class="composer-fields">
           <textarea id="postTextInput" class="composer-textarea" placeholder="지금 저장하고 싶은 생각이나 짧은 메모를 남겨보세요..."></textarea>
           <input type="text" id="postEmbedInput" class="embed-input-box" placeholder="🔗 웹사이트 URL, 유튜브 영상/재생목록 링크, SNS 임베드 코드 붙여넣기" />
@@ -769,22 +712,16 @@
     </div>
   </div>
 
-  <!-- 디자인 & 내 아이콘 커스터마이징 모달 -->
-  <div class="modal-bg" id="designModal" onclick="if(event.target===this) closeDesignModal()">
+  <!-- 아이콘 이미지 & 프로필 설정 모달 (디자인 기능 제거됨) -->
+  <div class="modal-bg" id="profileModal" onclick="if(event.target===this) closeProfileModal(false)">
     <div class="modal-card">
-      <h3>🎨 아이콘 & 피드 디자인 설정</h3>
+      <h3>🖼️ 아이콘 이미지 & 프로필 설정</h3>
 
-      <p class="section-label">피드 이름 & 작성자 닉네임</p>
-      <div style="display:flex; gap:8px;">
-        <input type="text" id="designTitleInput" class="embed-input-box" placeholder="피드 이름 (예: 푸딩피드 🍮)" />
-        <input type="text" id="designNicknameInput" class="embed-input-box" placeholder="내 닉네임" />
-      </div>
-
-      <p class="section-label">내 프로필 아이콘 이미지 직접 설정</p>
+      <p class="section-label">프로필 아이콘 이미지</p>
       <div class="avatar-setting-row">
-        <img id="designAvatarPreview" class="avatar-preview-lg" src="" alt="미리보기" />
+        <img id="profileAvatarPreview" class="avatar-preview-lg" src="" alt="미리보기" />
         <div style="flex:1; min-width:0;">
-          <input type="text" id="designAvatarUrlInput" class="embed-input-box" style="margin-bottom:6px;" placeholder="이미지 주소(URL) 붙여넣기" oninput="previewAvatarUrl(this.value)" />
+          <input type="text" id="profileAvatarUrlInput" class="embed-input-box" style="margin-bottom:6px;" placeholder="이미지 주소(URL) 붙여넣기" oninput="previewAvatarUrl(this.value)" />
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <label class="btn-pill" style="display:inline-block;">
               📁 사진 파일 선택
@@ -795,42 +732,15 @@
         </div>
       </div>
 
-      <p class="section-label">레이아웃 스타일</p>
-      <div class="theme-grid">
-        <button type="button" class="theme-option" id="layout-feed" onclick="setLayout('feed')">📱 SNS 타임라인 (1열)</button>
-        <button type="button" class="theme-option" id="layout-grid" onclick="setLayout('grid')">🗂️ 카드 그리드 (2열)</button>
-      </div>
-
-      <p class="section-label">추천 컬러 프리셋</p>
-      <div class="theme-grid">
-        <button type="button" class="theme-option" id="preset-light" onclick="applyColorPreset('light')">☀️ 기본 화이트</button>
-        <button type="button" class="theme-option" id="preset-dark" onclick="applyColorPreset('dark')">🌙 다크 모드</button>
-        <button type="button" class="theme-option" id="preset-cream" onclick="applyColorPreset('cream')">🍮 따뜻한 크림</button>
-        <button type="button" class="theme-option" id="preset-purple" onclick="applyColorPreset('purple')">🔮 퍼플 감성</button>
-      </div>
-
-      <p class="section-label">직접 색상 고르기 (커스텀 컬러)</p>
-      <div class="color-picker-grid">
-        <label class="color-item">
-          <span>전체 배경색</span>
-          <input type="color" id="pickerBg" oninput="updateCustomColor('bg', this.value)" />
-        </label>
-        <label class="color-item">
-          <span>카드 배경색</span>
-          <input type="color" id="pickerSurface" oninput="updateCustomColor('surface', this.value)" />
-        </label>
-        <label class="color-item">
-          <span>기본 글자색</span>
-          <input type="color" id="pickerText" oninput="updateCustomColor('text', this.value)" />
-        </label>
-        <label class="color-item">
-          <span>포인트 강조색</span>
-          <input type="color" id="pickerAccent" oninput="updateCustomColor('accent', this.value)" />
-        </label>
+      <p class="section-label">피드 이름 & 작성자 닉네임</p>
+      <div style="display:flex; gap:8px; margin-bottom:14px;">
+        <input type="text" id="profileTitleInput" class="embed-input-box" style="margin-bottom:0;" placeholder="피드 이름 (예: 푸딩피드 🍮)" />
+        <input type="text" id="profileNicknameInput" class="embed-input-box" style="margin-bottom:0;" placeholder="내 닉네임" />
       </div>
 
       <div style="display:flex; justify-content:flex-end; gap:8px;">
-        <button type="button" class="btn-pill accent" onclick="closeDesignModal()">저장 및 적용 완료</button>
+        <button type="button" class="btn-pill" onclick="closeProfileModal(false)">취소</button>
+        <button type="button" class="btn-pill accent" onclick="closeProfileModal(true)">저장하기</button>
       </div>
     </div>
   </div>
@@ -840,27 +750,18 @@
     const BOOKMARK_GIST_FILENAME = 'my-pudding-bookmarks.json';
     const ITEMS_PER_PAGE = 10;
 
-    const COLOR_PRESETS = {
-      light:  { bg: '#f4f6f9', surface: '#ffffff', text: '#191f28', accent: '#3182f6' },
-      dark:   { bg: '#121417', surface: '#1c1f24', text: '#f2f4f6', accent: '#4c9aff' },
-      cream:  { bg: '#fbf7f0', surface: '#fffdf9', text: '#3b2f2f', accent: '#d97724' },
-      purple: { bg: '#f6f3fb', surface: '#ffffff', text: '#241b35', accent: '#7c3aed' }
-    };
-
     let githubToken = localStorage.getItem(TOKEN_STORAGE_KEY) || '';
     let githubDefaultUser = { login: '나', avatar: '' };
     let bookmarkGistId = null;
     let selectedCategory = '전체';
     let currentPage = 1;
     let searchKeyword = '';
+    let tempAvatarValue = '';
 
     let feedData = {
       title: '푸딩피드 🍮',
       nickname: '',
       customAvatar: '',
-      layout: 'feed',
-      preset: 'light',
-      colors: { ...COLOR_PRESETS.light },
       categories: ['영상', '웹사이트', 'SNS', '기타'],
       posts: []
     };
@@ -898,15 +799,11 @@
           bookmarkGistId = found.id;
           const detail = await ghFetch(`https://api.github.com/gists/${bookmarkGistId}`);
           const parsed = JSON.parse(detail.files[BOOKMARK_GIST_FILENAME].content);
-          const legacyTheme = parsed.theme && COLOR_PRESETS[parsed.theme] ? parsed.theme : 'light';
 
           feedData = {
             title: parsed.title || '푸딩피드 🍮',
             nickname: parsed.nickname || '',
             customAvatar: parsed.customAvatar || '',
-            layout: parsed.layout || 'feed',
-            preset: parsed.preset || legacyTheme,
-            colors: parsed.colors || { ...COLOR_PRESETS[legacyTheme] },
             categories: Array.isArray(parsed.categories) && parsed.categories.length > 0
               ? parsed.categories
               : ['영상', '웹사이트', 'SNS', '기타'],
@@ -930,7 +827,7 @@
 
         badge.textContent = '● 동기화됨';
         badge.style.color = '#0ca678';
-        applyDesignState();
+        applyProfileUI();
         renderCategoryUI();
         renderFeed();
       } catch (err) {
@@ -970,7 +867,44 @@
       return feedData.nickname || githubDefaultUser.login;
     }
 
-    /* 유튜브 재생목록 / 단일영상 / SNS / 일반 웹사이트 임베드 파서 */
+    function applyProfileUI() {
+      document.getElementById('feedTitle').textContent = feedData.title;
+      document.title = feedData.title;
+      const avatarSrc = getActiveAvatar();
+      document.getElementById('headerAvatar').src = avatarSrc;
+      document.getElementById('composerAvatar').src = avatarSrc;
+    }
+
+    /* 유튜브 재생목록 / 단일영상 / Shorts / SNS / 웹사이트 임베드 파서 */
+    function parseYouTubeUrl(val) {
+      try {
+        const u = new URL(val.startsWith('http') ? val : `https://${val}`);
+        const host = u.hostname.replace(/^www\./, '').toLowerCase();
+        const isYT = host === 'youtube.com' || host === 'm.youtube.com' || host === 'music.youtube.com' || host === 'youtu.be' || host === 'youtube-nocookie.com';
+        if (!isYT) return null;
+
+        let listId = u.searchParams.get('list') || '';
+        let videoId = u.searchParams.get('v') || '';
+
+        if (host === 'youtu.be') {
+          videoId = u.pathname.split('/').filter(Boolean)[0] || videoId;
+        } else {
+          const parts = u.pathname.split('/').filter(Boolean);
+          if ((parts[0] === 'shorts' || parts[0] === 'embed' || parts[0] === 'live') && parts[1] && parts[1] !== 'videoseries') {
+            videoId = parts[1];
+          }
+        }
+
+        if (videoId && !/^[a-zA-Z0-9_-]{11}$/.test(videoId)) videoId = '';
+        if (listId && !/^[a-zA-Z0-9_-]+$/.test(listId)) listId = '';
+
+        if (!listId && !videoId) return null;
+        return { videoId, listId, originalUrl: u.href };
+      } catch (e) {
+        return null;
+      }
+    }
+
     function renderEmbedContent(rawInput) {
       if (!rawInput || !rawInput.trim()) return '';
       const val = rawInput.trim();
@@ -980,46 +914,47 @@
         return `<div class="embed-box"><div class="raw-embed-wrap">${val}</div></div>`;
       }
 
-      // 2. 유튜브 재생목록(list=...) 감지 (재생목록 전용 URL 및 영상+재생목록 URL 모두 지원)
-      const listMatch = val.match(/(?:youtube\.com|youtu\.be).*?[?&]list=([a-zA-Z0-9_-]+)/);
-      const vidMatch = val.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      // 2. 유튜브 재생목록 및 단일 영상 / Shorts (YouTube Music·모바일 링크 포함)
+      const yt = parseYouTubeUrl(val);
+      if (yt) {
+        const iframeAttrs = 'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"';
 
-      if (listMatch) {
-        const listId = listMatch[1];
-        const embedSrc = vidMatch
-          ? `https://www.youtube.com/embed/${vidMatch[1]}?list=${listId}`
-          : `https://www.youtube.com/embed/videoseries?list=${listId}`;
+        if (yt.listId) {
+          const embedSrc = yt.videoId
+            ? `https://www.youtube.com/embed/${yt.videoId}?list=${encodeURIComponent(yt.listId)}&rel=0`
+            : `https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(yt.listId)}&rel=0`;
+          return `
+            <div class="embed-box">
+              <div class="playlist-banner">
+                <span>📑 YouTube 재생목록 플레이어</span>
+                <a href="${escapeHtml(yt.originalUrl)}" target="_blank" rel="noopener noreferrer" class="playlist-open-link">유튜브에서 열기 ↗</a>
+              </div>
+              <div class="video-responsive">
+                <iframe src="${embedSrc}" title="YouTube Playlist" ${iframeAttrs}></iframe>
+              </div>
+            </div>`;
+        }
+
         return `
           <div class="embed-box">
-            <div class="playlist-banner">📑 YouTube 재생목록 플레이어 (우측 상단 메뉴에서 전체 목록 선택 가능)</div>
             <div class="video-responsive">
-              <iframe src="${embedSrc}" allowfullscreen loading="lazy"></iframe>
+              <iframe src="https://www.youtube.com/embed/${yt.videoId}?rel=0" title="YouTube Video" ${iframeAttrs}></iframe>
             </div>
           </div>`;
       }
 
-      // 3. 유튜브 단일 영상 / Shorts 자동 임베드
-      if (vidMatch) {
-        return `
-          <div class="embed-box">
-            <div class="video-responsive">
-              <iframe src="https://www.youtube.com/embed/${vidMatch[1]}" allowfullscreen loading="lazy"></iframe>
-            </div>
-          </div>`;
-      }
-
-      // 4. 비메오(Vimeo) 자동 임베드
+      // 3. 비메오(Vimeo) 자동 임베드
       const vimeoMatch = val.match(/vimeo\.com\/(\d+)/);
       if (vimeoMatch) {
         return `
           <div class="embed-box">
             <div class="video-responsive">
-              <iframe src="https://player.vimeo.com/video/${vimeoMatch[1]}" allowfullscreen loading="lazy"></iframe>
+              <iframe src="https://player.vimeo.com/video/${vimeoMatch[1]}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
             </div>
           </div>`;
       }
 
-      // 5. X (트위터) 링크 자동 임베드
+      // 4. X (트위터) 링크 자동 임베드
       if (/^https?:\/\/(www\.)?(twitter\.com|x\.com)\/.+\/status\/\d+/.test(val)) {
         const tweetUrl = val.replace('x.com', 'twitter.com');
         return `
@@ -1030,7 +965,7 @@
           </div>`;
       }
 
-      // 6. 일반 웹사이트 URL 카드
+      // 5. 일반 웹사이트 URL 카드
       try {
         const urlObj = new URL(val.startsWith('http') ? val : `https://${val}`);
         const faviconUrl = `https://www.google.com/s2/favicons?sz=64&domain=${urlObj.hostname}`;
@@ -1368,86 +1303,36 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    /* 디자인 & 커스텀 컬러 & 아이콘 이미지 설정 */
-    function hexToRgba(hex, alpha) {
-      const clean = hex.replace('#', '');
-      const num = parseInt(clean, 16);
-      const r = (num >> 16) & 255;
-      const g = (num >> 8) & 255;
-      const b = num & 255;
-      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    /* 아이콘 이미지 & 프로필 설정 */
+    function openProfileModal() {
+      tempAvatarValue = feedData.customAvatar || '';
+      document.getElementById('profileTitleInput').value = feedData.title;
+      document.getElementById('profileNicknameInput').value = feedData.nickname || '';
+      document.getElementById('profileAvatarUrlInput').value = tempAvatarValue.startsWith('data:') ? '' : tempAvatarValue;
+      document.getElementById('profileAvatarPreview').src = tempAvatarValue || githubDefaultUser.avatar;
+      document.getElementById('profileModal').classList.add('open');
     }
 
-    function applyDesignState() {
-      const root = document.documentElement;
-      const c = feedData.colors || COLOR_PRESETS.light;
+    async function closeProfileModal(shouldSave) {
+      document.getElementById('profileModal').classList.remove('open');
+      if (!shouldSave) return;
 
-      root.style.setProperty('--bg-color', c.bg);
-      root.style.setProperty('--surface-color', c.surface);
-      root.style.setProperty('--text-primary', c.text);
-      root.style.setProperty('--text-secondary', hexToRgba(c.text, 0.62));
-      root.style.setProperty('--accent-color', c.accent);
-      root.style.setProperty('--accent-soft', hexToRgba(c.accent, 0.13));
-      root.style.setProperty('--border-color', hexToRgba(c.text, 0.15));
-
-      document.getElementById('feedTitle').textContent = feedData.title;
-      document.title = feedData.title;
-
-      const avatarSrc = getActiveAvatar();
-      document.getElementById('headerAvatar').src = avatarSrc;
-      document.getElementById('composerAvatar').src = avatarSrc;
-
-      const container = document.getElementById('mainContainer');
-      const headerInner = document.getElementById('headerInner');
-      if (feedData.layout === 'grid') {
-        container.classList.add('grid-layout');
-        headerInner.style.maxWidth = '960px';
-      } else {
-        container.classList.remove('grid-layout');
-        headerInner.style.maxWidth = '680px';
-      }
-
-      document.querySelectorAll('.theme-option').forEach(btn => btn.classList.remove('active'));
-      const activePreset = document.getElementById(`preset-${feedData.preset}`);
-      const activeLayout = document.getElementById(`layout-${feedData.layout}`);
-      if (activePreset) activePreset.classList.add('active');
-      if (activeLayout) activeLayout.classList.add('active');
-
-      document.getElementById('pickerBg').value = c.bg;
-      document.getElementById('pickerSurface').value = c.surface;
-      document.getElementById('pickerText').value = c.text;
-      document.getElementById('pickerAccent').value = c.accent;
-    }
-
-    function openDesignModal() {
-      document.getElementById('designTitleInput').value = feedData.title;
-      document.getElementById('designNicknameInput').value = feedData.nickname || '';
-      document.getElementById('designAvatarUrlInput').value = feedData.customAvatar.startsWith('data:') ? '' : feedData.customAvatar;
-      document.getElementById('designAvatarPreview').src = getActiveAvatar();
-      applyDesignState();
-      document.getElementById('designModal').classList.add('open');
-    }
-
-    async function closeDesignModal() {
-      const nextTitle = document.getElementById('designTitleInput').value.trim();
-      const nextNick = document.getElementById('designNicknameInput').value.trim();
+      const nextTitle = document.getElementById('profileTitleInput').value.trim();
+      const nextNick = document.getElementById('profileNicknameInput').value.trim();
       if (nextTitle) feedData.title = nextTitle;
       feedData.nickname = nextNick;
+      feedData.customAvatar = tempAvatarValue;
 
-      applyDesignState();
+      applyProfileUI();
       renderFeed();
-      document.getElementById('designModal').classList.remove('open');
       await syncBookmarks();
     }
 
     function previewAvatarUrl(url) {
-      const trimmed = url.trim();
-      feedData.customAvatar = trimmed;
-      document.getElementById('designAvatarPreview').src = getActiveAvatar();
-      applyDesignState();
+      tempAvatarValue = url.trim();
+      document.getElementById('profileAvatarPreview').src = tempAvatarValue || githubDefaultUser.avatar;
     }
 
-    /* 기기에서 선택한 사진을 160x160 원형용 정사각형 데이터로 자동 압축 저장 */
     function handleAvatarFileUpload(event) {
       const file = event.target.files[0];
       if (!file) return;
@@ -1467,11 +1352,9 @@
           const sy = (img.height - minSide) / 2;
           ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
 
-          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
-          feedData.customAvatar = compressedDataUrl;
-          document.getElementById('designAvatarUrlInput').value = '';
-          document.getElementById('designAvatarPreview').src = compressedDataUrl;
-          applyDesignState();
+          tempAvatarValue = canvas.toDataURL('image/jpeg', 0.82);
+          document.getElementById('profileAvatarUrlInput').value = '';
+          document.getElementById('profileAvatarPreview').src = tempAvatarValue;
         };
         img.src = e.target.result;
       };
@@ -1479,27 +1362,9 @@
     }
 
     function resetAvatarToGithub() {
-      feedData.customAvatar = '';
-      document.getElementById('designAvatarUrlInput').value = '';
-      document.getElementById('designAvatarPreview').src = getActiveAvatar();
-      applyDesignState();
-    }
-
-    function applyColorPreset(presetName) {
-      feedData.preset = presetName;
-      feedData.colors = { ...COLOR_PRESETS[presetName] };
-      applyDesignState();
-    }
-
-    function updateCustomColor(key, hexValue) {
-      feedData.preset = 'custom';
-      feedData.colors[key] = hexValue;
-      applyDesignState();
-    }
-
-    function setLayout(layoutName) {
-      feedData.layout = layoutName;
-      applyDesignState();
+      tempAvatarValue = '';
+      document.getElementById('profileAvatarUrlInput').value = '';
+      document.getElementById('profileAvatarPreview').src = githubDefaultUser.avatar;
     }
 
     function escapeHtml(str) {
@@ -1512,72 +1377,5 @@
 
     initApp();
   </script>
-<script>
-(async function applyPuddingHubTheme() {
-  const TOKEN_KEY = 'gh_app_studio_pat_v1';
-  const GIST_FILE = 'my-app-studio-hub.json';
-  const FONT_KEY = 'gh_app_studio_font_scale_v3';
-
-  // 1. 글씨 크기(A+/A-) 및 스크롤 버튼(∧/∨) 자동 추가
-  let scale = Number(localStorage.getItem(FONT_KEY)) || 100;
-  const setScale = (next) => {
-    scale = Math.min(135, Math.max(85, next));
-    document.documentElement.style.fontSize = `${(16 * scale) / 100}px`;
-    localStorage.setItem(FONT_KEY, String(scale));
-  };
-  setScale(scale);
-
-  if (!document.getElementById('puddingFloatingDock')) {
-    const dock = document.createElement('div');
-    dock.id = 'puddingFloatingDock';
-    dock.style.cssText = 'position:fixed;top:14px;right:14px;display:flex;flex-direction:column;align-items:center;gap:6px;z-index:9999;';
-    dock.innerHTML = `
-      <div style="display:flex;gap:4px;">
-        <button type="button" id="pfPlus" style="width:32px;height:26px;border-radius:7px;border:none;background:#2b2b2b;color:#fff;font-size:11px;font-weight:800;cursor:pointer;">A+</button>
-        <button type="button" id="pfMinus" style="width:32px;height:26px;border-radius:7px;border:none;background:#2b2b2b;color:#fff;font-size:11px;font-weight:800;cursor:pointer;">A-</button>
-      </div>
-      <button type="button" id="pfTop" style="width:38px;height:38px;border-radius:50%;border:none;background:#fff;color:#222;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.2);">∧</button>
-      <button type="button" id="pfBottom" style="width:38px;height:38px;border-radius:50%;border:none;background:#fff;color:#222;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.2);">∨</button>
-    `;
-    document.body.appendChild(dock);
-    dock.querySelector('#pfPlus').onclick = () => setScale(scale + 5);
-    dock.querySelector('#pfMinus').onclick = () => setScale(scale - 5);
-    dock.querySelector('#pfTop').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
-    dock.querySelector('#pfBottom').onclick = () => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
-  }
-
-  // 2. 허브 Gist에서 테마색 / 배너 / 프로필 불러오기
-  const token = localStorage.getItem(TOKEN_KEY);
-  if (!token) return;
-
-  try {
-    const headers = { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' };
-    const gistsRes = await fetch('https://api.github.com/gists', { headers });
-    if (!gistsRes.ok) return;
-    const gists = await gistsRes.json();
-    const hubGist = gists.find(g => g.files && g.files[GIST_FILE]);
-    if (!hubGist) return;
-
-    const detailRes = await fetch(`https://api.github.com/gists/${hubGist.id}`, { headers });
-    if (!detailRes.ok) return;
-    const detail = await detailRes.json();
-    const data = JSON.parse(detail.files[GIST_FILE].content);
-    const colors = (data.appearance && data.appearance.colors) || {};
-
-    const root = document.documentElement;
-    if (colors.outer) root.style.setProperty('--bg-outer', colors.outer);
-    if (colors.card) root.style.setProperty('--card-bg', colors.card);
-    if (colors.text) root.style.setProperty('--text-main', colors.text);
-    if (colors.point) root.style.setProperty('--point-red', colors.point);
-
-    window.__PUDDING_HUB_APPEARANCE__ = {
-      title: data.title || '푸딩허브🍮',
-      bannerUrl: (data.appearance && data.appearance.bannerUrl) || '',
-      avatarUrl: (data.appearance && data.appearance.avatarUrl) || '',
-      colors
-    };
-  } catch (e) {}
-})();
-</script>
 </body>
 </html>
