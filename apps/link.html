@@ -26,7 +26,8 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    html {
+      font-size: 19px;
       overflow-x: clip;
     }
 
@@ -36,7 +37,8 @@
       color: var(--text-primary);
       line-height: 1.55;
       min-height: 100vh;
-      padding-bottom: 48px;
+      padding-bottom: 56px;
+      overflow-x: clip;
     }
 
     /* 상단 고정 네비게이션 */
@@ -77,7 +79,6 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      cursor: pointer;
     }
 
     .sync-badge {
@@ -631,7 +632,7 @@
     <div class="header-inner">
       <div class="top-row">
         <div class="brand-area">
-          <span class="page-title" id="feedTitle" onclick="editFeedTitle()" title="클릭해서 피드 이름 수정">푸딩피드 🍮</span>
+          <span class="page-title" id="feedTitle">푸딩피드 🍮</span>
           <span class="sync-badge" id="syncBadge">● 연결 중</span>
         </div>
         <div class="header-btns">
@@ -705,16 +706,72 @@
 
   <script>
     const TOKEN_STORAGE_KEY = 'gh_app_studio_pat_v1';
+    const FONT_SCALE_KEY = 'gh_app_studio_font_scale_v3';
     const BOOKMARK_GIST_FILENAME = 'my-pudding-bookmarks.json';
     const ITEMS_PER_PAGE = 10;
+    const BASE_BOOKMARK_FONT_PX = 19;
 
     let githubToken = localStorage.getItem(TOKEN_STORAGE_KEY) || '';
     let bookmarkGistId = null;
     let selectedCategory = '전체';
     let currentPage = 1;
+    let lastAppliedFontScale = null;
     let ytPlayers = {};
     let ytApiReady = false;
     let ytInitQueue = [];
+
+    function notifyParentFrameResize() {
+      if (window.parent && window.parent !== window) {
+        try {
+          const frameEl = window.parent.document.getElementById('embeddedAppFrame');
+          if (frameEl && document.body) {
+            const h = Math.max(
+              document.body.scrollHeight || 0,
+              document.documentElement.scrollHeight || 0
+            );
+            if (h > 0) frameEl.style.height = (h + 24) + 'px';
+          }
+        } catch (e) {}
+      }
+    }
+
+    function syncHubFontScale() {
+      let rawScale = Number(localStorage.getItem(FONT_SCALE_KEY)) || 0;
+      if (!rawScale && window.parent && window.parent !== window) {
+        try {
+          rawScale = Number(window.parent.localStorage.getItem(FONT_SCALE_KEY)) || 100;
+        } catch (e) {
+          rawScale = 100;
+        }
+      }
+      if (!rawScale) rawScale = 100;
+
+      const clampedScale = Math.min(135, Math.max(75, rawScale));
+      if (clampedScale === lastAppliedFontScale) return;
+
+      lastAppliedFontScale = clampedScale;
+      document.documentElement.style.fontSize = `${(BASE_BOOKMARK_FONT_PX * clampedScale) / 100}px`;
+      requestAnimationFrame(notifyParentFrameResize);
+      setTimeout(notifyParentFrameResize, 120);
+    }
+
+    syncHubFontScale();
+    window.addEventListener('storage', (e) => {
+      if (!e.key || e.key === FONT_SCALE_KEY) {
+        lastAppliedFontScale = null;
+        syncHubFontScale();
+      }
+    });
+    setInterval(syncHubFontScale, 250);
+
+    if (window.ResizeObserver) {
+      window.addEventListener('DOMContentLoaded', () => {
+        if (document.body) {
+          const ro = new ResizeObserver(notifyParentFrameResize);
+          ro.observe(document.body);
+        }
+      });
+    }
 
     window.onYouTubeIframeAPIReady = function () {
       ytApiReady = true;
@@ -812,7 +869,7 @@
           const parsed = JSON.parse(detail.files[BOOKMARK_GIST_FILENAME].content);
 
           feedData = {
-            title: parsed.title || '푸딩피드 🍮',
+            title: '푸딩피드 🍮',
             categories: Array.isArray(parsed.categories) && parsed.categories.length > 0
               ? parsed.categories
               : ['영상', '웹사이트', 'SNS', '기타'],
@@ -870,16 +927,8 @@
     }
 
     function applyTitleUI() {
-      document.getElementById('feedTitle').textContent = feedData.title;
-      document.title = feedData.title;
-    }
-
-    async function editFeedTitle() {
-      const next = prompt('새 피드 이름을 입력하세요:', feedData.title);
-      if (!next || !next.trim() || next.trim() === feedData.title) return;
-      feedData.title = next.trim();
-      applyTitleUI();
-      await syncBookmarks();
+      document.getElementById('feedTitle').textContent = '푸딩피드 🍮';
+      document.title = '푸딩피드 🍮';
     }
 
     /* 유튜브 재생목록 / 단일영상 / Shorts / SNS / 웹사이트 임베드 파서 */
@@ -1375,6 +1424,7 @@
       renderPagination(totalPages);
       mountPlaylistPlayers();
       reloadExternalEmbedScripts();
+      setTimeout(notifyParentFrameResize, 60);
     }
 
     function renderPagination(totalPages) {
