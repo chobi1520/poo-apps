@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>푸딩피드 🍮 - 나만의 SNS 북마크</title>
+  <style>
+    :root {
+      --bg-color: #f4f6f9;
+      --surface-color: #ffffff;
+      --text-primary: #191f28;
+      --text-secondary: #6b7684;
+      --accent-color: #3182f6;
+      --accent-soft: #e8f3ff;
+      --border-color: #e5e8eb;
+      --danger-color: #f04452;
+      --card-radius: 18px;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+
+    /* 테마 프리셋 */
+    body[data-theme="dark"] {
+      --bg-color: #121417;
+      --surface-color: #1c1f24;
+      --text-primary: #f2f4f6;
+      --text-secondary: #9ea6b2;
+      --accent-color: #4c9aff;
+      --accent-soft: #1e2d42;
+      --border-color: #2c313a;
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+    }
+
+    body[data-theme="cream"] {
+      --bg-color: #fbf7f0;
+      --surface-color: #fffdf9;
+      --text-primary: #3b2f2f;
+      --text-secondary: #857468;
+      --accent-color: #d97724;
+      --accent-soft: #faebd7;
+      --border-color: #ede2d2;
+      --shadow: 0 4px 14px rgba(133, 116, 104, 0.08);
+    }
+
+    body[data-theme="purple"] {
+      --bg-color: #f6f3fb;
+      --surface-color: #ffffff;
+      --text-primary: #241b35;
+      --text-secondary: #75688c;
+      --accent-color: #7c3aed;
+      --accent-soft: #efe8fd;
+      --border-color: #e6def5;
+      --shadow: 0 4px 16px rgba(124, 58, 237, 0.06);
+    }
+
+    body[data-theme="minimal"] {
+      --bg-color: #ffffff;
+      --surface-color: #ffffff;
+      --text-primary: #111111;
+      --text-secondary: #666666;
+      --accent-color: #111111;
+      --accent-soft: #f2f2f2;
+      --border-color: #e2e2e2;
+      --shadow: none;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      line-height: 1.55;
+      min-height: 100vh;
+      transition: background-color 0.2s, color 0.2s;
+      padding-bottom: 80px;
+    }
+
+    /* 상단 고정 네비게이션 */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: var(--surface-color);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 16px;
+    }
+
+    .header-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .back-btn {
+      text-decoration: none;
+      background: var(--accent-soft);
+      color: var(--accent-color);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 10px;
+    }
+
+    .page-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .sync-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #0ca678;
+    }
+
+    .header-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-pill {
+      padding: 7px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border-color);
+      background: var(--surface-color);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-pill.accent {
+      background: var(--accent-color);
+      border-color: var(--accent-color);
+      color: #fff;
+    }
+
+    /* 검색 및 태그 필터 바 */
+    .search-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .search-input {
+      flex: 1;
+      padding: 8px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-color);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-color);
+    }
+
+    /* 메인 컨테이너 */
+    .container {
+      max-width: 680px;
+      margin: 16px auto 0;
+      padding: 0 16px;
+    }
+
+    .container.grid-layout {
+      max-width: 960px;
+    }
+
+    /* SNS 스타일 빠른 글쓰기 카드 */
+    .composer-card {
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--card-radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .composer-top {
+      display: flex;
+      gap: 12px;
+    }
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--border-color);
+      flex-shrink: 0;
+      object-fit: cover;
+    }
+
+    .composer-fields {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .composer-textarea {
+      width: 100%;
+      min-height: 68px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.95rem;
+      resize: vertical;
+      outline: none;
+      margin-bottom: 8px;
+    }
+
+    .embed-input-box {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-color);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    .embed-input-box:focus {
+      border-color: var(--accent-color);
+    }
+
+    .composer-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .tag-input {
+      width: 160px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-color);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      outline: none;
+    }
+
+    /* 피드 목록 레이아웃 */
+    .feed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .container.grid-layout .feed-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .container.grid-layout .feed-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* 개별 SNS 북마크 포스트 카드 */
+    .post-card {
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--card-radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .post-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .post-author-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .post-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--border-color);
+    }
+
+    .post-author-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .post-time {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .post-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      background: var(--bg-color);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .icon-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .icon-btn.danger:hover {
+      color: var(--danger-color);
+      border-color: var(--danger-color);
+    }
+
+    .post-text {
+      font-size: 0.95rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .post-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-color);
+      background: var(--accent-soft);
+      padding: 2px 9px;
+      border-radius: 12px;
+      margin-right: 4px;
+      cursor: pointer;
+    }
+
+    /* 임베딩 영역 스타일 */
+    .embed-box {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      background: var(--bg-color);
+    }
+
+    .video-responsive {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+    }
+
+    .video-responsive iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .raw-embed-wrap {
+      padding: 10px;
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+    }
+
+    .raw-embed-wrap iframe {
+      max-width: 100%;
+      border-radius: 8px;
+    }
+
+    /* 일반 링크 프리뷰 카드 */
+    .link-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.15s;
+    }
+
+    .link-card:hover {
+      background: var(--accent-soft);
+    }
+
+    .link-favicon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .link-favicon img {
+      width: 20px;
+      height: 20px;
+    }
+
+    .link-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .link-domain {
+      font-size: 0.75rem;
+      color: var(--accent-color);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .link-url {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 페이지네이션 (10개씩 보기) */
+    .pagination-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 24px;
+    }
+
+    .page-btn {
+      min-width: 34px;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--surface-color);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .page-btn.active {
+      background: var(--accent-color);
+      border-color: var(--accent-color);
+      color: #fff;
+    }
+
+    .page-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* 모달 (수정 & 디자인 커스텀) */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface-color);
+      color: var(--text-primary);
+      width: 100%;
+      max-width: 480px;
+      border-radius: 20px;
+      padding: 22px;
+      border: 1px solid var(--border-color);
+    }
+
+    .modal-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .theme-option {
+      padding: 10px;
+      border-radius: 12px;
+      border: 2px solid var(--border-color);
+      background: var(--bg-color);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .theme-option.active {
+      border-color: var(--accent-color);
+      background: var(--accent-soft);
+    }
+
+    .empty-box {
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--surface-color);
+      border: 1px dashed var(--border-color);
+      border-radius: var(--card-radius);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body data-theme="light">
+
+  <!-- 상단 고정 헤더 -->
+  <header class="sticky-header">
+    <div class="header-inner" id="headerInner">
+      <div class="top-row">
+        <div class="brand-area">
+          <a href="../index.html" class="back-btn">← 허브</a>
+          <span class="page-title" id="feedTitle">푸딩피드 🍮</span>
+          <span class="sync-badge" id="syncBadge">● 연결 중</span>
+        </div>
+        <div class="header-btns">
+          <button type="button" class="btn-pill" onclick="openDesignModal()">🎨 디자인</button>
+        </div>
+      </div>
+
+      <div class="search-row">
+        <input type="text" id="searchInput" class="search-input" placeholder="메모 내용, #태그, 링크 검색..." oninput="handleSearch()" />
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="mainContainer">
+    <!-- SNS 글쓰기 / 북마크 등록 영역 -->
+    <section class="composer-card">
+      <div class="composer-top">
+        <img id="composerAvatar" class="user-avatar" src="" alt="프로필" />
+        <div class="composer-fields">
+          <textarea id="postTextInput" class="composer-textarea" placeholder="지금 저장하고 싶은 생각이나 짧은 메모를 남겨보세요..."></textarea>
+          <input type="text" id="postEmbedInput" class="embed-input-box" placeholder="🔗 웹사이트 URL, 유튜브/Shorts 링크, 또는 SNS 임베드 코드(<iframe>, <blockquote>) 붙여넣기" />
+          <div class="composer-footer">
+            <input type="text" id="postTagInput" class="tag-input" placeholder="#태그 (쉼표로 구분)" />
+            <button type="button" class="btn-pill accent" onclick="createBookmark()">게시하기</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 피드 목록 (한 페이지에 10개씩) -->
+    <div class="feed-list" id="feedList"></div>
+
+    <!-- 하단 페이지네이션 -->
+    <nav class="pagination-bar" id="paginationBar"></nav>
+  </main>
+
+  <!-- 게시물 수정 모달 -->
+  <div class="modal-bg" id="editModal" onclick="if(event.target===this) closeEditModal()">
+    <div class="modal-card">
+      <h3>북마크 게시물 수정</h3>
+      <input type="hidden" id="editPostId" />
+      <textarea id="editTextInput" class="composer-textarea" style="border:1px solid var(--border-color); border-radius:11px; padding:10px;" placeholder="내용을 입력하세요"></textarea>
+      <input type="text" id="editEmbedInput" class="embed-input-box" placeholder="URL 또는 임베드 코드" />
+      <input type="text" id="editTagInput" class="embed-input-box" placeholder="#태그 (쉼표로 구분)" />
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" class="btn-pill" onclick="closeEditModal()">취소</button>
+        <button type="button" class="btn-pill accent" onclick="saveEditedBookmark()">수정 완료</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 페이지 내 디자인 커스터마이징 모달 -->
+  <div class="modal-bg" id="designModal" onclick="if(event.target===this) closeDesignModal()">
+    <div class="modal-card">
+      <h3>🎨 피드 디자인 커스터마이징</h3>
+
+      <p style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:6px;">피드 제목</p>
+      <input type="text" id="designTitleInput" class="embed-input-box" placeholder="나만의 북마크 피드 이름" />
+
+      <p style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:6px;">레이아웃 스타일</p>
+      <div class="theme-grid">
+        <button type="button" class="theme-option" id="layout-feed" onclick="setLayout('feed')">📱 SNS 타임라인 (1열)</button>
+        <button type="button" class="theme-option" id="layout-grid" onclick="setLayout('grid')">🗂️ 카드 그리드 (2열)</button>
+      </div>
+
+      <p style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:6px;">컬러 테마</p>
+      <div class="theme-grid">
+        <button type="button" class="theme-option" id="theme-light" onclick="setTheme('light')">☀️ 기본 화이트</button>
+        <button type="button" class="theme-option" id="theme-dark" onclick="setTheme('dark')">🌙 다크 모드</button>
+        <button type="button" class="theme-option" id="theme-cream" onclick="setTheme('cream')">🍮 따뜻한 크림</button>
+        <button type="button" class="theme-option" id="theme-purple" onclick="setTheme('purple')">🔮 퍼플 감성</button>
+        <button type="button" class="theme-option" id="theme-minimal" onclick="setTheme('minimal')">🤍 미니멀 라인</button>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end;">
+        <button type="button" class="btn-pill accent" onclick="closeDesignModal()">적용 완료</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TOKEN_STORAGE_KEY = 'gh_app_studio_pat_v1';
+    const BOOKMARK_GIST_FILENAME = 'my-pudding-bookmarks.json';
+    const ITEMS_PER_PAGE = 10;
+
+    let githubToken = localStorage.getItem(TOKEN_STORAGE_KEY) || '';
+    let userProfile = { login: '나', avatar: '' };
+    let bookmarkGistId = null;
+    let currentPage = 1;
+    let searchKeyword = '';
+
+    let feedData = {
+      title: '푸딩피드 🍮',
+      theme: 'light',
+      layout: 'feed',
+      posts: []
+    };
+
+    async function ghFetch(url, options = {}) {
+      const res = await fetch(url, {
+        ...options,
+        headers: {
+          'Authorization': `Bearer ${githubToken}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json',
+          ...(options.headers || {})
+        }
+      });
+      if (!res.ok) throw new Error(`GitHub API 오류 (${res.status})`);
+      return res.json();
+    }
+
+    async function initApp() {
+      const badge = document.getElementById('syncBadge');
+      if (!githubToken) {
+        badge.textContent = '⚠️ 허브에서 먼저 로그인하세요';
+        badge.style.color = '#f04452';
+        return;
+      }
+
+      try {
+        const user = await ghFetch('https://api.github.com/user');
+        userProfile = { login: user.login, avatar: user.avatar_url };
+        document.getElementById('composerAvatar').src = user.avatar_url;
+
+        const gists = await ghFetch('https://api.github.com/gists');
+        const found = gists.find(g => g.files && g.files[BOOKMARK_GIST_FILENAME]);
+
+        if (found) {
+          bookmarkGistId = found.id;
+          const detail = await ghFetch(`https://api.github.com/gists/${bookmarkGistId}`);
+          const parsed = JSON.parse(detail.files[BOOKMARK_GIST_FILENAME].content);
+          feedData = {
+            title: parsed.title || '푸딩피드 🍮',
+            theme: parsed.theme || 'light',
+            layout: parsed.layout || 'feed',
+            posts: Array.isArray(parsed.posts) ? parsed.posts : []
+          };
+        } else {
+          const created = await ghFetch('https://api.github.com/gists', {
+            method: 'POST',
+            body: JSON.stringify({
+              description: 'My PuddingHub SNS Bookmarks',
+              public: false,
+              files: {
+                [BOOKMARK_GIST_FILENAME]: {
+                  content: JSON.stringify(feedData, null, 2)
+                }
+              }
+            })
+          });
+          bookmarkGistId = created.id;
+        }
+
+        badge.textContent = '● 동기화됨';
+        badge.style.color = '#0ca678';
+        applyDesignState();
+        renderFeed();
+      } catch (err) {
+        badge.textContent = '⚠️ 연결 오류';
+        badge.style.color = '#f04452';
+      }
+    }
+
+    async function syncBookmarks() {
+      const badge = document.getElementById('syncBadge');
+      badge.textContent = '↻ 저장 중...';
+      badge.style.color = '#3182f6';
+      try {
+        await ghFetch(`https://api.github.com/gists/${bookmarkGistId}`, {
+          method: 'PATCH',
+          body: JSON.stringify({
+            files: {
+              [BOOKMARK_GIST_FILENAME]: {
+                content: JSON.stringify(feedData, null, 2)
+              }
+            }
+          })
+        });
+        badge.textContent = '● 동기화됨';
+        badge.style.color = '#0ca678';
+      } catch (err) {
+        badge.textContent = '⚠️ 저장 실패';
+        badge.style.color = '#f04452';
+      }
+    }
+
+    /* 스마트 미디어 / 링크 / SNS 임베드 파서 */
+    function renderEmbedContent(rawInput) {
+      if (!rawInput || !rawInput.trim()) return '';
+      const val = rawInput.trim();
+
+      // 1. 사용자가 직접 <iframe> 또는 SNS <blockquote> 임베드 코드를 붙여넣은 경우
+      if (val.startsWith('<') && (val.includes('<iframe') || val.includes('<blockquote'))) {
+        return `<div class="embed-box"><div class="raw-embed-wrap">${val}</div></div>`;
+      }
+
+      // 2. 유튜브 (일반 영상, youtu.be, Shorts) 자동 임베드
+      const ytMatch = val.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      if (ytMatch) {
+        return `
+          <div class="embed-box">
+            <div class="video-responsive">
+              <iframe src="https://www.youtube.com/embed/${ytMatch[1]}" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>`;
+      }
+
+      // 3. 비메오(Vimeo) 자동 임베드
+      const vimeoMatch = val.match(/vimeo\.com\/(\d+)/);
+      if (vimeoMatch) {
+        return `
+          <div class="embed-box">
+            <div class="video-responsive">
+              <iframe src="https://player.vimeo.com/video/${vimeoMatch[1]}" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>`;
+      }
+
+      // 4. X (트위터) 링크 자동 임베드
+      if (/^https?:\/\/(www\.)?(twitter\.com|x\.com)\/.+\/status\/\d+/.test(val)) {
+        const tweetUrl = val.replace('x.com', 'twitter.com');
+        return `
+          <div class="embed-box">
+            <div class="raw-embed-wrap">
+              <blockquote class="twitter-tweet"><a href="${escapeHtml(tweetUrl)}">${escapeHtml(val)}</a></blockquote>
+            </div>
+          </div>`;
+      }
+
+      // 5. 일반 웹사이트 URL 카드
+      try {
+        const urlObj = new URL(val.startsWith('http') ? val : `https://${val}`);
+        const faviconUrl = `https://www.google.com/s2/favicons?sz=64&domain=${urlObj.hostname}`;
+        return `
+          <div class="embed-box">
+            <a href="${escapeHtml(urlObj.href)}" target="_blank" rel="noopener noreferrer" class="link-card">
+              <div class="link-favicon"><img src="${faviconUrl}" alt="" /></div>
+              <div class="link-meta">
+                <div class="link-domain">${escapeHtml(urlObj.hostname)}</div>
+                <div class="link-url">${escapeHtml(urlObj.href)}</div>
+              </div>
+              <span style="font-size:0.85rem; color:var(--text-secondary);">↗</span>
+            </a>
+          </div>`;
+      } catch (e) {
+        return `<div class="embed-box" style="padding:10px 14px; font-size:0.85rem;">${escapeHtml(val)}</div>`;
+      }
+    }
+
+    function reloadExternalEmbedScripts() {
+      if (document.querySelector('.twitter-tweet')) {
+        const s = document.createElement('script');
+        s.src = 'https://platform.twitter.com/widgets.js';
+        s.async = true;
+        document.body.appendChild(s);
+      }
+      if (document.querySelector('.instagram-media')) {
+        const s = document.createElement('script');
+        s.src = 'https://www.instagram.com/embed.js';
+        s.async = true;
+        document.body.appendChild(s);
+      }
+    }
+
+    function parseTags(raw) {
+      if (!raw) return [];
+      return raw.split(',')
+        .map(t => t.trim().replace(/^#/, ''))
+        .filter(Boolean);
+    }
+
+    async function createBookmark() {
+      const text = document.getElementById('postTextInput').value.trim();
+      const embed = document.getElementById('postEmbedInput').value.trim();
+      const tags = parseTags(document.getElementById('postTagInput').value);
+
+      if (!text && !embed) {
+        alert('내용이나 링크(임베드 코드) 중 하나는 입력해 주세요.');
+        return;
+      }
+
+      const newPost = {
+        id: Date.now(),
+        text,
+        embed,
+        tags,
+        createdAt: new Date().toISOString()
+      };
+
+      feedData.posts.unshift(newPost);
+      document.getElementById('postTextInput').value = '';
+      document.getElementById('postEmbedInput').value = '';
+      document.getElementById('postTagInput').value = '';
+
+      currentPage = 1;
+      renderFeed();
+      await syncBookmarks();
+    }
+
+    function openEditModal(id) {
+      const post = feedData.posts.find(p => p.id === id);
+      if (!post) return;
+      document.getElementById('editPostId').value = post.id;
+      document.getElementById('editTextInput').value = post.text || '';
+      document.getElementById('editEmbedInput').value = post.embed || '';
+      document.getElementById('editTagInput').value = (post.tags || []).join(', ');
+      document.getElementById('editModal').classList.add('open');
+    }
+
+    function closeEditModal() {
+      document.getElementById('editModal').classList.remove('open');
+    }
+
+    async function saveEditedBookmark() {
+      const id = Number(document.getElementById('editPostId').value);
+      const idx = feedData.posts.findIndex(p => p.id === id);
+      if (idx === -1) return;
+
+      const text = document.getElementById('editTextInput').value.trim();
+      const embed = document.getElementById('editEmbedInput').value.trim();
+      const tags = parseTags(document.getElementById('editTagInput').value);
+
+      if (!text && !embed) {
+        alert('내용이나 링크 중 하나는 남겨두어야 합니다.');
+        return;
+      }
+
+      feedData.posts[idx] = {
+        ...feedData.posts[idx],
+        text,
+        embed,
+        tags,
+        updatedAt: new Date().toISOString()
+      };
+
+      closeEditModal();
+      renderFeed();
+      await syncBookmarks();
+    }
+
+    async function deleteBookmark(id) {
+      if (!confirm('이 북마크 게시물을 삭제할까요?')) return;
+      feedData.posts = feedData.posts.filter(p => p.id !== id);
+      renderFeed();
+      await syncBookmarks();
+    }
+
+    function handleSearch() {
+      searchKeyword = document.getElementById('searchInput').value.trim().toLowerCase();
+      currentPage = 1;
+      renderFeed();
+    }
+
+    function filterByTag(tag) {
+      const input = document.getElementById('searchInput');
+      input.value = `#${tag}`;
+      searchKeyword = `#${tag}`.toLowerCase();
+      currentPage = 1;
+      renderFeed();
+    }
+
+    function formatDate(iso) {
+      const d = new Date(iso);
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function renderFeed() {
+      const listEl = document.getElementById('feedList');
+      const filtered = feedData.posts.filter(post => {
+        if (!searchKeyword) return true;
+        if (searchKeyword.startsWith('#')) {
+          const targetTag = searchKeyword.slice(1);
+          return (post.tags || []).some(t => t.toLowerCase().includes(targetTag));
+        }
+        return (post.text || '').toLowerCase().includes(searchKeyword) ||
+               (post.embed || '').toLowerCase().includes(searchKeyword) ||
+               (post.tags || []).some(t => t.toLowerCase().includes(searchKeyword));
+      });
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const start = (currentPage - 1) * ITEMS_PER_PAGE;
+      const pageItems = filtered.slice(start, start + ITEMS_PER_PAGE);
+
+      if (pageItems.length === 0) {
+        listEl.innerHTML = `<div class="empty-box">등록된 북마크가 없습니다.<br/>위 입력창에 링크, 유튜브 영상, SNS 임베드 코드를 붙여넣어 나만의 피드를 채워보세요!</div>`;
+        document.getElementById('paginationBar').innerHTML = '';
+        return;
+      }
+
+      listEl.innerHTML = pageItems.map(post => `
+        <article class="post-card">
+          <div class="post-header">
+            <div class="post-author-info">
+              <img class="post-avatar" src="${escapeHtml(userProfile.avatar)}" alt="" />
+              <div>
+                <div class="post-author-name">${escapeHtml(userProfile.login)}</div>
+                <div class="post-time">${formatDate(post.createdAt)}${post.updatedAt ? ' · 수정됨' : ''}</div>
+              </div>
+            </div>
+            <div class="post-actions">
+              <button type="button" class="icon-btn" onclick="openEditModal(${post.id})">수정</button>
+              <button type="button" class="icon-btn danger" onclick="deleteBookmark(${post.id})">삭제</button>
+            </div>
+          </div>
+
+          ${post.text ? `<div class="post-text">${escapeHtml(post.text)}</div>` : ''}
+          ${post.embed ? renderEmbedContent(post.embed) : ''}
+
+          ${post.tags && post.tags.length > 0 ? `
+            <div>
+              ${post.tags.map(t => `<span class="post-tag" onclick="filterByTag('${escapeHtml(t)}')">#${escapeHtml(t)}</span>`).join('')}
+            </div>
+          ` : ''}
+        </article>
+      `).join('');
+
+      renderPagination(totalPages);
+      reloadExternalEmbedScripts();
+    }
+
+    function renderPagination(totalPages) {
+      const bar = document.getElementById('paginationBar');
+      if (totalPages <= 1) {
+        bar.innerHTML = '';
+        return;
+      }
+      let html = `<button type="button" class="page-btn" ${currentPage === 1 ? 'disabled' : ''} onclick="goPage(${currentPage - 1})">◀ 이전</button>`;
+      for (let i = 1; i <= totalPages; i++) {
+        html += `<button type="button" class="page-btn ${i === currentPage ? 'active' : ''}" onclick="goPage(${i})">${i}</button>`;
+      }
+      html += `<button type="button" class="page-btn" ${currentPage === totalPages ? 'disabled' : ''} onclick="goPage(${currentPage + 1})">다음 ▶</button>`;
+      bar.innerHTML = html;
+    }
+
+    function goPage(p) {
+      currentPage = p;
+      renderFeed();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* 디자인 실시간 커스터마이징 */
+    function applyDesignState() {
+      document.body.setAttribute('data-theme', feedData.theme);
+      document.getElementById('feedTitle').textContent = feedData.title;
+      document.title = feedData.title;
+
+      const container = document.getElementById('mainContainer');
+      const headerInner = document.getElementById('headerInner');
+      if (feedData.layout === 'grid') {
+        container.classList.add('grid-layout');
+        headerInner.style.maxWidth = '960px';
+      } else {
+        container.classList.remove('grid-layout');
+        headerInner.style.maxWidth = '680px';
+      }
+
+      document.querySelectorAll('.theme-option').forEach(btn => btn.classList.remove('active'));
+      const activeThemeBtn = document.getElementById(`theme-${feedData.theme}`);
+      const activeLayoutBtn = document.getElementById(`layout-${feedData.layout}`);
+      if (activeThemeBtn) activeThemeBtn.classList.add('active');
+      if (activeLayoutBtn) activeLayoutBtn.classList.add('active');
+    }
+
+    function openDesignModal() {
+      document.getElementById('designTitleInput').value = feedData.title;
+      applyDesignState();
+      document.getElementById('designModal').classList.add('open');
+    }
+
+    async function closeDesignModal() {
+      const nextTitle = document.getElementById('designTitleInput').value.trim();
+      if (nextTitle) feedData.title = nextTitle;
+      applyDesignState();
+      document.getElementById('designModal').classList.remove('open');
+      await syncBookmarks();
+    }
+
+    function setTheme(themeName) {
+      feedData.theme = themeName;
+      applyDesignState();
+    }
+
+    function setLayout(layoutName) {
+      feedData.layout = layoutName;
+      applyDesignState();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
