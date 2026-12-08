@@ -372,22 +372,24 @@
       overflow-x: clip;
     }
 
-    /* 검색바 카드 */
+    /* 검색바 카드 (X 버튼이 생겨도 가로 길이가 늘어나지 않도록 고정) */
     .search-card {
       background: var(--card-bg);
       border-radius: 14px;
       padding: 6px 6px 6px 15px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
       width: 100%;
       max-width: 100%;
+      min-width: 0;
+      overflow: hidden;
     }
 
     .hub-search-input {
-      flex: 1 1 auto;
-      width: 100%;
+      flex: 1 1 0%;
+      width: 0;
       min-width: 0;
       border: none;
       background: transparent;
@@ -404,13 +406,23 @@
 
     .hub-search-clear {
       border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 0.8rem;
+      background: var(--card-soft);
+      color: var(--text-sub);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 0.74rem;
+      font-weight: 800;
       cursor: pointer;
       display: none;
-      padding: 4px;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
       flex-shrink: 0;
+    }
+
+    .hub-search-clear:hover {
+      color: var(--point-red);
     }
 
     .search-submit-btn {
@@ -422,6 +434,7 @@
       color: #ffffff;
       font-size: 0.86rem;
       cursor: pointer;
+      flex: 0 0 auto;
       flex-shrink: 0;
     }
 
@@ -1630,8 +1643,9 @@
 
     function handleHubSearch() {
       const input = document.getElementById('hubSearchInput');
+      const clearBtn = document.getElementById('hubSearchClearBtn');
       searchQuery = input.value.trim();
-      document.getElementById('hubSearchClearBtn').style.display = searchQuery ? 'block' : 'none';
+      clearBtn.style.display = searchQuery ? 'inline-flex' : 'none';
       activeEmbeddedApp = null;
       if (searchQuery && !selectedCategory) selectedCategory = '전체';
       currentPage = 1;
