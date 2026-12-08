@@ -4,7 +4,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>🎯 나만의 덕질 &amp; 일상 빙고판</title>
+  <title>🎯 빙고판</title>
   <style>
     :root {
       --bg: #f4f5fa;
@@ -18,27 +18,8 @@
       --pink: #e63973;
       --pink-soft: #ffe8f0;
       --green: #0ca678;
-      --gold: #f59f00;
-      --gold-soft: #fff9db;
       --danger: #f04452;
       --radius: 16px;
-    }
-
-    body.dark {
-      --bg: #10121b;
-      --card: #1a1d2b;
-      --sub: #24283a;
-      --text: #f3f5fa;
-      --muted: #9aa3b8;
-      --border: #2f344a;
-      --accent: #8576ff;
-      --accent-soft: rgba(133, 118, 255, 0.18);
-      --pink: #ff6b9d;
-      --pink-soft: rgba(255, 107, 157, 0.18);
-      --green: #20c997;
-      --gold: #fcc419;
-      --gold-soft: rgba(252, 196, 25, 0.16);
-      --danger: #ff6b6b;
     }
 
     * {
@@ -48,7 +29,8 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    html {
+      font-size: 19px;
       overflow-x: clip;
     }
 
@@ -57,8 +39,8 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding-bottom: 84px;
-      transition: background-color 0.2s, color 0.2s;
+      padding-bottom: 56px;
+      overflow-x: clip;
     }
 
     header.sticky-nav {
@@ -71,13 +53,13 @@
     }
 
     .nav-inner {
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
     }
 
     .btn-chip {
@@ -87,9 +69,11 @@
       color: var(--text);
       font-size: 0.78rem;
       font-weight: 700;
-      padding: 6px 10px;
+      padding: 6px 11px;
       border-radius: 10px;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .btn-chip.primary {
@@ -99,7 +83,7 @@
     }
 
     main {
-      max-width: 720px;
+      max-width: 740px;
       margin: 14px auto 0;
       padding: 0 16px;
       display: flex;
@@ -134,7 +118,7 @@
       color: var(--muted);
       font-size: 0.82rem;
       font-weight: 800;
-      padding: 7px 13px;
+      padding: 7px 14px;
       border-radius: 99px;
       cursor: pointer;
     }
@@ -158,7 +142,7 @@
     }
 
     .char-avatar {
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       flex-shrink: 0;
       line-height: 1.2;
     }
@@ -169,7 +153,7 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .bingo-count-badge {
@@ -184,7 +168,7 @@
     /* 빙고 그리드 */
     .bingo-grid {
       display: grid;
-      gap: 8px;
+      gap: 9px;
       width: 100%;
     }
 
@@ -194,7 +178,7 @@
 
     .bingo-grid.size-5 {
       grid-template-columns: repeat(5, 1fr);
-      gap: 5px;
+      gap: 6px;
     }
 
     .bingo-cell {
@@ -202,7 +186,7 @@
       background: var(--sub);
       border: 2px solid var(--border);
       border-radius: 14px;
-      padding: 8px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -213,12 +197,13 @@
       position: relative;
       transition: transform 0.12s, background-color 0.18s, border-color 0.18s;
       word-break: keep-all;
+      overflow-wrap: anywhere;
       overflow: hidden;
     }
 
     .bingo-grid.size-5 .bingo-cell {
       border-radius: 10px;
-      padding: 4px;
+      padding: 5px;
     }
 
     .bingo-cell:active {
@@ -226,15 +211,25 @@
     }
 
     .cell-text {
-      font-size: 0.86rem;
-      font-weight: 700;
-      line-height: 1.32;
+      font-size: 1.08rem;
+      font-weight: 800;
+      line-height: 1.35;
       z-index: 1;
     }
 
     .bingo-grid.size-5 .cell-text {
-      font-size: 0.7rem;
-      line-height: 1.22;
+      font-size: 0.85rem;
+      line-height: 1.26;
+    }
+
+    @media (max-width: 480px) {
+      .cell-text {
+        font-size: 0.96rem;
+      }
+
+      .bingo-grid.size-5 .cell-text {
+        font-size: 0.74rem;
+      }
     }
 
     .bingo-cell.checked {
@@ -246,15 +241,15 @@
     .bingo-cell.checked::after {
       content: "CLEAR";
       position: absolute;
-      font-size: 0.62rem;
+      font-size: 0.65rem;
       font-weight: 900;
       letter-spacing: 0.5px;
       bottom: 5px;
-      opacity: 0.75;
+      opacity: 0.78;
     }
 
     .bingo-grid.size-5 .bingo-cell.checked::after {
-      font-size: 0.52rem;
+      font-size: 0.54rem;
       bottom: 3px;
     }
 
@@ -305,15 +300,15 @@
 
     .input-box {
       width: 100%;
-      padding: 9px 11px;
+      padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--sub);
       color: var(--text);
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-family: inherit;
       outline: none;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .edit-cells-grid {
@@ -334,16 +329,12 @@
 
   <header class="sticky-nav">
     <div class="nav-inner">
-      <div style="display:flex; align-items:center; gap:8px;">
-        <a href="../index.html" class="btn-chip">← 허브</a>
-        <div>
-          <strong style="font-size:0.96rem;">🎯 덕질 &amp; 일상 빙고판</strong>
-          <div id="syncStatus" style="font-size:0.68rem; color:var(--green); font-weight:700;">● 로컬 저장 모드</div>
-        </div>
+      <div style="min-width:0; flex:1;">
+        <strong style="font-size:0.98rem; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">🎯 덕질 &amp; 일상 빙고판</strong>
+        <div id="syncStatus" style="font-size:0.68rem; color:var(--green); font-weight:700;">● 로컬 저장 모드</div>
       </div>
-      <div style="display:flex; gap:6px;">
+      <div style="display:flex; gap:6px; flex-shrink:0;">
         <button type="button" class="btn-chip primary" onclick="openNewBoardModal()">+ 새 빙고판</button>
-        <button type="button" class="btn-chip" onclick="toggleDark()">🌓</button>
       </div>
     </div>
   </header>
@@ -356,7 +347,7 @@
     <section class="card" id="boardContainer"></section>
   </main>
 
-  <!-- 새 빙고판 생성 모달 -->
+  <!-- 새 빙고판 생성 모달 (기본 템플릿 제거) -->
   <div class="modal-bg" id="newBoardModal" onclick="if(event.target===this) closeModal('newBoardModal')">
     <div class="modal-sheet">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
@@ -364,20 +355,13 @@
         <button type="button" class="btn-chip" onclick="closeModal('newBoardModal')">닫기</button>
       </div>
       <form onsubmit="createNewBoard(event)">
-        <label style="display:block; font-size:0.76rem; font-weight:700; color:var(--muted); margin-bottom:4px;">빙고판 이름</label>
-        <input type="text" id="newBoardTitle" class="input-box" placeholder="예: 이번 달 자격증 & 덕질 목표" required />
+        <label style="display:block; font-size:0.78rem; font-weight:700; color:var(--muted); margin-bottom:4px;">빙고판 이름</label>
+        <input type="text" id="newBoardTitle" class="input-box" placeholder="예: 이번 달 목표 빙고" required />
 
-        <label style="display:block; font-size:0.76rem; font-weight:700; color:var(--muted); margin-bottom:4px;">빙고 크기</label>
+        <label style="display:block; font-size:0.78rem; font-weight:700; color:var(--muted); margin-bottom:4px;">빙고 크기</label>
         <select id="newBoardSize" class="input-box">
-          <option value="3">3 × 3 (9칸 · 가볍고 빠른 달성)</option>
-          <option value="5">5 × 5 (25칸 · 장기 챌린지)</option>
-        </select>
-
-        <label style="display:block; font-size:0.76rem; font-weight:700; color:var(--muted); margin-bottom:4px;">기본 템플릿 선택</label>
-        <select id="newBoardTemplate" class="input-box">
-          <option value="study">📚 자격증 공부 &amp; 일상 루틴 템플릿</option>
-          <option value="fandom">💎 게임 &amp; 덕질 목표 템플릿</option>
-          <option value="blank">📝 빈 칸으로 직접 채우기</option>
+          <option value="3">3 × 3 (9칸)</option>
+          <option value="5">5 × 5 (25칸)</option>
         </select>
 
         <button type="submit" class="btn-chip primary" style="width:100%; padding:12px; font-size:0.9rem; margin-top:6px;">빙고판 생성하기</button>
@@ -393,10 +377,10 @@
         <button type="button" class="btn-chip" onclick="closeModal('editBoardModal')">닫기</button>
       </div>
       <form onsubmit="saveEditedBoard(event)">
-        <label style="display:block; font-size:0.76rem; font-weight:700; color:var(--muted); margin-bottom:4px;">빙고판 이름</label>
+        <label style="display:block; font-size:0.78rem; font-weight:700; color:var(--muted); margin-bottom:4px;">빙고판 이름</label>
         <input type="text" id="editBoardTitle" class="input-box" required />
 
-        <div style="font-size:0.76rem; font-weight:700; color:var(--muted); margin-top:4px;">각 칸의 목표 입력</div>
+        <div style="font-size:0.78rem; font-weight:700; color:var(--muted); margin-top:4px;">각 칸의 목표 입력</div>
         <div class="edit-cells-grid" id="editCellsContainer"></div>
 
         <button type="submit" class="btn-chip primary" style="width:100%; padding:12px; font-size:0.9rem;">수정 내용 저장하기</button>
@@ -412,20 +396,14 @@
     const githubToken = localStorage.getItem(TOKEN_STORAGE_KEY) || '';
     let currentGistId = null;
 
-    const TEMPLATES = {
-      study_3: [
-        '기출문제 1회분 풀기', '핵심 요약노트 정리', '오늘 공부 목표 달성',
-        '오답 노트 복습하기', '★ 중심 목표 달성!', '물 1L 이상 마시기',
-        '예능 보며 휴식하기', '일찍 잠자리에 들기', 'D-Day 일정 점검'
-      ],
-      fandom_3: [
-        '목표 5성 카드 획득', '무지개 빛 연출 보기', '다이아 목표량 모으기',
-        '최애 이벤트 포인트 달성', '★ 최애와 함께 승리!', '신곡 풀콤보 도전',
-        '짧은 덕질 감상 메모', '가챠 폭사 없이 명함!', '최애 굿즈/일러 감상'
-      ],
-      study_5: Array.from({ length: 25 }, (_, i) => i === 12 ? '★ 최종 합격 목표!' : `공부 & 일상 목표 #${i + 1}`),
-      fandom_5: Array.from({ length: 25 }, (_, i) => i === 12 ? '★ 최애 올클리어!' : `덕질 & 게임 목표 #${i + 1}`)
-    };
+    function buildDefaultCells(size) {
+      const count = size * size;
+      const center = Math.floor(count / 2);
+      return Array.from({ length: count }, (_, i) => ({
+        text: i === center ? '★ 중심 목표' : `목표 ${i + 1}`,
+        done: false
+      }));
+    }
 
     const QUOTES_PROGRESS = [
       { speaker: '🔎 사이하라 슈이치', text: '한 칸씩 차근차근 채워나가고 있네. 이 페이스라면 곧 한 줄이 완성될 거야.' },
@@ -440,20 +418,13 @@
     ];
 
     let appState = {
-      dark: false,
       activeBoardId: 1,
       boards: [
         {
           id: 1,
-          title: '📚 자격증 & 일상 3×3',
+          title: '🎯 나의 3×3 빙고판',
           size: 3,
-          cells: TEMPLATES.study_3.map(text => ({ text, done: false }))
-        },
-        {
-          id: 2,
-          title: '💎 게임 & 덕질 3×3',
-          size: 3,
-          cells: TEMPLATES.fandom_3.map(text => ({ text, done: false }))
+          cells: buildDefaultCells(3)
         }
       ]
     };
@@ -477,7 +448,15 @@
     async function initApp() {
       const local = localStorage.getItem('custom_bingo_v1');
       if (local) {
-        try { appState = { ...appState, ...JSON.parse(local) }; } catch (e) {}
+        try {
+          const parsedLocal = JSON.parse(local);
+          if (parsedLocal && Array.isArray(parsedLocal.boards) && parsedLocal.boards.length) {
+            appState = {
+              activeBoardId: parsedLocal.activeBoardId || parsedLocal.boards[0].id,
+              boards: parsedLocal.boards
+            };
+          }
+        } catch (e) {}
       }
 
       if (githubToken) {
@@ -489,7 +468,10 @@
             const detail = await ghFetch(`https://api.github.com/gists/${currentGistId}`);
             const parsed = JSON.parse(detail.files[GIST_FILENAME].content);
             if (parsed && Array.isArray(parsed.boards) && parsed.boards.length) {
-              appState = { ...appState, ...parsed };
+              appState = {
+                activeBoardId: parsed.activeBoardId || parsed.boards[0].id,
+                boards: parsed.boards
+              };
             }
           } else {
             const created = await ghFetch('https://api.github.com/gists', {
@@ -506,7 +488,6 @@
         } catch (e) {}
       }
 
-      if (appState.dark) document.body.classList.add('dark');
       renderAll();
     }
 
@@ -528,12 +509,6 @@
       }
     }
 
-    function toggleDark() {
-      appState.dark = !appState.dark;
-      document.body.classList.toggle('dark', appState.dark);
-      saveState();
-    }
-
     function getActiveBoard() {
       let b = appState.boards.find(x => x.id === appState.activeBoardId);
       if (!b && appState.boards.length) {
@@ -543,25 +518,21 @@
       return b;
     }
 
-    // 완성된 빙고 줄(가로, 세로, 대각선) 및 해당 줄에 속한 셀 인덱스 계산
     function evaluateBingo(board) {
       const n = board.size;
       const cells = board.cells;
       const lines = [];
 
-      // 가로
       for (let r = 0; r < n; r++) {
         const line = [];
         for (let c = 0; c < n; c++) line.push(r * n + c);
         lines.push(line);
       }
-      // 세로
       for (let c = 0; c < n; c++) {
         const line = [];
         for (let r = 0; r < n; r++) line.push(r * n + c);
         lines.push(line);
       }
-      // 대각선 2개
       const diag1 = [];
       const diag2 = [];
       for (let i = 0; i < n; i++) {
@@ -654,15 +625,15 @@
         <div class="reaction-banner">
           <div class="char-avatar">${lastReaction.speaker.startsWith('🏁') ? '🏁' : '🔎'}</div>
           <div>
-            <div style="font-size:0.76rem; font-weight:800; color:var(--accent);">${escapeHtml(lastReaction.speaker)}</div>
-            <div style="font-size:0.86rem; margin-top:2px;">${escapeHtml(lastReaction.text)}</div>
+            <div style="font-size:0.78rem; font-weight:800; color:var(--accent);">${escapeHtml(lastReaction.speaker)}</div>
+            <div style="font-size:0.88rem; margin-top:2px;">${escapeHtml(lastReaction.text)}</div>
           </div>
         </div>
 
         <div class="stats-bar">
           <div style="display:flex; align-items:center; gap:8px;">
             <span class="bingo-count-badge">🏆 ${completedLines} BINGO</span>
-            <span style="font-size:0.8rem; font-weight:700; color:var(--muted);">달성 ${doneCells} / ${totalCells}칸</span>
+            <span style="font-size:0.82rem; font-weight:700; color:var(--muted);">달성 ${doneCells} / ${totalCells}칸</span>
           </div>
           <div style="display:flex; gap:5px; flex-wrap:wrap;">
             <button type="button" class="btn-chip" onclick="openEditBoardModal()">✏️ 칸 수정</button>
@@ -686,7 +657,6 @@
       renderBoard();
     }
 
-    // 모달 제어
     function openNewBoardModal() {
       document.getElementById('newBoardTitle').value = '';
       document.getElementById('newBoardModal').classList.add('open');
@@ -700,24 +670,14 @@
       e.preventDefault();
       const title = document.getElementById('newBoardTitle').value.trim();
       const size = Number(document.getElementById('newBoardSize').value);
-      const tpl = document.getElementById('newBoardTemplate').value;
       if (!title) return;
-
-      const count = size * size;
-      let texts = [];
-      if (tpl === 'blank') {
-        texts = Array.from({ length: count }, (_, i) => i === Math.floor(count / 2) ? '★ 중심 목표' : `목표 ${i + 1}`);
-      } else {
-        const key = `${tpl}_${size}`;
-        texts = [...(TEMPLATES[key] || [])];
-      }
 
       const newId = Date.now();
       appState.boards.push({
         id: newId,
         title,
         size,
-        cells: texts.map(t => ({ text: t, done: false }))
+        cells: buildDefaultCells(size)
       });
       appState.activeBoardId = newId;
 
@@ -735,7 +695,7 @@
       container.className = `edit-cells-grid ${board.size === 5 ? 'cols-5' : ''}`;
 
       container.innerHTML = board.cells.map((c, idx) => `
-        <input type="text" class="input-box edit-cell-input" data-idx="${idx}" value="${escapeAttr(c.text)}" style="margin-bottom:0; font-size:0.8rem; padding:8px;" placeholder="칸 ${idx + 1}" required />
+        <input type="text" class="input-box edit-cell-input" data-idx="${idx}" value="${escapeAttr(c.text)}" style="margin-bottom:0; font-size:0.84rem; padding:9px;" placeholder="칸 ${idx + 1}" required />
       `).join('');
 
       document.getElementById('editBoardModal').classList.add('open');
@@ -759,7 +719,6 @@
       saveState();
     }
 
-    // 빙고 달성 시 폭죽 애니메이션
     function launchConfetti() {
       const canvas = document.getElementById('confettiCanvas');
       const ctx = canvas.getContext('2d');
@@ -816,72 +775,5 @@
 
     initApp();
   </script>
-<script>
-(async function applyPuddingHubTheme() {
-  const TOKEN_KEY = 'gh_app_studio_pat_v1';
-  const GIST_FILE = 'my-app-studio-hub.json';
-  const FONT_KEY = 'gh_app_studio_font_scale_v3';
-
-  // 1. 글씨 크기(A+/A-) 및 스크롤 버튼(∧/∨) 자동 추가
-  let scale = Number(localStorage.getItem(FONT_KEY)) || 100;
-  const setScale = (next) => {
-    scale = Math.min(135, Math.max(85, next));
-    document.documentElement.style.fontSize = `${(16 * scale) / 100}px`;
-    localStorage.setItem(FONT_KEY, String(scale));
-  };
-  setScale(scale);
-
-  if (!document.getElementById('puddingFloatingDock')) {
-    const dock = document.createElement('div');
-    dock.id = 'puddingFloatingDock';
-    dock.style.cssText = 'position:fixed;top:14px;right:14px;display:flex;flex-direction:column;align-items:center;gap:6px;z-index:9999;';
-    dock.innerHTML = `
-      <div style="display:flex;gap:4px;">
-        <button type="button" id="pfPlus" style="width:32px;height:26px;border-radius:7px;border:none;background:#2b2b2b;color:#fff;font-size:11px;font-weight:800;cursor:pointer;">A+</button>
-        <button type="button" id="pfMinus" style="width:32px;height:26px;border-radius:7px;border:none;background:#2b2b2b;color:#fff;font-size:11px;font-weight:800;cursor:pointer;">A-</button>
-      </div>
-      <button type="button" id="pfTop" style="width:38px;height:38px;border-radius:50%;border:none;background:#fff;color:#222;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.2);">∧</button>
-      <button type="button" id="pfBottom" style="width:38px;height:38px;border-radius:50%;border:none;background:#fff;color:#222;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.2);">∨</button>
-    `;
-    document.body.appendChild(dock);
-    dock.querySelector('#pfPlus').onclick = () => setScale(scale + 5);
-    dock.querySelector('#pfMinus').onclick = () => setScale(scale - 5);
-    dock.querySelector('#pfTop').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
-    dock.querySelector('#pfBottom').onclick = () => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
-  }
-
-  // 2. 허브 Gist에서 테마색 / 배너 / 프로필 불러오기
-  const token = localStorage.getItem(TOKEN_KEY);
-  if (!token) return;
-
-  try {
-    const headers = { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' };
-    const gistsRes = await fetch('https://api.github.com/gists', { headers });
-    if (!gistsRes.ok) return;
-    const gists = await gistsRes.json();
-    const hubGist = gists.find(g => g.files && g.files[GIST_FILE]);
-    if (!hubGist) return;
-
-    const detailRes = await fetch(`https://api.github.com/gists/${hubGist.id}`, { headers });
-    if (!detailRes.ok) return;
-    const detail = await detailRes.json();
-    const data = JSON.parse(detail.files[GIST_FILE].content);
-    const colors = (data.appearance && data.appearance.colors) || {};
-
-    const root = document.documentElement;
-    if (colors.outer) root.style.setProperty('--bg-outer', colors.outer);
-    if (colors.card) root.style.setProperty('--card-bg', colors.card);
-    if (colors.text) root.style.setProperty('--text-main', colors.text);
-    if (colors.point) root.style.setProperty('--point-red', colors.point);
-
-    window.__PUDDING_HUB_APPEARANCE__ = {
-      title: data.title || '푸딩허브🍮',
-      bannerUrl: (data.appearance && data.appearance.bannerUrl) || '',
-      avatarUrl: (data.appearance && data.appearance.avatarUrl) || '',
-      colors
-    };
-  } catch (e) {}
-})();
-</script>
 </body>
 </html>
