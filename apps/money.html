@@ -29,7 +29,8 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    html {
+      font-size: 19px;
       overflow-x: clip;
     }
 
@@ -37,14 +38,15 @@
       font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
       background-color: var(--bg-color);
       color: var(--text-primary);
-      line-height: 1.5;
-      padding-bottom: 95px;
+      line-height: 1.55;
+      padding-bottom: 64px;
+      overflow-x: clip;
     }
 
     /* 비로그인 안내 */
     .auth-notice {
       display: none;
-      min-height: 100vh;
+      min-height: 70vh;
       align-items: center;
       justify-content: center;
       padding: 20px;
@@ -55,7 +57,7 @@
       border: 1px solid var(--border-color);
       border-radius: 20px;
       padding: 28px 22px;
-      max-width: 380px;
+      max-width: 420px;
       width: 100%;
       text-align: center;
     }
@@ -66,20 +68,8 @@
     }
 
     .notice-card p {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: var(--text-secondary);
-      margin-bottom: 18px;
-    }
-
-    .btn-primary-link {
-      display: inline-block;
-      width: 100%;
-      padding: 12px;
-      border-radius: 12px;
-      background: var(--accent-color);
-      color: #fff;
-      font-weight: 700;
-      text-decoration: none;
     }
 
     /* 상단 고정 헤더 */
@@ -114,26 +104,16 @@
       display: flex;
       align-items: center;
       gap: 8px;
-    }
-
-    .back-btn {
-      text-decoration: none;
-      background: var(--bg-color);
-      border: 1px solid var(--border-color);
-      color: var(--text-primary);
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 8px;
+      min-width: 0;
     }
 
     .header-top h1 {
-      font-size: 1.06rem;
-      font-weight: 700;
+      font-size: 1.12rem;
+      font-weight: 800;
     }
 
     .sync-status {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--income-color);
     }
@@ -148,9 +128,9 @@
       border: 1px solid var(--border-color);
       background: var(--bg-color);
       color: var(--text-primary);
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 7px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 11px;
       border-radius: 9px;
       cursor: pointer;
     }
@@ -167,12 +147,12 @@
       justify-content: space-between;
       align-items: center;
       background: var(--bg-color);
-      padding: 6px 10px;
+      padding: 7px 12px;
       border-radius: 12px;
     }
 
     .month-title {
-      font-size: 1rem;
+      font-size: 1.02rem;
       font-weight: 800;
       letter-spacing: -0.02em;
     }
@@ -181,7 +161,7 @@
       background: #fff;
       border: 1px solid var(--border-color);
       border-radius: 8px;
-      padding: 4px 10px;
+      padding: 5px 11px;
       font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
@@ -202,6 +182,12 @@
       margin-bottom: 12px;
     }
 
+    @media (max-width: 560px) {
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .sum-card {
       background: var(--surface-color);
       border: 1px solid var(--border-color);
@@ -210,14 +196,14 @@
     }
 
     .sum-label {
-      font-size: 0.76rem;
-      font-weight: 600;
+      font-size: 0.78rem;
+      font-weight: 700;
       color: var(--text-secondary);
       margin-bottom: 4px;
     }
 
     .sum-val {
-      font-size: 0.98rem;
+      font-size: 1.02rem;
       font-weight: 800;
       word-break: break-all;
     }
@@ -250,14 +236,14 @@
     }
 
     .budget-title {
-      font-size: 0.92rem;
-      font-weight: 700;
+      font-size: 0.94rem;
+      font-weight: 800;
     }
 
     .budget-pct-badge {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 800;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 99px;
       background: var(--accent-light);
       color: var(--accent-color);
@@ -277,8 +263,8 @@
       background: var(--bg-color);
       border: 1px solid var(--border-color);
       color: var(--text-secondary);
-      font-size: 0.76rem;
-      font-weight: 600;
+      font-size: 0.78rem;
+      font-weight: 700;
       padding: 5px 10px;
       border-radius: 8px;
       cursor: pointer;
@@ -309,7 +295,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--text-secondary);
       flex-wrap: wrap;
       gap: 4px;
@@ -390,7 +376,7 @@
 
     .search-summary-bar {
       display: none;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--text-secondary);
       margin-bottom: 10px;
       padding: 0 4px;
@@ -414,7 +400,7 @@
 
     .panel-title {
       font-size: 0.98rem;
-      font-weight: 700;
+      font-weight: 800;
       margin-bottom: 14px;
       display: flex;
       justify-content: space-between;
@@ -431,8 +417,8 @@
     .cat-row-head {
       display: flex;
       justify-content: space-between;
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 0.86rem;
+      font-weight: 700;
       margin-bottom: 5px;
     }
 
@@ -510,8 +496,8 @@
       border: 1px solid var(--border-color);
       background: #fff;
       color: var(--text-secondary);
-      font-size: 0.8rem;
-      font-weight: 600;
+      font-size: 0.82rem;
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -554,7 +540,7 @@
     }
 
     .tx-cat {
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 6px;
@@ -563,7 +549,7 @@
     }
 
     .tx-fixed-tag {
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 700;
       padding: 2px 6px;
       border-radius: 5px;
@@ -572,13 +558,13 @@
     }
 
     .tx-date {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       color: var(--text-secondary);
     }
 
     .tx-memo {
-      font-size: 0.94rem;
-      font-weight: 600;
+      font-size: 0.96rem;
+      font-weight: 700;
       word-break: break-word;
     }
 
@@ -588,7 +574,7 @@
     }
 
     .tx-amount {
-      font-size: 1rem;
+      font-size: 1.02rem;
       font-weight: 800;
       margin-bottom: 4px;
     }
@@ -605,8 +591,8 @@
     .text-btn {
       background: none;
       border: none;
-      font-size: 0.76rem;
-      font-weight: 600;
+      font-size: 0.78rem;
+      font-weight: 700;
       color: var(--text-secondary);
       cursor: pointer;
     }
@@ -621,7 +607,7 @@
       padding: 42px 20px;
       text-align: center;
       color: var(--text-secondary);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
     }
 
     /* 작성/수정/예산/고정지출 모달 */
@@ -693,7 +679,7 @@
     .form-group label {
       display: block;
       font-size: 0.8rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-secondary);
       margin-bottom: 4px;
     }
@@ -789,32 +775,6 @@
       grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
-
-    /* 우측 하단 맨 위로 버튼 */
-    .scroll-top-btn {
-      position: fixed;
-      right: 18px;
-      bottom: 22px;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(25, 31, 40, 0.88);
-      color: #fff;
-      font-size: 1.05rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
-      z-index: 140;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s;
-    }
-
-    .scroll-top-btn.visible {
-      opacity: 1;
-      pointer-events: auto;
-    }
   </style>
 </head>
 <body>
@@ -822,8 +782,7 @@
   <div id="authNotice" class="auth-notice">
     <div class="notice-card">
       <h2>GitHub 로그인이 필요합니다</h2>
-      <p>메인 허브에서 먼저 GitHub 토큰으로 로그인하시면 가계부 데이터가 자동으로 동기화됩니다.</p>
-      <a href="../index.html" class="btn-primary-link">메인 허브로 이동하기</a>
+      <p>GitHub 토큰으로 로그인하시면 가계부 데이터가 자동으로 동기화됩니다.</p>
     </div>
   </div>
 
@@ -832,7 +791,6 @@
       <div class="header-inner">
         <div class="header-top">
           <div class="left-group">
-            <a href="../index.html" class="back-btn">← 허브</a>
             <div>
               <h1>스마트 가계부</h1>
               <div id="syncStatus" class="sync-status">● GitHub 동기화 중...</div>
@@ -898,7 +856,6 @@
 
       <!-- 1. 내역 목록 섹션 -->
       <section id="historySection">
-        <!-- 내역 검색창 -->
         <div class="search-box-wrap">
           <input type="text" id="txSearchInput" class="search-input" placeholder="메모 내용, 카테고리, 날짜 검색..." oninput="handleTxSearch()" />
           <button type="button" id="txSearchClearBtn" class="search-clear-btn" onclick="clearTxSearch()" aria-label="검색어 지우기">✕</button>
@@ -928,8 +885,6 @@
         </div>
       </section>
     </main>
-
-    <button type="button" id="scrollTopBtn" class="scroll-top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" aria-label="맨 위로">↑</button>
   </div>
 
   <!-- 내역 추가 / 수정 모달 -->
@@ -1053,13 +1008,16 @@
 
   <script>
     const TOKEN_STORAGE_KEY = 'gh_app_studio_pat_v1';
+    const FONT_SCALE_KEY = 'gh_app_studio_font_scale_v3';
     const GIST_FILENAME = 'my-personal-ledger-data.json';
     const GIST_DESC = 'My Personal Ledger Data (Auto-synced)';
+    const BASE_LEDGER_FONT_PX = 19;
 
     const BAR_COLORS = ['#3182f6', '#0ca678', '#f59f00', '#7950f2', '#f04452', '#1098ad', '#e64980', '#495057'];
 
     const githubToken = localStorage.getItem(TOKEN_STORAGE_KEY) || '';
     let currentGistId = null;
+    let lastAppliedFontScale = null;
 
     let ledgerState = {
       defaultBudget: 0,
@@ -1069,16 +1027,56 @@
     };
 
     let currentYear = new Date().getFullYear();
-    let currentMonth = new Date().getMonth(); // 0~11
+    let currentMonth = new Date().getMonth();
     let currentTab = 'history';
     let selectedFilter = '전체';
     let searchQuery = '';
     let formType = 'expense';
 
-    window.addEventListener('scroll', () => {
-      const btn = document.getElementById('scrollTopBtn');
-      if (btn) btn.classList.toggle('visible', window.scrollY > 180);
-    }, { passive: true });
+    // 메인 허브의 글씨 크기(A+ / A- / 글씨초기화)를 실시간 동기화
+    function notifyParentFrameResize() {
+      if (window.parent && window.parent !== window) {
+        try {
+          const frameEl = window.parent.document.getElementById('embeddedAppFrame');
+          if (frameEl && document.body) {
+            const h = Math.max(
+              document.body.scrollHeight || 0,
+              document.documentElement.scrollHeight || 0
+            );
+            if (h > 0) frameEl.style.height = (h + 24) + 'px';
+          }
+        } catch (e) {}
+      }
+    }
+
+    function syncHubFontScale() {
+      const rawScale = Number(localStorage.getItem(FONT_SCALE_KEY)) || 100;
+      const clampedScale = Math.min(135, Math.max(75, rawScale));
+      if (clampedScale === lastAppliedFontScale) return;
+
+      lastAppliedFontScale = clampedScale;
+      document.documentElement.style.fontSize = `${(BASE_LEDGER_FONT_PX * clampedScale) / 100}px`;
+      requestAnimationFrame(notifyParentFrameResize);
+      setTimeout(notifyParentFrameResize, 120);
+    }
+
+    syncHubFontScale();
+    window.addEventListener('storage', (e) => {
+      if (!e.key || e.key === FONT_SCALE_KEY) {
+        lastAppliedFontScale = null;
+        syncHubFontScale();
+      }
+    });
+    setInterval(syncHubFontScale, 250);
+
+    if (window.ResizeObserver) {
+      window.addEventListener('DOMContentLoaded', () => {
+        if (document.body) {
+          const ro = new ResizeObserver(notifyParentFrameResize);
+          ro.observe(document.body);
+        }
+      });
+    }
 
     function getTodayStr() {
       const now = new Date();
@@ -1175,7 +1173,7 @@
         statusEl.style.color = '#0ca678';
         renderAll();
       } catch (err) {
-        statusEl.textContent = '⚠️ 연동 오류 (허브에서 재로그인 필요)';
+        statusEl.textContent = '⚠️ 연동 오류';
         statusEl.style.color = '#f04452';
       }
     }
@@ -1285,7 +1283,6 @@
       balEl.textContent = `${balance >= 0 ? '' : '-'}${formatWon(Math.abs(balance))}`;
       balEl.style.color = balance >= 0 ? 'var(--text-primary)' : 'var(--expense-color)';
 
-      // 예산 프로그레스 바 렌더링
       const budget = getActiveBudget();
       const badgeEl = document.getElementById('budgetPctBadge');
       const fillEl = document.getElementById('budgetFill');
@@ -1363,7 +1360,6 @@
         return b.id - a.id;
       });
 
-      // 검색어 입력 시 검색 결과 합계 표시
       if (q) {
         const totalFilteredAmt = filtered.reduce((acc, cur) => {
           return acc + (cur.type === 'income' ? Number(cur.amount || 0) : -Number(cur.amount || 0));
@@ -1478,11 +1474,9 @@
       } else {
         renderAnalytics(monthItems);
       }
+      setTimeout(notifyParentFrameResize, 60);
     }
 
-    // =================================================================
-    // 고정 지출 관리 및 월별 일괄 등록
-    // =================================================================
     function openFixedModal() {
       renderFixedList();
       document.getElementById('applyFixedMonthBtn').textContent =
@@ -1609,9 +1603,6 @@
       alert(msg);
     }
 
-    // =================================================================
-    // 예산 설정 모달
-    // =================================================================
     function openBudgetModal() {
       document.getElementById('budgetModalTitle').textContent = `${currentYear}년 ${currentMonth + 1}월 목표 예산 설정`;
       document.getElementById('inputBudgetAmount').value = getActiveBudget() || '';
@@ -1639,9 +1630,6 @@
       await syncToGithub();
     }
 
-    // =================================================================
-    // 거래 내역 모달
-    // =================================================================
     function setFormType(type) {
       formType = type;
       document.getElementById('btnTypeExpense').className = `type-btn ${type === 'expense' ? 'active-expense' : ''}`;
@@ -1740,72 +1728,5 @@
 
     initLedger();
   </script>
-<script>
-(async function applyPuddingHubTheme() {
-  const TOKEN_KEY = 'gh_app_studio_pat_v1';
-  const GIST_FILE = 'my-app-studio-hub.json';
-  const FONT_KEY = 'gh_app_studio_font_scale_v3';
-
-  // 1. 글씨 크기(A+/A-) 및 스크롤 버튼(∧/∨) 자동 추가
-  let scale = Number(localStorage.getItem(FONT_KEY)) || 100;
-  const setScale = (next) => {
-    scale = Math.min(135, Math.max(85, next));
-    document.documentElement.style.fontSize = `${(16 * scale) / 100}px`;
-    localStorage.setItem(FONT_KEY, String(scale));
-  };
-  setScale(scale);
-
-  if (!document.getElementById('puddingFloatingDock')) {
-    const dock = document.createElement('div');
-    dock.id = 'puddingFloatingDock';
-    dock.style.cssText = 'position:fixed;top:14px;right:14px;display:flex;flex-direction:column;align-items:center;gap:6px;z-index:9999;';
-    dock.innerHTML = `
-      <div style="display:flex;gap:4px;">
-        <button type="button" id="pfPlus" style="width:32px;height:26px;border-radius:7px;border:none;background:#2b2b2b;color:#fff;font-size:11px;font-weight:800;cursor:pointer;">A+</button>
-        <button type="button" id="pfMinus" style="width:32px;height:26px;border-radius:7px;border:none;background:#2b2b2b;color:#fff;font-size:11px;font-weight:800;cursor:pointer;">A-</button>
-      </div>
-      <button type="button" id="pfTop" style="width:38px;height:38px;border-radius:50%;border:none;background:#fff;color:#222;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.2);">∧</button>
-      <button type="button" id="pfBottom" style="width:38px;height:38px;border-radius:50%;border:none;background:#fff;color:#222;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.2);">∨</button>
-    `;
-    document.body.appendChild(dock);
-    dock.querySelector('#pfPlus').onclick = () => setScale(scale + 5);
-    dock.querySelector('#pfMinus').onclick = () => setScale(scale - 5);
-    dock.querySelector('#pfTop').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
-    dock.querySelector('#pfBottom').onclick = () => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
-  }
-
-  // 2. 허브 Gist에서 테마색 / 배너 / 프로필 불러오기
-  const token = localStorage.getItem(TOKEN_KEY);
-  if (!token) return;
-
-  try {
-    const headers = { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' };
-    const gistsRes = await fetch('https://api.github.com/gists', { headers });
-    if (!gistsRes.ok) return;
-    const gists = await gistsRes.json();
-    const hubGist = gists.find(g => g.files && g.files[GIST_FILE]);
-    if (!hubGist) return;
-
-    const detailRes = await fetch(`https://api.github.com/gists/${hubGist.id}`, { headers });
-    if (!detailRes.ok) return;
-    const detail = await detailRes.json();
-    const data = JSON.parse(detail.files[GIST_FILE].content);
-    const colors = (data.appearance && data.appearance.colors) || {};
-
-    const root = document.documentElement;
-    if (colors.outer) root.style.setProperty('--bg-outer', colors.outer);
-    if (colors.card) root.style.setProperty('--card-bg', colors.card);
-    if (colors.text) root.style.setProperty('--text-main', colors.text);
-    if (colors.point) root.style.setProperty('--point-red', colors.point);
-
-    window.__PUDDING_HUB_APPEARANCE__ = {
-      title: data.title || '푸딩허브🍮',
-      bannerUrl: (data.appearance && data.appearance.bannerUrl) || '',
-      avatarUrl: (data.appearance && data.appearance.avatarUrl) || '',
-      colors
-    };
-  } catch (e) {}
-})();
-</script>
 </body>
 </html>
