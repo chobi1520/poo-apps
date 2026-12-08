@@ -34,7 +34,7 @@
     }
 
     html {
-      font-size: 24px; /* 기존 16px 대비 1.5배 확대 */
+      font-size: 24px;
       overflow-y: scroll;
     }
 
@@ -234,7 +234,6 @@
       margin-top: 14px;
     }
 
-    /* 아이콘 버튼 크기 통일 */
     .red-sq-btn {
       width: 1.95rem;
       height: 1.95rem;
@@ -258,7 +257,6 @@
       background: var(--point-red-hover);
     }
 
-    /* '+ 앱 추가' 버튼만 텍스트 길이에 맞게 가로 확장 */
     .red-sq-btn.wide {
       width: auto;
       flex: 0 0 auto;
@@ -294,7 +292,7 @@
       border-color: var(--point-red);
     }
 
-    /* 접기/펼치기 CATEGORY 카드 + 옆에 배치된 편집 아이콘 */
+    /* 접기/펼치기 CATEGORY 카드 */
     .category-card {
       background: var(--card-bg);
       border-radius: var(--radius-card);
@@ -1350,7 +1348,7 @@
     const GIST_FILENAME = 'my-app-studio-hub.json';
     const GIST_DESC = 'My Personal App Studio Hub Data';
     const APPS_PER_PAGE = 6;
-    const BASE_FONT_PX = 24; // 기존 16px의 1.5배
+    const BASE_FONT_PX = 24;
 
     const THEME_PRESETS = {
       crimson:  { outer: '#3f3f3f', card: '#ffffff', text: '#222222', point: '#9e0b0f' },
@@ -1762,13 +1760,30 @@
       if (searchQuery) renderBoard();
     }
 
-    function openAppByHint(hint) {
+    function openAppByHint(hint, badge = '') {
       const h = (hint || '').toLowerCase();
-      const matched = hubData.apps.find(a =>
-        (a.url && a.url.toLowerCase().includes(h)) ||
-        (a.name && a.name.toLowerCase().includes(h))
-      );
-      if (matched) openAppPage(matched.id);
+      const b = (badge || '').toLowerCase();
+
+      const aliasMap = {
+        bookmark: ['bookmark', '북마크', '푸딩피드', '피드', 'feed', 'link', '링크'],
+        memo: ['memo', '일기', '블로그', '메모', 'diary', 'blog', 'dday', 'd-day', '캘린더']
+      };
+
+      const keywords = [...(aliasMap[h] || [h])];
+      if (b.includes('북마크')) keywords.push('북마크', 'bookmark', '피드', 'feed');
+      if (b.includes('일기') || b.includes('블로그') || b.includes('d-day')) {
+        keywords.push('일기', 'memo', '메모', '블로그', 'diary');
+      }
+
+      const matched = hubData.apps.find(a => {
+        const targetText = `${a.name || ''} ${a.url || ''} ${a.desc || ''}`.toLowerCase();
+        return keywords.some(kw => kw && targetText.includes(kw));
+      });
+
+      if (matched) {
+        openAppPage(matched.id);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
 
     async function syncToGithub() {
@@ -2075,7 +2090,7 @@
               <div class="deep-search-title">🔎 웹앱 내부 내용 검색 결과 (${deepCount}건)</div>
               <div class="deep-result-list">
                 ${deepMatches.map(item => `
-                  <div class="deep-result-item" onclick="openAppByHint('${escapeHtml(item.appHint)}')">
+                  <div class="deep-result-item" onclick="openAppByHint('${escapeHtml(item.appHint)}', '${escapeHtml(item.badge)}')">
                     <span class="deep-result-badge">${escapeHtml(item.badge)}</span>
                     <div class="deep-result-title">${highlightText(item.title, searchQuery)}</div>
                     <div class="deep-result-snippet">${highlightText(item.text, searchQuery)}</div>
