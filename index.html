@@ -5,56 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="robots" content="noindex, nofollow" />
   <title>푸딩허브🍮</title>
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <!-- 둥글고 또렷한 감성의 웹폰트 (나눔스퀘어라운드 + 카페24 써라운드 에어) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/innks/NanumSquareRound@master/nanumsquareround.min.css" />
   <style>
+    @font-face {
+      font-family: 'Cafe24SsurroundAir';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2105_2@1.0/Cafe24SsurroundAir.woff') format('woff');
+      font-weight: normal;
+      font-style: normal;
+    }
+
     :root {
-      --bg-color: #f2f3f5;
+      --bg-color: #f4f5f7;
       --surface-color: #ffffff;
-      --surface-sub: #f7f8fa;
+      --surface-sub: #f8f9fa;
       --surface-hover: #eef0f3;
       --text-primary: #222222;
       --text-secondary: #666666;
       --text-muted: #999999;
-      --accent-color: #2b2b2b;
-      --point-color: #5a6577;
-      --point-soft: #eef1f5;
-      --border-color: #e6e8ec;
-      --danger-color: #d94848;
+      --accent-color: #333333;
+      --point-color: #d64545;
+      --point-soft: rgba(214, 69, 69, 0.1);
+      --border-color: rgba(0, 0, 0, 0.08);
+      --danger-color: #e03e3e;
       --radius-lg: 22px;
-      --radius-md: 14px;
+      --radius-md: 15px;
       --radius-pill: 999px;
-      --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.035);
-      --font-main: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-    }
-
-    body[data-skin="dark"] {
-      --bg-color: #131416;
-      --surface-color: #1c1d20;
-      --surface-sub: #24262a;
-      --surface-hover: #2c2f34;
-      --text-primary: #ededef;
-      --text-secondary: #a0a3aa;
-      --text-muted: #6f727a;
-      --accent-color: #ededef;
-      --point-color: #8fa2bd;
-      --point-soft: #262b33;
-      --border-color: #2c2e33;
-      --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.25);
-    }
-
-    body[data-skin="ivory"] {
-      --bg-color: #f4f1ea;
-      --surface-color: #fcfbf8;
-      --surface-sub: #f6f3ec;
-      --surface-hover: #ede9df;
-      --text-primary: #262420;
-      --text-secondary: #6e6a61;
-      --text-muted: #9e998e;
-      --accent-color: #2b2823;
-      --point-color: #7c6b58;
-      --point-soft: #efeae0;
-      --border-color: #e5e0d5;
-      --shadow-soft: 0 4px 20px rgba(38, 36, 32, 0.04);
+      --shadow-soft: 0 4px 18px rgba(0, 0, 0, 0.04);
+      --font-round: 'NanumSquareRound', 'Cafe24SsurroundAir', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     * {
@@ -70,12 +48,13 @@
     }
 
     body {
-      font-family: var(--font-main);
+      font-family: var(--font-round);
+      font-weight: 700;
       background-color: var(--bg-color);
       color: var(--text-primary);
-      line-height: 1.6;
+      line-height: 1.65;
       min-height: 100vh;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.02em;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
@@ -96,25 +75,25 @@
       border-radius: var(--radius-lg);
       border: 1px solid var(--border-color);
       box-shadow: var(--shadow-soft);
+      text-align: center;
     }
 
     .login-eyebrow {
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
       color: var(--point-color);
       margin-bottom: 6px;
     }
 
     .login-card h1 {
-      font-size: 1.32rem;
-      font-weight: 700;
+      font-size: 1.38rem;
+      font-weight: 800;
       margin-bottom: 8px;
     }
 
     .login-card p {
-      font-size: 0.85rem;
+      font-size: 0.86rem;
+      font-weight: 400;
       color: var(--text-secondary);
       margin-bottom: 22px;
     }
@@ -123,10 +102,11 @@
       width: 100%;
       padding: 11px 14px;
       border: 1px solid var(--border-color);
-      border-radius: 12px;
+      border-radius: 13px;
       background: var(--surface-sub);
       color: var(--text-primary);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
+      font-weight: 700;
       margin-bottom: 12px;
       outline: none;
       font-family: inherit;
@@ -139,13 +119,14 @@
 
     .btn-dark {
       width: 100%;
-      padding: 12px;
+      padding: 13px;
       background: var(--accent-color);
       color: var(--surface-color);
       border: none;
-      border-radius: 12px;
-      font-size: 0.88rem;
-      font-weight: 600;
+      border-radius: 13px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      font-family: inherit;
       cursor: pointer;
     }
 
@@ -160,7 +141,7 @@
 
     .error-box {
       display: none;
-      background: rgba(217, 72, 72, 0.08);
+      background: rgba(224, 62, 62, 0.08);
       border: 1px solid var(--danger-color);
       border-radius: 12px;
       color: var(--danger-color);
@@ -169,25 +150,25 @@
       margin-bottom: 14px;
     }
 
-    /* 2. 둥근 2단 티스토리 스킨형 레이아웃 */
+    /* 2. 메인 레이아웃 */
     .hub-wrap {
       display: none;
-      max-width: 1160px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 36px 24px 90px;
+      padding: 32px 20px 100px;
     }
 
     .blog-shell {
       display: grid;
       grid-template-columns: 255px 1fr;
-      gap: 26px;
+      gap: 24px;
       align-items: start;
     }
 
     /* 좌측 둥근 사이드바 카드 */
     .sidebar {
       position: sticky;
-      top: 28px;
+      top: 24px;
       background: var(--surface-color);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
@@ -205,8 +186,8 @@
     }
 
     .avatar {
-      width: 48px;
-      height: 48px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       object-fit: cover;
       border: 1px solid var(--border-color);
@@ -220,8 +201,8 @@
     }
 
     .user-name {
-      font-size: 1.05rem;
-      font-weight: 700;
+      font-size: 1.08rem;
+      font-weight: 800;
       line-height: 1.3;
       display: block;
       word-break: keep-all;
@@ -229,6 +210,7 @@
 
     .edit-hint {
       font-size: 0.72rem;
+      font-weight: 400;
       color: var(--text-muted);
     }
 
@@ -236,19 +218,19 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       color: var(--text-secondary);
       margin-bottom: 14px;
     }
 
-    .skin-pill {
-      padding: 3px 10px;
+    .theme-btn {
+      padding: 4px 11px;
       border-radius: var(--radius-pill);
       border: 1px solid var(--border-color);
-      background: var(--surface-sub);
-      color: var(--text-primary);
-      font-size: 0.72rem;
-      font-weight: 600;
+      background: var(--point-soft);
+      color: var(--point-color);
+      font-size: 0.74rem;
+      font-weight: 800;
       font-family: inherit;
       cursor: pointer;
     }
@@ -261,11 +243,12 @@
 
     .hub-search-input {
       width: 100%;
-      padding: 8px 28px 8px 13px;
+      padding: 8px 28px 8px 14px;
       border: 1px solid var(--border-color);
       border-radius: var(--radius-pill);
       background: var(--surface-sub);
-      font-size: 0.82rem;
+      font-size: 0.84rem;
+      font-weight: 700;
       color: var(--text-primary);
       outline: none;
       font-family: inherit;
@@ -278,7 +261,7 @@
 
     .hub-search-clear {
       position: absolute;
-      right: 9px;
+      right: 10px;
       top: 50%;
       transform: translateY(-50%);
       border: none;
@@ -289,15 +272,14 @@
       display: none;
     }
 
-    /* 티스토리 CATEGORY 트리 섹션 */
+    /* 카테고리 트리 */
     .sidebar-section-title {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
       color: var(--text-muted);
       margin-bottom: 8px;
-      padding-left: 6px;
+      padding-left: 8px;
     }
 
     .category-tabs {
@@ -314,10 +296,11 @@
       width: 100%;
       padding: 7px 12px;
       border: none;
-      border-radius: 11px;
+      border-radius: 12px;
       background: transparent;
       color: var(--text-secondary);
-      font-size: 0.84rem;
+      font-size: 0.86rem;
+      font-weight: 700;
       font-family: inherit;
       text-align: left;
       cursor: pointer;
@@ -325,7 +308,6 @@
     }
 
     .tab-btn.root-cat {
-      font-weight: 600;
       color: var(--text-primary);
     }
 
@@ -340,8 +322,8 @@
 
     .tab-btn.active {
       background: var(--point-soft);
-      color: var(--text-primary);
-      font-weight: 700;
+      color: var(--point-color);
+      font-weight: 800;
     }
 
     .tab-count {
@@ -362,15 +344,14 @@
     .btn-sm {
       padding: 8px 6px;
       border: 1px solid var(--border-color);
-      border-radius: 11px;
+      border-radius: 12px;
       background: var(--surface-sub);
       color: var(--text-primary);
-      font-size: 0.75rem;
-      font-weight: 500;
+      font-size: 0.76rem;
+      font-weight: 700;
       font-family: inherit;
       cursor: pointer;
       text-align: center;
-      transition: background-color 0.15s;
     }
 
     .btn-sm:hover {
@@ -382,7 +363,7 @@
       background: var(--accent-color);
       border-color: var(--accent-color);
       color: var(--surface-color);
-      font-weight: 600;
+      font-weight: 800;
     }
 
     /* 우측 둥근 메인 본문 컨테이너 */
@@ -391,7 +372,7 @@
       background: var(--surface-color);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
-      padding: 28px 26px;
+      padding: 28px 24px;
       box-shadow: var(--shadow-soft);
     }
 
@@ -407,14 +388,14 @@
     }
 
     .current-cat-heading {
-      font-size: 1.15rem;
-      font-weight: 700;
+      font-size: 1.18rem;
+      font-weight: 800;
     }
 
     .current-cat-heading span {
-      font-size: 0.84rem;
-      font-weight: 500;
-      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--point-color);
       margin-left: 4px;
     }
 
@@ -426,7 +407,7 @@
     /* 내부 둥근 앱 카드 그리드 */
     .app-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
       gap: 16px;
     }
 
@@ -465,15 +446,15 @@
       font-size: 1.05rem;
       line-height: 1;
       padding: 6px 10px;
-      border-radius: 10px;
+      border-radius: 11px;
       border: 1px solid var(--border-color);
       background: var(--surface-color);
       white-space: nowrap;
     }
 
     .cat-tag {
-      font-size: 0.72rem;
-      font-weight: 600;
+      font-size: 0.74rem;
+      font-weight: 800;
       padding: 3px 10px;
       border-radius: var(--radius-pill);
       color: var(--point-color);
@@ -481,21 +462,22 @@
     }
 
     .app-title {
-      font-size: 0.98rem;
-      font-weight: 700;
+      font-size: 1.02rem;
+      font-weight: 800;
       margin-bottom: 5px;
       line-height: 1.4;
     }
 
     .app-desc {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
+      font-weight: 400;
       color: var(--text-secondary);
       line-height: 1.5;
     }
 
     mark {
-      background-color: rgba(90, 101, 119, 0.2);
-      color: inherit;
+      background-color: var(--point-soft);
+      color: var(--point-color);
       padding: 0 3px;
       border-radius: 4px;
     }
@@ -518,9 +500,10 @@
     .mini-btn {
       background: var(--surface-color);
       border: 1px solid var(--border-color);
-      border-radius: 8px;
+      border-radius: 9px;
       color: var(--text-secondary);
-      font-size: 0.7rem;
+      font-size: 0.72rem;
+      font-weight: 700;
       font-family: inherit;
       padding: 3px 7px;
       cursor: pointer;
@@ -535,7 +518,6 @@
       color: var(--point-color);
       background: var(--point-soft);
       border-color: transparent;
-      font-weight: 600;
     }
 
     .mini-btn.danger:hover {
@@ -551,7 +533,8 @@
       background: var(--surface-sub);
       border-radius: var(--radius-md);
       border: 1px dashed var(--border-color);
-      font-size: 0.86rem;
+      font-size: 0.88rem;
+      font-weight: 400;
     }
 
     /* 둥근 페이지네이션 */
@@ -572,7 +555,8 @@
       border-radius: var(--radius-pill);
       background: var(--surface-sub);
       color: var(--text-primary);
-      font-size: 0.8rem;
+      font-size: 0.82rem;
+      font-weight: 700;
       font-family: inherit;
       cursor: pointer;
     }
@@ -581,7 +565,6 @@
       background: var(--accent-color);
       border-color: var(--accent-color);
       color: var(--surface-color);
-      font-weight: 700;
     }
 
     .page-btn:disabled {
@@ -589,60 +572,82 @@
       cursor: not-allowed;
     }
 
-    /* 스크롤 시 상단 우측에 나타나는 플로팅 A+ / A- / TOP 바 */
-    .floating-top-bar {
+    /* 스크린샷과 동일한 우측 상단 세로 플로팅 퀵바 (달 / A+ A- / 위 / 아래) */
+    .floating-dock {
       position: fixed;
-      top: 18px;
-      right: 22px;
+      top: 16px;
+      right: 16px;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 4px;
-      padding: 5px 8px;
-      border-radius: var(--radius-pill);
-      background: var(--surface-color);
-      border: 1px solid var(--border-color);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
-      z-index: 150;
+      gap: 7px;
+      z-index: 160;
       opacity: 0;
       pointer-events: none;
-      transform: translateY(-10px);
-      transition: opacity 0.22s ease, transform 0.22s ease;
+      transform: translateY(-8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
     }
 
-    .floating-top-bar.visible {
+    .floating-dock.visible {
       opacity: 1;
       pointer-events: auto;
       transform: translateY(0);
     }
 
-    .float-btn {
-      height: 30px;
-      padding: 0 10px;
+    .dock-dark-btn {
+      width: 44px;
+      height: 38px;
+      border-radius: 11px;
       border: none;
-      border-radius: var(--radius-pill);
-      background: transparent;
-      color: var(--text-primary);
-      font-size: 0.76rem;
-      font-weight: 700;
+      background: #2b2b2b;
+      color: #ffffff;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+    }
+
+    .dock-font-row {
+      display: flex;
+      gap: 4px;
+    }
+
+    .dock-font-btn {
+      width: 32px;
+      height: 28px;
+      border-radius: 8px;
+      border: none;
+      background: #2b2b2b;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
       font-family: inherit;
       cursor: pointer;
-      transition: background-color 0.15s;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
     }
 
-    .float-btn:hover {
-      background: var(--surface-hover);
+    .dock-scroll-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: #ffffff;
+      color: #222222;
+      font-size: 0.95rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
     }
 
-    .float-btn.top-go {
-      background: var(--accent-color);
-      color: var(--surface-color);
-      margin-left: 2px;
-    }
-
-    .float-divider {
-      width: 1px;
-      height: 14px;
-      background: var(--border-color);
+    .dock-dark-btn:active,
+    .dock-font-btn:active,
+    .dock-scroll-btn:active {
+      transform: scale(0.94);
     }
 
     /* 모바일 반응형 전환 */
@@ -688,22 +693,17 @@
       }
 
       .tab-btn.active {
-        border-color: var(--accent-color);
-        background: var(--accent-color);
-        color: var(--surface-color);
+        border-color: var(--point-color);
+        background: var(--point-color);
+        color: #ffffff;
       }
 
       .tab-btn.active .tab-count {
-        color: var(--surface-color);
+        color: rgba(255, 255, 255, 0.85);
       }
 
       .sidebar-actions {
         grid-template-columns: repeat(3, 1fr);
-      }
-
-      .floating-top-bar {
-        top: 12px;
-        right: 14px;
       }
     }
 
@@ -711,7 +711,7 @@
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.45);
+      background: rgba(0, 0, 0, 0.48);
       display: none;
       align-items: center;
       justify-content: center;
@@ -733,7 +733,7 @@
       border-radius: var(--radius-lg);
       border: 1px solid var(--border-color);
       padding: 24px 22px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
     }
 
     .modal-card.editor-modal {
@@ -745,16 +745,68 @@
 
     .modal-card h3 {
       margin-bottom: 14px;
-      font-size: 1.04rem;
-      font-weight: 700;
+      font-size: 1.08rem;
+      font-weight: 800;
     }
 
     .field-label {
       display: block;
-      font-size: 0.76rem;
-      font-weight: 600;
+      font-size: 0.78rem;
+      font-weight: 700;
       color: var(--text-secondary);
       margin-bottom: 4px;
+    }
+
+    /* 테마 컬러 커스텀 그리드 */
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .preset-btn {
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: var(--surface-sub);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--point-color);
+    }
+
+    .color-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .color-picker-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: var(--surface-sub);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .color-picker-item input[type="color"] {
+      width: 30px;
+      height: 26px;
+      border: none;
+      background: none;
+      cursor: pointer;
     }
 
     .editor-bar {
@@ -786,7 +838,8 @@
     }
 
     .editor-tip {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
+      font-weight: 400;
       color: var(--text-secondary);
       margin-bottom: 10px;
     }
@@ -806,7 +859,7 @@
       border: 1px solid var(--border-color);
       border-radius: 12px;
       padding: 9px 12px;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
     }
 
     .add-cat-row {
@@ -819,12 +872,12 @@
     }
   </style>
 </head>
-<body data-skin="mono">
+<body>
 
   <!-- 1. GitHub 토큰 로그인 화면 -->
   <div id="loginWrap" class="login-wrap">
     <div class="login-card">
-      <div class="login-eyebrow">Personal Archive</div>
+      <div class="login-eyebrow">PERSONAL ARCHIVE</div>
       <h1>푸딩허브 연결</h1>
       <p><strong>repo</strong>와 <strong>gist</strong> 권한이 포함된 GitHub 토큰(ghp_...)을 입력하세요.</p>
 
@@ -837,16 +890,18 @@
     </div>
   </div>
 
-  <!-- 2. 연동 완료 후 둥근 티스토리 스킨형 허브 화면 -->
+  <!-- 2. 메인 허브 화면 -->
   <div id="hubWrap" class="hub-wrap">
-    <!-- 스크롤 시 상단에 나타나는 플로팅 글씨크기(A+/A-) + TOP 바 -->
-    <div id="floatingTopBar" class="floating-top-bar" aria-label="화면 빠른 조절">
-      <button type="button" class="float-btn" onclick="changeFontSize(-1)" title="글씨 작게">A-</button>
-      <span class="float-divider"></span>
-      <button type="button" class="float-btn" onclick="resetFontSize()" id="floatScaleBtn" title="기본 크기">100%</button>
-      <span class="float-divider"></span>
-      <button type="button" class="float-btn" onclick="changeFontSize(1)" title="글씨 크게">A+</button>
-      <button type="button" class="float-btn top-go" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="맨 위로">TOP ↑</button>
+
+    <!-- 스크롤 시 우측 상단에 나타나는 플로팅 퀵바 (스크린샷 동일 구성) -->
+    <div id="floatingDock" class="floating-dock" aria-label="화면 빠른 조작">
+      <button type="button" class="dock-dark-btn" id="dockDarkToggle" onclick="toggleDarkMode()" title="다크모드 전환">🌙</button>
+      <div class="dock-font-row">
+        <button type="button" class="dock-font-btn" onclick="changeFontSize(1)" title="글씨 크게">A+</button>
+        <button type="button" class="dock-font-btn" onclick="changeFontSize(-1)" title="글씨 작게">A-</button>
+      </div>
+      <button type="button" class="dock-scroll-btn" onclick="scrollToTop()" title="맨 위로 이동">∧</button>
+      <button type="button" class="dock-scroll-btn" onclick="scrollToBottom()" title="맨 아래로 이동">∨</button>
     </div>
 
     <div class="blog-shell">
@@ -863,7 +918,7 @@
 
         <div class="sync-row">
           <span id="syncStatus">● 동기화됨</span>
-          <button type="button" class="skin-pill" onclick="cycleSkinTheme()" title="배경 톤 전환">🎨 테마</button>
+          <button type="button" class="theme-btn" onclick="openThemeModal()">🎨 테마색 설정</button>
         </div>
 
         <!-- 둥근 검색창 -->
@@ -872,7 +927,7 @@
           <button type="button" id="hubSearchClearBtn" class="hub-search-clear" onclick="clearHubSearch()" aria-label="검색어 지우기">✕</button>
         </div>
 
-        <!-- 티스토리 스타일 CATEGORY 트리 -->
+        <!-- CATEGORY 트리 -->
         <div class="sidebar-section-title">CATEGORY</div>
         <nav class="category-tabs" id="categoryTabs"></nav>
 
@@ -897,6 +952,47 @@
         <nav class="pagination-bar" id="paginationBar" aria-label="페이지 이동"></nav>
       </main>
 
+    </div>
+  </div>
+
+  <!-- 테마색 직접 선택 모달 -->
+  <div id="themeModal" class="modal-bg" onclick="if(event.target===this) closeThemeModal()">
+    <div class="modal-card">
+      <h3>🎨 테마색 직접 설정하기</h3>
+
+      <label class="field-label">추천 컬러 프리셋</label>
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" onclick="applyPreset('default')">🤍 기본 라이트</button>
+        <button type="button" class="preset-btn" onclick="applyPreset('dark')">🌙 다크 모드</button>
+        <button type="button" class="preset-btn" onclick="applyPreset('pink')">🍓 딸기우유 핑크</button>
+        <button type="button" class="preset-btn" onclick="applyPreset('cream')">🍮 커스터드 크림</button>
+        <button type="button" class="preset-btn" onclick="applyPreset('sky')">☁️ 소다 스카이</button>
+        <button type="button" class="preset-btn" onclick="applyPreset('lavender')">🔮 라벤더 퍼플</button>
+      </div>
+
+      <label class="field-label">내 마음대로 색상 고르기</label>
+      <div class="color-picker-grid">
+        <label class="color-picker-item">
+          <span>전체 배경색</span>
+          <input type="color" id="pickerBg" oninput="updateCustomColor('bg', this.value)" />
+        </label>
+        <label class="color-picker-item">
+          <span>카드 배경색</span>
+          <input type="color" id="pickerSurface" oninput="updateCustomColor('surface', this.value)" />
+        </label>
+        <label class="color-picker-item">
+          <span>기본 글자색</span>
+          <input type="color" id="pickerText" oninput="updateCustomColor('text', this.value)" />
+        </label>
+        <label class="color-picker-item">
+          <span>포인트 강조색</span>
+          <input type="color" id="pickerPoint" oninput="updateCustomColor('point', this.value)" />
+        </label>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end;">
+        <button type="button" class="btn-dark" onclick="closeThemeModal()">적용 및 저장 완료</button>
+      </div>
     </div>
   </div>
 
@@ -973,12 +1069,20 @@
   <script>
     const TOKEN_STORAGE_KEY = 'gh_app_studio_pat_v1';
     const TITLE_CACHE_KEY = 'gh_app_studio_title_cache_v1';
-    const SKIN_CACHE_KEY = 'gh_app_studio_skin_v3';
-    const FONT_SCALE_KEY = 'gh_app_studio_font_scale_v1';
+    const FONT_SCALE_KEY = 'gh_app_studio_font_scale_v2';
+    const THEME_CACHE_KEY = 'gh_app_studio_custom_theme_v1';
     const GIST_FILENAME = 'my-app-studio-hub.json';
     const GIST_DESC = 'My Personal App Studio Hub Data';
     const APPS_PER_PAGE = 6;
-    const SKINS = ['mono', 'ivory', 'dark'];
+
+    const THEME_PRESETS = {
+      default:  { bg: '#f4f5f7', surface: '#ffffff', text: '#222222', point: '#d64545', isDark: false },
+      dark:     { bg: '#141517', surface: '#1e2024', text: '#f1f2f4', point: '#ff7b7b', isDark: true },
+      pink:     { bg: '#fdf2f5', surface: '#ffffff', text: '#3a2229', point: '#e85d88', isDark: false },
+      cream:    { bg: '#fbf6ec', surface: '#fffdf9', text: '#382e22', point: '#d97b29', isDark: false },
+      sky:      { bg: '#f0f7fc', surface: '#ffffff', text: '#1d2d3a', point: '#2b8cbe', isDark: false },
+      lavender: { bg: '#f5f2fb', surface: '#ffffff', text: '#292138', point: '#7c4dff', isDark: false }
+    };
 
     let githubToken = localStorage.getItem(TOKEN_STORAGE_KEY) || '';
     let githubUserLogin = '';
@@ -987,48 +1091,124 @@
     let selectedCategory = '전체';
     let searchQuery = '';
     let currentPage = 1;
-    let currentSkinIndex = Math.max(0, SKINS.indexOf(localStorage.getItem(SKIN_CACHE_KEY) || 'mono'));
     let fontScale = Number(localStorage.getItem(FONT_SCALE_KEY)) || 100;
 
-    document.body.setAttribute('data-skin', SKINS[currentSkinIndex]);
+    let currentTheme = (() => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(THEME_CACHE_KEY));
+        if (saved && saved.bg && saved.surface && saved.text && saved.point) return saved;
+      } catch (e) {}
+      return { ...THEME_PRESETS.default };
+    })();
+
+    function hexToRgba(hex, alpha) {
+      const clean = hex.replace('#', '');
+      const num = parseInt(clean, 16);
+      const r = (num >> 16) & 255;
+      const g = (num >> 8) & 255;
+      const b = num & 255;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function applyThemeColors(themeObj) {
+      currentTheme = { ...themeObj };
+      const root = document.documentElement;
+      root.style.setProperty('--bg-color', currentTheme.bg);
+      root.style.setProperty('--surface-color', currentTheme.surface);
+      root.style.setProperty('--surface-sub', currentTheme.bg);
+      root.style.setProperty('--surface-hover', hexToRgba(currentTheme.text, 0.06));
+      root.style.setProperty('--text-primary', currentTheme.text);
+      root.style.setProperty('--text-secondary', hexToRgba(currentTheme.text, 0.65));
+      root.style.setProperty('--text-muted', hexToRgba(currentTheme.text, 0.45));
+      root.style.setProperty('--accent-color', currentTheme.text);
+      root.style.setProperty('--point-color', currentTheme.point);
+      root.style.setProperty('--point-soft', hexToRgba(currentTheme.point, 0.13));
+      root.style.setProperty('--border-color', hexToRgba(currentTheme.text, 0.1));
+
+      const darkBtn = document.getElementById('dockDarkToggle');
+      if (darkBtn) darkBtn.textContent = currentTheme.isDark ? '☀️' : '🌙';
+
+      const pBg = document.getElementById('pickerBg');
+      if (pBg) {
+        pBg.value = currentTheme.bg;
+        document.getElementById('pickerSurface').value = currentTheme.surface;
+        document.getElementById('pickerText').value = currentTheme.text;
+        document.getElementById('pickerPoint').value = currentTheme.point;
+      }
+
+      localStorage.setItem(THEME_CACHE_KEY, JSON.stringify(currentTheme));
+    }
+
+    applyThemeColors(currentTheme);
+
+    function toggleDarkMode() {
+      if (currentTheme.isDark) {
+        applyThemeColors(THEME_PRESETS.default);
+      } else {
+        applyThemeColors(THEME_PRESETS.dark);
+      }
+      hubData.theme = currentTheme;
+      if (currentGistId) syncToGithub();
+    }
+
+    function applyPreset(name) {
+      applyThemeColors(THEME_PRESETS[name]);
+    }
+
+    function updateCustomColor(key, val) {
+      const next = { ...currentTheme, [key]: val };
+      if (key === 'bg') {
+        const hex = val.replace('#', '');
+        const r = parseInt(hex.substr(0, 2), 16);
+        const g = parseInt(hex.substr(2, 2), 16);
+        const b = parseInt(hex.substr(4, 2), 16);
+        next.isDark = (r * 299 + g * 587 + b * 114) / 1000 < 128;
+      }
+      applyThemeColors(next);
+    }
+
+    function openThemeModal() {
+      applyThemeColors(currentTheme);
+      document.getElementById('themeModal').classList.add('open');
+    }
+
+    async function closeThemeModal() {
+      document.getElementById('themeModal').classList.remove('open');
+      hubData.theme = currentTheme;
+      if (currentGistId) await syncToGithub();
+    }
 
     /* A+ / A- 실시간 글씨 크기 조절 */
     function applyFontScale() {
       document.documentElement.style.fontSize = `${(16 * fontScale) / 100}px`;
-      const btn = document.getElementById('floatScaleBtn');
-      if (btn) btn.textContent = `${fontScale}%`;
       localStorage.setItem(FONT_SCALE_KEY, String(fontScale));
     }
 
     function changeFontSize(step) {
-      fontScale = Math.min(135, Math.max(85, fontScale + step * 5));
-      applyFontScale();
-    }
-
-    function resetFontSize() {
-      fontScale = 100;
+      fontScale = Math.min(140, Math.max(80, fontScale + step * 5));
       applyFontScale();
     }
 
     applyFontScale();
 
-    function cycleSkinTheme() {
-      currentSkinIndex = (currentSkinIndex + 1) % SKINS.length;
-      const nextSkin = SKINS[currentSkinIndex];
-      document.body.setAttribute('data-skin', nextSkin);
-      localStorage.setItem(SKIN_CACHE_KEY, nextSkin);
-    }
-
-    /* 스크롤 시 상단 우측 플로팅 A+ / A- / TOP 바 노출 */
+    /* 스크롤 시 우측 상단 플로팅 퀵바 노출 + 맨 위/맨 아래 이동 */
     window.addEventListener('scroll', () => {
-      const bar = document.getElementById('floatingTopBar');
-      if (!bar) return;
-      if (window.scrollY > 120) {
-        bar.classList.add('visible');
+      const dock = document.getElementById('floatingDock');
+      if (!dock) return;
+      if (window.scrollY > 80) {
+        dock.classList.add('visible');
       } else {
-        bar.classList.remove('visible');
+        dock.classList.remove('visible');
       }
     }, { passive: true });
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function scrollToBottom() {
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+    }
 
     const cachedTitle = localStorage.getItem(TITLE_CACHE_KEY);
     if (cachedTitle) {
@@ -1047,6 +1227,7 @@
 
     let hubData = {
       title: cachedTitle || '푸딩허브',
+      theme: currentTheme,
       categories: ['기록', '웹게임', '기타'],
       apps: [
         {
@@ -1116,11 +1297,15 @@
           const parsed = JSON.parse(detail.files[GIST_FILENAME].content);
           hubData = {
             title: parsed.title || `${user.login}의 아카이브`,
+            theme: parsed.theme || currentTheme,
             categories: Array.isArray(parsed.categories) && parsed.categories.length > 0
               ? parsed.categories
               : ['기록', '웹게임', '기타'],
             apps: Array.isArray(parsed.apps) ? parsed.apps : []
           };
+          if (parsed.theme) {
+            applyThemeColors(parsed.theme);
+          }
         } else {
           hubData.title = `${user.login}의 아카이브`;
           const created = await ghFetch('https://api.github.com/gists', {
