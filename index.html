@@ -1165,7 +1165,7 @@
           </div>
         </section>
 
-        <!-- 접기/펼치기 CATEGORY 카드 (카테고리 편집 아이콘을 바로 옆에 배치) -->
+        <!-- 접기/펼치기 CATEGORY 카드 -->
         <nav id="categoryCard" class="category-card collapsed" aria-label="카테고리 메뉴">
           <div class="category-header-bar">
             <div class="category-left-group">
@@ -1686,7 +1686,7 @@
       }
     }
 
-    /* 현재 사용 중인 활성 웹앱 데이터만 불러와 중복 없이 통합 검색 인덱스 생성 */
+    /* 현재 사용 중인 활성 웹앱 데이터만 불러와 게시물 ID와 함께 통합 검색 인덱스 생성 */
     async function buildDeepSearchIndex(gists) {
       const nextIndex = [];
       const activeFiles = new Set([
@@ -1697,7 +1697,7 @@
       const seenItems = new Set();
 
       const pushUnique = (item) => {
-        const key = `${item.badge}|${item.title}|${item.text}`;
+        const key = `${item.badge}|${item.itemId}|${item.title}|${item.text}`;
         if (seenItems.has(key)) return;
         seenItems.add(key);
         nextIndex.push(item);
@@ -1728,6 +1728,8 @@
               (parsed.posts || []).forEach(p => {
                 pushUnique({
                   appHint: 'memo',
+                  itemType: 'post',
+                  itemId: String(p.id || ''),
                   badge: '📝 일기/블로그',
                   title: p.title || '제목 없음',
                   text: `${p.body || ''} ${p.tags || ''}`.trim()
@@ -1736,6 +1738,8 @@
               (parsed.ddays || []).forEach(d => {
                 pushUnique({
                   appHint: 'memo',
+                  itemType: 'dday',
+                  itemId: String(d.id || ''),
                   badge: '⏳ D-Day',
                   title: d.title || 'D-Day',
                   text: `${d.date || ''} ${d.note || ''}`.trim()
@@ -1746,6 +1750,8 @@
                 const tags = Array.isArray(p.tags) ? p.tags.join(' ') : '';
                 pushUnique({
                   appHint: 'bookmark',
+                  itemType: 'post',
+                  itemId: String(p.id || ''),
                   badge: `🍮 북마크 · ${p.category || '기타'}`,
                   title: (p.title || '').trim() || (p.text || '').split('\n')[0].slice(0, 40) || p.embed || '북마크',
                   text: `${p.text || ''} ${p.embed || ''} ${tags}`.trim()
@@ -1760,7 +1766,7 @@
       if (searchQuery) renderBoard();
     }
 
-    function openAppByHint(hint, badge = '') {
+    function openAppByHint(hint, badge = '', itemType = '', itemId = '') {
       const h = (hint || '').toLowerCase();
       const b = (badge || '').toLowerCase();
 
@@ -1781,7 +1787,13 @@
       });
 
       if (matched) {
-        openAppPage(matched.id);
+        let deepQuery = '';
+        if (itemId) {
+          deepQuery = itemType === 'dday'
+            ? `ddayId=${encodeURIComponent(itemId)}`
+            : `postId=${encodeURIComponent(itemId)}`;
+        }
+        openAppPage(matched.id, deepQuery);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     }
@@ -1946,14 +1958,19 @@
       renderBoard();
     }
 
-    function openAppPage(appId) {
+    function openAppPage(appId, deepQuery = '') {
       const target = hubData.apps.find(a => a.id === appId);
       if (!target) return;
-      if (target.url.startsWith('http://') || target.url.startsWith('https://')) {
-        window.open(target.url, '_blank', 'noopener,noreferrer');
+      let targetUrl = target.url;
+      if (deepQuery) {
+        const sep = targetUrl.includes('?') ? '&' : '?';
+        targetUrl = `${targetUrl}${sep}${deepQuery}`;
+      }
+      if (targetUrl.startsWith('http://') || targetUrl.startsWith('https://')) {
+        window.open(targetUrl, '_blank', 'noopener,noreferrer');
         return;
       }
-      activeEmbeddedApp = target;
+      activeEmbeddedApp = { ...target, resolvedUrl: targetUrl };
       renderCategoryTabs();
       renderBoard();
     }
@@ -2036,6 +2053,7 @@
       const headingEl = document.getElementById('currentCatHeading');
 
       if (activeEmbeddedApp) {
+        const frameUrl = activeEmbeddedApp.resolvedUrl || activeEmbeddedApp.url;
         boardCard.style.display = 'block';
         headingEl.textContent = activeEmbeddedApp.name;
         summaryEl.textContent = activeEmbeddedApp.url;
@@ -2047,10 +2065,10 @@
               <span>${escapeHtml(activeEmbeddedApp.desc)}</span>
               <div style="display:flex; gap:6px;">
                 <button type="button" class="mini-btn" onclick="resetBoardView()">닫기</button>
-                <a href="${escapeHtml(activeEmbeddedApp.url)}" class="mini-btn code" style="text-decoration:none;">새 창으로 열기 ↗</a>
+                <a href="${escapeHtml(frameUrl)}" class="mini-btn code" style="text-decoration:none;">새 창으로 열기 ↗</a>
               </div>
             </div>
-            <iframe id="embeddedAppFrame" src="${escapeHtml(activeEmbeddedApp.url)}" class="embedded-page-iframe" title="${escapeHtml(activeEmbeddedApp.name)}" onload="hideInnerFloatingControls(this)"></iframe>
+            <iframe id="embeddedAppFrame" src="${escapeHtml(frameUrl)}" class="embedded-page-iframe" title="${escapeHtml(activeEmbeddedApp.name)}" onload="hideInnerFloatingControls(this)"></iframe>
           </div>
         `;
         return;
@@ -2090,7 +2108,7 @@
               <div class="deep-search-title">🔎 웹앱 내부 내용 검색 결과 (${deepCount}건)</div>
               <div class="deep-result-list">
                 ${deepMatches.map(item => `
-                  <div class="deep-result-item" onclick="openAppByHint('${escapeHtml(item.appHint)}', '${escapeHtml(item.badge)}')">
+                  <div class="deep-result-item" onclick="openAppByHint('${escapeHtml(item.appHint)}', '${escapeHtml(item.badge)}', '${escapeHtml(item.itemType || '')}', '${escapeHtml(item.itemId || '')}')">
                     <span class="deep-result-badge">${escapeHtml(item.badge)}</span>
                     <div class="deep-result-title">${highlightText(item.title, searchQuery)}</div>
                     <div class="deep-result-snippet">${highlightText(item.text, searchQuery)}</div>
