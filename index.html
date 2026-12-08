@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>푸딩허브🍮</title>
   <style>
     :root {
@@ -671,6 +672,7 @@
           </div>
           <div class="top-actions">
             <button class="btn-sm dark" onclick="openCodeEditor('')">💻 코드 에디터</button>
+            <button class="btn-sm" id="bulkNoindexBtn" onclick="applyBulkNoindex()" title="모든 하위 페이지와 robots.txt에 검색 차단을 한 번에 적용">🛡️ 검색차단</button>
             <button class="btn-sm" onclick="openCatModal()">⚙️ 메뉴 편집</button>
             <button class="btn-sm primary" onclick="openAppModal()">+ 앱 카드 추가</button>
             <button class="btn-sm" onclick="logout()">로그아웃</button>
@@ -960,6 +962,83 @@
       const bytes = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
       return new TextDecoder().decode(bytes);
+    }
+
+    // 모든 하위 HTML 파일 및 robots.txt에 검색 차단(noindex) 일괄 적용
+    async function applyBulkNoindex() {
+      const repoName = detectRepoName() || 'poo-apps';
+      if (!confirm(`'${githubUserLogin}/${repoName}' 저장소의 모든 HTML 페이지와 robots.txt에 검색 차단 기능을 한 번에 적용할까요?`)) return;
+
+      const btn = document.getElementById('bulkNoindexBtn');
+      const prevLabel = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = '↻ 적용 중...';
+
+      try {
+        const repoInfo = await ghFetch(`https://api.github.com/repos/${githubUserLogin}/${repoName}`);
+        const branch = repoInfo.default_branch || 'main';
+        const treeData = await ghFetch(`https://api.github.com/repos/${githubUserLogin}/${repoName}/git/trees/${branch}?recursive=1`);
+
+        // 1. robots.txt 확인 및 생성/갱신
+        const robotsContent = 'User-agent: *\nDisallow: /\n';
+        let robotsSha = null;
+        try {
+          const rFile = await ghFetch(`https://api.github.com/repos/${githubUserLogin}/${repoName}/contents/robots.txt`);
+          robotsSha = rFile.sha;
+        } catch (e) {}
+
+        const robotsBody = {
+          message: 'Ensure robots.txt blocks search indexing',
+          content: utf8ToBase64(robotsContent)
+        };
+        if (robotsSha) robotsBody.sha = robotsSha;
+        await ghFetch(`https://api.github.com/repos/${githubUserLogin}/${repoName}/contents/robots.txt`, {
+          method: 'PUT',
+          body: JSON.stringify(robotsBody)
+        });
+
+        // 2. 모든 .html 파일에 noindex 메타 태그 자동 삽입
+        const htmlFiles = (treeData.tree || []).filter(item => item.type === 'blob' && item.path.toLowerCase().endsWith('.html'));
+        const updated = [];
+        const skipped = [];
+
+        for (const item of htmlFiles) {
+          const fileData = await ghFetch(`https://api.github.com/repos/${githubUserLogin}/${repoName}/contents/${item.path}`);
+          const html = base64ToUtf8(fileData.content);
+
+          if (/name=["']robots["']/i.test(html) && /noindex/i.test(html)) {
+            skipped.push(item.path);
+            continue;
+          }
+
+          const metaTag = '  <meta name="robots" content="noindex, nofollow" />';
+          const patched = /<head[^>]*>/i.test(html)
+            ? html.replace(/(<head[^>]*>)/i, `$1\n${metaTag}`)
+            : `${metaTag}\n${html}`;
+
+          await ghFetch(`https://api.github.com/repos/${githubUserLogin}/${repoName}/contents/${item.path}`, {
+            method: 'PUT',
+            body: JSON.stringify({
+              message: `Add noindex tag to ${item.path}`,
+              content: utf8ToBase64(patched),
+              sha: fileData.sha
+            })
+          });
+          updated.push(item.path);
+        }
+
+        alert(
+          `✅ 검색 차단 일괄 적용 완료!\n\n` +
+          `• robots.txt 차단 규칙 적용 완료\n` +
+          `• 새로 차단 태그 추가됨 (${updated.length}개): ${updated.length ? updated.join(', ') : '없음'}\n` +
+          `• 이미 적용되어 있음 (${skipped.length}개): ${skipped.length ? skipped.join(', ') : '없음'}`
+        );
+      } catch (err) {
+        alert(`⚠️ 일괄 적용 오류: ${err.message}`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = prevLabel;
+      }
     }
 
     async function openCodeEditor(rawPath = '') {
