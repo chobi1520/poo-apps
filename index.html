@@ -4,35 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>🏠 나만의 웹앱 허브</title>
+  <title>🍮 푸딩허브</title>
   <style>
     :root {
-      --bg: #f4f6f9;
+      --bg: #f5f6f8;
       --card: #ffffff;
-      --sub: #eef1f6;
+      --sub: #f0f2f5;
       --text: #191f28;
       --muted: #6b7684;
       --border: #e5e8eb;
       --accent: #3182f6;
       --accent-soft: #e8f3ff;
+      --dark-btn: #24292f;
       --green: #0ca678;
-      --green-soft: #e6fcf5;
       --danger: #f04452;
       --radius: 16px;
-    }
-
-    body.dark {
-      --bg: #11131a;
-      --card: #1b1e29;
-      --sub: #252938;
-      --text: #f3f5fa;
-      --muted: #9aa3b8;
-      --border: #2e3346;
-      --accent: #4dabf7;
-      --accent-soft: rgba(77, 171, 247, 0.16);
-      --green: #20c997;
-      --green-soft: rgba(32, 201, 151, 0.16);
-      --danger: #ff6b6b;
     }
 
     * {
@@ -46,68 +32,176 @@
       font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.55;
-      padding-bottom: 80px;
-      transition: background-color 0.2s, color 0.2s;
+      line-height: 1.5;
+      padding-bottom: 60px;
     }
 
-    header.sticky-nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
+    /* 상단 헤더 */
+    header.top-header {
       background: var(--card);
       border-bottom: 1px solid var(--border);
-      padding: 11px 16px;
+      padding: 14px 20px;
     }
 
-    .nav-inner {
-      max-width: 780px;
+    .header-inner {
+      max-width: 1040px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #e6f4ea;
+      color: #1e8e3e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-title-row h1 {
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .tiny-btn {
+      background: var(--sub);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .sync-line {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--green);
+      margin-top: 1px;
+    }
+
+    .header-actions {
+      display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .btn-chip {
-      text-decoration: none;
-      background: var(--sub);
+    .h-btn {
       border: 1px solid var(--border);
+      background: var(--sub);
       color: var(--text);
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      padding: 6px 11px;
+      padding: 8px 13px;
       border-radius: 10px;
       cursor: pointer;
     }
 
-    .btn-chip.primary {
+    .h-btn.dark {
+      background: var(--dark-btn);
+      border-color: var(--dark-btn);
+      color: #fff;
+    }
+
+    .h-btn.primary {
       background: var(--accent);
       border-color: var(--accent);
       color: #fff;
     }
 
+    /* 메인 컨테이너 */
     main {
-      max-width: 780px;
-      margin: 16px auto 0;
-      padding: 0 16px;
+      max-width: 1040px;
+      margin: 18px auto 0;
+      padding: 0 20px;
+    }
+
+    /* 검색창 */
+    .search-input {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      color: var(--text);
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    /* 카테고리 필터 칩 */
+    .cat-bar {
       display: flex;
-      flex-direction: column;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .cat-pill {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 15px;
+      border-radius: 99px;
+      cursor: pointer;
+    }
+
+    .cat-pill.active {
+      background: var(--dark-btn);
+      border-color: var(--dark-btn);
+      color: #fff;
+    }
+
+    /* 상단 카운트 & 페이지 정보 */
+    .list-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    /* 3열 앱 카드 그리드 */
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 14px;
     }
 
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-    }
-
-    .app-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+    @media (max-width: 820px) {
+      .app-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
     @media (max-width: 520px) {
@@ -117,45 +211,165 @@
     }
 
     .app-card {
-      background: var(--sub);
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
+      border-radius: var(--radius);
+      padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text);
-      transition: transform 0.12s, border-color 0.15s;
+      gap: 14px;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
 
     .app-card:hover {
       border-color: var(--accent);
-      transform: translateY(-2px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
     }
 
-    .app-title {
-      font-size: 0.96rem;
-      font-weight: 800;
+    .card-link-area {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .card-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .app-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--sub);
       display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    .cat-tag {
+      background: var(--sub);
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+
+    .app-name {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 3px;
     }
 
     .app-desc {
       font-size: 0.8rem;
       color: var(--muted);
-      margin-top: 3px;
     }
 
-    .app-meta {
+    /* 카드 하단 버튼 바 */
+    .card-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px solid var(--sub);
+    }
+
+    .move-group {
+      display: flex;
+      gap: 4px;
+    }
+
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: var(--sub);
+      color: var(--muted);
       font-size: 0.72rem;
-      color: var(--accent);
       font-weight: 700;
+      padding: 4px 7px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .mini-btn.code {
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--accent);
+    }
+
+    .mini-btn.del {
+      color: var(--danger);
+    }
+
+    /* 페이지네이션 */
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      margin-top: 22px;
+    }
+
+    .page-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .page-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .page-btn:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    /* 모달 */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--card);
+      width: 100%;
+      max-width: 620px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
     }
 
     .input-box {
@@ -168,13 +382,13 @@
       font-size: 0.86rem;
       font-family: inherit;
       outline: none;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .code-area {
       width: 100%;
-      min-height: 280px;
-      padding: 10px;
+      min-height: 300px;
+      padding: 11px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--sub);
@@ -185,160 +399,156 @@
       resize: vertical;
       margin-bottom: 10px;
     }
-
-    .modal-bg {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.55);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 200;
-    }
-
-    .modal-bg.open {
-      display: flex;
-    }
-
-    .modal-sheet {
-      background: var(--card);
-      width: 100%;
-      max-width: 680px;
-      max-height: 90vh;
-      overflow-y: auto;
-      border-radius: 22px 22px 0 0;
-      padding: 20px 18px 28px;
-    }
   </style>
 </head>
 <body>
 
-  <header class="sticky-nav">
-    <div class="nav-inner">
-      <div>
-        <strong style="font-size:1rem;">🏠 chobi1520 웹앱 허브</strong>
-        <div id="syncBadge" style="font-size:0.7rem; color:var(--muted); font-weight:700;">● 로컬 모드 (토큰 설정 시 GitHub 동기화)</div>
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-area">
+        <div class="brand-logo">🏠</div>
+        <div>
+          <div class="brand-title-row">
+            <h1 id="hubTitleText">푸딩허브🍮</h1>
+            <button type="button" class="tiny-btn" onclick="renameHub()">이름변경</button>
+          </div>
+          <div class="sync-line" id="syncStatusText">● 로컬 저장 모드</div>
+        </div>
       </div>
-      <div style="display:flex; gap:6px; flex-wrap:wrap;">
-        <button type="button" class="btn-chip primary" onclick="openEditorModal()">💻 코드 에디터</button>
-        <button type="button" class="btn-chip" onclick="openAddAppModal()">+ 앱 추가</button>
-        <button type="button" class="btn-chip" onclick="openTokenModal()">🔑 토큰</button>
-        <button type="button" class="btn-chip" onclick="toggleDark()">🌓</button>
+
+      <div class="header-actions">
+        <button type="button" class="h-btn dark" onclick="openCodeEditor('index.html')">💻 코드 에디터</button>
+        <button type="button" class="h-btn" onclick="openCatModal()">⚙️ 메뉴 편집</button>
+        <button type="button" class="h-btn primary" onclick="openAppFormModal(null)">+ 앱 카드 추가</button>
+        <button type="button" class="h-btn" id="authBtn" onclick="openTokenModal()">로그인</button>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h2 style="font-size:0.98rem; font-weight:800;">📱 내 웹앱 목록</h2>
-        <span style="font-size:0.74rem; color:var(--muted);">카드를 누르면 해당 앱으로 이동합니다</span>
-      </div>
-      <div class="app-grid" id="appGrid"></div>
-    </section>
+    <input type="text" id="searchInput" class="search-input" placeholder="앱 이름, 설명, 메뉴 검색..." oninput="onFilterChange()" />
+
+    <div class="cat-bar" id="catBar"></div>
+
+    <div class="list-meta">
+      <span id="totalCountText">총 0개의 앱</span>
+      <span id="pageIndicatorText">1 / 1 페이지</span>
+    </div>
+
+    <div class="app-grid" id="appGrid"></div>
+
+    <div class="pagination" id="paginationBar"></div>
   </main>
 
-  <!-- GitHub 토큰 및 저장소 설정 모달 -->
+  <!-- 1. 토큰 설정 모달 -->
   <div class="modal-bg" id="tokenModal" onclick="if(event.target===this) closeModal('tokenModal')">
-    <div class="modal-sheet">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3>🔑 GitHub 토큰 &amp; 저장소 설정</h3>
-        <button type="button" class="btn-chip" onclick="closeModal('tokenModal')">닫기</button>
+    <div class="modal-box" style="max-width:440px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3>🔑 GitHub 동기화 설정</h3>
+        <button type="button" class="tiny-btn" onclick="closeModal('tokenModal')">닫기</button>
       </div>
-      <form onsubmit="saveTokenSettings(event)">
-        <label style="display:block; font-size:0.76rem; font-weight:700; color:var(--muted); margin-bottom:4px;">GitHub 저장소 (소유자/저장소명)</label>
+      <form onsubmit="saveToken(event)">
+        <label class="form-label">GitHub 저장소</label>
         <input type="text" id="inRepoPath" class="input-box" value="chobi1520/poo-apps" required />
-
-        <label style="display:block; font-size:0.76rem; font-weight:700; color:var(--muted); margin-bottom:4px;">Personal Access Token (repo, gist 권한)</label>
-        <input type="password" id="inGhToken" class="input-box" placeholder="ghp_... 또는 github_pat_..." />
-
-        <button type="submit" class="btn-chip primary" style="width:100%; padding:11px; font-size:0.88rem;">저장하기</button>
+        <label class="form-label">Personal Access Token (repo, gist 권한)</label>
+        <input type="password" id="inToken" class="input-box" placeholder="ghp_... 또는 github_pat_..." />
+        <div style="display:flex; gap:8px;">
+          <button type="submit" class="h-btn primary" style="flex:1;">저장 및 동기화</button>
+          <button type="button" class="h-btn" onclick="logoutToken()">로그아웃</button>
+        </div>
       </form>
     </div>
   </div>
 
-  <!-- 새 앱 카드 추가 모달 -->
-  <div class="modal-bg" id="addAppModal" onclick="if(event.target===this) closeModal('addAppModal')">
-    <div class="modal-sheet">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3>➕ 허브에 새 웹앱 카드 추가</h3>
-        <button type="button" class="btn-chip" onclick="closeModal('addAppModal')">닫기</button>
+  <!-- 2. 앱 카드 추가 / 정보수정 모달 -->
+  <div class="modal-bg" id="appFormModal" onclick="if(event.target===this) closeModal('appFormModal')">
+    <div class="modal-box" style="max-width:460px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 id="appFormTitle">+ 앱 카드 추가</h3>
+        <button type="button" class="tiny-btn" onclick="closeModal('appFormModal')">닫기</button>
       </div>
-      <form onsubmit="addCustomApp(event)">
-        <label style="display:block; font-size:0.76rem; font-weight:700; color:var(--muted); margin-bottom:4px;">아이콘 &amp; 앱 이름</label>
-        <input type="text" id="newAppTitle" class="input-box" placeholder="예: 🎧 백색소음 믹서" required />
+      <form onsubmit="saveAppCard(event)">
+        <input type="hidden" id="editAppId" />
+        <label class="form-label">아이콘 (이모지 1개)</label>
+        <input type="text" id="inAppIcon" class="input-box" placeholder="예: 📘" value="📘" required />
 
-        <label style="display:block; font-size:0.76rem; font-weight:700; color:var(--muted); margin-bottom:4px;">한 줄 설명</label>
-        <input type="text" id="newAppDesc" class="input-box" placeholder="예: 비 소리·장작 소리 집중 타이머" required />
+        <label class="form-label">앱 이름</label>
+        <input type="text" id="inAppName" class="input-box" placeholder="예: 일기" required />
 
-        <label style="display:block; font-size:0.76rem; font-weight:700; color:var(--muted); margin-bottom:4px;">상대 경로 (폴더/index.html)</label>
-        <input type="text" id="newAppPath" class="input-box" placeholder="예: mixer/index.html" required />
+        <label class="form-label">한 줄 설명</label>
+        <input type="text" id="inAppDesc" class="input-box" placeholder="예: 메모 및 캘린더용" required />
 
-        <button type="submit" class="btn-chip primary" style="width:100%; padding:11px; font-size:0.88rem;">허브에 등록하기</button>
+        <label class="form-label">카테고리</label>
+        <select id="inAppCat" class="input-box"></select>
+
+        <label class="form-label">웹앱 경로 (폴더/index.html 또는 외부 URL)</label>
+        <input type="text" id="inAppPath" class="input-box" placeholder="예: memo/index.html" required />
+
+        <button type="submit" class="h-btn primary" style="width:100%; padding:11px;">저장하기</button>
       </form>
     </div>
   </div>
 
-  <!-- 내장 GitHub 코드 에디터 모달 -->
+  <!-- 3. 메뉴(카테고리) 편집 모달 -->
+  <div class="modal-bg" id="catModal" onclick="if(event.target===this) closeModal('catModal')">
+    <div class="modal-box" style="max-width:440px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3>⚙️ 메뉴(카테고리) 편집</h3>
+        <button type="button" class="tiny-btn" onclick="closeModal('catModal')">닫기</button>
+      </div>
+      <form onsubmit="addCategory(event)" style="display:flex; gap:6px; margin-bottom:12px;">
+        <input type="text" id="newCatInput" class="input-box" style="margin-bottom:0;" placeholder="새 카테고리 이름" required />
+        <button type="submit" class="h-btn primary" style="flex-shrink:0;">추가</button>
+      </form>
+      <div id="catManageList" style="display:flex; flex-direction:column; gap:6px;"></div>
+    </div>
+  </div>
+
+  <!-- 4. 코드 에디터 모달 -->
   <div class="modal-bg" id="editorModal" onclick="if(event.target===this) closeModal('editorModal')">
-    <div class="modal-sheet">
+    <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3>💻 GitHub 저장소 코드 에디터</h3>
-        <button type="button" class="btn-chip" onclick="closeModal('editorModal')">닫기</button>
+        <h3>💻 코드 에디터</h3>
+        <button type="button" class="tiny-btn" onclick="closeModal('editorModal')">닫기</button>
       </div>
-
       <div style="display:flex; gap:6px; margin-bottom:8px;">
-        <input type="text" id="editorFilePath" class="input-box" style="margin-bottom:0;" placeholder="예: memo/index.html 또는 robots.txt" value="index.html" />
-        <button type="button" class="btn-chip" style="flex-shrink:0;" onclick="loadFileFromGitHub()">불러오기</button>
+        <input type="text" id="editorPathInput" class="input-box" style="margin-bottom:0;" placeholder="파일 경로 (예: memo/index.html)" />
+        <button type="button" class="h-btn" style="flex-shrink:0;" onclick="loadEditorFile()">불러오기</button>
       </div>
-
-      <textarea id="editorCodeArea" class="code-area" placeholder="파일 경로를 입력하고 [불러오기]를 누르거나, 새 HTML 코드를 붙여넣은 뒤 [GitHub에 배포 저장]을 누르세요."></textarea>
-
-      <button type="button" class="btn-chip primary" style="width:100%; padding:12px; font-size:0.9rem;" onclick="deployFileToGitHub()">🚀 GitHub에 배포 저장</button>
+      <textarea id="editorTextArea" class="code-area" placeholder="HTML 코드를 수정한 뒤 아래 배포 저장 버튼을 누르세요."></textarea>
+      <button type="button" class="h-btn primary" style="width:100%; padding:11px;" onclick="saveEditorFile()">🚀 GitHub에 배포 저장</button>
     </div>
   </div>
 
   <script>
     const TOKEN_KEY = 'gh_app_studio_pat_v1';
     const REPO_KEY = 'gh_app_studio_repo_path_v1';
-    const GIST_FILENAME = 'my-hub-apps-list.json';
-    const DEFAULT_REPO = 'chobi1520/poo-apps';
-
-    const DEFAULT_APPS = [
-      { id: 'memo', title: '📝 짧은 블로그 메모 & D-Day', desc: '시험 D-Day 카운트다운과 짧은 일상·공부 기록', path: 'memo/index.html' },
-      { id: 'enstars', title: '🎵 앙스타!! 공략 & 계산기', desc: '가챠 천장 계산·배너별 기록, 이벤트 계산기, 효율곡 시트', path: 'enstars/index.html' },
-      { id: 'bingo', title: '🎯 덕질 & 일상 빙고판', desc: '3×3 / 5×5 커스텀 목표 빙고와 캐릭터 축하 리액션', path: 'bingo/index.html' },
-      { id: 'monitor', title: '📊 저장소 & API 한도 모니터', desc: 'GitHub 저장소 용량, 토큰 잔여 한도, ImgBB API 상태 확인', path: 'monitor/index.html' }
-    ];
+    const LOCAL_STATE_KEY = 'pudding_hub_state_v1';
+    const GIST_FILENAME = 'pudding-hub-config.json';
+    const PAGE_SIZE = 6;
 
     let ghToken = localStorage.getItem(TOKEN_KEY) || '';
-    let repoPath = localStorage.getItem(REPO_KEY) || DEFAULT_REPO;
+    let repoPath = localStorage.getItem(REPO_KEY) || 'chobi1520/poo-apps';
     let currentGistId = null;
-    let appsList = [...DEFAULT_APPS];
-    let currentFileSha = null;
+    let activeCat = '전체';
+    let currentPage = 1;
+    let loadedFileSha = null;
 
-    function toggleDark() {
-      document.body.classList.toggle('dark');
-      localStorage.setItem('hub_dark_v1', document.body.classList.contains('dark') ? '1' : '0');
-    }
-
-    function openTokenModal() {
-      document.getElementById('inRepoPath').value = repoPath;
-      document.getElementById('inGhToken').value = ghToken;
-      document.getElementById('tokenModal').classList.add('open');
-    }
-
-    function openAddAppModal() {
-      document.getElementById('addAppModal').classList.add('open');
-    }
-
-    function openEditorModal() {
-      document.getElementById('editorModal').classList.add('open');
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
+    let hubState = {
+      hubTitle: '푸딩허브🍮',
+      categories: ['기록', '게임', '기타'],
+      apps: [
+        { id: 1, icon: '📘', name: '일기', desc: '메모 및 캘린더용', category: '기록', path: 'memo/index.html' },
+        { id: 2, icon: '💰', name: '가계부', desc: '수입 및 지출기록', category: '기록', path: 'ledger/index.html' },
+        { id: 3, icon: '💾', name: '북마크', desc: '유용한 링크', category: '기록', path: 'archive/index.html' },
+        { id: 4, icon: '💡', name: '앙스타', desc: '한뮤 공략용', category: '게임', path: 'enstars/index.html' },
+        { id: 5, icon: '✳️', name: '빙고', desc: '할일빙고', category: '기타', path: 'bingo/index.html' },
+        { id: 6, icon: '📊', name: '모니터', desc: '저장소 & API 한도', category: '기타', path: 'monitor/index.html' },
+        { id: 7, icon: '💬', name: 'AI 채팅', desc: '1:1 캐릭터 대화방', category: '게임', path: 'chat/index.html' },
+        { id: 8, icon: '💌', name: '연애시뮬', desc: '52주 스토리 게임', category: '게임', path: 'romance/index.html' },
+        { id: 9, icon: '📚', name: '공부허브', desc: '자격증 학습 보드', category: '기록', path: 'study-hub/index.html' }
+      ]
+    };
 
     async function ghFetch(url, options = {}) {
       const res = await fetch(url, {
@@ -354,150 +564,368 @@
       return res.json();
     }
 
-    async function initHub() {
-      if (localStorage.getItem('hub_dark_v1') === '1') {
-        document.body.classList.add('dark');
-      }
-
-      const localApps = localStorage.getItem('hub_apps_v1');
-      if (localApps) {
+    async function initApp() {
+      const localRaw = localStorage.getItem(LOCAL_STATE_KEY);
+      if (localRaw) {
         try {
-          const parsed = JSON.parse(localApps);
-          if (Array.isArray(parsed) && parsed.length) appsList = parsed;
+          const parsed = JSON.parse(localRaw);
+          if (parsed && Array.isArray(parsed.apps)) hubState = { ...hubState, ...parsed };
         } catch (e) {}
       }
 
-      renderApps();
+      updateAuthUI();
+      renderAll();
 
       if (ghToken) {
         try {
-          const gists = await ghFetch('https://api.github.com/gists');
-          const found = gists.find(g => g.files && g.files[GIST_FILENAME]);
+          const gists = await ghFetch('https://api.github.com/gists?per_page=100');
+          // 기존 푸딩허브 Gist 또는 허브 관련 Gist 탐색
+          const found = gists.find(g => g.files && (g.files[GIST_FILENAME] || g.files['hub-config.json'] || g.files['my-app-hub.json']));
           if (found) {
             currentGistId = found.id;
             const detail = await ghFetch(`https://api.github.com/gists/${currentGistId}`);
-            const remoteApps = JSON.parse(detail.files[GIST_FILENAME].content);
-            if (Array.isArray(remoteApps) && remoteApps.length) {
-              appsList = remoteApps;
-              localStorage.setItem('hub_apps_v1', JSON.stringify(appsList));
-              renderApps();
+            const fileObj = detail.files[GIST_FILENAME] || detail.files['hub-config.json'] || detail.files['my-app-hub.json'];
+            if (fileObj && fileObj.content) {
+              const remoteData = JSON.parse(fileObj.content);
+              if (remoteData && Array.isArray(remoteData.apps) && remoteData.apps.length) {
+                hubState = { ...hubState, ...remoteData };
+                localStorage.setItem(LOCAL_STATE_KEY, JSON.stringify(hubState));
+                renderAll();
+              }
             }
           } else {
             const created = await ghFetch('https://api.github.com/gists', {
               method: 'POST',
               body: JSON.stringify({
-                description: 'Personal Web App Hub List',
+                description: 'Pudding Hub App Launcher Config',
                 public: false,
-                files: { [GIST_FILENAME]: { content: JSON.stringify(appsList, null, 2) } }
+                files: { [GIST_FILENAME]: { content: JSON.stringify(hubState, null, 2) } }
               })
             });
             currentGistId = created.id;
           }
-          const badge = document.getElementById('syncBadge');
-          badge.textContent = `● GitHub 동기화됨 (${repoPath})`;
-          badge.style.color = 'var(--green)';
-        } catch (e) {}
+          document.getElementById('syncStatusText').textContent = '● GitHub 동기화됨';
+          document.getElementById('syncStatusText').style.color = 'var(--green)';
+        } catch (e) {
+          document.getElementById('syncStatusText').textContent = '⚠️ 동기화 오류 (토큰 확인)';
+          document.getElementById('syncStatusText').style.color = 'var(--danger)';
+        }
       }
     }
 
-    function renderApps() {
-      const grid = document.getElementById('appGrid');
-      grid.innerHTML = appsList.map((app, idx) => `
-        <a href="${escapeAttr(app.path)}" class="app-card">
-          <div>
-            <div class="app-title">${escapeHtml(app.title)}</div>
-            <div class="app-desc">${escapeHtml(app.desc)}</div>
-          </div>
-          <div class="app-meta">
-            <span>${escapeHtml(app.path)}</span>
-            <span>열기 →</span>
-          </div>
-        </a>
+    async function saveHubState() {
+      localStorage.setItem(LOCAL_STATE_KEY, JSON.stringify(hubState));
+      if (!ghToken || !currentGistId) return;
+      try {
+        await ghFetch(`https://api.github.com/gists/${currentGistId}`, {
+          method: 'PATCH',
+          body: JSON.stringify({
+            files: { [GIST_FILENAME]: { content: JSON.stringify(hubState, null, 2) } }
+          })
+        });
+        document.getElementById('syncStatusText').textContent = '● GitHub 동기화됨';
+      } catch (e) {}
+    }
+
+    function updateAuthUI() {
+      const btn = document.getElementById('authBtn');
+      const status = document.getElementById('syncStatusText');
+      if (ghToken) {
+        btn.textContent = '로그아웃';
+        status.textContent = '● GitHub 동기화됨';
+        status.style.color = 'var(--green)';
+      } else {
+        btn.textContent = '로그인';
+        status.textContent = '● 로컬 저장 모드';
+        status.style.color = 'var(--muted)';
+      }
+    }
+
+    function renameHub() {
+      const next = prompt('허브 이름을 입력하세요:', hubState.hubTitle);
+      if (next && next.trim()) {
+        hubState.hubTitle = next.trim();
+        document.getElementById('hubTitleText').textContent = hubState.hubTitle;
+        saveHubState();
+      }
+    }
+
+    function onFilterChange() {
+      currentPage = 1;
+      renderGridAndPagination();
+    }
+
+    function selectCat(cat) {
+      activeCat = cat;
+      currentPage = 1;
+      renderCategories();
+      renderGridAndPagination();
+    }
+
+    function renderCategories() {
+      const cats = ['전체', ...(hubState.categories || [])];
+      document.getElementById('catBar').innerHTML = cats.map(c => `
+        <button type="button" class="cat-pill ${activeCat === c ? 'active' : ''}" onclick="selectCat('${escapeJs(c)}')">
+          ${escapeHtml(c)}
+        </button>
       `).join('');
     }
 
-    async function saveTokenSettings(e) {
+    function renderGridAndPagination() {
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const filtered = hubState.apps.filter(app => {
+        const matchCat = activeCat === '전체' || app.category === activeCat;
+        const matchQ = !q ||
+          (app.name || '').toLowerCase().includes(q) ||
+          (app.desc || '').toLowerCase().includes(q) ||
+          (app.category || '').toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const start = (currentPage - 1) * PAGE_SIZE;
+      const pageItems = filtered.slice(start, start + PAGE_SIZE);
+
+      document.getElementById('totalCountText').textContent = `총 ${filtered.length}개의 앱`;
+      document.getElementById('pageIndicatorText').textContent = `${currentPage} / ${totalPages} 페이지`;
+
+      const grid = document.getElementById('appGrid');
+      if (!pageItems.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px 10px; color:var(--muted);">표시할 앱 카드가 없습니다.</div>`;
+      } else {
+        grid.innerHTML = pageItems.map(app => `
+          <article class="app-card">
+            <a href="${escapeAttr(app.path)}" class="card-link-area">
+              <div class="card-top-row">
+                <div class="app-icon-box">${escapeHtml(app.icon || '📱')}</div>
+                <span class="cat-tag">${escapeHtml(app.category || '기타')}</span>
+              </div>
+              <div class="app-name">${escapeHtml(app.name)}</div>
+              <div class="app-desc">${escapeHtml(app.desc)}</div>
+            </a>
+
+            <div class="card-footer">
+              <div class="move-group">
+                <button type="button" class="mini-btn" onclick="moveApp(${app.id}, -1)" title="앞으로 이동">◀</button>
+                <button type="button" class="mini-btn" onclick="moveApp(${app.id}, 1)" title="뒤로 이동">▶</button>
+              </div>
+              <div style="display:flex; gap:4px;">
+                <button type="button" class="mini-btn code" onclick="openCodeEditor('${escapeJs(app.path)}')">코드수정</button>
+                <button type="button" class="mini-btn" onclick="openAppFormModal(${app.id})">정보수정</button>
+                <button type="button" class="mini-btn del" onclick="deleteApp(${app.id})">삭제</button>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      // 페이지네이션
+      const pagBar = document.getElementById('paginationBar');
+      let pagHtml = `<button type="button" class="page-btn" ${currentPage <= 1 ? 'disabled' : ''} onclick="goPage(${currentPage - 1})">◀ 이전</button>`;
+      for (let p = 1; p <= totalPages; p++) {
+        pagHtml += `<button type="button" class="page-btn ${p === currentPage ? 'active' : ''}" onclick="goPage(${p})">${p}</button>`;
+      }
+      pagHtml += `<button type="button" class="page-btn" ${currentPage >= totalPages ? 'disabled' : ''} onclick="goPage(${currentPage + 1})">다음 ▶</button>`;
+      pagBar.innerHTML = pagHtml;
+    }
+
+    function goPage(p) {
+      currentPage = p;
+      renderGridAndPagination();
+    }
+
+    function moveApp(id, dir) {
+      const idx = hubState.apps.findIndex(a => a.id === id);
+      if (idx < 0) return;
+      const target = idx + dir;
+      if (target < 0 || target >= hubState.apps.length) return;
+      const temp = hubState.apps[idx];
+      hubState.apps[idx] = hubState.apps[target];
+      hubState.apps[target] = temp;
+      renderGridAndPagination();
+      saveHubState();
+    }
+
+    function deleteApp(id) {
+      if (!confirm('이 앱 카드를 허브에서 삭제할까요? (실제 GitHub 파일은 삭제되지 않습니다)')) return;
+      hubState.apps = hubState.apps.filter(a => a.id !== id);
+      renderGridAndPagination();
+      saveHubState();
+    }
+
+    function renderAll() {
+      document.getElementById('hubTitleText').textContent = hubState.hubTitle || '푸딩허브🍮';
+      renderCategories();
+      renderGridAndPagination();
+    }
+
+    // 앱 추가 / 정보수정 모달
+    function openAppFormModal(id) {
+      const sel = document.getElementById('inAppCat');
+      sel.innerHTML = (hubState.categories || ['기타']).map(c => `<option value="${escapeAttr(c)}">${escapeHtml(c)}</option>`).join('');
+
+      if (id) {
+        const app = hubState.apps.find(a => a.id === id);
+        if (!app) return;
+        document.getElementById('appFormTitle').textContent = '✏️ 앱 정보 수정';
+        document.getElementById('editAppId').value = app.id;
+        document.getElementById('inAppIcon').value = app.icon;
+        document.getElementById('inAppName').value = app.name;
+        document.getElementById('inAppDesc').value = app.desc;
+        document.getElementById('inAppCat').value = app.category;
+        document.getElementById('inAppPath').value = app.path;
+      } else {
+        document.getElementById('appFormTitle').textContent = '+ 앱 카드 추가';
+        document.getElementById('editAppId').value = '';
+        document.getElementById('inAppIcon').value = '📱';
+        document.getElementById('inAppName').value = '';
+        document.getElementById('inAppDesc').value = '';
+        document.getElementById('inAppPath').value = '';
+      }
+      document.getElementById('appFormModal').classList.add('open');
+    }
+
+    function saveAppCard(e) {
+      e.preventDefault();
+      const idVal = document.getElementById('editAppId').value;
+      const icon = document.getElementById('inAppIcon').value.trim() || '📱';
+      const name = document.getElementById('inAppName').value.trim();
+      const desc = document.getElementById('inAppDesc').value.trim();
+      const category = document.getElementById('inAppCat').value;
+      const path = document.getElementById('inAppPath').value.trim();
+
+      if (idVal) {
+        const idx = hubState.apps.findIndex(a => String(a.id) === String(idVal));
+        if (idx >= 0) {
+          hubState.apps[idx] = { ...hubState.apps[idx], icon, name, desc, category, path };
+        }
+      } else {
+        hubState.apps.push({ id: Date.now(), icon, name, desc, category, path });
+      }
+
+      closeModal('appFormModal');
+      renderGridAndPagination();
+      saveHubState();
+    }
+
+    // 카테고리 편집
+    function openCatModal() {
+      renderCatManageList();
+      document.getElementById('catModal').classList.add('open');
+    }
+
+    function renderCatManageList() {
+      document.getElementById('catManageList').innerHTML = (hubState.categories || []).map(c => `
+        <div style="display:flex; justify-content:space-between; align-items:center; background:var(--sub); padding:8px 12px; border-radius:9px;">
+          <strong style="font-size:0.86rem;">${escapeHtml(c)}</strong>
+          <button type="button" class="mini-btn del" onclick="removeCategory('${escapeJs(c)}')">삭제</button>
+        </div>
+      `).join('');
+    }
+
+    function addCategory(e) {
+      e.preventDefault();
+      const name = document.getElementById('newCatInput').value.trim();
+      if (!name || hubState.categories.includes(name)) return;
+      hubState.categories.push(name);
+      document.getElementById('newCatInput').value = '';
+      renderCatManageList();
+      renderCategories();
+      saveHubState();
+    }
+
+    function removeCategory(name) {
+      if (hubState.categories.length <= 1) {
+        alert('최소 1개의 카테고리는 남아야 합니다.');
+        return;
+      }
+      hubState.categories = hubState.categories.filter(c => c !== name);
+      if (activeCat === name) activeCat = '전체';
+      renderCatManageList();
+      renderCategories();
+      renderGridAndPagination();
+      saveHubState();
+    }
+
+    // 토큰 설정
+    function openTokenModal() {
+      document.getElementById('inRepoPath').value = repoPath;
+      document.getElementById('inToken').value = ghToken;
+      document.getElementById('tokenModal').classList.add('open');
+    }
+
+    async function saveToken(e) {
       e.preventDefault();
       repoPath = document.getElementById('inRepoPath').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\.git$/, '');
-      ghToken = document.getElementById('inGhToken').value.trim();
+      ghToken = document.getElementById('inToken').value.trim();
       localStorage.setItem(REPO_KEY, repoPath);
       localStorage.setItem(TOKEN_KEY, ghToken);
       closeModal('tokenModal');
-      await initHub();
-      alert('✅ 저장소 및 토큰 설정이 저장되었습니다.');
+      await initApp();
     }
 
-    async function addCustomApp(e) {
-      e.preventDefault();
-      const title = document.getElementById('newAppTitle').value.trim();
-      const desc = document.getElementById('newAppDesc').value.trim();
-      const path = document.getElementById('newAppPath').value.trim();
-      if (!title || !path) return;
-
-      appsList.push({ id: `app_${Date.now()}`, title, desc, path });
-      localStorage.setItem('hub_apps_v1', JSON.stringify(appsList));
-      renderApps();
-      closeModal('addAppModal');
-
-      if (ghToken && currentGistId) {
-        try {
-          await ghFetch(`https://api.github.com/gists/${currentGistId}`, {
-            method: 'PATCH',
-            body: JSON.stringify({
-              files: { [GIST_FILENAME]: { content: JSON.stringify(appsList, null, 2) } }
-            })
-          });
-        } catch (e) {}
-      }
+    function logoutToken() {
+      ghToken = '';
+      localStorage.removeItem(TOKEN_KEY);
+      updateAuthUI();
+      closeModal('tokenModal');
     }
 
-    function utf8ToBase64(str) {
+    // 코드 에디터
+    function utf8ToB64(str) {
       const bytes = new TextEncoder().encode(str);
       let bin = '';
       bytes.forEach(b => { bin += String.fromCharCode(b); });
       return btoa(bin);
     }
 
-    function base64ToUtf8(b64) {
+    function b64ToUtf8(b64) {
       const bin = atob(b64.replace(/\s/g, ''));
       const bytes = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
       return new TextDecoder().decode(bytes);
     }
 
-    async function loadFileFromGitHub() {
-      if (!ghToken) {
-        alert('먼저 상단 [🔑 토큰] 버튼에서 GitHub 토큰을 등록해 주세요.');
-        return;
-      }
-      const path = document.getElementById('editorFilePath').value.trim();
-      if (!path) return;
-      try {
-        const data = await ghFetch(`https://api.github.com/repos/${repoPath}/contents/${path}`);
-        currentFileSha = data.sha;
-        document.getElementById('editorCodeArea').value = base64ToUtf8(data.content);
-        alert(`✅ '${path}' 파일을 불러왔습니다.`);
-      } catch (e) {
-        currentFileSha = null;
-        alert(`ℹ️ '${path}' 파일이 아직 저장소에 없습니다. 새 코드를 입력 후 배포하면 새로 생성됩니다.`);
+    async function openCodeEditor(path) {
+      document.getElementById('editorPathInput').value = path || 'index.html';
+      document.getElementById('editorTextArea').value = '';
+      loadedFileSha = null;
+      document.getElementById('editorModal').classList.add('open');
+      if (ghToken && path && !path.startsWith('http')) {
+        await loadEditorFile();
       }
     }
 
-    async function deployFileToGitHub() {
+    async function loadEditorFile() {
       if (!ghToken) {
-        alert('먼저 상단 [🔑 토큰] 버튼에서 GitHub 토큰을 등록해 주세요.');
+        alert('먼저 우측 상단 [로그인] 버튼에서 GitHub 토큰을 등록해 주세요.');
         return;
       }
-      const path = document.getElementById('editorFilePath').value.trim();
-      const content = document.getElementById('editorCodeArea').value;
-      if (!path || !content.trim()) {
-        alert('파일 경로와 내용을 모두 입력해 주세요.');
+      const path = document.getElementById('editorPathInput').value.trim();
+      if (!path) return;
+      try {
+        const data = await ghFetch(`https://api.github.com/repos/${repoPath}/contents/${path}`);
+        loadedFileSha = data.sha;
+        document.getElementById('editorTextArea').value = b64ToUtf8(data.content);
+      } catch (e) {
+        loadedFileSha = null;
+        document.getElementById('editorTextArea').value = '';
+      }
+    }
+
+    async function saveEditorFile() {
+      if (!ghToken) {
+        alert('먼저 우측 상단 [로그인] 버튼에서 GitHub 토큰을 등록해 주세요.');
         return;
       }
+      const path = document.getElementById('editorPathInput').value.trim();
+      const content = document.getElementById('editorTextArea').value;
+      if (!path || !content.trim()) return;
 
       try {
-        // 최신 sha 조회 (기존 파일 덮어쓰기 충돌 방지)
-        let shaToUse = currentFileSha;
+        let shaToUse = loadedFileSha;
         try {
           const check = await ghFetch(`https://api.github.com/repos/${repoPath}/contents/${path}`);
           shaToUse = check.sha;
@@ -506,8 +934,8 @@
         }
 
         const body = {
-          message: `Update ${path} via Web App Hub`,
-          content: utf8ToBase64(content)
+          message: `Update ${path} via Pudding Hub`,
+          content: utf8ToB64(content)
         };
         if (shaToUse) body.sha = shaToUse;
 
@@ -515,22 +943,26 @@
           method: 'PUT',
           body: JSON.stringify(body)
         });
-        currentFileSha = res.content.sha;
-        alert(`🚀 '${path}' 배포가 완료되었습니다! (약 30초~1분 뒤 웹에 반영됩니다)`);
+        loadedFileSha = res.content.sha;
+        alert(`✅ '${path}' 배포가 완료되었습니다!`);
       } catch (e) {
-        alert('⚠️ 배포에 실패했습니다. 토큰의 repo 권한과 저장소 경로(chobi1520/poo-apps)를 확인해 주세요.');
+        alert('⚠️ 배포에 실패했습니다. 토큰 권한과 경로를 확인해 주세요.');
       }
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    function escapeAttr(str) {
-      return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    function escapeAttr(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
-    initHub();
+    function escapeJs(s) {
+      return String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    initApp();
   </script>
 </body>
 </html>
