@@ -649,8 +649,8 @@
     <!-- 글쓰기 / 북마크 등록 영역 -->
     <section class="composer-card">
       <input type="text" id="postTitleInput" class="title-input-box" placeholder="제목을 입력하세요..." />
-      <textarea id="postTextInput" class="composer-textarea" placeholder="지금 저장하고 싶은 생각이나 짧은 메모를 남겨보세요..."></textarea>
-      <input type="text" id="postEmbedInput" class="embed-input-box" placeholder="🔗 웹사이트 URL, 유튜브 영상/재생목록 링크(공개·일부공개), SNS 임베드 코드" />
+      <textarea id="postTextInput" class="composer-textarea" placeholder="메모를 남겨보세요..."></textarea>
+      <input type="text" id="postEmbedInput" class="embed-input-box" placeholder="🔗 URL, 유튜브 링크(공개·일부공개), SNS 임베드 코드" />
       <div class="composer-footer">
         <div class="composer-meta-inputs">
           <select id="postCatSelect" class="cat-select-sm"></select>
@@ -869,10 +869,10 @@
           const parsed = JSON.parse(detail.files[BOOKMARK_GIST_FILENAME].content);
 
           feedData = {
-            title: '푸딩피드 🍮',
+            title: '푸딩피드🍮',
             categories: Array.isArray(parsed.categories) && parsed.categories.length > 0
               ? parsed.categories
-              : ['영상', '웹사이트', 'SNS', '기타'],
+              : ['영상', 'SNS', '링'],
             posts: Array.isArray(parsed.posts) ? parsed.posts : []
           };
         } else {
@@ -928,7 +928,7 @@
 
     function applyTitleUI() {
       document.getElementById('feedTitle').textContent = '푸딩피드 🍮';
-      document.title = '푸딩피드 🍮';
+      document.title = '푸딩피드🍮';
     }
 
     /* 유튜브 재생목록 / 단일영상 / Shorts / SNS / 웹사이트 임베드 파서 */
