@@ -32,7 +32,7 @@
 
     html {
       font-size: 16px;
-      overflow-y: scroll; /* 세로 스크롤바 자리를 항상 고정해 가로 폭 변화 방지 */
+      overflow-y: scroll;
     }
 
     html, body {
@@ -372,7 +372,7 @@
       overflow-x: clip;
     }
 
-    /* 검색바 카드 (버튼을 우측 절대 위치로 완전 고정) */
+    /* 검색바 카드 */
     .search-card {
       position: relative;
       background: var(--card-bg);
@@ -390,7 +390,7 @@
       border: none;
       background: transparent;
       color: var(--text-main);
-      font-size: 16px; /* 16px 고정으로 모바일 입력·삭제 시 자동 줌 방지 */
+      font-size: 16px;
       font-weight: 700;
       outline: none;
       font-family: inherit;
@@ -1620,26 +1620,40 @@
       }
     }
 
-    /* 다른 웹앱들의 Gist 데이터를 백그라운드에서 불러와 통합 검색 인덱스 생성 */
+    /* 다른 웹앱들의 Gist 데이터를 백그라운드에서 불러와 중복 없이 통합 검색 인덱스 생성 */
     async function buildDeepSearchIndex(gists) {
       const nextIndex = [];
-      const targetGists = (gists || []).filter(g => {
-        if (!g.files) return false;
-        const names = Object.keys(g.files);
-        return names.some(n => n.endsWith('.json') && n !== GIST_FILENAME);
-      });
+      const processedFiles = new Set([GIST_FILENAME, 'pudding-hub-config.json']);
+      const seenItems = new Set();
 
-      for (const g of targetGists) {
+      const pushUnique = (item) => {
+        const key = `${item.badge}|${item.title}|${item.text}`;
+        if (seenItems.has(key)) return;
+        seenItems.add(key);
+        nextIndex.push(item);
+      };
+
+      for (const g of (gists || [])) {
+        if (!g.files) continue;
+        const candidateNames = Object.keys(g.files).filter(
+          n => n.endsWith('.json') && !processedFiles.has(n)
+        );
+        if (candidateNames.length === 0) continue;
+
         try {
           const detail = await ghFetch(`https://api.github.com/gists/${g.id}`);
           for (const [fname, fileObj] of Object.entries(detail.files || {})) {
-            if (!fname.endsWith('.json') || fname === GIST_FILENAME || !fileObj.content) continue;
+            if (!fname.endsWith('.json') || processedFiles.has(fname) || !fileObj.content) continue;
+            processedFiles.add(fname);
+
             const parsed = JSON.parse(fileObj.content);
+            // 허브 설정 구조(apps + categories)를 가진 파일은 상단 앱 카드 검색과 중복되므로 제외
+            if (Array.isArray(parsed.apps) && Array.isArray(parsed.categories)) continue;
 
             // 1) 일기 & D-Day (memo.html)
             if (fname === 'my-short-blog-and-dday.json') {
               (parsed.posts || []).forEach(p => {
-                nextIndex.push({
+                pushUnique({
                   appHint: 'memo',
                   badge: '📝 일기/블로그',
                   title: p.title || '제목 없음',
@@ -1647,7 +1661,7 @@
                 });
               });
               (parsed.ddays || []).forEach(d => {
-                nextIndex.push({
+                pushUnique({
                   appHint: 'memo',
                   badge: '⏳ D-Day',
                   title: d.title || 'D-Day',
@@ -1659,7 +1673,7 @@
             else if (fname === 'my-pudding-bookmarks.json') {
               (parsed.posts || []).forEach(p => {
                 const tags = Array.isArray(p.tags) ? p.tags.join(' ') : '';
-                nextIndex.push({
+                pushUnique({
                   appHint: 'bookmark',
                   badge: `🍮 북마크 · ${p.category || '기타'}`,
                   title: (p.text || '').split('\n')[0].slice(0, 40) || p.embed || '북마크',
@@ -1676,7 +1690,7 @@
                   const title = item.title || item.name || item.subject || '';
                   const body = item.body || item.text || item.memo || item.desc || item.content || '';
                   if (title || body) {
-                    nextIndex.push({
+                    pushUnique({
                       appHint: fname.replace('.json', ''),
                       badge: `📄 ${fname.replace('.json', '')}`,
                       title: String(title || body).slice(0, 40),
