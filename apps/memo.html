@@ -550,6 +550,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     .dday-badge {
@@ -994,15 +995,15 @@
     }
 
     function openPostDetail(postId) {
-      const p = appData.posts.find(x => x.id === postId);
+      const p = appData.posts.find(x => x.id === postId || String(x.id) === String(postId));
       if (!p) return;
-      viewingPostId = postId;
+      viewingPostId = p.id;
 
       document.getElementById('sectionMemo').style.display = 'none';
       document.getElementById('sectionDday').style.display = 'none';
       document.getElementById('sectionPostDetail').style.display = 'flex';
 
-      const idx = appData.posts.findIndex(x => x.id === postId);
+      const idx = appData.posts.findIndex(x => x.id === p.id);
       const newerPost = idx > 0 ? appData.posts[idx - 1] : null;
       const olderPost = idx < appData.posts.length - 1 ? appData.posts[idx + 1] : null;
       const tagFormatted = normalizeHashtags(p.tags);
@@ -1164,6 +1165,42 @@
       return res.json();
     }
 
+    function handleDeepLinkFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const postIdParam = params.get('postId');
+      const ddayIdParam = params.get('ddayId');
+
+      if (postIdParam) {
+        const found = (appData.posts || []).find(p => String(p.id) === String(postIdParam));
+        if (found) {
+          openPostDetail(found.id);
+        }
+      } else if (ddayIdParam) {
+        const found = (appData.ddays || []).find(d => String(d.id) === String(ddayIdParam));
+        switchMainCategory('dday');
+        if (found) {
+          setTimeout(() => {
+            const cardEl = document.getElementById(`ddayCard_${found.id}`);
+            if (!cardEl) return;
+            cardEl.style.borderColor = 'var(--pink)';
+            cardEl.style.boxShadow = '0 0 0 3px var(--pink-soft)';
+            if (window.parent && window.parent !== window) {
+              try {
+                const frameEl = window.parent.document.getElementById('embeddedAppFrame');
+                if (frameEl) {
+                  const frameTop = frameEl.getBoundingClientRect().top + window.parent.scrollY;
+                  const cardTop = cardEl.getBoundingClientRect().top;
+                  window.parent.scrollTo({ top: Math.max(0, frameTop + cardTop - 24), behavior: 'smooth' });
+                  return;
+                }
+              } catch (e) {}
+            }
+            cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 180);
+        }
+      }
+    }
+
     async function initApp() {
       updateImgbbHint();
       const localRaw = localStorage.getItem('short_blog_dday_v1');
@@ -1200,6 +1237,7 @@
       renderPosts();
       renderCalendar();
       renderDdayBoard();
+      handleDeepLinkFromUrl();
     }
 
     async function saveData() {
@@ -1462,7 +1500,7 @@
         const doneCnt = checks.filter(c => c.done).length;
 
         return `
-          <article class="dday-card">
+          <article class="dday-card" id="ddayCard_${item.id}">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div>
                 <span class="dday-badge ${info.urgent ? '' : 'normal'}">${info.label}</span>
