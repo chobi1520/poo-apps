@@ -112,26 +112,6 @@
       color: #fff;
     }
 
-    /* 검색창 */
-    .search-row {
-      margin-bottom: 10px;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 8px 14px;
-      border-radius: 20px;
-      border: 1px solid var(--border-color);
-      background: var(--bg-color);
-      color: var(--text-primary);
-      font-size: 0.86rem;
-      outline: none;
-    }
-
-    .search-input:focus {
-      border-color: var(--accent-color);
-    }
-
     /* 카테고리 탭 바 */
     .category-tabs {
       display: flex;
@@ -382,7 +362,6 @@
       padding: 2px 9px;
       border-radius: 12px;
       margin-right: 4px;
-      cursor: pointer;
     }
 
     /* 임베딩 영역 */
@@ -660,10 +639,6 @@
         </div>
       </div>
 
-      <div class="search-row">
-        <input type="text" id="searchInput" class="search-input" placeholder="제목, 내용, #태그, 링크 검색..." oninput="handleSearch()" />
-      </div>
-
       <!-- 카테고리 필터 탭 -->
       <div class="category-tabs" id="categoryTabs"></div>
     </div>
@@ -737,7 +712,6 @@
     let bookmarkGistId = null;
     let selectedCategory = '전체';
     let currentPage = 1;
-    let searchKeyword = '';
     let ytPlayers = {};
     let ytApiReady = false;
     let ytInitQueue = [];
@@ -795,8 +769,6 @@
 
       const targetPost = feedData.posts[idx];
       selectedCategory = '전체';
-      searchKeyword = '';
-      document.getElementById('searchInput').value = '';
       currentPage = Math.floor(idx / ITEMS_PER_PAGE) + 1;
 
       renderCategoryUI();
@@ -1344,20 +1316,6 @@
       await syncBookmarks();
     }
 
-    function handleSearch() {
-      searchKeyword = document.getElementById('searchInput').value.trim().toLowerCase();
-      currentPage = 1;
-      renderFeed();
-    }
-
-    function filterByTag(tag) {
-      const input = document.getElementById('searchInput');
-      input.value = `#${tag}`;
-      searchKeyword = `#${tag}`.toLowerCase();
-      currentPage = 1;
-      renderFeed();
-    }
-
     function formatDate(iso) {
       const d = new Date(iso);
       const pad = n => String(n).padStart(2, '0');
@@ -1369,18 +1327,7 @@
 
       const filtered = feedData.posts.filter(post => {
         const postCat = post.category || feedData.categories[0];
-        const matchCat = selectedCategory === '전체' || postCat === selectedCategory;
-        if (!matchCat) return false;
-
-        if (!searchKeyword) return true;
-        if (searchKeyword.startsWith('#')) {
-          const targetTag = searchKeyword.slice(1);
-          return (post.tags || []).some(t => t.toLowerCase().includes(targetTag));
-        }
-        return (post.title || '').toLowerCase().includes(searchKeyword) ||
-               (post.text || '').toLowerCase().includes(searchKeyword) ||
-               (post.embed || '').toLowerCase().includes(searchKeyword) ||
-               (post.tags || []).some(t => t.toLowerCase().includes(searchKeyword));
+        return selectedCategory === '전체' || postCat === selectedCategory;
       });
 
       const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
@@ -1418,7 +1365,7 @@
 
             ${post.tags && post.tags.length > 0 ? `
               <div>
-                ${post.tags.map(t => `<span class="post-tag" onclick="filterByTag('${escapeHtml(t)}')">#${escapeHtml(t)}</span>`).join('')}
+                ${post.tags.map(t => `<span class="post-tag">#${escapeHtml(t)}</span>`).join('')}
               </div>
             ` : ''}
           </article>
