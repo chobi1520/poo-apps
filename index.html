@@ -19,7 +19,6 @@
       --border-light: #ececec;
       --danger-red: #c92a2a;
       --radius-card: 18px;
-      --radius-btn: 10px;
       --font-main: 'NanumSquareRound', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
     }
 
@@ -37,10 +36,12 @@
 
     body {
       font-family: var(--font-main);
+      font-weight: 700;
       background-color: var(--bg-outer);
       color: var(--text-main);
       line-height: 1.55;
       min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     /* 로그인 화면 */
@@ -98,7 +99,7 @@
 
     .input-box:focus, .select-box:focus {
       border-color: var(--point-red);
-      background: #ffffff;
+      background: var(--card-bg);
     }
 
     .btn-red {
@@ -138,7 +139,7 @@
     /* 메인 허브 컨테이너 */
     .hub-wrap {
       display: none;
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 0 auto;
       padding: 28px 18px 90px;
     }
@@ -159,7 +160,7 @@
       top: 20px;
     }
 
-    /* 프로필 카드 (배너 + 오버랩 아바타 + 이름/설명 + 빨간 퀵버튼들) */
+    /* 프로필 카드 (헤더 배너 이미지 + 오버랩 프로필 이미지 + 이름 + 퀵버튼) */
     .profile-card {
       background: var(--card-bg);
       border-radius: var(--radius-card);
@@ -169,8 +170,10 @@
     }
 
     .profile-banner {
-      height: 112px;
-      background: linear-gradient(135deg, #2c2c2c 0%, #592628 55%, #9e0b0f 100%);
+      height: 118px;
+      background: linear-gradient(135deg, #2c2c2c 0%, #592628 55%, var(--point-red) 100%);
+      background-size: cover;
+      background-position: center;
       position: relative;
     }
 
@@ -187,23 +190,22 @@
       object-fit: cover;
       border: 4px solid var(--card-bg);
       background: var(--card-soft);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
     }
 
     .studio-title-wrap {
       margin-top: 8px;
-      cursor: pointer;
     }
 
     .user-name {
-      font-size: 1.12rem;
+      font-size: 1.14rem;
       font-weight: 800;
       color: var(--text-main);
       display: block;
     }
 
     .user-sub {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--text-sub);
       display: block;
       margin-top: 2px;
@@ -273,7 +275,7 @@
       border-color: var(--point-red);
     }
 
-    /* 카테고리 카드 */
+    /* 좌측 CATEGORY 카드 */
     .category-card {
       background: var(--card-bg);
       border-radius: var(--radius-card);
@@ -299,7 +301,7 @@
     .tab-btn {
       display: flex;
       align-items: center;
-      gap: 5px;
+      justify-content: space-between;
       width: 100%;
       padding: 7px 10px;
       border: none;
@@ -323,7 +325,7 @@
     }
 
     .tab-btn.active {
-      background: rgba(158, 11, 15, 0.09);
+      background: color-mix(in srgb, var(--point-red) 12%, transparent);
       color: var(--point-red);
       font-weight: 800;
     }
@@ -338,11 +340,11 @@
     .right-col {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
       min-width: 0;
     }
 
-    /* 검색바 카드 (스크린샷 형태: 흰 둥근 바 + 오른쪽 빨간 돋보기 버튼) */
+    /* 검색바 카드 */
     .search-card {
       background: var(--card-bg);
       border-radius: 14px;
@@ -395,7 +397,69 @@
       background: var(--point-red-hover);
     }
 
-    /* 메인 앱 리스트 카드 (빨간 세로바 헤더 + 앱 카드들) */
+    /* 검색창 아래 유지되는 상단 메뉴 바 (카테고리 탭 + 페이지 전환 탭) */
+    .top-subnav-card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .top-subnav-card::-webkit-scrollbar {
+      display: none;
+    }
+
+    .subnav-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+
+    .subnav-pill {
+      flex-shrink: 0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      background: var(--card-soft);
+      color: var(--text-sub);
+      font-size: 0.78rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .subnav-pill:hover {
+      color: var(--text-main);
+      border-color: var(--point-red);
+    }
+
+    .subnav-pill.active {
+      background: var(--point-red);
+      border-color: var(--point-red);
+      color: #ffffff;
+    }
+
+    .subnav-pill.page-pill {
+      background: transparent;
+      border-style: dashed;
+      color: var(--text-main);
+    }
+
+    .subnav-pill.page-pill.active {
+      border-style: solid;
+      background: var(--point-red);
+      color: #ffffff;
+    }
+
+    /* 메인 보드 카드 (검색창 + 상단 메뉴 아래 전환되는 영역) */
     .main-board-card {
       background: var(--card-bg);
       border-radius: var(--radius-card);
@@ -457,7 +521,7 @@
 
     .app-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(158, 11, 15, 0.08);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
     }
 
     .card-link-area {
@@ -465,6 +529,7 @@
       color: inherit;
       display: block;
       margin-bottom: 12px;
+      cursor: pointer;
     }
 
     .app-thumb-box {
@@ -494,7 +559,7 @@
       font-weight: 800;
       padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(158, 11, 15, 0.1);
+      background: color-mix(in srgb, var(--point-red) 12%, transparent);
       color: var(--point-red);
     }
 
@@ -513,10 +578,38 @@
     }
 
     mark {
-      background-color: rgba(158, 11, 15, 0.16);
+      background-color: color-mix(in srgb, var(--point-red) 16%, transparent);
       color: var(--point-red);
       padding: 0 2px;
       border-radius: 3px;
+    }
+
+    /* 선택된 하위 페이지 임베드 뷰어 */
+    .embedded-page-frame-wrap {
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--card-soft);
+    }
+
+    .embedded-page-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 14px;
+      background: var(--card-soft);
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.8rem;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .embedded-page-iframe {
+      width: 100%;
+      min-height: 720px;
+      border: none;
+      display: block;
+      background: var(--card-bg);
     }
 
     /* 카드 하단 관리 버튼 */
@@ -553,7 +646,7 @@
 
     .mini-btn.code {
       color: var(--point-red);
-      background: rgba(158, 11, 15, 0.08);
+      background: color-mix(in srgb, var(--point-red) 10%, transparent);
       border-color: transparent;
     }
 
@@ -572,7 +665,7 @@
       font-size: 0.86rem;
     }
 
-    /* 하단 페이지네이션 (스크린샷 < 1 > 스타일) */
+    /* 하단 페이지네이션 */
     .pagination-bar {
       display: flex;
       justify-content: center;
@@ -610,7 +703,7 @@
       cursor: not-allowed;
     }
 
-    /* 우측 상단 플로팅 버튼 (스크린샷 A+ A- / ∧ / ∨ 배치, 다크모드 제외) */
+    /* 우측 상단 플로팅 버튼 (A+ A- / ∧ / ∨) */
     .floating-dock {
       position: fixed;
       top: 14px;
@@ -725,7 +818,7 @@
       background: var(--card-bg);
       color: var(--text-main);
       width: 100%;
-      max-width: 470px;
+      max-width: 500px;
       max-height: 90vh;
       overflow-y: auto;
       border-radius: var(--radius-card);
@@ -751,7 +844,88 @@
       font-size: 0.76rem;
       font-weight: 800;
       color: var(--text-sub);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
+      margin-top: 8px;
+    }
+
+    .media-preview-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--card-soft);
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+
+    .banner-thumb-preview {
+      width: 96px;
+      height: 48px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #2c2c2c, var(--point-red));
+      background-size: cover;
+      background-position: center;
+      flex-shrink: 0;
+    }
+
+    .avatar-thumb-preview {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--card-bg);
+      flex-shrink: 0;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .preset-btn {
+      padding: 7px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      background: var(--card-soft);
+      color: var(--text-main);
+      font-size: 0.76rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--point-red);
+    }
+
+    .color-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .color-picker-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border-light);
+      background: var(--card-soft);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .color-picker-item input[type="color"] {
+      width: 30px;
+      height: 24px;
+      border: none;
+      background: none;
+      cursor: pointer;
     }
 
     .editor-bar {
@@ -852,31 +1026,30 @@
       <aside class="left-col">
         <!-- 프로필 카드 -->
         <section class="profile-card">
-          <div class="profile-banner"></div>
+          <div id="profileBanner" class="profile-banner"></div>
           <div class="profile-body">
             <img id="userAvatar" class="avatar" src="" alt="프로필" />
-            <div class="studio-title-wrap" onclick="editStudioTitle()" title="클릭해서 푸딩허브 이름 변경">
+            <div class="studio-title-wrap">
               <span id="studioTitle" class="user-name">푸딩허브🍮</span>
-              <span class="user-sub" id="syncStatus">● 동기화됨 · 이름 클릭해 수정</span>
+              <span class="user-sub" id="syncStatus">● 동기화됨</span>
             </div>
 
-            <!-- 빨간 퀵 버튼 그룹 -->
+            <!-- 빨간 퀵 버튼 그룹 (검색차단 제거됨) -->
             <div class="quick-icon-row">
               <button type="button" class="red-sq-btn wide" onclick="openAppModal()" title="새 앱 카드 추가">+ 앱 추가</button>
+              <button type="button" class="red-sq-btn wide" onclick="openCustomModal()" title="제목, 테마색, 헤더/프로필 이미지 한 번에 꾸미기">🎨 꾸미기</button>
               <button type="button" class="red-sq-btn" onclick="openCodeEditor('')" title="내장 코드 에디터">💻</button>
               <button type="button" class="red-sq-btn" onclick="openCatModal()" title="카테고리 메뉴 편집">⚙️</button>
-              <button type="button" class="red-sq-btn" id="bulkNoindexBtn" onclick="applyBulkNoindex()" title="전체 검색차단 적용">🛡️</button>
             </div>
 
             <div class="manage-mini-bar">
-              <button type="button" class="ghost-action-btn" onclick="editStudioTitle()">제목수정</button>
               <button type="button" class="ghost-action-btn" onclick="resetFontSize()">글씨초기화(<span id="fontScaleLabel">100%</span>)</button>
               <button type="button" class="ghost-action-btn" onclick="logout()">로그아웃</button>
             </div>
           </div>
         </section>
 
-        <!-- CATEGORY 카드 -->
+        <!-- 좌측 CATEGORY 카드 -->
         <nav class="category-card" aria-label="카테고리 메뉴">
           <div class="category-card-title">CATEGORY</div>
           <div class="category-tabs" id="categoryTabs"></div>
@@ -892,7 +1065,10 @@
           <button type="button" class="search-submit-btn" onclick="handleHubSearch()" aria-label="검색">🔍</button>
         </div>
 
-        <!-- 앱 카드 목록 보드 -->
+        <!-- 검색창 아래 상단 메뉴 유지 바 (카테고리 메뉴 + 연결된 페이지 메뉴) -->
+        <nav class="top-subnav-card" id="topSubnavBar" aria-label="상단 메뉴"></nav>
+
+        <!-- 검색창 + 상단 메뉴 아래 전환되는 콘텐츠 보드 -->
         <section class="main-board-card">
           <div class="board-header">
             <div class="board-title-wrap">
@@ -902,10 +1078,85 @@
             <div class="list-summary" id="listSummary"></div>
           </div>
 
-          <div id="appGrid" class="app-grid"></div>
+          <div id="boardContentArea"></div>
           <nav class="pagination-bar" id="paginationBar" aria-label="페이지 이동"></nav>
         </section>
       </main>
+    </div>
+  </div>
+
+  <!-- 통합 꾸미기 모달 (제목 + 테마색 + 헤더 배너 이미지 + 프로필 이미지 한 번에 설정) -->
+  <div id="customModal" class="modal-bg" onclick="if(event.target===this) closeCustomModal()">
+    <div class="modal-card">
+      <h3>🎨 허브 제목 · 테마색 · 헤더/프로필 이미지 설정</h3>
+
+      <label class="field-label">허브 제목</label>
+      <input type="text" id="customTitleInput" class="input-box" placeholder="푸딩허브🍮" />
+
+      <label class="field-label">상단 헤더 이미지</label>
+      <div class="media-preview-box">
+        <div id="previewBannerBox" class="banner-thumb-preview"></div>
+        <div style="flex:1; min-width:0;">
+          <input type="text" id="customBannerUrlInput" class="input-box" style="margin-bottom:6px;" placeholder="헤더 이미지 URL (비워두면 기본 그라데이션)" oninput="previewBannerUrl(this.value)" />
+          <div style="display:flex; gap:6px;">
+            <label class="ghost-action-btn" style="cursor:pointer;">
+              📁 헤더 사진 선택
+              <input type="file" accept="image/*" style="display:none;" onchange="handleBannerFile(event)" />
+            </label>
+            <button type="button" class="ghost-action-btn" onclick="clearBannerImage()">기본값</button>
+          </div>
+        </div>
+      </div>
+
+      <label class="field-label">프로필 이미지</label>
+      <div class="media-preview-box">
+        <img id="previewAvatarImg" class="avatar-thumb-preview" src="" alt="프로필 미리보기" />
+        <div style="flex:1; min-width:0;">
+          <input type="text" id="customAvatarUrlInput" class="input-box" style="margin-bottom:6px;" placeholder="프로필 이미지 URL (비워두면 GitHub 프로필)" oninput="previewAvatarUrl(this.value)" />
+          <div style="display:flex; gap:6px;">
+            <label class="ghost-action-btn" style="cursor:pointer;">
+              📁 프로필 사진 선택
+              <input type="file" accept="image/*" style="display:none;" onchange="handleAvatarFile(event)" />
+            </label>
+            <button type="button" class="ghost-action-btn" onclick="clearAvatarImage()">GitHub 기본</button>
+          </div>
+        </div>
+      </div>
+
+      <label class="field-label">테마 프리셋</label>
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" onclick="applyPreset('crimson')">🍷 크림슨</button>
+        <button type="button" class="preset-btn" onclick="applyPreset('pudding')">🍮 푸딩크림</button>
+        <button type="button" class="preset-btn" onclick="applyPreset('berry')">🍓 베리핑크</button>
+        <button type="button" class="preset-btn" onclick="applyPreset('ocean')">🌊 딥오션</button>
+        <button type="button" class="preset-btn" onclick="applyPreset('forest')">🌿 포레스트</button>
+        <button type="button" class="preset-btn" onclick="applyPreset('charcoal')">🖤 차콜다크</button>
+      </div>
+
+      <label class="field-label">내 마음대로 테마색 고르기</label>
+      <div class="color-picker-grid">
+        <label class="color-picker-item">
+          <span>바깥 배경색</span>
+          <input type="color" id="pickerOuter" oninput="updateCustomColor('outer', this.value)" />
+        </label>
+        <label class="color-picker-item">
+          <span>카드 배경색</span>
+          <input type="color" id="pickerCard" oninput="updateCustomColor('card', this.value)" />
+        </label>
+        <label class="color-picker-item">
+          <span>글자색</span>
+          <input type="color" id="pickerText" oninput="updateCustomColor('text', this.value)" />
+        </label>
+        <label class="color-picker-item">
+          <span>포인트 컬러</span>
+          <input type="color" id="pickerPoint" oninput="updateCustomColor('point', this.value)" />
+        </label>
+      </div>
+
+      <div style="display:flex; gap:8px; margin-top:6px;">
+        <button type="button" class="ghost-action-btn" style="flex:1; padding:11px;" onclick="closeCustomModal(false)">취소</button>
+        <button type="button" class="btn-red" style="flex:2; padding:11px;" onclick="closeCustomModal(true)">한 번에 저장 및 적용</button>
+      </div>
     </div>
   </div>
 
@@ -971,7 +1222,7 @@
       <div id="catManageList" class="cat-manage-list"></div>
 
       <form class="add-cat-row" onsubmit="handleAddCategory(event)">
-        <input type="text" id="newCatInput" class="input-box" placeholder="새 카테고리 이름 (예: 독서, 도구)" required />
+        <input type="text" id="newCatInput" class="input-box" placeholder="새 카테고리 이름 (예: 북마크, 독서)" required />
         <button type="submit" class="btn-red" style="width:auto; padding:0 16px; flex-shrink:0;">추가</button>
       </form>
 
@@ -981,21 +1232,217 @@
 
   <script>
     const TOKEN_STORAGE_KEY = 'gh_app_studio_pat_v1';
-    const TITLE_CACHE_KEY = 'gh_app_studio_title_cache_v1';
+    const TITLE_CACHE_KEY = 'gh_app_studio_title_cache_v2';
     const FONT_SCALE_KEY = 'gh_app_studio_font_scale_v3';
+    const APPEARANCE_CACHE_KEY = 'gh_app_studio_appearance_v1';
     const GIST_FILENAME = 'my-app-studio-hub.json';
     const GIST_DESC = 'My Personal App Studio Hub Data';
     const APPS_PER_PAGE = 6;
 
+    const THEME_PRESETS = {
+      crimson:  { outer: '#3f3f3f', card: '#ffffff', text: '#222222', point: '#9e0b0f' },
+      pudding:  { outer: '#e9dfd3', card: '#fffdf9', text: '#36291e', point: '#b85d19' },
+      berry:    { outer: '#4a2d36', card: '#ffffff', text: '#2e1a21', point: '#c92a5d' },
+      ocean:    { outer: '#243442', card: '#ffffff', text: '#1a2630', point: '#1c6ea4' },
+      forest:   { outer: '#28362e', card: '#ffffff', text: '#1b2620', point: '#2d6a4f' },
+      charcoal: { outer: '#18191c', card: '#23252a', text: '#f1f2f5', point: '#e05252' }
+    };
+
     let githubToken = localStorage.getItem(TOKEN_STORAGE_KEY) || '';
     let githubUserLogin = '';
+    let githubDefaultAvatar = '';
     let currentGistId = null;
     let currentFileSha = null;
     let selectedCategory = '전체';
+    let activeEmbeddedApp = null; // null이면 카테고리 카드 목록, 객체면 검색창 아래 해당 페이지 뷰어 표시
     let searchQuery = '';
     let currentPage = 1;
     let fontScale = Number(localStorage.getItem(FONT_SCALE_KEY)) || 100;
 
+    let appearance = (() => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(APPEARANCE_CACHE_KEY));
+        if (saved && saved.colors) return saved;
+      } catch (e) {}
+      return {
+        bannerUrl: '',
+        avatarUrl: '',
+        colors: { ...THEME_PRESETS.crimson }
+      };
+    })();
+
+    function hexToRgb(hex) {
+      const clean = (hex || '#222222').replace('#', '');
+      const num = parseInt(clean, 16);
+      return {
+        r: (num >> 16) & 255,
+        g: (num >> 8) & 255,
+        b: num & 255
+      };
+    }
+
+    function applyAppearance() {
+      const c = appearance.colors || THEME_PRESETS.crimson;
+      const rgb = hexToRgb(c.text);
+      const isDarkCard = (hexToRgb(c.card).r * 299 + hexToRgb(c.card).g * 587 + hexToRgb(c.card).b * 114) / 1000 < 128;
+
+      const root = document.documentElement;
+      root.style.setProperty('--bg-outer', c.outer);
+      root.style.setProperty('--card-bg', c.card);
+      root.style.setProperty('--card-soft', isDarkCard ? `rgba(${rgb.r},${rgb.g},${rgb.b},0.06)` : `rgba(${rgb.r},${rgb.g},${rgb.b},0.04)`);
+      root.style.setProperty('--text-main', c.text);
+      root.style.setProperty('--text-sub', `rgba(${rgb.r},${rgb.g},${rgb.b},0.65)`);
+      root.style.setProperty('--text-muted', `rgba(${rgb.r},${rgb.g},${rgb.b},0.45)`);
+      root.style.setProperty('--point-red', c.point);
+      root.style.setProperty('--border-light', `rgba(${rgb.r},${rgb.g},${rgb.b},0.1)`);
+
+      const bannerEl = document.getElementById('profileBanner');
+      if (bannerEl) {
+        if (appearance.bannerUrl) {
+          bannerEl.style.backgroundImage = `url("${appearance.bannerUrl.replace(/"/g, '&quot;')}")`;
+        } else {
+          bannerEl.style.backgroundImage = `linear-gradient(135deg, #2c2c2c 0%, #592628 55%, ${c.point} 100%)`;
+        }
+      }
+
+      const avatarEl = document.getElementById('userAvatar');
+      if (avatarEl) {
+        const finalAvatar = appearance.avatarUrl || githubDefaultAvatar;
+        if (finalAvatar) avatarEl.src = finalAvatar;
+      }
+
+      localStorage.setItem(APPEARANCE_CACHE_KEY, JSON.stringify(appearance));
+    }
+
+    applyAppearance();
+
+    /* 통합 꾸미기 모달 열기/닫기 */
+    function openCustomModal() {
+      document.getElementById('customTitleInput').value = hubData.title;
+      document.getElementById('customBannerUrlInput').value = appearance.bannerUrl.startsWith('data:') ? '' : appearance.bannerUrl;
+      document.getElementById('customAvatarUrlInput').value = appearance.avatarUrl.startsWith('data:') ? '' : appearance.avatarUrl;
+
+      const pBanner = document.getElementById('previewBannerBox');
+      pBanner.style.backgroundImage = appearance.bannerUrl
+        ? `url("${appearance.bannerUrl.replace(/"/g, '&quot;')}")`
+        : `linear-gradient(135deg, #2c2c2c, ${appearance.colors.point})`;
+
+      document.getElementById('previewAvatarImg').src = appearance.avatarUrl || githubDefaultAvatar || '';
+
+      document.getElementById('pickerOuter').value = appearance.colors.outer;
+      document.getElementById('pickerCard').value = appearance.colors.card;
+      document.getElementById('pickerText').value = appearance.colors.text;
+      document.getElementById('pickerPoint').value = appearance.colors.point;
+
+      document.getElementById('customModal').classList.add('open');
+    }
+
+    function previewBannerUrl(val) {
+      appearance.bannerUrl = val.trim();
+      const pBanner = document.getElementById('previewBannerBox');
+      pBanner.style.backgroundImage = appearance.bannerUrl
+        ? `url("${appearance.bannerUrl.replace(/"/g, '&quot;')}")`
+        : `linear-gradient(135deg, #2c2c2c, ${appearance.colors.point})`;
+      applyAppearance();
+    }
+
+    function previewAvatarUrl(val) {
+      appearance.avatarUrl = val.trim();
+      document.getElementById('previewAvatarImg').src = appearance.avatarUrl || githubDefaultAvatar || '';
+      applyAppearance();
+    }
+
+    function compressImageFile(file, maxW, maxH, quality, cb) {
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width;
+          let h = img.height;
+          if (w > maxW || h > maxH) {
+            const ratio = Math.min(maxW / w, maxH / h);
+            w = Math.round(w * ratio);
+            h = Math.round(h * ratio);
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          cb(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleBannerFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      compressImageFile(file, 800, 320, 0.8, dataUrl => {
+        appearance.bannerUrl = dataUrl;
+        document.getElementById('customBannerUrlInput').value = '';
+        document.getElementById('previewBannerBox').style.backgroundImage = `url("${dataUrl}")`;
+        applyAppearance();
+      });
+    }
+
+    function handleAvatarFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      compressImageFile(file, 200, 200, 0.82, dataUrl => {
+        appearance.avatarUrl = dataUrl;
+        document.getElementById('customAvatarUrlInput').value = '';
+        document.getElementById('previewAvatarImg').src = dataUrl;
+        applyAppearance();
+      });
+    }
+
+    function clearBannerImage() {
+      appearance.bannerUrl = '';
+      document.getElementById('customBannerUrlInput').value = '';
+      document.getElementById('previewBannerBox').style.backgroundImage = `linear-gradient(135deg, #2c2c2c, ${appearance.colors.point})`;
+      applyAppearance();
+    }
+
+    function clearAvatarImage() {
+      appearance.avatarUrl = '';
+      document.getElementById('customAvatarUrlInput').value = '';
+      document.getElementById('previewAvatarImg').src = githubDefaultAvatar || '';
+      applyAppearance();
+    }
+
+    function applyPreset(name) {
+      appearance.colors = { ...THEME_PRESETS[name] };
+      document.getElementById('pickerOuter').value = appearance.colors.outer;
+      document.getElementById('pickerCard').value = appearance.colors.card;
+      document.getElementById('pickerText').value = appearance.colors.text;
+      document.getElementById('pickerPoint').value = appearance.colors.point;
+      applyAppearance();
+    }
+
+    function updateCustomColor(key, val) {
+      appearance.colors[key] = val;
+      applyAppearance();
+    }
+
+    async function closeCustomModal(shouldSave) {
+      document.getElementById('customModal').classList.remove('open');
+      if (!shouldSave) return;
+
+      const nextTitle = document.getElementById('customTitleInput').value.trim();
+      if (nextTitle) {
+        hubData.title = nextTitle;
+        applyTitle(hubData.title);
+      }
+      hubData.appearance = { ...appearance, colors: { ...appearance.colors } };
+      applyAppearance();
+      if (currentGistId) {
+        await syncToGithub();
+      }
+    }
+
+    /* 글씨 크기 조절 */
     function applyFontScale() {
       document.documentElement.style.fontSize = `${(16 * fontScale) / 100}px`;
       const label = document.getElementById('fontScaleLabel');
@@ -1050,6 +1497,7 @@
 
     let hubData = {
       title: cachedTitle || '푸딩허브🍮',
+      appearance: appearance,
       categories: ['기록', '웹게임', '기타'],
       apps: [
         {
@@ -1106,9 +1554,8 @@
       try {
         const user = await ghFetch('https://api.github.com/user');
         githubUserLogin = user.login;
+        githubDefaultAvatar = user.avatar_url;
         localStorage.setItem(TOKEN_STORAGE_KEY, githubToken);
-
-        document.getElementById('userAvatar').src = user.avatar_url;
 
         const gists = await ghFetch('https://api.github.com/gists');
         const existingGist = gists.find(g => g.files && g.files[GIST_FILENAME]);
@@ -1119,11 +1566,18 @@
           const parsed = JSON.parse(detail.files[GIST_FILENAME].content);
           hubData = {
             title: parsed.title || '푸딩허브🍮',
+            appearance: parsed.appearance || appearance,
             categories: Array.isArray(parsed.categories) && parsed.categories.length > 0
               ? parsed.categories
               : ['기록', '웹게임', '기타'],
             apps: Array.isArray(parsed.apps) ? parsed.apps : []
           };
+          appearance = {
+            bannerUrl: hubData.appearance.bannerUrl || '',
+            avatarUrl: hubData.appearance.avatarUrl || '',
+            colors: { ...THEME_PRESETS.crimson, ...(hubData.appearance.colors || {}) }
+          };
+          applyAppearance();
         } else {
           hubData.title = '푸딩허브🍮';
           const created = await ghFetch('https://api.github.com/gists', {
@@ -1168,7 +1622,7 @@
             }
           })
         });
-        statusEl.textContent = '● 동기화됨 · 이름 클릭해 수정';
+        statusEl.textContent = '● 동기화됨';
       } catch (err) {
         statusEl.textContent = '⚠️ 저장 실패';
       }
@@ -1194,80 +1648,6 @@
       return new TextDecoder().decode(bytes);
     }
 
-    async function applyBulkNoindex() {
-      const repoName = detectRepoName() || 'poo-apps';
-      if (!confirm(`'${githubUserLogin}/${repoName}' 저장소의 모든 HTML 페이지와 robots.txt에 검색 차단 기능을 한 번에 적용할까요?`)) return;
-
-      const btn = document.getElementById('bulkNoindexBtn');
-      const prevHtml = btn.innerHTML;
-      btn.disabled = true;
-      btn.innerHTML = '↻';
-
-      try {
-        const repoInfo = await ghFetch(`https://api.github.com/repos/${githubUserLogin}/${repoName}`);
-        const branch = repoInfo.default_branch || 'main';
-        const treeData = await ghFetch(`https://api.github.com/repos/${githubUserLogin}/${repoName}/git/trees/${branch}?recursive=1`);
-
-        const robotsContent = 'User-agent: *\nDisallow: /\n';
-        let robotsSha = null;
-        try {
-          const rFile = await ghFetch(`https://api.github.com/repos/${githubUserLogin}/${repoName}/contents/robots.txt`);
-          robotsSha = rFile.sha;
-        } catch (e) {}
-
-        const robotsBody = {
-          message: 'Ensure robots.txt blocks search indexing',
-          content: utf8ToBase64(robotsContent)
-        };
-        if (robotsSha) robotsBody.sha = robotsSha;
-        await ghFetch(`https://api.github.com/repos/${githubUserLogin}/${repoName}/contents/robots.txt`, {
-          method: 'PUT',
-          body: JSON.stringify(robotsBody)
-        });
-
-        const htmlFiles = (treeData.tree || []).filter(item => item.type === 'blob' && item.path.toLowerCase().endsWith('.html'));
-        const updated = [];
-        const skipped = [];
-
-        for (const item of htmlFiles) {
-          const fileData = await ghFetch(`https://api.github.com/repos/${githubUserLogin}/${repoName}/contents/${item.path}`);
-          const html = base64ToUtf8(fileData.content);
-
-          if (/name=["']robots["']/i.test(html) && /noindex/i.test(html)) {
-            skipped.push(item.path);
-            continue;
-          }
-
-          const metaTag = '  <meta name="robots" content="noindex, nofollow" />';
-          const patched = /<head[^>]*>/i.test(html)
-            ? html.replace(/(<head[^>]*>)/i, `$1\n${metaTag}`)
-            : `${metaTag}\n${html}`;
-
-          await ghFetch(`https://api.github.com/repos/${githubUserLogin}/${repoName}/contents/${item.path}`, {
-            method: 'PUT',
-            body: JSON.stringify({
-              message: `Add noindex tag to ${item.path}`,
-              content: utf8ToBase64(patched),
-              sha: fileData.sha
-            })
-          });
-          updated.push(item.path);
-        }
-
-        alert(
-          `✅ 검색 차단 일괄 적용 완료!\n\n` +
-          `• robots.txt 차단 규칙 적용 완료\n` +
-          `• 새로 차단 태그 추가됨 (${updated.length}개): ${updated.length ? updated.join(', ') : '없음'}\n` +
-          `• 이미 적용되어 있음 (${skipped.length}개): ${skipped.length ? skipped.join(', ') : '없음'}`
-        );
-      } catch (err) {
-        alert(`⚠️ 일괄 적용 오류: ${err.message}`);
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = prevHtml;
-      }
-    }
-
     async function openCodeEditor(rawPath = '') {
       const repoName = detectRepoName() || prompt('코드를 저장할 GitHub 저장소 이름을 입력하세요 (예: my-apps):');
       if (!repoName) return;
@@ -1290,7 +1670,7 @@
     async function loadRepoFile(silentIfMissing = false) {
       const path = normalizeRepoPath(document.getElementById('editorFilePath').value);
       if (!path) {
-        alert('파일 경로를 입력해 주세요. (예: game/index.html)');
+        alert('파일 경로를 입력해 주세요. (예: bookmark/index.html)');
         return;
       }
       document.getElementById('editorFilePath').value = path;
@@ -1360,8 +1740,10 @@
       const input = document.getElementById('hubSearchInput');
       searchQuery = input.value.trim();
       document.getElementById('hubSearchClearBtn').style.display = searchQuery ? 'block' : 'none';
+      activeEmbeddedApp = null;
       currentPage = 1;
-      renderApps();
+      renderTopSubnav();
+      renderBoard();
     }
 
     function clearHubSearch() {
@@ -1369,7 +1751,8 @@
       searchQuery = '';
       document.getElementById('hubSearchClearBtn').style.display = 'none';
       currentPage = 1;
-      renderApps();
+      renderTopSubnav();
+      renderBoard();
     }
 
     function highlightText(text, query) {
@@ -1388,16 +1771,10 @@
 
     function renderAll() {
       applyTitle(hubData.title);
+      applyAppearance();
       renderCategoryTabs();
-      renderApps();
-    }
-
-    async function editStudioTitle() {
-      const nextTitle = prompt('새 푸딩허브 이름을 입력하세요:', hubData.title);
-      if (!nextTitle || !nextTitle.trim() || nextTitle.trim() === hubData.title) return;
-      hubData.title = nextTitle.trim();
-      renderAll();
-      await syncToGithub();
+      renderTopSubnav();
+      renderBoard();
     }
 
     function renderCategoryTabs() {
@@ -1413,9 +1790,10 @@
           ? hubData.apps.length
           : hubData.apps.filter(a => a.category === cat).length;
         const labelText = isRoot ? '분류 전체보기' : escapeHtml(cat);
+        const isActive = !activeEmbeddedApp && selectedCategory === cat;
 
         return `
-          <button class="tab-btn ${isRoot ? '' : 'sub-cat'} ${selectedCategory === cat ? 'active' : ''}" onclick="setCategory('${escapeHtml(cat)}')">
+          <button class="tab-btn ${isRoot ? '' : 'sub-cat'} ${isActive ? 'active' : ''}" onclick="setCategory('${escapeHtml(cat)}')">
             <span>${labelText}</span>
             <span class="tab-count">(${count})</span>
           </button>
@@ -1423,22 +1801,59 @@
       }).join('');
     }
 
+    /* 검색창 아래 상단 메뉴(카테고리 + 등록된 페이지 바로가기) 렌더링 */
+    function renderTopSubnav() {
+      const navEl = document.getElementById('topSubnavBar');
+      const cats = ['전체', ...hubData.categories];
+
+      const catPills = cats.map(cat => {
+        const isActive = !activeEmbeddedApp && selectedCategory === cat;
+        return `<button type="button" class="subnav-pill ${isActive ? 'active' : ''}" onclick="setCategory('${escapeHtml(cat)}')">${escapeHtml(cat)}</button>`;
+      }).join('');
+
+      const pagePills = hubData.apps.map(app => {
+        const isActive = activeEmbeddedApp && activeEmbeddedApp.id === app.id;
+        return `<button type="button" class="subnav-pill page-pill ${isActive ? 'active' : ''}" onclick="openAppPage(${app.id})">${escapeHtml(app.icon)} ${escapeHtml(app.name)}</button>`;
+      }).join('');
+
+      navEl.innerHTML = `<div class="subnav-pills">${catPills}${pagePills}</div>`;
+    }
+
     function setCategory(cat) {
       selectedCategory = cat;
+      activeEmbeddedApp = null;
       currentPage = 1;
       renderCategoryTabs();
-      renderApps();
+      renderTopSubnav();
+      renderBoard();
+    }
+
+    /* 메뉴(앱) 클릭 시 상단 메뉴는 유지하고 검색창 아래 화면을 해당 페이지로 전환 */
+    function openAppPage(appId) {
+      const target = hubData.apps.find(a => a.id === appId);
+      if (!target) return;
+
+      const isExternal = target.url.startsWith('http://') || target.url.startsWith('https://');
+      if (isExternal) {
+        window.open(target.url, '_blank', 'noopener,noreferrer');
+        return;
+      }
+
+      activeEmbeddedApp = target;
+      renderCategoryTabs();
+      renderTopSubnav();
+      renderBoard();
     }
 
     function goToPage(page) {
       currentPage = page;
-      renderApps();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderBoard();
+      document.getElementById('topSubnavBar').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     function renderPagination(totalPages) {
       const bar = document.getElementById('paginationBar');
-      if (totalPages <= 1) {
+      if (activeEmbeddedApp || totalPages <= 1) {
         bar.innerHTML = '';
         return;
       }
@@ -1460,12 +1875,33 @@
       bar.innerHTML = html;
     }
 
-    function renderApps() {
-      const grid = document.getElementById('appGrid');
+    function renderBoard() {
+      const areaEl = document.getElementById('boardContentArea');
       const summaryEl = document.getElementById('listSummary');
       const headingEl = document.getElementById('currentCatHeading');
-      const q = searchQuery.toLowerCase();
 
+      // 상단 메뉴에서 특정 페이지가 선택된 경우: 검색창 아래 영역에 해당 페이지 표시
+      if (activeEmbeddedApp) {
+        headingEl.textContent = `${activeEmbeddedApp.icon} ${activeEmbeddedApp.name}`;
+        summaryEl.textContent = activeEmbeddedApp.url;
+        document.getElementById('paginationBar').innerHTML = '';
+
+        areaEl.innerHTML = `
+          <div class="embedded-page-frame-wrap">
+            <div class="embedded-page-toolbar">
+              <span><strong>${escapeHtml(activeEmbeddedApp.category || '페이지')}</strong> · ${escapeHtml(activeEmbeddedApp.desc)}</span>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="mini-btn" onclick="setCategory('${escapeHtml(selectedCategory)}')">← 목록으로</button>
+                <a href="${escapeHtml(activeEmbeddedApp.url)}" class="mini-btn code" style="text-decoration:none;">전체화면 열기 ↗</a>
+              </div>
+            </div>
+            <iframe src="${escapeHtml(activeEmbeddedApp.url)}" class="embedded-page-iframe" title="${escapeHtml(activeEmbeddedApp.name)}"></iframe>
+          </div>
+        `;
+        return;
+      }
+
+      const q = searchQuery.toLowerCase();
       const filtered = hubData.apps.filter(a => {
         const matchCat = selectedCategory === '전체' || a.category === selectedCategory;
         const matchQuery = !q ||
@@ -1492,24 +1928,24 @@
         const emptyText = q
           ? `'<strong>${escapeHtml(searchQuery)}</strong>' 검색어와 일치하는 항목이 없습니다.`
           : `<strong>${escapeHtml(selectedCategory)}</strong> 카테고리에 등록된 앱이 없습니다.<br/>좌측 <strong>+ 앱 추가</strong> 버튼을 눌러 새 앱을 연결해 보세요.`;
-        grid.innerHTML = `<div class="empty-msg">${emptyText}</div>`;
+        areaEl.innerHTML = `<div class="app-grid"><div class="empty-msg">${emptyText}</div></div>`;
         document.getElementById('paginationBar').innerHTML = '';
         return;
       }
 
-      grid.innerHTML = pageItems.map(app => {
+      const cardsHtml = pageItems.map(app => {
         const isLocalFile = !app.url.startsWith('http://') && !app.url.startsWith('https://');
 
         return `
           <div class="app-card">
-            <a href="${escapeHtml(app.url)}" class="card-link-area">
+            <div onclick="openAppPage(${app.id})" class="card-link-area">
               <div class="app-thumb-box">
                 <span class="cat-tag">${highlightText(app.category || '기타', searchQuery)}</span>
                 <div class="app-icon">${escapeHtml(app.icon)}</div>
               </div>
               <div class="app-title">${highlightText(app.name, searchQuery)}</div>
               <p class="app-desc">${highlightText(app.desc, searchQuery)}</p>
-            </a>
+            </div>
             <div class="card-controls">
               <div class="order-btns">
                 <button type="button" class="mini-btn" onclick="moveApp(${app.id}, -1)" title="앞으로 이동">◀</button>
@@ -1525,6 +1961,7 @@
         `;
       }).join('');
 
+      areaEl.innerHTML = `<div class="app-grid">${cardsHtml}</div>`;
       renderPagination(totalPages);
     }
 
@@ -1538,7 +1975,8 @@
       hubData.apps[idx] = hubData.apps[targetIdx];
       hubData.apps[targetIdx] = temp;
 
-      renderApps();
+      renderTopSubnav();
+      renderBoard();
       await syncToGithub();
     }
 
@@ -1602,16 +2040,17 @@
       }
 
       closeAppModal();
-      renderCategoryTabs();
-      renderApps();
+      renderAll();
       await syncToGithub();
     }
 
     async function deleteApp(id) {
       if (!confirm('이 앱 카드를 목록에서 삭제할까요?')) return;
       hubData.apps = hubData.apps.filter(a => a.id !== id);
-      renderCategoryTabs();
-      renderApps();
+      if (activeEmbeddedApp && activeEmbeddedApp.id === id) {
+        activeEmbeddedApp = null;
+      }
+      renderAll();
       await syncToGithub();
     }
 
@@ -1650,6 +2089,7 @@
       input.value = '';
       renderCatManageList();
       renderCategoryTabs();
+      renderTopSubnav();
       await syncToGithub();
     }
 
