@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>📊 GitHub &amp; API 한도 모니터</title>
+  <title>📊 API 모니터</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -44,12 +44,18 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html {
+      font-size: 19px;
+      overflow-x: clip;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.58;
-      padding-bottom: 84px;
+      padding-bottom: 64px;
+      overflow-x: clip;
       transition: background-color 0.2s, color 0.2s;
     }
 
@@ -63,13 +69,13 @@
     }
 
     .nav-inner {
-      max-width: 740px;
+      max-width: 780px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
     }
 
     .btn-chip {
@@ -82,6 +88,8 @@
       padding: 6px 11px;
       border-radius: 10px;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .btn-chip.primary {
@@ -91,19 +99,19 @@
     }
 
     main {
-      max-width: 740px;
+      max-width: 780px;
       margin: 14px auto 0;
       padding: 0 16px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 18px;
     }
 
     .card-head {
@@ -111,17 +119,17 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       flex-wrap: wrap;
     }
 
     .card-head h2 {
-      font-size: 0.98rem;
+      font-size: 1.02rem;
       font-weight: 800;
     }
 
     .status-pill {
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       font-weight: 800;
       padding: 3px 10px;
       border-radius: 99px;
@@ -147,11 +155,11 @@
     .metric-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
-    @media (max-width: 480px) {
+    @media (max-width: 520px) {
       .metric-grid {
         grid-template-columns: 1fr;
       }
@@ -160,28 +168,29 @@
     .metric-box {
       background: var(--sub);
       border-radius: 12px;
-      padding: 11px 13px;
+      padding: 12px 14px;
     }
 
     .metric-box span {
       display: block;
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       color: var(--muted);
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
 
     .metric-box strong {
       font-size: 1.02rem;
       font-weight: 800;
+      overflow-wrap: anywhere;
     }
 
     .bar-head {
       display: flex;
       justify-content: space-between;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--muted);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
     .bar-track {
@@ -205,28 +214,29 @@
     .info-note {
       background: var(--sub);
       border-radius: 11px;
-      padding: 10px 12px;
-      font-size: 0.8rem;
+      padding: 11px 13px;
+      font-size: 0.82rem;
       color: var(--muted);
-      margin-top: 10px;
+      margin-top: 12px;
       line-height: 1.55;
     }
 
     .input-box {
       width: 100%;
-      padding: 9px 12px;
+      padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--sub);
       color: var(--text);
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       outline: none;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
+      font-family: inherit;
     }
 
     .form-label {
       display: block;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--muted);
       margin-bottom: 4px;
@@ -237,11 +247,10 @@
 
   <header class="sticky-nav">
     <div class="nav-inner">
-      <div style="display:flex; align-items:center; gap:8px;">
-        <a href="../index.html" class="btn-chip">← 허브</a>
-        <strong style="font-size:0.96rem;">📊 저장소 &amp; API 한도 모니터</strong>
+      <div style="min-width:0; flex:1;">
+        <strong style="font-size:0.98rem; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">📊 저장소 &amp; API 모니터</strong>
       </div>
-      <div style="display:flex; gap:6px;">
+      <div style="display:flex; gap:6px; flex-shrink:0;">
         <button type="button" class="btn-chip primary" onclick="refreshAllStats()">↻ 새로고침</button>
         <button type="button" class="btn-chip" onclick="toggleDark()">🌓</button>
       </div>
@@ -271,7 +280,7 @@
         </div>
         <div class="metric-box">
           <span>마지막 푸시 시각</span>
-          <strong id="repoUpdatedText" style="font-size:0.86rem;">-</strong>
+          <strong id="repoUpdatedText" style="font-size:0.88rem;">-</strong>
         </div>
       </div>
 
@@ -370,7 +379,7 @@
         </div>
       </div>
 
-      <div style="display:flex; gap:8px; margin-bottom:4px;">
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
         <button type="button" class="btn-chip" onclick="testImgbbConnection()">🧪 ImgBB 연결 테스트</button>
         <a href="https://api.imgbb.com/" target="_blank" rel="noopener noreferrer" class="btn-chip">🔑 ImgBB 대시보드</a>
       </div>
@@ -398,7 +407,7 @@
         <label class="form-label">ImgBB 무료 API Key</label>
         <input type="password" id="inImgbbKey" class="input-box" placeholder="ImgBB API 키 입력" />
 
-        <button type="submit" class="btn-chip primary" style="width:100%; padding:11px; font-size:0.88rem;">설정 저장 후 다시 조회</button>
+        <button type="submit" class="btn-chip primary" style="width:100%; padding:11px; font-size:0.9rem;">설정 저장 후 다시 조회</button>
       </form>
     </section>
   </main>
@@ -408,7 +417,9 @@
     const GEMINI_KEY_STORAGE = 'gemini_studio_api_key_v1';
     const IMGBB_KEY = 'imgbb_free_api_key_v1';
     const REPO_PATH_KEY = 'gh_app_studio_repo_path_v1';
+    const FONT_SCALE_KEY = 'gh_app_studio_font_scale_v3';
     const DEFAULT_REPO_PATH = 'chobi1520/poo-apps';
+    const BASE_MONITOR_FONT_PX = 19;
 
     let ghToken = localStorage.getItem(GH_TOKEN_KEY) || '';
     let geminiKey = localStorage.getItem(GEMINI_KEY_STORAGE) || '';
@@ -419,10 +430,56 @@
       localStorage.setItem(REPO_PATH_KEY, DEFAULT_REPO_PATH);
     }
     let repoPath = savedRepo;
+    let lastAppliedFontScale = null;
+
+    function notifyParentFrameResize() {
+      if (window.parent && window.parent !== window) {
+        try {
+          const frameEl = window.parent.document.getElementById('embeddedAppFrame');
+          if (frameEl && document.body) {
+            const h = Math.max(
+              document.body.scrollHeight || 0,
+              document.documentElement.scrollHeight || 0
+            );
+            if (h > 0) frameEl.style.height = (h + 24) + 'px';
+          }
+        } catch (e) {}
+      }
+    }
+
+    function syncHubFontScale() {
+      const rawScale = Number(localStorage.getItem(FONT_SCALE_KEY)) || 100;
+      const clampedScale = Math.min(135, Math.max(75, rawScale));
+      if (clampedScale === lastAppliedFontScale) return;
+
+      lastAppliedFontScale = clampedScale;
+      document.documentElement.style.fontSize = `${(BASE_MONITOR_FONT_PX * clampedScale) / 100}px`;
+      requestAnimationFrame(notifyParentFrameResize);
+      setTimeout(notifyParentFrameResize, 120);
+    }
+
+    syncHubFontScale();
+    window.addEventListener('storage', (e) => {
+      if (!e.key || e.key === FONT_SCALE_KEY) {
+        lastAppliedFontScale = null;
+        syncHubFontScale();
+      }
+    });
+    setInterval(syncHubFontScale, 250);
+
+    if (window.ResizeObserver) {
+      window.addEventListener('DOMContentLoaded', () => {
+        if (document.body) {
+          const ro = new ResizeObserver(notifyParentFrameResize);
+          ro.observe(document.body);
+        }
+      });
+    }
 
     function toggleDark() {
       document.body.classList.toggle('dark');
       localStorage.setItem('monitor_dark_v1', document.body.classList.contains('dark') ? '1' : '0');
+      setTimeout(notifyParentFrameResize, 60);
     }
 
     function formatSizeKb(kb) {
@@ -515,6 +572,8 @@
       } catch (e) {
         repoPill.textContent = '⚠️ 네트워크 오류';
         repoPill.className = 'status-pill err';
+      } finally {
+        notifyParentFrameResize();
       }
     }
 
@@ -532,7 +591,6 @@
 
       pill.textContent = '↻ 확인 중...';
       try {
-        // AQ... 신형 키와 AIza... 구형 키 모두 지원하는 x-goog-api-key 헤더 방식으로 조회
         const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models', {
           headers: {
             'x-goog-api-key': geminiKey
@@ -554,6 +612,8 @@
       } catch (e) {
         pill.textContent = '⚠️ 네트워크 오류';
         pill.className = 'status-pill err';
+      } finally {
+        notifyParentFrameResize();
       }
     }
 
@@ -635,72 +695,5 @@
     }
     refreshAllStats();
   </script>
-<script>
-(async function applyPuddingHubTheme() {
-  const TOKEN_KEY = 'gh_app_studio_pat_v1';
-  const GIST_FILE = 'my-app-studio-hub.json';
-  const FONT_KEY = 'gh_app_studio_font_scale_v3';
-
-  // 1. 글씨 크기(A+/A-) 및 스크롤 버튼(∧/∨) 자동 추가
-  let scale = Number(localStorage.getItem(FONT_KEY)) || 100;
-  const setScale = (next) => {
-    scale = Math.min(135, Math.max(85, next));
-    document.documentElement.style.fontSize = `${(16 * scale) / 100}px`;
-    localStorage.setItem(FONT_KEY, String(scale));
-  };
-  setScale(scale);
-
-  if (!document.getElementById('puddingFloatingDock')) {
-    const dock = document.createElement('div');
-    dock.id = 'puddingFloatingDock';
-    dock.style.cssText = 'position:fixed;top:14px;right:14px;display:flex;flex-direction:column;align-items:center;gap:6px;z-index:9999;';
-    dock.innerHTML = `
-      <div style="display:flex;gap:4px;">
-        <button type="button" id="pfPlus" style="width:32px;height:26px;border-radius:7px;border:none;background:#2b2b2b;color:#fff;font-size:11px;font-weight:800;cursor:pointer;">A+</button>
-        <button type="button" id="pfMinus" style="width:32px;height:26px;border-radius:7px;border:none;background:#2b2b2b;color:#fff;font-size:11px;font-weight:800;cursor:pointer;">A-</button>
-      </div>
-      <button type="button" id="pfTop" style="width:38px;height:38px;border-radius:50%;border:none;background:#fff;color:#222;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.2);">∧</button>
-      <button type="button" id="pfBottom" style="width:38px;height:38px;border-radius:50%;border:none;background:#fff;color:#222;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.2);">∨</button>
-    `;
-    document.body.appendChild(dock);
-    dock.querySelector('#pfPlus').onclick = () => setScale(scale + 5);
-    dock.querySelector('#pfMinus').onclick = () => setScale(scale - 5);
-    dock.querySelector('#pfTop').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
-    dock.querySelector('#pfBottom').onclick = () => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
-  }
-
-  // 2. 허브 Gist에서 테마색 / 배너 / 프로필 불러오기
-  const token = localStorage.getItem(TOKEN_KEY);
-  if (!token) return;
-
-  try {
-    const headers = { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' };
-    const gistsRes = await fetch('https://api.github.com/gists', { headers });
-    if (!gistsRes.ok) return;
-    const gists = await gistsRes.json();
-    const hubGist = gists.find(g => g.files && g.files[GIST_FILE]);
-    if (!hubGist) return;
-
-    const detailRes = await fetch(`https://api.github.com/gists/${hubGist.id}`, { headers });
-    if (!detailRes.ok) return;
-    const detail = await detailRes.json();
-    const data = JSON.parse(detail.files[GIST_FILE].content);
-    const colors = (data.appearance && data.appearance.colors) || {};
-
-    const root = document.documentElement;
-    if (colors.outer) root.style.setProperty('--bg-outer', colors.outer);
-    if (colors.card) root.style.setProperty('--card-bg', colors.card);
-    if (colors.text) root.style.setProperty('--text-main', colors.text);
-    if (colors.point) root.style.setProperty('--point-red', colors.point);
-
-    window.__PUDDING_HUB_APPEARANCE__ = {
-      title: data.title || '푸딩허브🍮',
-      bannerUrl: (data.appearance && data.appearance.bannerUrl) || '',
-      avatarUrl: (data.appearance && data.appearance.avatarUrl) || '',
-      colors
-    };
-  } catch (e) {}
-})();
-</script>
 </body>
 </html>
