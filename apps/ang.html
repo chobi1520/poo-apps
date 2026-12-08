@@ -17,6 +17,7 @@
       --pink: #e63973;
       --pink-soft: #ffe8f0;
       --green: #0ca678;
+      --danger: #f04452;
       --radius: 16px;
     }
 
@@ -32,6 +33,7 @@
       --pink: #ff6b9d;
       --pink-soft: rgba(255, 107, 157, 0.18);
       --green: #20c997;
+      --danger: #ff6b6b;
     }
 
     * {
@@ -50,7 +52,7 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.55;
-      padding-bottom: 40px;
+      padding-bottom: 48px;
       transition: background-color 0.2s, color 0.2s;
     }
 
@@ -94,6 +96,12 @@
     .btn-chip.primary {
       background: var(--accent);
       border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-chip.pink {
+      background: var(--pink);
+      border-color: var(--pink);
       color: #fff;
     }
 
@@ -246,14 +254,62 @@
       transition: width 0.3s ease;
     }
 
-    /* 고정 임베드 프레임 */
+    /* 가챠 기록 메모 아이템 */
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .log-item {
+      background: var(--sub);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 14px;
+    }
+
+    .log-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .pulls-tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: var(--pink-soft);
+      color: var(--pink);
+    }
+
+    .log-memo-body {
+      font-size: 0.88rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-top: 4px;
+    }
+
+    .del-btn {
+      background: none;
+      border: none;
+      color: var(--danger);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* 이중 스크롤 방지를 위해 충분히 긴 높이를 부여하고 내부 스크롤 제거 */
     .embed-frame {
       width: 100%;
-      height: 75vh;
-      min-height: 500px;
+      height: 1650px;
       border: 1px solid var(--border);
       border-radius: 12px;
       background: #fff;
+      display: block;
     }
   </style>
 </head>
@@ -281,7 +337,7 @@
     </div>
   </header>
 
-  <!-- 1. 가챠 / 천장 계산기 -->
+  <!-- 1. 가챠 / 천장 계산기 + 가챠 기록 메모 -->
   <main id="sec-gacha">
     <section class="card">
       <div class="card-head">
@@ -310,9 +366,39 @@
 
       <div class="result-banner" id="gachaResultBox"></div>
     </section>
+
+    <!-- 가챠 기록 메모 섹션 -->
+    <section class="card">
+      <div class="card-head">
+        <h2>📝 스카우트(가챠) 기록 메모</h2>
+        <span style="font-size:0.78rem; font-weight:800; color:var(--pink);" id="totalLoggedPulls">누적 기록: 0연</span>
+      </div>
+
+      <form onsubmit="addGachaLog(event)" style="display:flex; flex-direction:column; gap:8px;">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>스카우트 / 배너 이름</label>
+            <input type="text" id="logBannerInput" class="input-box" placeholder="예: 피처 스카우트, 테마 스카우트" required />
+          </div>
+          <div class="form-group">
+            <label>돌린 연수 (회)</label>
+            <input type="number" id="logPullsInput" class="input-box" min="1" value="10" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>획득 결과 및 메모 (5성 카드, 픽뚫 여부 등)</label>
+          <textarea id="logNoteInput" class="input-box" rows="2" placeholder="예: 30연에 픽업 5성 1장 획득! 남은 다이아 보존" required></textarea>
+        </div>
+
+        <button type="submit" class="btn-chip pink" style="padding:10px; font-size:0.88rem;">+ 가챠 기록 저장하기</button>
+      </form>
+
+      <div class="log-list" id="gachaLogList"></div>
+    </section>
   </main>
 
-  <!-- 2. 이벤트 계산기 웹사이트 (고정 주소) -->
+  <!-- 2. 이벤트 계산기 웹사이트 (이중 스크롤 방지) -->
   <main id="sec-event" style="display:none;">
     <section class="card">
       <div class="card-head">
@@ -322,6 +408,7 @@
 
       <iframe
         class="embed-frame"
+        scrolling="no"
         src="https://s-asakoto.github.io/es-calc/music.html?lang=ko"
         title="앙스타 이벤트 계산기"
         loading="lazy">
@@ -329,7 +416,7 @@
     </section>
   </main>
 
-  <!-- 3. 효율곡 구글 시트 (고정 주소) -->
+  <!-- 3. 효율곡 구글 시트 (이중 스크롤 방지) -->
   <main id="sec-song" style="display:none;">
     <section class="card">
       <div class="card-head">
@@ -339,6 +426,7 @@
 
       <iframe
         class="embed-frame"
+        scrolling="no"
         src="https://docs.google.com/spreadsheets/d/1CQfTWVZnS_1sYknnFBvqM8ovT7X3ajb2qJDkKubl9ZY/preview"
         title="앙스타 효율곡 구글 시트"
         loading="lazy">
@@ -349,7 +437,7 @@
   <script>
     const TOKEN_STORAGE_KEY = 'gh_app_studio_pat_v1';
     const GIST_FILENAME = 'my-enstars-calc-data.json';
-    const GIST_DESC = 'Ensemble Stars Music Calc Data';
+    const GIST_DESC = 'Ensemble Stars Music Calc & Gacha Log Data';
 
     const githubToken = localStorage.getItem(TOKEN_STORAGE_KEY) || '';
     let currentGistId = null;
@@ -359,7 +447,8 @@
       dia: 35000,
       singleTicket: 10,
       tenTicket: 1,
-      targetPulls: 300
+      targetPulls: 300,
+      gachaLogs: []
     };
 
     function switchTab(tab) {
@@ -392,7 +481,7 @@
     }
 
     async function initApp() {
-      const local = localStorage.getItem('enstars_calc_fixed_v1');
+      const local = localStorage.getItem('enstars_calc_fixed_v2');
       if (local) {
         try { appState = { ...appState, ...JSON.parse(local) }; } catch (e) {}
       }
@@ -422,6 +511,7 @@
       }
 
       if (appState.dark) document.body.classList.add('dark');
+      if (!Array.isArray(appState.gachaLogs)) appState.gachaLogs = [];
 
       document.getElementById('inDia').value = appState.dia;
       document.getElementById('inSingleTicket').value = appState.singleTicket;
@@ -429,11 +519,12 @@
       document.getElementById('inTargetPulls').value = appState.targetPulls;
 
       calcGacha();
+      renderGachaLogs();
     }
 
     let saveTimer = null;
     function saveState() {
-      localStorage.setItem('enstars_calc_fixed_v1', JSON.stringify(appState));
+      localStorage.setItem('enstars_calc_fixed_v2', JSON.stringify(appState));
       if (!githubToken || !currentGistId) return;
       clearTimeout(saveTimer);
       saveTimer = setTimeout(async () => {
@@ -476,6 +567,73 @@
       `;
 
       saveState();
+    }
+
+    function addGachaLog(e) {
+      e.preventDefault();
+      const banner = document.getElementById('logBannerInput').value.trim();
+      const pulls = Math.max(1, Number(document.getElementById('logPullsInput').value) || 1);
+      const note = document.getElementById('logNoteInput').value.trim();
+      if (!banner || !note) return;
+
+      const now = new Date();
+      const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
+      appState.gachaLogs.unshift({
+        id: Date.now(),
+        date: dateStr,
+        banner,
+        pulls,
+        note
+      });
+
+      document.getElementById('logBannerInput').value = '';
+      document.getElementById('logPullsInput').value = '10';
+      document.getElementById('logNoteInput').value = '';
+
+      renderGachaLogs();
+      saveState();
+    }
+
+    function deleteGachaLog(id) {
+      if (!confirm('이 가챠 기록을 삭제할까요?')) return;
+      appState.gachaLogs = appState.gachaLogs.filter(x => x.id !== id);
+      renderGachaLogs();
+      saveState();
+    }
+
+    function renderGachaLogs() {
+      const logs = appState.gachaLogs || [];
+      const sumPulls = logs.reduce((acc, cur) => acc + (Number(cur.pulls) || 0), 0);
+      document.getElementById('totalLoggedPulls').textContent = `누적 기록: ${sumPulls.toLocaleString()}연 (${logs.length}건)`;
+
+      const listEl = document.getElementById('gachaLogList');
+      if (!logs.length) {
+        listEl.innerHTML = `<div style="text-align:center; padding:20px 10px; color:var(--muted); font-size:0.84rem;">아직 기록된 가챠 내역이 없습니다.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = logs.map(item => `
+        <article class="log-item">
+          <div class="log-top">
+            <div>
+              <span class="pulls-tag">${Number(item.pulls).toLocaleString()}연</span>
+              <strong style="font-size:0.92rem; margin-left:6px;">${escapeHtml(item.banner)}</strong>
+              <span style="font-size:0.74rem; color:var(--muted); margin-left:6px;">${escapeHtml(item.date)}</span>
+            </div>
+            <button type="button" class="del-btn" onclick="deleteGachaLog(${item.id})">삭제</button>
+          </div>
+          <div class="log-memo-body">${escapeHtml(item.note)}</div>
+        </article>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
     initApp();
