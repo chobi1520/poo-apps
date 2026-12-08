@@ -8,47 +8,53 @@
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
     :root {
-      --bg-color: #ffffff;
-      --sidebar-bg: #f9f9f9;
+      --bg-color: #f2f3f5;
       --surface-color: #ffffff;
-      --surface-hover: #f3f3f3;
-      --text-primary: #191919;
+      --surface-sub: #f7f8fa;
+      --surface-hover: #eef0f3;
+      --text-primary: #222222;
       --text-secondary: #666666;
       --text-muted: #999999;
-      --accent-color: #191919;
-      --point-color: #5c6b73;
-      --border-color: #e6e6e6;
-      --border-strong: #191919;
-      --danger-color: #c93b3b;
+      --accent-color: #2b2b2b;
+      --point-color: #5a6577;
+      --point-soft: #eef1f5;
+      --border-color: #e6e8ec;
+      --danger-color: #d94848;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.035);
       --font-main: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
     }
 
     body[data-skin="dark"] {
-      --bg-color: #141414;
-      --sidebar-bg: #1a1a1a;
-      --surface-color: #1c1c1c;
-      --surface-hover: #252525;
-      --text-primary: #ececec;
-      --text-secondary: #9e9e9e;
-      --text-muted: #6e6e6e;
-      --accent-color: #ececec;
-      --point-color: #8fa3ad;
-      --border-color: #2c2c2c;
-      --border-strong: #ececec;
+      --bg-color: #131416;
+      --surface-color: #1c1d20;
+      --surface-sub: #24262a;
+      --surface-hover: #2c2f34;
+      --text-primary: #ededef;
+      --text-secondary: #a0a3aa;
+      --text-muted: #6f727a;
+      --accent-color: #ededef;
+      --point-color: #8fa2bd;
+      --point-soft: #262b33;
+      --border-color: #2c2e33;
+      --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.25);
     }
 
     body[data-skin="ivory"] {
-      --bg-color: #f8f7f4;
-      --sidebar-bg: #f2f0eb;
-      --surface-color: #fcfbf9;
-      --surface-hover: #ece9e2;
-      --text-primary: #22211e;
-      --text-secondary: #6b6860;
-      --text-muted: #9b978e;
-      --accent-color: #22211e;
-      --point-color: #7a6a58;
-      --border-color: #e2dfd7;
-      --border-strong: #22211e;
+      --bg-color: #f4f1ea;
+      --surface-color: #fcfbf8;
+      --surface-sub: #f6f3ec;
+      --surface-hover: #ede9df;
+      --text-primary: #262420;
+      --text-secondary: #6e6a61;
+      --text-muted: #9e998e;
+      --accent-color: #2b2823;
+      --point-color: #7c6b58;
+      --point-soft: #efeae0;
+      --border-color: #e5e0d5;
+      --shadow-soft: 0 4px 20px rgba(38, 36, 32, 0.04);
     }
 
     * {
@@ -80,7 +86,6 @@
       align-items: center;
       min-height: 100vh;
       padding: 24px;
-      background: var(--sidebar-bg);
     }
 
     .login-card {
@@ -88,35 +93,38 @@
       width: 100%;
       max-width: 400px;
       padding: 36px 28px;
+      border-radius: var(--radius-lg);
       border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-soft);
     }
 
     .login-eyebrow {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 8px;
+      color: var(--point-color);
+      margin-bottom: 6px;
     }
 
     .login-card h1 {
-      font-size: 1.3rem;
+      font-size: 1.32rem;
       font-weight: 700;
       margin-bottom: 8px;
     }
 
     .login-card p {
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       color: var(--text-secondary);
       margin-bottom: 22px;
     }
 
     .input-box, .select-box {
       width: 100%;
-      padding: 10px 12px;
+      padding: 11px 14px;
       border: 1px solid var(--border-color);
-      background: var(--bg-color);
+      border-radius: 12px;
+      background: var(--surface-sub);
       color: var(--text-primary);
       font-size: 0.88rem;
       margin-bottom: 12px;
@@ -125,22 +133,24 @@
     }
 
     .input-box:focus, .select-box:focus {
-      border-color: var(--border-strong);
+      border-color: var(--accent-color);
+      background: var(--surface-color);
     }
 
     .btn-dark {
       width: 100%;
       padding: 12px;
       background: var(--accent-color);
-      color: var(--bg-color);
-      border: 1px solid var(--accent-color);
+      color: var(--surface-color);
+      border: none;
+      border-radius: 12px;
       font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
     }
 
     .btn-dark:hover {
-      opacity: 0.88;
+      opacity: 0.9;
     }
 
     .btn-dark:disabled {
@@ -150,35 +160,39 @@
 
     .error-box {
       display: none;
+      background: rgba(217, 72, 72, 0.08);
       border: 1px solid var(--danger-color);
+      border-radius: 12px;
       color: var(--danger-color);
-      font-size: 0.8rem;
-      padding: 9px 12px;
+      font-size: 0.82rem;
+      padding: 10px 12px;
       margin-bottom: 14px;
     }
 
-    /* 2. 티스토리 스킨형 2단 레이아웃 */
+    /* 2. 둥근 2단 티스토리 스킨형 레이아웃 */
     .hub-wrap {
       display: none;
-      max-width: 1140px;
+      max-width: 1160px;
       margin: 0 auto;
       padding: 36px 24px 90px;
     }
 
     .blog-shell {
       display: grid;
-      grid-template-columns: 245px 1fr;
-      gap: 40px;
+      grid-template-columns: 255px 1fr;
+      gap: 26px;
       align-items: start;
     }
 
-    /* 좌측 고정 사이드바 */
+    /* 좌측 둥근 사이드바 카드 */
     .sidebar {
       position: sticky;
-      top: 32px;
-      background: var(--sidebar-bg);
+      top: 28px;
+      background: var(--surface-color);
       border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
       padding: 24px 20px;
+      box-shadow: var(--shadow-soft);
     }
 
     .profile-block {
@@ -191,12 +205,12 @@
     }
 
     .avatar {
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       object-fit: cover;
       border: 1px solid var(--border-color);
-      background: var(--surface-color);
+      background: var(--surface-sub);
       flex-shrink: 0;
     }
 
@@ -214,7 +228,7 @@
     }
 
     .edit-hint {
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
     }
 
@@ -222,22 +236,35 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       color: var(--text-secondary);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
-    /* 검색창 */
+    .skin-pill {
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-color);
+      background: var(--surface-sub);
+      color: var(--text-primary);
+      font-size: 0.72rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* 둥근 검색창 */
     .hub-search-wrap {
       position: relative;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .hub-search-input {
       width: 100%;
-      padding: 7px 26px 7px 10px;
+      padding: 8px 28px 8px 13px;
       border: 1px solid var(--border-color);
-      background: var(--surface-color);
+      border-radius: var(--radius-pill);
+      background: var(--surface-sub);
       font-size: 0.82rem;
       color: var(--text-primary);
       outline: none;
@@ -245,12 +272,13 @@
     }
 
     .hub-search-input:focus {
-      border-color: var(--border-strong);
+      border-color: var(--accent-color);
+      background: var(--surface-color);
     }
 
     .hub-search-clear {
       position: absolute;
-      right: 7px;
+      right: 9px;
       top: 50%;
       transform: translateY(-50%);
       border: none;
@@ -265,17 +293,18 @@
     .sidebar-section-title {
       font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--text-muted);
       margin-bottom: 8px;
+      padding-left: 6px;
     }
 
     .category-tabs {
       display: flex;
       flex-direction: column;
-      gap: 2px;
-      margin-bottom: 20px;
+      gap: 3px;
+      margin-bottom: 18px;
     }
 
     .tab-btn {
@@ -283,25 +312,25 @@
       justify-content: space-between;
       align-items: center;
       width: 100%;
-      padding: 6px 8px;
+      padding: 7px 12px;
       border: none;
+      border-radius: 11px;
       background: transparent;
       color: var(--text-secondary);
       font-size: 0.84rem;
       font-family: inherit;
       text-align: left;
       cursor: pointer;
-      transition: background-color 0.12s, color 0.12s;
+      transition: background-color 0.15s, color 0.15s;
     }
 
     .tab-btn.root-cat {
       font-weight: 600;
       color: var(--text-primary);
-      margin-bottom: 2px;
     }
 
     .tab-btn.sub-cat {
-      padding-left: 14px;
+      padding-left: 16px;
     }
 
     .tab-btn:hover {
@@ -310,7 +339,7 @@
     }
 
     .tab-btn.active {
-      background: var(--surface-hover);
+      background: var(--point-soft);
       color: var(--text-primary);
       font-weight: 700;
     }
@@ -321,59 +350,30 @@
       font-weight: 400;
     }
 
-    /* 티스토리 하단 툴바 스타일 (A+ / A- 및 테마) */
-    .toolbar-box {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 0;
-      margin-bottom: 14px;
-      border-top: 1px solid var(--border-color);
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .font-size-controls {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .tool-chip {
-      padding: 4px 8px;
-      border: 1px solid var(--border-color);
-      background: var(--surface-color);
-      color: var(--text-primary);
-      font-size: 0.74rem;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-    }
-
-    .tool-chip:hover {
-      border-color: var(--border-strong);
-    }
-
     /* 관리 버튼 그룹 */
     .sidebar-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-color);
     }
 
     .btn-sm {
-      padding: 7px 6px;
+      padding: 8px 6px;
       border: 1px solid var(--border-color);
-      background: var(--surface-color);
+      border-radius: 11px;
+      background: var(--surface-sub);
       color: var(--text-primary);
       font-size: 0.75rem;
       font-weight: 500;
       font-family: inherit;
       cursor: pointer;
       text-align: center;
+      transition: background-color 0.15s;
     }
 
     .btn-sm:hover {
-      border-color: var(--border-strong);
       background: var(--surface-hover);
     }
 
@@ -381,22 +381,27 @@
       grid-column: 1 / -1;
       background: var(--accent-color);
       border-color: var(--accent-color);
-      color: var(--bg-color);
+      color: var(--surface-color);
       font-weight: 600;
     }
 
-    /* 우측 본문 영역 */
+    /* 우측 둥근 메인 본문 컨테이너 */
     .hub-main {
       min-width: 0;
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 28px 26px;
+      box-shadow: var(--shadow-soft);
     }
 
     .main-header-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 12px;
+      padding-bottom: 14px;
       margin-bottom: 20px;
-      border-bottom: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border-color);
       flex-wrap: wrap;
       gap: 8px;
     }
@@ -407,10 +412,10 @@
     }
 
     .current-cat-heading span {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 500;
       color: var(--text-muted);
-      margin-left: 6px;
+      margin-left: 4px;
     }
 
     .list-summary {
@@ -418,26 +423,28 @@
       color: var(--text-secondary);
     }
 
-    /* 정돈된 미니멀 카드 그리드 */
+    /* 내부 둥근 앱 카드 그리드 */
     .app-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 16px;
     }
 
     .app-card {
-      background: var(--surface-color);
+      background: var(--surface-sub);
       border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
       padding: 18px 18px 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: border-color 0.15s, background-color 0.15s;
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
     }
 
     .app-card:hover {
-      border-color: var(--border-strong);
-      background: var(--sidebar-bg);
+      transform: translateY(-2px);
+      border-color: var(--point-color);
+      background: var(--surface-color);
     }
 
     .card-link-area {
@@ -455,21 +462,22 @@
     }
 
     .app-icon {
-      font-size: 1rem;
+      font-size: 1.05rem;
       line-height: 1;
-      padding: 5px 8px;
+      padding: 6px 10px;
+      border-radius: 10px;
       border: 1px solid var(--border-color);
-      background: var(--bg-color);
+      background: var(--surface-color);
       white-space: nowrap;
     }
 
     .cat-tag {
       font-size: 0.72rem;
-      font-weight: 500;
-      padding: 2px 7px;
-      border: 1px solid var(--border-color);
-      color: var(--text-secondary);
-      background: var(--bg-color);
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      color: var(--point-color);
+      background: var(--point-soft);
     }
 
     .app-title {
@@ -486,9 +494,10 @@
     }
 
     mark {
-      background-color: rgba(92, 107, 115, 0.2);
+      background-color: rgba(90, 101, 119, 0.2);
       color: inherit;
-      padding: 0 2px;
+      padding: 0 3px;
+      border-radius: 4px;
     }
 
     /* 카드 하단 편집 컨트롤 바 */
@@ -509,21 +518,23 @@
     .mini-btn {
       background: var(--surface-color);
       border: 1px solid var(--border-color);
+      border-radius: 8px;
       color: var(--text-secondary);
       font-size: 0.7rem;
       font-family: inherit;
-      padding: 3px 6px;
+      padding: 3px 7px;
       cursor: pointer;
     }
 
     .mini-btn:hover {
       color: var(--text-primary);
-      border-color: var(--border-strong);
+      border-color: var(--point-color);
     }
 
     .mini-btn.code {
       color: var(--point-color);
-      border-color: var(--point-color);
+      background: var(--point-soft);
+      border-color: transparent;
       font-weight: 600;
     }
 
@@ -537,27 +548,29 @@
       text-align: center;
       padding: 56px 20px;
       color: var(--text-secondary);
-      background: var(--sidebar-bg);
+      background: var(--surface-sub);
+      border-radius: var(--radius-md);
       border: 1px dashed var(--border-color);
       font-size: 0.86rem;
     }
 
-    /* 페이지네이션 */
+    /* 둥근 페이지네이션 */
     .pagination-bar {
       display: flex;
       justify-content: center;
       align-items: center;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 6px;
       margin-top: 26px;
     }
 
     .page-btn {
-      min-width: 32px;
-      height: 32px;
-      padding: 0 8px;
+      min-width: 34px;
+      height: 34px;
+      padding: 0 10px;
       border: 1px solid var(--border-color);
-      background: var(--surface-color);
+      border-radius: var(--radius-pill);
+      background: var(--surface-sub);
       color: var(--text-primary);
       font-size: 0.8rem;
       font-family: inherit;
@@ -567,7 +580,7 @@
     .page-btn.active {
       background: var(--accent-color);
       border-color: var(--accent-color);
-      color: var(--bg-color);
+      color: var(--surface-color);
       font-weight: 700;
     }
 
@@ -576,29 +589,60 @@
       cursor: not-allowed;
     }
 
-    /* 우측 하단 TOP 버튼 */
-    .scroll-top-btn {
+    /* 스크롤 시 상단 우측에 나타나는 플로팅 A+ / A- / TOP 바 */
+    .floating-top-bar {
       position: fixed;
-      right: 20px;
-      bottom: 22px;
-      width: 40px;
-      height: 40px;
-      border: 1px solid var(--border-strong);
+      top: 18px;
+      right: 22px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 8px;
+      border-radius: var(--radius-pill);
       background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      z-index: 150;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-10px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .floating-top-bar.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .float-btn {
+      height: 30px;
+      padding: 0 10px;
+      border: none;
+      border-radius: var(--radius-pill);
+      background: transparent;
       color: var(--text-primary);
-      font-size: 0.72rem;
+      font-size: 0.76rem;
       font-weight: 700;
       font-family: inherit;
       cursor: pointer;
-      z-index: 140;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
+      transition: background-color 0.15s;
     }
 
-    .scroll-top-btn.visible {
-      opacity: 1;
-      pointer-events: auto;
+    .float-btn:hover {
+      background: var(--surface-hover);
+    }
+
+    .float-btn.top-go {
+      background: var(--accent-color);
+      color: var(--surface-color);
+      margin-left: 2px;
+    }
+
+    .float-divider {
+      width: 1px;
+      height: 14px;
+      background: var(--border-color);
     }
 
     /* 모바일 반응형 전환 */
@@ -609,12 +653,16 @@
 
       .blog-shell {
         grid-template-columns: 1fr;
-        gap: 18px;
+        gap: 16px;
       }
 
       .sidebar {
         position: static;
-        padding: 16px;
+        padding: 18px 16px;
+      }
+
+      .hub-main {
+        padding: 20px 16px;
       }
 
       .category-tabs {
@@ -633,31 +681,37 @@
         width: auto;
         flex-shrink: 0;
         border: 1px solid var(--border-color);
-        background: var(--surface-color);
-        padding: 5px 10px !important;
+        border-radius: var(--radius-pill);
+        background: var(--surface-sub);
+        padding: 5px 12px !important;
         gap: 5px;
       }
 
       .tab-btn.active {
-        border-color: var(--border-strong);
+        border-color: var(--accent-color);
         background: var(--accent-color);
-        color: var(--bg-color);
+        color: var(--surface-color);
       }
 
       .tab-btn.active .tab-count {
-        color: var(--bg-color);
+        color: var(--surface-color);
       }
 
       .sidebar-actions {
         grid-template-columns: repeat(3, 1fr);
       }
+
+      .floating-top-bar {
+        top: 12px;
+        right: 14px;
+      }
     }
 
-    /* 공통 모달 */
+    /* 공통 둥근 모달 */
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.48);
+      background: rgba(0, 0, 0, 0.45);
       display: none;
       align-items: center;
       justify-content: center;
@@ -676,8 +730,10 @@
       max-width: 480px;
       max-height: 90vh;
       overflow-y: auto;
-      border: 1px solid var(--border-strong);
-      padding: 24px 20px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      padding: 24px 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
     }
 
     .modal-card.editor-modal {
@@ -689,7 +745,7 @@
 
     .modal-card h3 {
       margin-bottom: 14px;
-      font-size: 1.02rem;
+      font-size: 1.04rem;
       font-weight: 700;
     }
 
@@ -718,8 +774,9 @@
       min-height: 300px;
       padding: 14px;
       border: 1px solid var(--border-color);
-      background: #181818;
-      color: #ededed;
+      border-radius: 14px;
+      background: #1a1b1e;
+      color: #ededef;
       font-family: "SFMono-Regular", Consolas, monospace;
       font-size: 0.84rem;
       line-height: 1.55;
@@ -745,9 +802,10 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: var(--sidebar-bg);
+      background: var(--surface-sub);
       border: 1px solid var(--border-color);
-      padding: 8px 12px;
+      border-radius: 12px;
+      padding: 9px 12px;
       font-size: 0.85rem;
     }
 
@@ -779,11 +837,21 @@
     </div>
   </div>
 
-  <!-- 2. 연동 완료 후 티스토리 스킨형 허브 화면 -->
+  <!-- 2. 연동 완료 후 둥근 티스토리 스킨형 허브 화면 -->
   <div id="hubWrap" class="hub-wrap">
+    <!-- 스크롤 시 상단에 나타나는 플로팅 글씨크기(A+/A-) + TOP 바 -->
+    <div id="floatingTopBar" class="floating-top-bar" aria-label="화면 빠른 조절">
+      <button type="button" class="float-btn" onclick="changeFontSize(-1)" title="글씨 작게">A-</button>
+      <span class="float-divider"></span>
+      <button type="button" class="float-btn" onclick="resetFontSize()" id="floatScaleBtn" title="기본 크기">100%</button>
+      <span class="float-divider"></span>
+      <button type="button" class="float-btn" onclick="changeFontSize(1)" title="글씨 크게">A+</button>
+      <button type="button" class="float-btn top-go" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="맨 위로">TOP ↑</button>
+    </div>
+
     <div class="blog-shell">
 
-      <!-- 좌측 사이드바 -->
+      <!-- 좌측 둥근 사이드바 -->
       <aside class="sidebar">
         <div class="profile-block">
           <img id="userAvatar" class="avatar" src="" alt="프로필" />
@@ -795,10 +863,10 @@
 
         <div class="sync-row">
           <span id="syncStatus">● 동기화됨</span>
-          <span id="fontScaleLabel">100%</span>
+          <button type="button" class="skin-pill" onclick="cycleSkinTheme()" title="배경 톤 전환">🎨 테마</button>
         </div>
 
-        <!-- 검색창 -->
+        <!-- 둥근 검색창 -->
         <div class="hub-search-wrap">
           <input type="text" id="hubSearchInput" class="hub-search-input" placeholder="검색어를 입력하세요" oninput="handleHubSearch()" />
           <button type="button" id="hubSearchClearBtn" class="hub-search-clear" onclick="clearHubSearch()" aria-label="검색어 지우기">✕</button>
@@ -807,16 +875,6 @@
         <!-- 티스토리 스타일 CATEGORY 트리 -->
         <div class="sidebar-section-title">CATEGORY</div>
         <nav class="category-tabs" id="categoryTabs"></nav>
-
-        <!-- 티스토리 툴바 스타일: A+ / A- 글씨크기 조절 & 테마 변경 -->
-        <div class="toolbar-box">
-          <div class="font-size-controls" aria-label="글씨 크기 조절">
-            <button type="button" class="tool-chip" onclick="changeFontSize(-1)" title="글씨 작게">A-</button>
-            <button type="button" class="tool-chip" onclick="resetFontSize()" title="기본 크기">100%</button>
-            <button type="button" class="tool-chip" onclick="changeFontSize(1)" title="글씨 크게">A+</button>
-          </div>
-          <button type="button" class="tool-chip" onclick="cycleSkinTheme()" title="배경 톤 전환">🎨 테마</button>
-        </div>
 
         <!-- 관리 도구 버튼 -->
         <div class="sidebar-actions">
@@ -828,7 +886,7 @@
         </div>
       </aside>
 
-      <!-- 우측 메인 리스트 -->
+      <!-- 우측 둥근 메인 본문 -->
       <main class="hub-main">
         <div class="main-header-bar">
           <h2 class="current-cat-heading" id="currentCatHeading">분류 전체보기 <span>(0)</span></h2>
@@ -840,8 +898,6 @@
       </main>
 
     </div>
-
-    <button type="button" id="scrollTopBtn" class="scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="맨 위로 이동">TOP</button>
   </div>
 
   <!-- 내장 코드 에디터 모달 -->
@@ -857,7 +913,7 @@
 
       <div class="editor-bar">
         <input type="text" id="editorFilePath" class="input-box" placeholder="예: index.html 또는 bookmark/index.html" />
-        <button type="button" class="btn-sm" style="flex-shrink:0;" onclick="loadRepoFile()">불러오기</button>
+        <button type="button" class="btn-sm" style="flex-shrink:0; padding:0 14px;" onclick="loadRepoFile()">불러오기</button>
       </div>
 
       <textarea id="editorCodeArea" class="code-textarea" placeholder="여기에 HTML 코드를 작성하거나 붙여넣으세요..."></textarea>
@@ -917,7 +973,7 @@
   <script>
     const TOKEN_STORAGE_KEY = 'gh_app_studio_pat_v1';
     const TITLE_CACHE_KEY = 'gh_app_studio_title_cache_v1';
-    const SKIN_CACHE_KEY = 'gh_app_studio_skin_v2';
+    const SKIN_CACHE_KEY = 'gh_app_studio_skin_v3';
     const FONT_SCALE_KEY = 'gh_app_studio_font_scale_v1';
     const GIST_FILENAME = 'my-app-studio-hub.json';
     const GIST_DESC = 'My Personal App Studio Hub Data';
@@ -939,13 +995,13 @@
     /* A+ / A- 실시간 글씨 크기 조절 */
     function applyFontScale() {
       document.documentElement.style.fontSize = `${(16 * fontScale) / 100}px`;
-      const label = document.getElementById('fontScaleLabel');
-      if (label) label.textContent = `${fontScale}%`;
+      const btn = document.getElementById('floatScaleBtn');
+      if (btn) btn.textContent = `${fontScale}%`;
       localStorage.setItem(FONT_SCALE_KEY, String(fontScale));
     }
 
     function changeFontSize(step) {
-      fontScale = Math.min(130, Math.max(85, fontScale + step * 5));
+      fontScale = Math.min(135, Math.max(85, fontScale + step * 5));
       applyFontScale();
     }
 
@@ -963,13 +1019,14 @@
       localStorage.setItem(SKIN_CACHE_KEY, nextSkin);
     }
 
+    /* 스크롤 시 상단 우측 플로팅 A+ / A- / TOP 바 노출 */
     window.addEventListener('scroll', () => {
-      const btn = document.getElementById('scrollTopBtn');
-      if (!btn) return;
-      if (window.scrollY > 180) {
-        btn.classList.add('visible');
+      const bar = document.getElementById('floatingTopBar');
+      if (!bar) return;
+      if (window.scrollY > 120) {
+        bar.classList.add('visible');
       } else {
-        btn.classList.remove('visible');
+        bar.classList.remove('visible');
       }
     }, { passive: true });
 
@@ -1340,7 +1397,6 @@
       await syncToGithub();
     }
 
-    /* 티스토리 스타일 분류 전체보기 (N) + 하위 카테고리 트리 */
     function renderCategoryTabs() {
       const tabsEl = document.getElementById('categoryTabs');
       const allTabs = ['전체', ...hubData.categories];
