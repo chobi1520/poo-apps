@@ -810,5 +810,72 @@
 
     initApp();
   </script>
+<script>
+(async function applyPuddingHubTheme() {
+  const TOKEN_KEY = 'gh_app_studio_pat_v1';
+  const GIST_FILE = 'my-app-studio-hub.json';
+  const FONT_KEY = 'gh_app_studio_font_scale_v3';
+
+  // 1. 글씨 크기(A+/A-) 및 스크롤 버튼(∧/∨) 자동 추가
+  let scale = Number(localStorage.getItem(FONT_KEY)) || 100;
+  const setScale = (next) => {
+    scale = Math.min(135, Math.max(85, next));
+    document.documentElement.style.fontSize = `${(16 * scale) / 100}px`;
+    localStorage.setItem(FONT_KEY, String(scale));
+  };
+  setScale(scale);
+
+  if (!document.getElementById('puddingFloatingDock')) {
+    const dock = document.createElement('div');
+    dock.id = 'puddingFloatingDock';
+    dock.style.cssText = 'position:fixed;top:14px;right:14px;display:flex;flex-direction:column;align-items:center;gap:6px;z-index:9999;';
+    dock.innerHTML = `
+      <div style="display:flex;gap:4px;">
+        <button type="button" id="pfPlus" style="width:32px;height:26px;border-radius:7px;border:none;background:#2b2b2b;color:#fff;font-size:11px;font-weight:800;cursor:pointer;">A+</button>
+        <button type="button" id="pfMinus" style="width:32px;height:26px;border-radius:7px;border:none;background:#2b2b2b;color:#fff;font-size:11px;font-weight:800;cursor:pointer;">A-</button>
+      </div>
+      <button type="button" id="pfTop" style="width:38px;height:38px;border-radius:50%;border:none;background:#fff;color:#222;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.2);">∧</button>
+      <button type="button" id="pfBottom" style="width:38px;height:38px;border-radius:50%;border:none;background:#fff;color:#222;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.2);">∨</button>
+    `;
+    document.body.appendChild(dock);
+    dock.querySelector('#pfPlus').onclick = () => setScale(scale + 5);
+    dock.querySelector('#pfMinus').onclick = () => setScale(scale - 5);
+    dock.querySelector('#pfTop').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+    dock.querySelector('#pfBottom').onclick = () => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+  }
+
+  // 2. 허브 Gist에서 테마색 / 배너 / 프로필 불러오기
+  const token = localStorage.getItem(TOKEN_KEY);
+  if (!token) return;
+
+  try {
+    const headers = { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' };
+    const gistsRes = await fetch('https://api.github.com/gists', { headers });
+    if (!gistsRes.ok) return;
+    const gists = await gistsRes.json();
+    const hubGist = gists.find(g => g.files && g.files[GIST_FILE]);
+    if (!hubGist) return;
+
+    const detailRes = await fetch(`https://api.github.com/gists/${hubGist.id}`, { headers });
+    if (!detailRes.ok) return;
+    const detail = await detailRes.json();
+    const data = JSON.parse(detail.files[GIST_FILE].content);
+    const colors = (data.appearance && data.appearance.colors) || {};
+
+    const root = document.documentElement;
+    if (colors.outer) root.style.setProperty('--bg-outer', colors.outer);
+    if (colors.card) root.style.setProperty('--card-bg', colors.card);
+    if (colors.text) root.style.setProperty('--text-main', colors.text);
+    if (colors.point) root.style.setProperty('--point-red', colors.point);
+
+    window.__PUDDING_HUB_APPEARANCE__ = {
+      title: data.title || '푸딩허브🍮',
+      bannerUrl: (data.appearance && data.appearance.bannerUrl) || '',
+      avatarUrl: (data.appearance && data.appearance.avatarUrl) || '',
+      colors
+    };
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
