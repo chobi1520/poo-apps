@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>📊 GitHub &amp; 이미지 API 한도 모니터</title>
+  <title>📊 GitHub &amp; API 한도 모니터</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -323,7 +323,36 @@
       </div>
     </section>
 
-    <!-- 3. ImgBB 무료 이미지 API 상태 & 한도 -->
+    <!-- 3. Gemini API 상태 & 무료 티어 한도 -->
+    <section class="card">
+      <div class="card-head">
+        <h2>✨ Gemini API 상태 &amp; 무료 한도</h2>
+        <span class="status-pill" id="geminiStatusPill">미설정</span>
+      </div>
+
+      <div class="metric-grid">
+        <div class="metric-box">
+          <span>API 키 상태 / 접근 모델</span>
+          <strong id="geminiModelCountText">-</strong>
+        </div>
+        <div class="metric-box">
+          <span>무료 티어 기본 한도 (Flash)</span>
+          <strong>분당 15회 · 일일 1,500회</strong>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+        <button type="button" class="btn-chip" onclick="checkGeminiStats()">🧪 Gemini 키 상태 점검</button>
+        <a href="https://aistudio.google.com/usage" target="_blank" rel="noopener noreferrer" class="btn-chip primary">📈 실시간 사용량(AI Studio) ↗</a>
+        <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="btn-chip">🔑 API 키 관리</a>
+      </div>
+
+      <div class="info-note" id="geminiNoteText">
+        ℹ️ Gemini API 키는 반드시 <strong><code>AIzaSy...</code></strong>로 시작해야 합니다. 보안 정책상 실시간 잔여 토큰 그래프는 <strong>[실시간 사용량(AI Studio)]</strong> 페이지에서 직접 확인할 수 있습니다.
+      </div>
+    </section>
+
+    <!-- 4. ImgBB 무료 이미지 API 상태 & 한도 -->
     <section class="card">
       <div class="card-head">
         <h2>🖼️ ImgBB 이미지 API 상태 &amp; 한도</h2>
@@ -347,11 +376,11 @@
       </div>
 
       <div class="info-note" id="imgbbNoteText">
-        ℹ️ ImgBB 무료 API는 응답 헤더로 잔여 호출 횟수를 제공하지 않으며, <strong>이미지 1장당 최대 32MB · 총 저장 용량 무제한(영구 보관)</strong>으로 이용할 수 있습니다. 단시간 내 연속 대량 업로드 시 일시적 속도 제한이 걸릴 수 있습니다.
+        ℹ️ ImgBB 무료 API는 <strong>이미지 1장당 최대 32MB · 총 저장 용량 무제한(영구 보관)</strong>으로 이용할 수 있습니다.
       </div>
     </section>
 
-    <!-- 4. 토큰 및 저장소 경로 직접 설정 -->
+    <!-- 5. 토큰 및 저장소 경로 직접 설정 -->
     <section class="card">
       <div class="card-head">
         <h2>⚙️ 연동 키 &amp; 저장소 설정</h2>
@@ -363,6 +392,9 @@
         <label class="form-label">GitHub Personal Access Token (PAT)</label>
         <input type="password" id="inGhToken" class="input-box" placeholder="ghp_... 또는 github_pat_..." />
 
+        <label class="form-label">Gemini API Key (AIzaSy...로 시작)</label>
+        <input type="password" id="inGeminiKey" class="input-box" placeholder="AIzaSy..." />
+
         <label class="form-label">ImgBB 무료 API Key</label>
         <input type="password" id="inImgbbKey" class="input-box" placeholder="ImgBB API 키 입력" />
 
@@ -373,11 +405,13 @@
 
   <script>
     const GH_TOKEN_KEY = 'gh_app_studio_pat_v1';
+    const GEMINI_KEY_STORAGE = 'gemini_studio_api_key_v1';
     const IMGBB_KEY = 'imgbb_free_api_key_v1';
     const REPO_PATH_KEY = 'gh_app_studio_repo_path_v1';
     const DEFAULT_REPO_PATH = 'chobi1520/poo-apps';
 
     let ghToken = localStorage.getItem(GH_TOKEN_KEY) || '';
+    let geminiKey = localStorage.getItem(GEMINI_KEY_STORAGE) || '';
     let imgbbKey = localStorage.getItem(IMGBB_KEY) || '';
     let savedRepo = localStorage.getItem(REPO_PATH_KEY);
     if (!savedRepo || savedRepo === 'ono-repo/ono-apps') {
@@ -413,12 +447,11 @@
       if (ghToken) headers['Authorization'] = `Bearer ${ghToken}`;
 
       try {
-        // 1. 저장소 용량 조회
         const repoRes = await fetch(`https://api.github.com/repos/${repoPath}`, { headers });
         if (repoRes.ok) {
           const repoData = await repoRes.json();
           const sizeKb = repoData.size || 0;
-          const limitKb = 1024 * 1024; // 1GB = 1,048,576 KB
+          const limitKb = 1024 * 1024;
           const pct = Math.min(100, (sizeKb / limitKb) * 100);
 
           document.getElementById('repoSizeText').textContent = formatSizeKb(sizeKb);
@@ -434,7 +467,6 @@
           document.getElementById('repoSizeText').textContent = '권한 또는 경로 확인';
         }
 
-        // 2. API 호출 한도 & 토큰 만료일 조회
         const rateRes = await fetch('https://api.github.com/rate_limit', { headers });
         const expireHeader = rateRes.headers.get('GitHub-Authentication-Token-Expiration');
         const rateData = await rateRes.json();
@@ -483,6 +515,48 @@
       } catch (e) {
         repoPill.textContent = '⚠️ 네트워크 오류';
         repoPill.className = 'status-pill err';
+      }
+    }
+
+    async function checkGeminiStats() {
+      const pill = document.getElementById('geminiStatusPill');
+      const countEl = document.getElementById('geminiModelCountText');
+      const noteEl = document.getElementById('geminiNoteText');
+
+      if (!geminiKey) {
+        pill.textContent = '● 미설정';
+        pill.className = 'status-pill warn';
+        countEl.textContent = '키 미등록';
+        return;
+      }
+
+      if (!geminiKey.startsWith('AIza')) {
+        pill.textContent = '⚠️ 키 형식 오류';
+        pill.className = 'status-pill err';
+        countEl.textContent = 'AIzaSy... 키 필요';
+        noteEl.innerHTML = '⚠️ 입력하신 키가 <code>AIzaSy...</code>로 시작하지 않습니다. Google AI Studio에서 발급한 API 키를 입력해 주세요.';
+        return;
+      }
+
+      pill.textContent = '↻ 확인 중...';
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(geminiKey)}`);
+        const data = await res.json();
+        if (res.ok && Array.isArray(data.models)) {
+          const genModels = data.models.filter(m => (m.supportedGenerationMethods || []).includes('generateContent'));
+          pill.textContent = '● 정상 연결됨';
+          pill.className = 'status-pill ok';
+          countEl.textContent = `사용 가능 모델 ${genModels.length}개`;
+          noteEl.innerHTML = `✅ 키가 정상 인증되었습니다 (${geminiKey.slice(0, 6)}••••). 상세 일일 사용량과 잔여 한도는 <strong>[실시간 사용량(AI Studio)]</strong> 버튼에서 확인하세요.`;
+        } else {
+          pill.textContent = '✕ 키 오류 또는 한도 초과';
+          pill.className = 'status-pill err';
+          countEl.textContent = '인증 실패';
+          noteEl.innerHTML = `⚠️ Gemini API 응답 오류: ${data?.error?.message || 'API 키를 다시 확인해 주세요.'}`;
+        }
+      } catch (e) {
+        pill.textContent = '⚠️ 네트워크 오류';
+        pill.className = 'status-pill err';
       }
     }
 
@@ -537,10 +611,12 @@
       e.preventDefault();
       repoPath = document.getElementById('inRepoPath').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\.git$/, '');
       ghToken = document.getElementById('inGhToken').value.trim();
+      geminiKey = document.getElementById('inGeminiKey').value.trim();
       imgbbKey = document.getElementById('inImgbbKey').value.trim();
 
       localStorage.setItem(REPO_PATH_KEY, repoPath);
       localStorage.setItem(GH_TOKEN_KEY, ghToken);
+      localStorage.setItem(GEMINI_KEY_STORAGE, geminiKey);
       localStorage.setItem(IMGBB_KEY, imgbbKey);
 
       refreshAllStats();
@@ -550,9 +626,11 @@
     function refreshAllStats() {
       document.getElementById('inRepoPath').value = repoPath;
       document.getElementById('inGhToken').value = ghToken;
+      document.getElementById('inGeminiKey').value = geminiKey;
       document.getElementById('inImgbbKey').value = imgbbKey;
       renderImgbbCard();
       checkGitHubStats();
+      checkGeminiStats();
     }
 
     if (localStorage.getItem('monitor_dark_v1') === '1') {
