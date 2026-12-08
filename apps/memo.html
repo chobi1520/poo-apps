@@ -22,21 +22,6 @@
       --radius: 16px;
     }
 
-    body.dark {
-      --bg: #11131a;
-      --card: #1b1e29;
-      --sub: #252938;
-      --text: #f3f5fa;
-      --muted: #9aa3b8;
-      --border: #2e3346;
-      --accent: #4dabf7;
-      --accent-soft: rgba(77, 171, 247, 0.16);
-      --pink: #ff6b9d;
-      --pink-soft: rgba(255, 107, 157, 0.16);
-      --green: #20c997;
-      --danger: #ff6b6b;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -53,11 +38,10 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding-bottom: 88px;
-      transition: background-color 0.2s, color 0.2s;
+      padding-bottom: 48px;
     }
 
-    /* 스크롤해도 넘어가지 않는 상단 고정 메뉴 */
+    /* 상단 고정 메뉴 */
     header.sticky-nav {
       position: -webkit-sticky;
       position: sticky;
@@ -79,8 +63,29 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       margin-bottom: 10px;
+    }
+
+    .top-title-group {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .top-title-text {
+      display: block;
+      font-size: 0.96rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-right-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .btn-chip {
@@ -93,6 +98,8 @@
       padding: 6px 10px;
       border-radius: 10px;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .btn-chip:disabled {
@@ -238,7 +245,7 @@
       min-height: 16px;
     }
 
-    /* 미 블로그 피드 (목록 미리보기) */
+    /* 미니 블로그 피드 */
     .post-list {
       display: flex;
       flex-direction: column;
@@ -414,7 +421,7 @@
       border-top: 1px solid var(--border);
     }
 
-    /* 페이지네이션 (한 페이지당 5개) */
+    /* 페이지네이션 */
     .pagination-bar {
       display: flex;
       justify-content: center;
@@ -481,7 +488,7 @@
       border-radius: 8px;
     }
 
-    /* D-Day 캘린더 & 카드 스타일 */
+    /* D-Day 캘린더 & 카드 */
     .cal-nav {
       display: flex;
       justify-content: space-between;
@@ -629,41 +636,32 @@
 </head>
 <body>
 
-  <!-- 스크롤해도 넘어가지 않는 상단 고정 메뉴 -->
+  <!-- 상단 고정 메뉴 (탭 전환 시 줄바꿈 방지) -->
   <header class="sticky-nav">
     <div class="nav-inner">
       <div class="top-bar">
-        <div style="display:flex; align-items:center; gap:8px;">
-          <a href="../index.html" class="btn-chip">← 허브</a>
-          <div>
-            <strong style="font-size:0.96rem;">📝 미니 블로그 &amp; ⏳ D-Day</strong>
-            <div id="syncStatus" style="font-size:0.68rem; color:var(--green); font-weight:700;">● 로컬 저장 모드</div>
-          </div>
+        <div class="top-title-group">
+          <span class="top-title-text">📝 미니 블로그 &amp; ⏳ D-Day</span>
+          <div id="syncStatus" style="font-size:0.68rem; color:var(--green); font-weight:700;">● 로컬 저장 모드</div>
         </div>
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <div class="top-right-actions">
           <button type="button" class="btn-chip" onclick="openImgbbModal()">🖼️ 이미지 API 설정</button>
-          <button type="button" class="btn-chip primary" id="headerAddDdayBtn" style="display:none;" onclick="openDdayModal()">+ D-Day 추가</button>
-          <button type="button" class="btn-chip" onclick="toggleDark()">🌓</button>
         </div>
       </div>
 
       <nav class="main-cat-tabs" aria-label="카테고리 메뉴">
-        <button type="button" id="tabBtnMemo" class="cat-tab-btn active" onclick="switchMainCategory('memo')">📝 미니 블로그 </button>
-        <button type="button" id="tabBtnDday" class="cat-tab-btn" onclick="switchMainCategory('dday')">⏳ D-Day </button>
+        <button type="button" id="tabBtnMemo" class="cat-tab-btn active" onclick="switchMainCategory('memo')">📝 미니 블로그</button>
+        <button type="button" id="tabBtnDday" class="cat-tab-btn" onclick="switchMainCategory('dday')">⏳ D-Day</button>
       </nav>
     </div>
   </header>
 
-  <!-- =================================================================
-       카테고리 1-A: 미 블로그 목록 뷰 (글쓰기 폼 기본 접힘 + 5개씩 미리보기)
-       ================================================================= -->
+  <!-- 카테고리 1-A: 미니 블로그 목록 뷰 -->
   <main id="sectionMemo">
-    <!-- 처음엔 접혀 있는 글쓰기 열기 버튼 -->
     <button type="button" id="openWriteFormBtn" class="write-toggle-bar" onclick="toggleWriteForm(true)">
       ✍️ 새 글 쓰기
     </button>
 
-    <!-- 펼쳤을 때만 보이는 글쓰기 폼 카드 -->
     <section class="card" id="writeFormCard" style="display:none;">
       <div class="card-head">
         <h2>✍️ 새 글 쓰기</h2>
@@ -708,16 +706,12 @@
     </section>
   </main>
 
-  <!-- =================================================================
-       카테고리 1-B: 글 상세 보기 화면 (전체 내용 + 이전글 / 이후글)
-       ================================================================= -->
+  <!-- 카테고리 1-B: 글 상세 보기 화면 -->
   <main id="sectionPostDetail" style="display:none;">
     <section class="card" id="postDetailCard"></section>
   </main>
 
-  <!-- =================================================================
-       카테고리 2: D-Day 보드
-       ================================================================= -->
+  <!-- 카테고리 2: D-Day 보드 -->
   <main id="sectionDday" style="display:none;">
     <section class="card">
       <div class="cal-nav">
@@ -729,9 +723,9 @@
       <div class="cal-grid" id="calDaysGrid" style="margin-top:4px;"></div>
     </section>
 
-    <div style="display:flex; justify-content:space-between; align-items:center;">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
       <strong style="font-size:0.96rem;" id="ddayFilterLabel">⏳ 전체 D-Day 목록</strong>
-      <div style="display:flex; gap:6px;">
+      <div style="display:flex; gap:6px; flex-shrink:0;">
         <button type="button" class="btn-chip" id="ddayShowAllBtn" onclick="toggleDdayDateFilter()">전체 보기</button>
         <button type="button" class="btn-chip primary" onclick="openDdayModal()">+ D-Day 추가</button>
       </div>
@@ -866,7 +860,6 @@
     let viewingPostId = null;
 
     let appData = {
-      dark: false,
       posts: [
         {
           id: 1,
@@ -890,7 +883,6 @@
       ]
     };
 
-    // 글쓰기 폼 접기/펼치기 토글
     function toggleWriteForm(open) {
       const btn = document.getElementById('openWriteFormBtn');
       const card = document.getElementById('writeFormCard');
@@ -999,7 +991,6 @@
       document.getElementById('sectionMemo').style.display = isMemo ? 'flex' : 'none';
       document.getElementById('sectionPostDetail').style.display = 'none';
       document.getElementById('sectionDday').style.display = !isMemo ? 'flex' : 'none';
-      document.getElementById('headerAddDdayBtn').style.display = !isMemo ? 'inline-block' : 'none';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1207,7 +1198,6 @@
         } catch (e) {}
       }
 
-      if (appData.dark) document.body.classList.add('dark');
       renderPosts();
       renderCalendar();
       renderDdayBoard();
@@ -1229,12 +1219,6 @@
       } catch (e) {
         st.textContent = '⚠️ 저장 지연';
       }
-    }
-
-    function toggleDark() {
-      appData.dark = !appData.dark;
-      document.body.classList.toggle('dark', appData.dark);
-      saveData();
     }
 
     function onPostSearch() {
@@ -1351,7 +1335,6 @@
       document.getElementById('postLinkUrl').value = '';
       document.getElementById('postVideoUrl').value = '';
 
-      // 발행 후 글쓰기 폼 다시 접기
       toggleWriteForm(false);
 
       postPage = 1;
@@ -1413,7 +1396,6 @@
       await saveData();
     }
 
-    // D-Day & 보드
     function shiftMonth(delta) {
       const dt = new Date(viewYear, viewMonth + delta, 1);
       viewYear = dt.getFullYear();
@@ -1638,72 +1620,5 @@
 
     initApp();
   </script>
-<script>
-(async function applyPuddingHubTheme() {
-  const TOKEN_KEY = 'gh_app_studio_pat_v1';
-  const GIST_FILE = 'my-app-studio-hub.json';
-  const FONT_KEY = 'gh_app_studio_font_scale_v3';
-
-  // 1. 글씨 크기(A+/A-) 및 스크롤 버튼(∧/∨) 자동 추가
-  let scale = Number(localStorage.getItem(FONT_KEY)) || 100;
-  const setScale = (next) => {
-    scale = Math.min(135, Math.max(85, next));
-    document.documentElement.style.fontSize = `${(16 * scale) / 100}px`;
-    localStorage.setItem(FONT_KEY, String(scale));
-  };
-  setScale(scale);
-
-  if (!document.getElementById('puddingFloatingDock')) {
-    const dock = document.createElement('div');
-    dock.id = 'puddingFloatingDock';
-    dock.style.cssText = 'position:fixed;top:14px;right:14px;display:flex;flex-direction:column;align-items:center;gap:6px;z-index:9999;';
-    dock.innerHTML = `
-      <div style="display:flex;gap:4px;">
-        <button type="button" id="pfPlus" style="width:32px;height:26px;border-radius:7px;border:none;background:#2b2b2b;color:#fff;font-size:11px;font-weight:800;cursor:pointer;">A+</button>
-        <button type="button" id="pfMinus" style="width:32px;height:26px;border-radius:7px;border:none;background:#2b2b2b;color:#fff;font-size:11px;font-weight:800;cursor:pointer;">A-</button>
-      </div>
-      <button type="button" id="pfTop" style="width:38px;height:38px;border-radius:50%;border:none;background:#fff;color:#222;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.2);">∧</button>
-      <button type="button" id="pfBottom" style="width:38px;height:38px;border-radius:50%;border:none;background:#fff;color:#222;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.2);">∨</button>
-    `;
-    document.body.appendChild(dock);
-    dock.querySelector('#pfPlus').onclick = () => setScale(scale + 5);
-    dock.querySelector('#pfMinus').onclick = () => setScale(scale - 5);
-    dock.querySelector('#pfTop').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
-    dock.querySelector('#pfBottom').onclick = () => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
-  }
-
-  // 2. 허브 Gist에서 테마색 / 배너 / 프로필 불러오기
-  const token = localStorage.getItem(TOKEN_KEY);
-  if (!token) return;
-
-  try {
-    const headers = { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' };
-    const gistsRes = await fetch('https://api.github.com/gists', { headers });
-    if (!gistsRes.ok) return;
-    const gists = await gistsRes.json();
-    const hubGist = gists.find(g => g.files && g.files[GIST_FILE]);
-    if (!hubGist) return;
-
-    const detailRes = await fetch(`https://api.github.com/gists/${hubGist.id}`, { headers });
-    if (!detailRes.ok) return;
-    const detail = await detailRes.json();
-    const data = JSON.parse(detail.files[GIST_FILE].content);
-    const colors = (data.appearance && data.appearance.colors) || {};
-
-    const root = document.documentElement;
-    if (colors.outer) root.style.setProperty('--bg-outer', colors.outer);
-    if (colors.card) root.style.setProperty('--card-bg', colors.card);
-    if (colors.text) root.style.setProperty('--text-main', colors.text);
-    if (colors.point) root.style.setProperty('--point-red', colors.point);
-
-    window.__PUDDING_HUB_APPEARANCE__ = {
-      title: data.title || '푸딩허브🍮',
-      bannerUrl: (data.appearance && data.appearance.bannerUrl) || '',
-      avatarUrl: (data.appearance && data.appearance.avatarUrl) || '',
-      colors
-    };
-  } catch (e) {}
-})();
-</script>
 </body>
 </html>
