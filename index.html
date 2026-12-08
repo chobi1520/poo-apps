@@ -27,11 +27,17 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
+      min-width: 0;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: clip;
     }
 
     html {
       font-size: 16px;
-      overflow-x: clip;
     }
 
     body {
@@ -42,6 +48,8 @@
       line-height: 1.55;
       min-height: 100vh;
       transition: background-color 0.2s ease, color 0.2s ease;
+      overflow-wrap: break-word;
+      word-break: break-word;
     }
 
     /* 로그인 화면 */
@@ -51,6 +59,7 @@
       align-items: center;
       min-height: 100vh;
       padding: 20px;
+      width: 100%;
     }
 
     .login-card {
@@ -85,6 +94,7 @@
 
     .input-box, .select-box {
       width: 100%;
+      max-width: 100%;
       padding: 10px 13px;
       border: 1px solid var(--border-light);
       border-radius: 10px;
@@ -104,6 +114,7 @@
 
     .btn-red {
       width: 100%;
+      max-width: 100%;
       padding: 12px;
       background: var(--point-red);
       color: #ffffff;
@@ -139,16 +150,19 @@
     /* 메인 허브 컨테이너 */
     .hub-wrap {
       display: none;
+      width: 100%;
       max-width: 1080px;
       margin: 0 auto;
       padding: 24px 18px 90px;
+      overflow-x: clip;
     }
 
     .layout-grid {
       display: grid;
-      grid-template-columns: 260px 1fr;
+      grid-template-columns: 260px minmax(0, 1fr);
       gap: 18px;
       align-items: start;
+      width: 100%;
     }
 
     /* 좌측 사이드바 */
@@ -158,6 +172,7 @@
       gap: 14px;
       position: sticky;
       top: 18px;
+      width: 100%;
     }
 
     .profile-card {
@@ -166,6 +181,7 @@
       overflow: hidden;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
       text-align: center;
+      width: 100%;
     }
 
     .profile-banner {
@@ -196,6 +212,7 @@
       color: var(--text-main);
       display: block;
       margin-top: 6px;
+      overflow-wrap: anywhere;
     }
 
     .user-sub {
@@ -243,6 +260,7 @@
     .manage-mini-bar {
       display: flex;
       justify-content: center;
+      flex-wrap: wrap;
       gap: 6px;
       margin-top: 12px;
       padding-top: 10px;
@@ -272,6 +290,7 @@
       border-radius: var(--radius-card);
       padding: 14px 16px;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+      width: 100%;
     }
 
     .category-toggle-header {
@@ -339,6 +358,7 @@
       font-size: 0.76rem;
       color: var(--text-muted);
       font-weight: 400;
+      flex-shrink: 0;
     }
 
     /* 우측 컬럼 */
@@ -346,7 +366,10 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
+      width: 100%;
+      max-width: 100%;
       min-width: 0;
+      overflow-x: clip;
     }
 
     /* 검색바 카드 */
@@ -358,10 +381,14 @@
       align-items: center;
       gap: 8px;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+      width: 100%;
+      max-width: 100%;
     }
 
     .hub-search-input {
-      flex: 1;
+      flex: 1 1 auto;
+      width: 100%;
+      min-width: 0;
       border: none;
       background: transparent;
       color: var(--text-main);
@@ -383,6 +410,7 @@
       cursor: pointer;
       display: none;
       padding: 4px;
+      flex-shrink: 0;
     }
 
     .search-submit-btn {
@@ -397,12 +425,15 @@
       flex-shrink: 0;
     }
 
-    /* 메인 보드 카드 (검색창 아래 영역) */
+    /* 메인 보드 카드 */
     .main-board-card {
       background: var(--card-bg);
       border-radius: var(--radius-card);
       padding: 20px 20px 24px;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
     }
 
     .board-header {
@@ -412,12 +443,15 @@
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 16px;
+      width: 100%;
     }
 
     .board-title-wrap {
       display: flex;
       align-items: center;
       gap: 9px;
+      min-width: 0;
+      flex: 1 1 auto;
     }
 
     .red-bar {
@@ -425,24 +459,28 @@
       height: 20px;
       border-radius: 3px;
       background: var(--point-red);
+      flex-shrink: 0;
     }
 
     .current-cat-heading {
       font-size: 1.1rem;
       font-weight: 800;
       color: var(--text-main);
+      overflow-wrap: anywhere;
     }
 
     .list-summary {
       font-size: 0.76rem;
       color: var(--text-sub);
+      flex-shrink: 0;
     }
 
     /* 앱 카드 그리드 */
     .app-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(225px, 100%), 1fr));
       gap: 14px;
+      width: 100%;
     }
 
     .app-card {
@@ -453,6 +491,9 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
       transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
 
@@ -467,6 +508,8 @@
       display: block;
       margin-bottom: 10px;
       cursor: pointer;
+      width: 100%;
+      min-width: 0;
     }
 
     .app-thumb-box {
@@ -478,6 +521,7 @@
       justify-content: center;
       margin-bottom: 10px;
       position: relative;
+      width: 100%;
     }
 
     .app-icon {
@@ -489,12 +533,16 @@
       position: absolute;
       top: 7px;
       right: 7px;
+      max-width: calc(100% - 14px);
       font-size: 0.68rem;
       font-weight: 800;
       padding: 2px 8px;
       border-radius: 999px;
       background: color-mix(in srgb, var(--point-red) 12%, transparent);
       color: var(--point-red);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .app-title {
@@ -502,19 +550,29 @@
       font-weight: 800;
       color: var(--point-red);
       margin-bottom: 3px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .app-desc {
       font-size: 0.8rem;
       color: var(--text-sub);
       line-height: 1.45;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     mark {
+      display: inline;
       background-color: color-mix(in srgb, var(--point-red) 16%, transparent);
       color: var(--point-red);
       padding: 0 2px;
       border-radius: 3px;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
     }
 
     /* 선택된 페이지 임베드 뷰어 */
@@ -523,6 +581,7 @@
       border-radius: 14px;
       overflow: hidden;
       background: var(--card-bg);
+      width: 100%;
     }
 
     .embedded-page-toolbar {
@@ -539,6 +598,7 @@
 
     .embedded-page-iframe {
       width: 100%;
+      max-width: 100%;
       height: 1250px;
       border: none;
       display: block;
@@ -549,13 +609,16 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       padding-top: 8px;
       border-top: 1px solid var(--border-light);
       gap: 4px;
+      width: 100%;
     }
 
     .order-btns, .edit-btns {
       display: flex;
+      flex-wrap: wrap;
       gap: 3px;
     }
 
@@ -595,12 +658,14 @@
       background: var(--card-soft);
       border-radius: 14px;
       font-size: 0.86rem;
+      overflow-wrap: anywhere;
     }
 
     .pagination-bar {
       display: flex;
       justify-content: center;
       align-items: center;
+      flex-wrap: wrap;
       gap: 6px;
       margin-top: 22px;
     }
@@ -691,12 +756,20 @@
       }
 
       .layout-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 12px;
       }
 
       .left-col {
         position: static;
+      }
+
+      .main-board-card {
+        padding: 16px 14px 20px;
+      }
+
+      .app-grid {
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .embedded-page-iframe {
@@ -967,7 +1040,7 @@
           <button type="button" class="search-submit-btn" onclick="handleHubSearch()" aria-label="검색">🔍</button>
         </div>
 
-        <!-- 검색창 아래 콘텐츠 보드 (기본 상태에서는 빈 목록 유지, 카테고리 선택/검색/웹앱 열기 시 표시) -->
+        <!-- 검색창 아래 콘텐츠 보드 -->
         <section class="main-board-card" id="mainBoardCard">
           <div class="board-header">
             <div class="board-title-wrap">
@@ -1141,7 +1214,7 @@
     let githubDefaultAvatar = '';
     let currentGistId = null;
     let currentFileSha = null;
-    let selectedCategory = null; // 처음엔 검색창 아래 목록을 비워두기 위해 null
+    let selectedCategory = null;
     let activeEmbeddedApp = null;
     let searchQuery = '';
     let currentPage = 1;
@@ -1632,7 +1705,6 @@
       renderBoard();
     }
 
-    /* iframe 내부에 중복 생성되는 글씨크기/위아래 버튼을 숨김 */
     function hideInnerFloatingControls(iframeEl) {
       try {
         const doc = iframeEl.contentDocument || iframeEl.contentWindow.document;
@@ -1674,7 +1746,6 @@
       const summaryEl = document.getElementById('listSummary');
       const headingEl = document.getElementById('currentCatHeading');
 
-      // 웹앱이 선택된 경우: 검색창 아래에 해당 웹앱 화면만 표시
       if (activeEmbeddedApp) {
         boardCard.style.display = 'block';
         headingEl.textContent = activeEmbeddedApp.name;
@@ -1696,7 +1767,6 @@
         return;
       }
 
-      // 기본 초기 화면에서는 검색창 아래 웹앱 목록을 숨겨 깔끔하게 유지
       if (!selectedCategory && !searchQuery) {
         boardCard.style.display = 'none';
         areaEl.innerHTML = '';
