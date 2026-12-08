@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>🎯 나만의 덕질 &amp; 일상 빙고판</title>
+  <style>
+    :root {
+      --bg: #f4f5fa;
+      --card: #ffffff;
+      --sub: #eef0f7;
+      --text: #191f28;
+      --muted: #6b7684;
+      --border: #e2e6ef;
+      --accent: #5b4ce0;
+      --accent-soft: #ece9ff;
+      --pink: #e63973;
+      --pink-soft: #ffe8f0;
+      --green: #0ca678;
+      --gold: #f59f00;
+      --gold-soft: #fff9db;
+      --danger: #f04452;
+      --radius: 16px;
+    }
+
+    body.dark {
+      --bg: #10121b;
+      --card: #1a1d2b;
+      --sub: #24283a;
+      --text: #f3f5fa;
+      --muted: #9aa3b8;
+      --border: #2f344a;
+      --accent: #8576ff;
+      --accent-soft: rgba(133, 118, 255, 0.18);
+      --pink: #ff6b9d;
+      --pink-soft: rgba(255, 107, 157, 0.18);
+      --green: #20c997;
+      --gold: #fcc419;
+      --gold-soft: rgba(252, 196, 25, 0.16);
+      --danger: #ff6b6b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      overflow-x: clip;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 84px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    header.sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+    }
+
+    .nav-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-chip {
+      text-decoration: none;
+      background: var(--sub);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .btn-chip.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    main {
+      max-width: 720px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    /* 빙고판 선택 탭 */
+    .board-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .board-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .board-pill {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 7px 13px;
+      border-radius: 99px;
+      cursor: pointer;
+    }
+
+    .board-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* 진행률 & 캐릭터 반응 배너 */
+    .reaction-banner {
+      background: var(--sub);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .char-avatar {
+      font-size: 1.55rem;
+      flex-shrink: 0;
+      line-height: 1.2;
+    }
+
+    .stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .bingo-count-badge {
+      background: var(--pink-soft);
+      color: var(--pink);
+      font-size: 0.85rem;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 99px;
+    }
+
+    /* 빙고 그리드 */
+    .bingo-grid {
+      display: grid;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .bingo-grid.size-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .bingo-grid.size-5 {
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+
+    .bingo-cell {
+      aspect-ratio: 1 / 1;
+      background: var(--sub);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+      transition: transform 0.12s, background-color 0.18s, border-color 0.18s;
+      word-break: keep-all;
+      overflow: hidden;
+    }
+
+    .bingo-grid.size-5 .bingo-cell {
+      border-radius: 10px;
+      padding: 4px;
+    }
+
+    .bingo-cell:active {
+      transform: scale(0.96);
+    }
+
+    .cell-text {
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1.32;
+      z-index: 1;
+    }
+
+    .bingo-grid.size-5 .cell-text {
+      font-size: 0.7rem;
+      line-height: 1.22;
+    }
+
+    .bingo-cell.checked {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .bingo-cell.checked::after {
+      content: "CLEAR";
+      position: absolute;
+      font-size: 0.62rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      bottom: 5px;
+      opacity: 0.75;
+    }
+
+    .bingo-grid.size-5 .bingo-cell.checked::after {
+      font-size: 0.52rem;
+      bottom: 3px;
+    }
+
+    /* 빙고 줄 완성 하이라이트 */
+    .bingo-cell.in-line {
+      background: var(--pink-soft);
+      border-color: var(--pink);
+      color: var(--pink);
+      box-shadow: 0 3px 10px rgba(230, 57, 115, 0.18);
+    }
+
+    .bingo-cell.in-line::after {
+      content: "★ BINGO";
+    }
+
+    /* 폭죽 파티클 캔버스 */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* 모달 */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 200;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: var(--card);
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 22px 22px 0 0;
+      padding: 22px 18px 28px;
+    }
+
+    .input-box {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--sub);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-family: inherit;
+      outline: none;
+      margin-bottom: 8px;
+    }
+
+    .edit-cells-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin: 10px 0 14px;
+    }
+
+    .edit-cells-grid.cols-5 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <header class="sticky-nav">
+    <div class="nav-inner">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <a href="../index.html" class="btn-chip">← 허브</a>
+        <div>
+          <strong style="font-size:0.96rem;">🎯 덕질 &amp; 일상 빙고판</strong>
+          <div id="syncStatus" style="font-size:0.68rem; color:var(--green); font-weight:700;">● 로컬 저장 모드</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button type="button" class="btn-chip primary" onclick="openNewBoardModal()">+ 새 빙고판</button>
+        <button type="button" class="btn-chip" onclick="toggleDark()">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 빙고판 선택 탭 -->
+    <div class="board-tabs" id="boardTabs"></div>
+
+    <!-- 메인 빙고 카드 -->
+    <section class="card" id="boardContainer"></section>
+  </main>
+
+  <!-- 새 빙고판 생성 모달 -->
+  <div class="modal-bg" id="newBoardModal" onclick="if(event.target===this) closeModal('newBoardModal')">
+    <div class="modal-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3>🎯 새 빙고판 만들기</h3>
+        <button type="button" class="btn-chip" onclick="closeModal('newBoardModal')">닫기</button>
+      </div>
+      <form onsubmit="createNewBoard(event)">
+        <label style="display:block; font-size:0.76rem; font-weight:700; color:var(--muted); margin-bottom:4px;">빙고판 이름</label>
+        <input type="text" id="newBoardTitle" class="input-box" placeholder="예: 이번 달 자격증 & 덕질 목표" required />
+
+        <label style="display:block; font-size:0.76rem; font-weight:700; color:var(--muted); margin-bottom:4px;">빙고 크기</label>
+        <select id="newBoardSize" class="input-box">
+          <option value="3">3 × 3 (9칸 · 가볍고 빠른 달성)</option>
+          <option value="5">5 × 5 (25칸 · 장기 챌린지)</option>
+        </select>
+
+        <label style="display:block; font-size:0.76rem; font-weight:700; color:var(--muted); margin-bottom:4px;">기본 템플릿 선택</label>
+        <select id="newBoardTemplate" class="input-box">
+          <option value="study">📚 자격증 공부 &amp; 일상 루틴 템플릿</option>
+          <option value="fandom">💎 게임 &amp; 덕질 목표 템플릿</option>
+          <option value="blank">📝 빈 칸으로 직접 채우기</option>
+        </select>
+
+        <button type="submit" class="btn-chip primary" style="width:100%; padding:12px; font-size:0.9rem; margin-top:6px;">빙고판 생성하기</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 빙고 칸 내용 수정 모달 -->
+  <div class="modal-bg" id="editBoardModal" onclick="if(event.target===this) closeModal('editBoardModal')">
+    <div class="modal-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3>✏️ 빙고판 제목 &amp; 칸 내용 수정</h3>
+        <button type="button" class="btn-chip" onclick="closeModal('editBoardModal')">닫기</button>
+      </div>
+      <form onsubmit="saveEditedBoard(event)">
+        <label style="display:block; font-size:0.76rem; font-weight:700; color:var(--muted); margin-bottom:4px;">빙고판 이름</label>
+        <input type="text" id="editBoardTitle" class="input-box" required />
+
+        <div style="font-size:0.76rem; font-weight:700; color:var(--muted); margin-top:4px;">각 칸의 목표 입력</div>
+        <div class="edit-cells-grid" id="editCellsContainer"></div>
+
+        <button type="submit" class="btn-chip primary" style="width:100%; padding:12px; font-size:0.9rem;">수정 내용 저장하기</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const TOKEN_STORAGE_KEY = 'gh_app_studio_pat_v1';
+    const GIST_FILENAME = 'my-custom-bingo-boards.json';
+    const GIST_DESC = 'Custom Daily & Fandom Bingo Boards Data';
+
+    const githubToken = localStorage.getItem(TOKEN_STORAGE_KEY) || '';
+    let currentGistId = null;
+
+    const TEMPLATES = {
+      study_3: [
+        '기출문제 1회분 풀기', '핵심 요약노트 정리', '오늘 공부 목표 달성',
+        '오답 노트 복습하기', '★ 중심 목표 달성!', '물 1L 이상 마시기',
+        '예능 보며 휴식하기', '일찍 잠자리에 들기', 'D-Day 일정 점검'
+      ],
+      fandom_3: [
+        '목표 5성 카드 획득', '무지개 빛 연출 보기', '다이아 목표량 모으기',
+        '최애 이벤트 포인트 달성', '★ 최애와 함께 승리!', '신곡 풀콤보 도전',
+        '짧은 덕질 감상 메모', '가챠 폭사 없이 명함!', '최애 굿즈/일러 감상'
+      ],
+      study_5: Array.from({ length: 25 }, (_, i) => i === 12 ? '★ 최종 합격 목표!' : `공부 & 일상 목표 #${i + 1}`),
+      fandom_5: Array.from({ length: 25 }, (_, i) => i === 12 ? '★ 최애 올클리어!' : `덕질 & 게임 목표 #${i + 1}`)
+    };
+
+    const QUOTES_PROGRESS = [
+      { speaker: '🔎 사이하라 슈이치', text: '한 칸씩 차근차근 채워나가고 있네. 이 페이스라면 곧 한 줄이 완성될 거야.' },
+      { speaker: '🏁 오마 코키치', text: '니히히~ 꽤 열심히잖아? 다음 칸도 금방 지워버릴 수 있지?' },
+      { speaker: '🔎 사이하라 슈이치', text: '오늘 달성한 목표도 정말 대단해. 무리하지 않으면서 이어가자.' },
+      { speaker: '🏁 오마 코키치', text: '설마 여기서 멈추는 건 아니겠지? 다음 빙고 줄이 코앞이라고!' }
+    ];
+
+    const QUOTES_BINGO = [
+      { speaker: '🏁 오마 코키치', text: '우와아— 빙고 달성이야! 거짓말 하나 안 보태고 진짜 최고인데?!' },
+      { speaker: '🔎 사이하라 슈이치', text: '해냈구나, 축하해! 네가 꾸준히 노력한 결과가 이렇게 줄을 이었어.' }
+    ];
+
+    let appState = {
+      dark: false,
+      activeBoardId: 1,
+      boards: [
+        {
+          id: 1,
+          title: '📚 자격증 & 일상 3×3',
+          size: 3,
+          cells: TEMPLATES.study_3.map(text => ({ text, done: false }))
+        },
+        {
+          id: 2,
+          title: '💎 게임 & 덕질 3×3',
+          size: 3,
+          cells: TEMPLATES.fandom_3.map(text => ({ text, done: false }))
+        }
+      ]
+    };
+
+    let lastReaction = QUOTES_PROGRESS[0];
+
+    async function ghFetch(url, options = {}) {
+      const res = await fetch(url, {
+        ...options,
+        headers: {
+          'Authorization': `Bearer ${githubToken}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json',
+          ...(options.headers || {})
+        }
+      });
+      if (!res.ok) throw new Error('GitHub API Error');
+      return res.json();
+    }
+
+    async function initApp() {
+      const local = localStorage.getItem('custom_bingo_v1');
+      if (local) {
+        try { appState = { ...appState, ...JSON.parse(local) }; } catch (e) {}
+      }
+
+      if (githubToken) {
+        try {
+          const gists = await ghFetch('https://api.github.com/gists');
+          const found = gists.find(g => g.files && g.files[GIST_FILENAME]);
+          if (found) {
+            currentGistId = found.id;
+            const detail = await ghFetch(`https://api.github.com/gists/${currentGistId}`);
+            const parsed = JSON.parse(detail.files[GIST_FILENAME].content);
+            if (parsed && Array.isArray(parsed.boards) && parsed.boards.length) {
+              appState = { ...appState, ...parsed };
+            }
+          } else {
+            const created = await ghFetch('https://api.github.com/gists', {
+              method: 'POST',
+              body: JSON.stringify({
+                description: GIST_DESC,
+                public: false,
+                files: { [GIST_FILENAME]: { content: JSON.stringify(appState, null, 2) } }
+              })
+            });
+            currentGistId = created.id;
+          }
+          document.getElementById('syncStatus').textContent = '● GitHub 동기화됨';
+        } catch (e) {}
+      }
+
+      if (appState.dark) document.body.classList.add('dark');
+      renderAll();
+    }
+
+    async function saveState() {
+      localStorage.setItem('custom_bingo_v1', JSON.stringify(appState));
+      if (!githubToken || !currentGistId) return;
+      const st = document.getElementById('syncStatus');
+      st.textContent = '↻ 저장 중...';
+      try {
+        await ghFetch(`https://api.github.com/gists/${currentGistId}`, {
+          method: 'PATCH',
+          body: JSON.stringify({
+            files: { [GIST_FILENAME]: { content: JSON.stringify(appState, null, 2) } }
+          })
+        });
+        st.textContent = '● GitHub 동기화됨';
+      } catch (e) {
+        st.textContent = '⚠️ 저장 지연';
+      }
+    }
+
+    function toggleDark() {
+      appState.dark = !appState.dark;
+      document.body.classList.toggle('dark', appState.dark);
+      saveState();
+    }
+
+    function getActiveBoard() {
+      let b = appState.boards.find(x => x.id === appState.activeBoardId);
+      if (!b && appState.boards.length) {
+        b = appState.boards[0];
+        appState.activeBoardId = b.id;
+      }
+      return b;
+    }
+
+    // 완성된 빙고 줄(가로, 세로, 대각선) 및 해당 줄에 속한 셀 인덱스 계산
+    function evaluateBingo(board) {
+      const n = board.size;
+      const cells = board.cells;
+      const lines = [];
+
+      // 가로
+      for (let r = 0; r < n; r++) {
+        const line = [];
+        for (let c = 0; c < n; c++) line.push(r * n + c);
+        lines.push(line);
+      }
+      // 세로
+      for (let c = 0; c < n; c++) {
+        const line = [];
+        for (let r = 0; r < n; r++) line.push(r * n + c);
+        lines.push(line);
+      }
+      // 대각선 2개
+      const diag1 = [];
+      const diag2 = [];
+      for (let i = 0; i < n; i++) {
+        diag1.push(i * n + i);
+        diag2.push(i * n + (n - 1 - i));
+      }
+      lines.push(diag1, diag2);
+
+      let completedLines = 0;
+      const winningIndices = new Set();
+
+      lines.forEach(line => {
+        if (line.every(idx => cells[idx] && cells[idx].done)) {
+          completedLines++;
+          line.forEach(idx => winningIndices.add(idx));
+        }
+      });
+
+      return { completedLines, winningIndices };
+    }
+
+    function selectBoard(id) {
+      appState.activeBoardId = id;
+      renderAll();
+      saveState();
+    }
+
+    function toggleCell(idx) {
+      const board = getActiveBoard();
+      if (!board) return;
+
+      const prevBingoCount = evaluateBingo(board).completedLines;
+      board.cells[idx].done = !board.cells[idx].done;
+      const nextBingoCount = evaluateBingo(board).completedLines;
+
+      if (board.cells[idx].done) {
+        if (nextBingoCount > prevBingoCount) {
+          lastReaction = QUOTES_BINGO[Math.floor(Math.random() * QUOTES_BINGO.length)];
+          launchConfetti();
+        } else {
+          lastReaction = QUOTES_PROGRESS[Math.floor(Math.random() * QUOTES_PROGRESS.length)];
+        }
+      }
+
+      renderBoard();
+      saveState();
+    }
+
+    function resetBoardProgress() {
+      const board = getActiveBoard();
+      if (!board) return;
+      if (!confirm('현재 빙고판의 체크 표시만 모두 초기화할까요? (칸 내용은 유지됩니다)')) return;
+      board.cells.forEach(c => { c.done = false; });
+      renderBoard();
+      saveState();
+    }
+
+    function deleteCurrentBoard() {
+      if (appState.boards.length <= 1) {
+        alert('최소 1개의 빙고판은 유지되어야 합니다.');
+        return;
+      }
+      const board = getActiveBoard();
+      if (!confirm(`'${board.title}' 빙고판을 삭제할까요?`)) return;
+      appState.boards = appState.boards.filter(x => x.id !== board.id);
+      appState.activeBoardId = appState.boards[0].id;
+      renderAll();
+      saveState();
+    }
+
+    function renderTabs() {
+      const container = document.getElementById('boardTabs');
+      container.innerHTML = appState.boards.map(b => `
+        <button type="button" class="board-pill ${b.id === appState.activeBoardId ? 'active' : ''}" onclick="selectBoard(${b.id})">
+          ${escapeHtml(b.title)}
+        </button>
+      `).join('');
+    }
+
+    function renderBoard() {
+      const board = getActiveBoard();
+      const box = document.getElementById('boardContainer');
+      if (!board) return;
+
+      const { completedLines, winningIndices } = evaluateBingo(board);
+      const doneCells = board.cells.filter(c => c.done).length;
+      const totalCells = board.cells.length;
+
+      box.innerHTML = `
+        <div class="reaction-banner">
+          <div class="char-avatar">${lastReaction.speaker.startsWith('🏁') ? '🏁' : '🔎'}</div>
+          <div>
+            <div style="font-size:0.76rem; font-weight:800; color:var(--accent);">${escapeHtml(lastReaction.speaker)}</div>
+            <div style="font-size:0.86rem; margin-top:2px;">${escapeHtml(lastReaction.text)}</div>
+          </div>
+        </div>
+
+        <div class="stats-bar">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="bingo-count-badge">🏆 ${completedLines} BINGO</span>
+            <span style="font-size:0.8rem; font-weight:700; color:var(--muted);">달성 ${doneCells} / ${totalCells}칸</span>
+          </div>
+          <div style="display:flex; gap:5px; flex-wrap:wrap;">
+            <button type="button" class="btn-chip" onclick="openEditBoardModal()">✏️ 칸 수정</button>
+            <button type="button" class="btn-chip" onclick="resetBoardProgress()">↺ 초기화</button>
+            <button type="button" class="btn-chip" style="color:var(--danger);" onclick="deleteCurrentBoard()">삭제</button>
+          </div>
+        </div>
+
+        <div class="bingo-grid size-${board.size}">
+          ${board.cells.map((cell, i) => `
+            <div class="bingo-cell ${cell.done ? 'checked' : ''} ${winningIndices.has(i) ? 'in-line' : ''}" onclick="toggleCell(${i})">
+              <div class="cell-text">${escapeHtml(cell.text)}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      renderTabs();
+      renderBoard();
+    }
+
+    // 모달 제어
+    function openNewBoardModal() {
+      document.getElementById('newBoardTitle').value = '';
+      document.getElementById('newBoardModal').classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function createNewBoard(e) {
+      e.preventDefault();
+      const title = document.getElementById('newBoardTitle').value.trim();
+      const size = Number(document.getElementById('newBoardSize').value);
+      const tpl = document.getElementById('newBoardTemplate').value;
+      if (!title) return;
+
+      const count = size * size;
+      let texts = [];
+      if (tpl === 'blank') {
+        texts = Array.from({ length: count }, (_, i) => i === Math.floor(count / 2) ? '★ 중심 목표' : `목표 ${i + 1}`);
+      } else {
+        const key = `${tpl}_${size}`;
+        texts = [...(TEMPLATES[key] || [])];
+      }
+
+      const newId = Date.now();
+      appState.boards.push({
+        id: newId,
+        title,
+        size,
+        cells: texts.map(t => ({ text: t, done: false }))
+      });
+      appState.activeBoardId = newId;
+
+      closeModal('newBoardModal');
+      renderAll();
+      saveState();
+    }
+
+    function openEditBoardModal() {
+      const board = getActiveBoard();
+      if (!board) return;
+
+      document.getElementById('editBoardTitle').value = board.title;
+      const container = document.getElementById('editCellsContainer');
+      container.className = `edit-cells-grid ${board.size === 5 ? 'cols-5' : ''}`;
+
+      container.innerHTML = board.cells.map((c, idx) => `
+        <input type="text" class="input-box edit-cell-input" data-idx="${idx}" value="${escapeAttr(c.text)}" style="margin-bottom:0; font-size:0.8rem; padding:8px;" placeholder="칸 ${idx + 1}" required />
+      `).join('');
+
+      document.getElementById('editBoardModal').classList.add('open');
+    }
+
+    function saveEditedBoard(e) {
+      e.preventDefault();
+      const board = getActiveBoard();
+      if (!board) return;
+
+      board.title = document.getElementById('editBoardTitle').value.trim();
+      document.querySelectorAll('.edit-cell-input').forEach(inp => {
+        const idx = Number(inp.dataset.idx);
+        if (board.cells[idx]) {
+          board.cells[idx].text = inp.value.trim() || `칸 ${idx + 1}`;
+        }
+      });
+
+      closeModal('editBoardModal');
+      renderAll();
+      saveState();
+    }
+
+    // 빙고 달성 시 폭죽 애니메이션
+    function launchConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#e63973', '#5b4ce0', '#fcc419', '#20c997', '#339af0'];
+      const particles = Array.from({ length: 75 }, () => ({
+        x: canvas.width * (0.2 + Math.random() * 0.6),
+        y: canvas.height * 0.45,
+        vx: (Math.random() - 0.5) * 12,
+        vy: -Math.random() * 11 - 4,
+        size: Math.random() * 7 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        alpha: 1
+      }));
+
+      let frame = 0;
+      function step() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.35;
+          p.alpha -= 0.015;
+          if (p.alpha > 0) {
+            ctx.globalAlpha = p.alpha;
+            ctx.fillStyle = p.color;
+            ctx.fillRect(p.x, p.y, p.size, p.size);
+          }
+        });
+        frame++;
+        if (frame < 75) requestAnimationFrame(step);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      requestAnimationFrame(step);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
