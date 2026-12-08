@@ -266,7 +266,7 @@
       border-color: var(--point-red);
     }
 
-    /* 접기/펼치기 가능한 CATEGORY 카드 */
+    /* 접기/펼치기 CATEGORY 카드 */
     .category-card {
       background: var(--card-bg);
       border-radius: var(--radius-card);
@@ -345,7 +345,7 @@
     .right-col {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
       min-width: 0;
     }
 
@@ -397,48 +397,7 @@
       flex-shrink: 0;
     }
 
-    /* 간략화된 상단 메뉴 바 (전체 + 각 페이지 바로가기만 표시) */
-    .top-subnav-card {
-      background: var(--card-bg);
-      border-radius: 14px;
-      padding: 8px 12px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
-    }
-
-    .top-subnav-card::-webkit-scrollbar {
-      display: none;
-    }
-
-    .subnav-pill {
-      flex-shrink: 0;
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border-light);
-      background: var(--card-soft);
-      color: var(--text-sub);
-      font-size: 0.78rem;
-      font-weight: 800;
-      font-family: inherit;
-      cursor: pointer;
-    }
-
-    .subnav-pill:hover {
-      color: var(--text-main);
-      border-color: var(--point-red);
-    }
-
-    .subnav-pill.active {
-      background: var(--point-red);
-      border-color: var(--point-red);
-      color: #ffffff;
-    }
-
-    /* 메인 보드 카드 */
+    /* 메인 보드 카드 (검색창 아래 영역) */
     .main-board-card {
       background: var(--card-bg);
       border-radius: var(--radius-card);
@@ -558,7 +517,7 @@
       border-radius: 3px;
     }
 
-    /* 선택된 페이지 임베드 뷰어 (이중 스크롤 방지용 넉넉한 높이) */
+    /* 선택된 페이지 임베드 뷰어 */
     .embedded-page-frame-wrap {
       border: 1px solid var(--border-light);
       border-radius: 14px;
@@ -631,7 +590,7 @@
     .empty-msg {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 44px 18px;
+      padding: 40px 18px;
       color: var(--text-sub);
       background: var(--card-soft);
       border-radius: 14px;
@@ -1008,15 +967,12 @@
           <button type="button" class="search-submit-btn" onclick="handleHubSearch()" aria-label="검색">🔍</button>
         </div>
 
-        <!-- 간략화된 상단 페이지 메뉴 -->
-        <nav class="top-subnav-card" id="topSubnavBar" aria-label="페이지 메뉴"></nav>
-
-        <!-- 검색창 + 상단 메뉴 아래 전환되는 콘텐츠 보드 -->
-        <section class="main-board-card">
+        <!-- 검색창 아래 콘텐츠 보드 (기본 상태에서는 빈 목록 유지, 카테고리 선택/검색/웹앱 열기 시 표시) -->
+        <section class="main-board-card" id="mainBoardCard">
           <div class="board-header">
             <div class="board-title-wrap">
               <span class="red-bar"></span>
-              <h2 class="current-cat-heading" id="currentCatHeading">분류 전체보기</h2>
+              <h2 class="current-cat-heading" id="currentCatHeading">푸딩허브</h2>
             </div>
             <div class="list-summary" id="listSummary"></div>
           </div>
@@ -1185,12 +1141,12 @@
     let githubDefaultAvatar = '';
     let currentGistId = null;
     let currentFileSha = null;
-    let selectedCategory = '전체';
+    let selectedCategory = null; // 처음엔 검색창 아래 목록을 비워두기 위해 null
     let activeEmbeddedApp = null;
     let searchQuery = '';
     let currentPage = 1;
     let fontScale = Number(localStorage.getItem(FONT_SCALE_KEY)) || 100;
-    let isCatCollapsed = localStorage.getItem(CAT_COLLAPSED_KEY) !== 'false';
+    let isCatCollapsed = localStorage.getItem(CAT_COLLAPSED_KEY) === 'true';
 
     function applyCatCollapseState() {
       const card = document.getElementById('categoryCard');
@@ -1278,7 +1234,8 @@
 
     function previewBannerUrl(val) {
       appearance.bannerUrl = val.trim();
-      document.getElementById('previewBannerBox').style.backgroundImage = appearance.bannerUrl
+      const pBanner = document.getElementById('previewBannerBox');
+      pBanner.style.backgroundImage = appearance.bannerUrl
         ? `url("${appearance.bannerUrl.replace(/"/g, '&quot;')}")`
         : `linear-gradient(135deg, #2c2c2c, ${appearance.colors.point})`;
       applyAppearance();
@@ -1302,7 +1259,8 @@
           }
           const canvas = document.createElement('canvas');
           canvas.width = w; canvas.height = h;
-          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
           cb(canvas.toDataURL('image/jpeg', quality));
         };
         img.src = e.target.result;
@@ -1393,7 +1351,12 @@
 
     window.addEventListener('scroll', () => {
       const dock = document.getElementById('floatingDock');
-      if (dock) dock.classList.toggle('visible', window.scrollY > 80);
+      if (!dock) return;
+      if (window.scrollY > 80) {
+        dock.classList.add('visible');
+      } else {
+        dock.classList.remove('visible');
+      }
     }, { passive: true });
 
     function scrollToTop() {
@@ -1597,8 +1560,9 @@
       searchQuery = input.value.trim();
       document.getElementById('hubSearchClearBtn').style.display = searchQuery ? 'block' : 'none';
       activeEmbeddedApp = null;
+      if (searchQuery && !selectedCategory) selectedCategory = '전체';
       currentPage = 1;
-      renderTopSubnav();
+      renderCategoryTabs();
       renderBoard();
     }
 
@@ -1607,7 +1571,6 @@
       searchQuery = '';
       document.getElementById('hubSearchClearBtn').style.display = 'none';
       currentPage = 1;
-      renderTopSubnav();
       renderBoard();
     }
 
@@ -1629,14 +1592,12 @@
       applyAppearance();
       applyCatCollapseState();
       renderCategoryTabs();
-      renderTopSubnav();
       renderBoard();
     }
 
     function renderCategoryTabs() {
       const tabsEl = document.getElementById('categoryTabs');
       const allTabs = ['전체', ...hubData.categories];
-      if (!allTabs.includes(selectedCategory)) selectedCategory = '전체';
 
       tabsEl.innerHTML = allTabs.map(cat => {
         const isRoot = cat === '전체';
@@ -1651,26 +1612,11 @@
       }).join('');
     }
 
-    /* 상단 메뉴: 중복 카테고리를 빼고 [전체] + [각 앱 페이지]만 간략하게 표시 */
-    function renderTopSubnav() {
-      const navEl = document.getElementById('topSubnavBar');
-      const allActive = !activeEmbeddedApp && selectedCategory === '전체';
-      const allBtn = `<button type="button" class="subnav-pill ${allActive ? 'active' : ''}" onclick="setCategory('전체')">전체</button>`;
-
-      const appBtns = hubData.apps.map(app => {
-        const isActive = activeEmbeddedApp && activeEmbeddedApp.id === app.id;
-        return `<button type="button" class="subnav-pill ${isActive ? 'active' : ''}" onclick="openAppPage(${app.id})">${escapeHtml(app.name)}</button>`;
-      }).join('');
-
-      navEl.innerHTML = `${allBtn}${appBtns}`;
-    }
-
     function setCategory(cat) {
       selectedCategory = cat;
       activeEmbeddedApp = null;
       currentPage = 1;
       renderCategoryTabs();
-      renderTopSubnav();
       renderBoard();
     }
 
@@ -1683,19 +1629,34 @@
       }
       activeEmbeddedApp = target;
       renderCategoryTabs();
-      renderTopSubnav();
       renderBoard();
+    }
+
+    /* iframe 내부에 중복 생성되는 글씨크기/위아래 버튼을 숨김 */
+    function hideInnerFloatingControls(iframeEl) {
+      try {
+        const doc = iframeEl.contentDocument || iframeEl.contentWindow.document;
+        if (!doc) return;
+        const style = doc.createElement('style');
+        style.textContent = `
+          #puddingFloatingDock, .floating-dock, .floating-top-bar, .scroll-top-btn,
+          [aria-label*="글씨"], [title*="글씨"], [title*="맨 위"], [title*="맨 아래"] {
+            display: none !important;
+          }
+        `;
+        doc.head.appendChild(style);
+      } catch (e) {}
     }
 
     function goToPage(page) {
       currentPage = page;
       renderBoard();
-      document.getElementById('topSubnavBar').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function renderPagination(totalPages) {
       const bar = document.getElementById('paginationBar');
-      if (activeEmbeddedApp || totalPages <= 1) {
+      if (activeEmbeddedApp || !selectedCategory || totalPages <= 1) {
         bar.innerHTML = '';
         return;
       }
@@ -1708,11 +1669,14 @@
     }
 
     function renderBoard() {
+      const boardCard = document.getElementById('mainBoardCard');
       const areaEl = document.getElementById('boardContentArea');
       const summaryEl = document.getElementById('listSummary');
       const headingEl = document.getElementById('currentCatHeading');
 
+      // 웹앱이 선택된 경우: 검색창 아래에 해당 웹앱 화면만 표시
       if (activeEmbeddedApp) {
+        boardCard.style.display = 'block';
         headingEl.textContent = activeEmbeddedApp.name;
         summaryEl.textContent = activeEmbeddedApp.url;
         document.getElementById('paginationBar').innerHTML = '';
@@ -1722,19 +1686,28 @@
             <div class="embedded-page-toolbar">
               <span>${escapeHtml(activeEmbeddedApp.desc)}</span>
               <div style="display:flex; gap:6px;">
-                <button type="button" class="mini-btn" onclick="setCategory('전체')">← 전체 목록</button>
+                <button type="button" class="mini-btn" onclick="resetBoardView()">닫기</button>
                 <a href="${escapeHtml(activeEmbeddedApp.url)}" class="mini-btn code" style="text-decoration:none;">새 창으로 열기 ↗</a>
               </div>
             </div>
-            <iframe src="${escapeHtml(activeEmbeddedApp.url)}" class="embedded-page-iframe" title="${escapeHtml(activeEmbeddedApp.name)}"></iframe>
+            <iframe id="embeddedAppFrame" src="${escapeHtml(activeEmbeddedApp.url)}" class="embedded-page-iframe" title="${escapeHtml(activeEmbeddedApp.name)}" onload="hideInnerFloatingControls(this)"></iframe>
           </div>
         `;
         return;
       }
 
+      // 기본 초기 화면에서는 검색창 아래 웹앱 목록을 숨겨 깔끔하게 유지
+      if (!selectedCategory && !searchQuery) {
+        boardCard.style.display = 'none';
+        areaEl.innerHTML = '';
+        document.getElementById('paginationBar').innerHTML = '';
+        return;
+      }
+
+      boardCard.style.display = 'block';
       const q = searchQuery.toLowerCase();
       const filtered = hubData.apps.filter(a => {
-        const matchCat = selectedCategory === '전체' || a.category === selectedCategory;
+        const matchCat = !selectedCategory || selectedCategory === '전체' || a.category === selectedCategory;
         const matchQuery = !q ||
           (a.name && a.name.toLowerCase().includes(q)) ||
           (a.desc && a.desc.toLowerCase().includes(q)) ||
@@ -1746,10 +1719,17 @@
       const totalPages = Math.max(1, Math.ceil(totalItems / APPS_PER_PAGE));
       if (currentPage > totalPages) currentPage = totalPages;
 
-      headingEl.textContent = selectedCategory === '전체' ? '분류 전체보기' : selectedCategory;
+      headingEl.textContent = selectedCategory === '전체' ? '분류 전체보기' : (selectedCategory || '검색 결과');
       summaryEl.textContent = totalItems > 0 ? `총 ${totalItems}개 · ${currentPage}/${totalPages} 페이지` : '';
 
-      if (pageItemsEmpty(filtered, q, areaEl)) return;
+      if (!filtered.length) {
+        const emptyText = q
+          ? `'<strong>${escapeHtml(searchQuery)}</strong>' 검색어와 일치하는 항목이 없습니다.`
+          : `<strong>${escapeHtml(selectedCategory)}</strong> 카테고리에 등록된 앱이 없습니다.`;
+        areaEl.innerHTML = `<div class="app-grid"><div class="empty-msg">${emptyText}</div></div>`;
+        document.getElementById('paginationBar').innerHTML = '';
+        return;
+      }
 
       const startIdx = (currentPage - 1) * APPS_PER_PAGE;
       const pageItems = filtered.slice(startIdx, startIdx + APPS_PER_PAGE);
@@ -1785,14 +1765,11 @@
       renderPagination(totalPages);
     }
 
-    function pageItemsEmpty(filtered, q, areaEl) {
-      if (filtered.length > 0) return false;
-      const emptyText = q
-        ? `'<strong>${escapeHtml(searchQuery)}</strong>' 검색어와 일치하는 항목이 없습니다.`
-        : `<strong>${escapeHtml(selectedCategory)}</strong> 카테고리에 등록된 앱이 없습니다.`;
-      areaEl.innerHTML = `<div class="app-grid"><div class="empty-msg">${emptyText}</div></div>`;
-      document.getElementById('paginationBar').innerHTML = '';
-      return true;
+    function resetBoardView() {
+      activeEmbeddedApp = null;
+      selectedCategory = null;
+      renderCategoryTabs();
+      renderBoard();
     }
 
     async function moveApp(id, direction) {
@@ -1801,7 +1778,6 @@
       const targetIdx = idx + direction;
       if (targetIdx < 0 || targetIdx >= hubData.apps.length) return;
       [hubData.apps[idx], hubData.apps[targetIdx]] = [hubData.apps[targetIdx], hubData.apps[idx]];
-      renderTopSubnav();
       renderBoard();
       await syncToGithub();
     }
@@ -1822,7 +1798,9 @@
       } else {
         document.getElementById('appModalTitle').textContent = '새 앱 카드 추가하기';
         document.getElementById('editAppId').value = '';
-        if (selectedCategory !== '전체' && hubData.categories.includes(selectedCategory)) catSelect.value = selectedCategory;
+        if (selectedCategory && selectedCategory !== '전체' && hubData.categories.includes(selectedCategory)) {
+          catSelect.value = selectedCategory;
+        }
         document.getElementById('appIconInput').value = '📱';
         document.getElementById('appNameInput').value = '';
         document.getElementById('appDescInput').value = '';
