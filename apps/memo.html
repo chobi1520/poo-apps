@@ -649,7 +649,7 @@
 
       <nav class="main-cat-tabs" aria-label="카테고리 메뉴">
         <button type="button" id="tabBtnMemo" class="cat-tab-btn active" onclick="switchMainCategory('memo')">📝 미니 블로그 </button>
-        <button type="button" id="tabBtnDday" class="cat-tab-btn" onclick="switchMainCategory('dday')">⏳ D-Day 달력</button>
+        <button type="button" id="tabBtnDday" class="cat-tab-btn" onclick="switchMainCategory('dday')">⏳ D-Day </button>
       </nav>
     </div>
   </header>
@@ -716,7 +716,7 @@
   </main>
 
   <!-- =================================================================
-       카테고리 2: 달력 & D-Day 보드
+       카테고리 2: D-Day 보드
        ================================================================= -->
   <main id="sectionDday" style="display:none;">
     <section class="card">
@@ -1413,7 +1413,7 @@
       await saveData();
     }
 
-    // D-Day 달력 & 보드
+    // D-Day & 보드
     function shiftMonth(delta) {
       const dt = new Date(viewYear, viewMonth + delta, 1);
       viewYear = dt.getFullYear();
