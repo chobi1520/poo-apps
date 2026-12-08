@@ -2089,7 +2089,7 @@
               <span>${escapeHtml(activeEmbeddedApp.desc)}</span>
               <div style="display:flex; gap:6px;">
                 <button type="button" class="mini-btn" onclick="resetBoardView()">닫기</button>
-                <a href="${escapeHtml(frameUrl)}" class="mini-btn code" style="text-decoration:none;">새 창으로 열기 ↗</a>
+                <a href="${escapeHtml(frameUrl)}" target="_blank" rel="noopener noreferrer" class="mini-btn code" style="text-decoration:none;">새 창으로 열기 ↗</a>
               </div>
             </div>
             <iframe id="embeddedAppFrame" src="${escapeHtml(frameUrl)}" class="embedded-page-iframe" title="${escapeHtml(activeEmbeddedApp.name)}" onload="hideInnerFloatingControls(this)"></iframe>
