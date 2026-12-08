@@ -636,7 +636,7 @@
 </head>
 <body>
 
-  <!-- 상단 고정 메뉴 (탭 전환 시 줄바꿈 방지) -->
+  <!-- 상단 고정 메뉴 -->
   <header class="sticky-nav">
     <div class="nav-inner">
       <div class="top-bar">
@@ -699,8 +699,7 @@
       <div class="card-head">
         <h2>📚 내 글 피드</h2>
       </div>
-      <input type="text" id="postSearchInput" class="input-box" placeholder="🔍 제목, 본문, 태그 검색..." oninput="onPostSearch()" />
-      <div id="postCountSummary" style="font-size:0.78rem; color:var(--muted); margin-top:10px;"></div>
+      <div id="postCountSummary" style="font-size:0.78rem; color:var(--muted);"></div>
       <div class="post-list" id="postList"></div>
       <nav class="pagination-bar" id="postPagination" aria-label="글 페이지 이동"></nav>
     </section>
@@ -1221,11 +1220,6 @@
       }
     }
 
-    function onPostSearch() {
-      postPage = 1;
-      renderPosts();
-    }
-
     function goPostPage(p) {
       postPage = p;
       renderPosts();
@@ -1233,20 +1227,13 @@
     }
 
     function renderPosts() {
-      const q = (document.getElementById('postSearchInput').value || '').trim().toLowerCase();
-      const filtered = appData.posts.filter(p => {
-        if (!q) return true;
-        return (p.title && p.title.toLowerCase().includes(q)) ||
-               (p.body && p.body.toLowerCase().includes(q)) ||
-               (p.tags && p.tags.toLowerCase().includes(q));
-      });
-
-      const totalCount = filtered.length;
+      const allPosts = appData.posts || [];
+      const totalCount = allPosts.length;
       const totalPages = Math.max(1, Math.ceil(totalCount / POSTS_PER_PAGE));
       if (postPage > totalPages) postPage = totalPages;
 
       const startIdx = (postPage - 1) * POSTS_PER_PAGE;
-      const pageSlice = filtered.slice(startIdx, startIdx + POSTS_PER_PAGE);
+      const pageSlice = allPosts.slice(startIdx, startIdx + POSTS_PER_PAGE);
 
       document.getElementById('postCountSummary').textContent = totalCount > 0
         ? `총 ${totalCount}편 (${postPage} / ${totalPages} 페이지 · 페이지당 최대 ${POSTS_PER_PAGE}편)`
