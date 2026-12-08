@@ -246,37 +246,20 @@
       transition: width 0.3s ease;
     }
 
-    /* 웹사이트 & 구글 시트 임베드 프레임 */
-    .url-bar {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
+    /* 고정 임베드 프레임 */
     .embed-frame {
       width: 100%;
-      height: 72vh;
-      min-height: 480px;
+      height: 75vh;
+      min-height: 500px;
       border: 1px solid var(--border);
       border-radius: 12px;
       background: #fff;
-    }
-
-    .empty-guide {
-      background: var(--sub);
-      border-radius: 12px;
-      padding: 28px 16px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.88rem;
-      line-height: 1.65;
     }
   </style>
 </head>
 <body>
 
-  <!-- 상단 고정 메뉴 (가챠 → 이벤트 → 효율곡 순, 새로고침 및 함께보기 제거) -->
+  <!-- 상단 고정 메뉴 (가챠 → 이벤트 → 효율곡 순) -->
   <header class="sticky-nav">
     <div class="nav-inner">
       <div class="top-bar">
@@ -329,44 +312,44 @@
     </section>
   </main>
 
-  <!-- 2. 이벤트 계산기 웹사이트 -->
+  <!-- 2. 이벤트 계산기 웹사이트 (고정 주소) -->
   <main id="sec-event" style="display:none;">
     <section class="card">
       <div class="card-head">
-        <h2>🎯 이벤트 계산기 웹사이트</h2>
-        <a id="eventOpenExt" href="https://es-calc.pages.dev/" target="_blank" rel="noopener noreferrer" class="btn-chip primary">새 탭에서 열기 ↗</a>
+        <h2>🎯 이벤트 계산기</h2>
+        <a href="https://s-asakoto.github.io/es-calc/music.html?lang=ko" target="_blank" rel="noopener noreferrer" class="btn-chip primary">새 탭에서 열기 ↗</a>
       </div>
 
-      <form class="url-bar" onsubmit="saveEventUrl(event)">
-        <input type="url" id="inEventUrl" class="input-box" style="flex:1; min-width:200px;" placeholder="https://es-calc.pages.dev/" required />
-        <button type="submit" class="btn-chip">주소 적용</button>
-      </form>
-
-      <iframe id="eventFrame" class="embed-frame" src="https://es-calc.pages.dev/" title="이벤트 계산기 웹사이트" loading="lazy"></iframe>
+      <iframe
+        class="embed-frame"
+        src="https://s-asakoto.github.io/es-calc/music.html?lang=ko"
+        title="앙스타 이벤트 계산기"
+        loading="lazy">
+      </iframe>
     </section>
   </main>
 
-  <!-- 3. 효율곡 구글 시트 -->
+  <!-- 3. 효율곡 구글 시트 (고정 주소) -->
   <main id="sec-song" style="display:none;">
     <section class="card">
       <div class="card-head">
-        <h2>🎵 효율곡 구글 시트</h2>
-        <a id="sheetOpenExt" href="#" target="_blank" rel="noopener noreferrer" class="btn-chip primary" style="display:none;">구글 시트 앱으로 열기 ↗</a>
+        <h2>🎵 효율곡 시트</h2>
+        <a href="https://docs.google.com/spreadsheets/d/1CQfTWVZnS_1sYknnFBvqM8ovT7X3ajb2qJDkKubl9ZY/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="btn-chip primary">구글 시트 앱으로 열기 ↗</a>
       </div>
 
-      <form class="url-bar" onsubmit="saveSheetUrl(event)">
-        <input type="url" id="inSheetUrl" class="input-box" style="flex:1; min-width:200px;" placeholder="https://docs.google.com/spreadsheets/d/..." required />
-        <button type="submit" class="btn-chip primary">시트 연결</button>
-      </form>
-
-      <div id="sheetContainer"></div>
+      <iframe
+        class="embed-frame"
+        src="https://docs.google.com/spreadsheets/d/1CQfTWVZnS_1sYknnFBvqM8ovT7X3ajb2qJDkKubl9ZY/preview"
+        title="앙스타 효율곡 구글 시트"
+        loading="lazy">
+      </iframe>
     </section>
   </main>
 
   <script>
     const TOKEN_STORAGE_KEY = 'gh_app_studio_pat_v1';
     const GIST_FILENAME = 'my-enstars-calc-data.json';
-    const GIST_DESC = 'Ensemble Stars Music Calc & Links Data';
+    const GIST_DESC = 'Ensemble Stars Music Calc Data';
 
     const githubToken = localStorage.getItem(TOKEN_STORAGE_KEY) || '';
     let currentGistId = null;
@@ -376,9 +359,7 @@
       dia: 35000,
       singleTicket: 10,
       tenTicket: 1,
-      targetPulls: 300,
-      eventUrl: 'https://es-calc.pages.dev/',
-      sheetUrl: ''
+      targetPulls: 300
     };
 
     function switchTab(tab) {
@@ -411,7 +392,7 @@
     }
 
     async function initApp() {
-      const local = localStorage.getItem('enstars_calc_v3');
+      const local = localStorage.getItem('enstars_calc_fixed_v1');
       if (local) {
         try { appState = { ...appState, ...JSON.parse(local) }; } catch (e) {}
       }
@@ -447,18 +428,12 @@
       document.getElementById('inTenTicket').value = appState.tenTicket;
       document.getElementById('inTargetPulls').value = appState.targetPulls;
 
-      document.getElementById('inEventUrl').value = appState.eventUrl || 'https://es-calc.pages.dev/';
-      applyEventUrl(appState.eventUrl || 'https://es-calc.pages.dev/');
-
-      document.getElementById('inSheetUrl').value = appState.sheetUrl || '';
-      renderSheetView();
-
       calcGacha();
     }
 
     let saveTimer = null;
     function saveState() {
-      localStorage.setItem('enstars_calc_v3', JSON.stringify(appState));
+      localStorage.setItem('enstars_calc_fixed_v1', JSON.stringify(appState));
       if (!githubToken || !currentGistId) return;
       clearTimeout(saveTimer);
       saveTimer = setTimeout(async () => {
@@ -501,64 +476,6 @@
       `;
 
       saveState();
-    }
-
-    function applyEventUrl(url) {
-      document.getElementById('eventFrame').src = url;
-      document.getElementById('eventOpenExt').href = url;
-    }
-
-    function saveEventUrl(e) {
-      e.preventDefault();
-      const url = document.getElementById('inEventUrl').value.trim();
-      if (!url) return;
-      appState.eventUrl = url;
-      applyEventUrl(url);
-      saveState();
-    }
-
-    function normalizeGoogleSheetEmbedUrl(rawUrl) {
-      const url = (rawUrl || '').trim();
-      if (!url) return '';
-      // Google Sheets 편집/공유 주소를 임베드 가능한 형태로 정리
-      if (url.includes('docs.google.com/spreadsheets/d/')) {
-        const base = url.split('/edit')[0].split('/view')[0].split('?')[0];
-        return `${base}/preview`;
-      }
-      return url;
-    }
-
-    function saveSheetUrl(e) {
-      e.preventDefault();
-      const url = document.getElementById('inSheetUrl').value.trim();
-      appState.sheetUrl = url;
-      renderSheetView();
-      saveState();
-    }
-
-    function renderSheetView() {
-      const box = document.getElementById('sheetContainer');
-      const extBtn = document.getElementById('sheetOpenExt');
-      const rawUrl = (appState.sheetUrl || '').trim();
-
-      if (!rawUrl) {
-        extBtn.style.display = 'none';
-        box.innerHTML = `
-          <div class="empty-guide">
-            위 입력칸에 본인의 <strong>구글 시트 URL</strong>을 붙여넣고 <strong>[시트 연결]</strong>을 누르면<br />
-            이 화면 안에서 효율곡 시트를 바로 확인하고 새 탭으로도 열 수 있습니다.
-          </div>
-        `;
-        return;
-      }
-
-      extBtn.style.display = 'inline-block';
-      extBtn.href = rawUrl;
-      const embedUrl = normalizeGoogleSheetEmbedUrl(rawUrl);
-
-      box.innerHTML = `
-        <iframe class="embed-frame" src="${embedUrl}" title="효율곡 구글 시트" loading="lazy"></iframe>
-      `;
     }
 
     initApp();
