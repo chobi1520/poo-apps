@@ -22,21 +22,6 @@
       --radius: 16px;
     }
 
-    body.dark {
-      --bg: #11131a;
-      --card: #1b1e29;
-      --sub: #252938;
-      --text: #f3f5fa;
-      --muted: #9aa3b8;
-      --border: #2e3346;
-      --accent: #4dabf7;
-      --accent-soft: rgba(77, 171, 247, 0.16);
-      --green: #20c997;
-      --green-soft: rgba(32, 201, 151, 0.16);
-      --warn: #fcc419;
-      --danger: #ff6b6b;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -56,7 +41,6 @@
       line-height: 1.58;
       padding-bottom: 64px;
       overflow-x: clip;
-      transition: background-color 0.2s, color 0.2s;
     }
 
     header.sticky-nav {
@@ -252,7 +236,6 @@
       </div>
       <div style="display:flex; gap:6px; flex-shrink:0;">
         <button type="button" class="btn-chip primary" onclick="refreshAllStats()">↻ 새로고침</button>
-        <button type="button" class="btn-chip" onclick="toggleDark()">🌓</button>
       </div>
     </div>
   </header>
@@ -448,7 +431,16 @@
     }
 
     function syncHubFontScale() {
-      const rawScale = Number(localStorage.getItem(FONT_SCALE_KEY)) || 100;
+      let rawScale = Number(localStorage.getItem(FONT_SCALE_KEY)) || 0;
+      if (!rawScale && window.parent && window.parent !== window) {
+        try {
+          rawScale = Number(window.parent.localStorage.getItem(FONT_SCALE_KEY)) || 100;
+        } catch (e) {
+          rawScale = 100;
+        }
+      }
+      if (!rawScale) rawScale = 100;
+
       const clampedScale = Math.min(135, Math.max(75, rawScale));
       if (clampedScale === lastAppliedFontScale) return;
 
@@ -474,12 +466,6 @@
           ro.observe(document.body);
         }
       });
-    }
-
-    function toggleDark() {
-      document.body.classList.toggle('dark');
-      localStorage.setItem('monitor_dark_v1', document.body.classList.contains('dark') ? '1' : '0');
-      setTimeout(notifyParentFrameResize, 60);
     }
 
     function formatSizeKb(kb) {
@@ -690,9 +676,6 @@
       checkGeminiStats();
     }
 
-    if (localStorage.getItem('monitor_dark_v1') === '1') {
-      document.body.classList.add('dark');
-    }
     refreshAllStats();
   </script>
 </body>
