@@ -590,10 +590,10 @@
 
     /* 선택된 페이지 임베드 뷰어 */
     .embedded-page-frame-wrap {
-      border: 1px solid var(--border-light);
-      border-radius: 14px;
+      border: none;
+      border-radius: 12px;
       overflow: hidden;
-      background: var(--card-bg);
+      background: transparent;
       width: 100%;
     }
 
@@ -612,10 +612,12 @@
     .embedded-page-iframe {
       width: 100%;
       max-width: 100%;
-      height: 1250px;
+      min-height: 420px;
+      height: 500px;
       border: none;
       display: block;
-      background: var(--card-bg);
+      overflow: hidden;
+      background: transparent;
     }
 
     .card-controls {
@@ -1719,18 +1721,57 @@
       renderBoard();
     }
 
-    function hideInnerFloatingControls(iframeEl) {
+function hideInnerFloatingControls(iframeEl) {
       try {
         const doc = iframeEl.contentDocument || iframeEl.contentWindow.document;
         if (!doc) return;
+
+        // 1. 내부 스크롤바, 중복 플로팅 버튼, 과한 상단 여백 제거
         const style = doc.createElement('style');
         style.textContent = `
+          html, body {
+            overflow-y: hidden !important;
+            height: auto !important;
+            min-height: 0 !important;
+            background: transparent !important;
+          }
+          body {
+            padding-top: 4px !important;
+            padding-bottom: 16px !important;
+          }
           #puddingFloatingDock, .floating-dock, .floating-top-bar, .scroll-top-btn,
+          .back-btn, a[href$="../index.html"], a[href$="/index.html"],
           [aria-label*="글씨"], [title*="글씨"], [title*="맨 위"], [title*="맨 아래"] {
             display: none !important;
           }
         `;
         doc.head.appendChild(style);
+
+        // 2. 텍스트에 '허브'가 들어간 뒤로가기 버튼 자동 숨김 (예: '← 허브')
+        doc.querySelectorAll('a, button').forEach(el => {
+          const txt = (el.textContent || '').trim();
+          if (txt === '← 허브' || txt === '허브' || txt === '허브로' || txt.includes('← 허브')) {
+            el.style.display = 'none';
+          }
+        });
+
+        // 3. 내용 길이에 맞춰 iframe 높이 실시간 자동 조절 (이중 스크롤 제거)
+        const syncHeight = () => {
+          const h = Math.max(
+            doc.body ? doc.body.scrollHeight : 0,
+            doc.documentElement ? doc.documentElement.scrollHeight : 0
+          );
+          if (h > 0) iframeEl.style.height = (h + 24) + 'px';
+        };
+
+        syncHeight();
+        setTimeout(syncHeight, 300);
+        setTimeout(syncHeight, 1000);
+
+        if (window.ResizeObserver && doc.body) {
+          const ro = new ResizeObserver(syncHeight);
+          ro.observe(doc.body);
+        }
       } catch (e) {}
     }
 
