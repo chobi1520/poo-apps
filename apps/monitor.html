@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>📊 GitHub &amp; 이미지 API 한도 모니터</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --sub: #eef1f6;
+      --text: #191f28;
+      --muted: #6b7684;
+      --border: #e5e8eb;
+      --accent: #3182f6;
+      --accent-soft: #e8f3ff;
+      --green: #0ca678;
+      --green-soft: #e6fcf5;
+      --warn: #f59f00;
+      --danger: #f04452;
+      --radius: 16px;
+    }
+
+    body.dark {
+      --bg: #11131a;
+      --card: #1b1e29;
+      --sub: #252938;
+      --text: #f3f5fa;
+      --muted: #9aa3b8;
+      --border: #2e3346;
+      --accent: #4dabf7;
+      --accent-soft: rgba(77, 171, 247, 0.16);
+      --green: #20c997;
+      --green-soft: rgba(32, 201, 151, 0.16);
+      --warn: #fcc419;
+      --danger: #ff6b6b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.58;
+      padding-bottom: 84px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    header.sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+    }
+
+    .nav-inner {
+      max-width: 740px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-chip {
+      text-decoration: none;
+      background: var(--sub);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .btn-chip.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    main {
+      max-width: 740px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-head h2 {
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+
+    .status-pill {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: var(--sub);
+      color: var(--muted);
+    }
+
+    .status-pill.ok {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .status-pill.warn {
+      background: rgba(245, 159, 0, 0.16);
+      color: var(--warn);
+    }
+
+    .status-pill.err {
+      background: rgba(240, 68, 82, 0.16);
+      color: var(--danger);
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .metric-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .metric-box {
+      background: var(--sub);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+
+    .metric-box span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .metric-box strong {
+      font-size: 1.02rem;
+      font-weight: 800;
+    }
+
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .bar-track {
+      height: 10px;
+      background: var(--sub);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 99px;
+      transition: width 0.35s ease;
+    }
+
+    .bar-fill.green {
+      background: var(--green);
+    }
+
+    .info-note {
+      background: var(--sub);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 10px;
+      line-height: 1.55;
+    }
+
+    .input-box {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--sub);
+      color: var(--text);
+      font-size: 0.86rem;
+      outline: none;
+      margin-bottom: 8px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="sticky-nav">
+    <div class="nav-inner">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <a href="../index.html" class="btn-chip">← 허브</a>
+        <strong style="font-size:0.96rem;">📊 저장소 &amp; API 한도 모니터</strong>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button type="button" class="btn-chip primary" onclick="refreshAllStats()">↻ 새로고침</button>
+        <button type="button" class="btn-chip" onclick="toggleDark()">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. GitHub 저장소 용량 & 상태 -->
+    <section class="card">
+      <div class="card-head">
+        <h2>📦 GitHub 저장소 용량</h2>
+        <span class="status-pill" id="repoStatusPill">확인 전</span>
+      </div>
+
+      <div class="metric-grid">
+        <div class="metric-box">
+          <span>대상 저장소</span>
+          <strong id="repoFullName">-</strong>
+        </div>
+        <div class="metric-box">
+          <span>현재 저장소 크기</span>
+          <strong id="repoSizeText">-</strong>
+        </div>
+        <div class="metric-box">
+          <span>Gist 데이터 개수</span>
+          <strong id="gistCountText">-</strong>
+        </div>
+        <div class="metric-box">
+          <span>마지막 푸시 시각</span>
+          <strong id="repoUpdatedText" style="font-size:0.86rem;">-</strong>
+        </div>
+      </div>
+
+      <div class="bar-head">
+        <span>GitHub Pages 권장 용량(1 GB) 대비 사용률</span>
+        <span id="repoPctText">0%</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill" id="repoUsageBar" style="width:0%;"></div>
+      </div>
+
+      <div class="info-note">
+        💡 GitHub Pages 사이트는 <strong>최대 1 GB</strong>까지 권장되며, 일반 단일 HTML 웹앱 수십 개는 보통 1~5 MB 이내로 여유가 매우 넉넉합니다.
+      </div>
+    </section>
+
+    <!-- 2. GitHub 토큰 한도 & 만료일 -->
+    <section class="card">
+      <div class="card-head">
+        <h2>🔑 GitHub API 호출 한도 &amp; 토큰 상태</h2>
+        <span class="status-pill" id="tokenStatusPill">확인 전</span>
+      </div>
+
+      <div class="metric-grid">
+        <div class="metric-box">
+          <span>시간당 남은 호출 횟수</span>
+          <strong id="rateRemainText">-</strong>
+        </div>
+        <div class="metric-box">
+          <span>한도 초기화(리셋) 시각</span>
+          <strong id="rateResetText">-</strong>
+        </div>
+        <div class="metric-box">
+          <span>토큰 만료 예정일</span>
+          <strong id="tokenExpireText" style="font-size:0.88rem;">-</strong>
+        </div>
+        <div class="metric-box">
+          <span>연결된 GitHub 계정</span>
+          <strong id="ghUserText">-</strong>
+        </div>
+      </div>
+
+      <div class="bar-head">
+        <span>시간당 API 잔여량</span>
+        <span id="ratePctText">-</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill green" id="rateRemainBar" style="width:0%;"></div>
+      </div>
+    </section>
+
+    <!-- 3. ImgBB 무료 이미지 API 상태 & 한도 -->
+    <section class="card">
+      <div class="card-head">
+        <h2>🖼️ ImgBB 이미지 API 상태 &amp; 한도</h2>
+        <span class="status-pill" id="imgbbStatusPill">미설정</span>
+      </div>
+
+      <div class="metric-grid">
+        <div class="metric-box">
+          <span>API 키 등록 여부</span>
+          <strong id="imgbbKeyState">-</strong>
+        </div>
+        <div class="metric-box">
+          <span>무료 플랜 용량/보관 한도</span>
+          <strong>장당 32MB · 무제한</strong>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:8px; margin-bottom:4px;">
+        <button type="button" class="btn-chip" onclick="testImgbbConnection()">🧪 ImgBB 연결 테스트</button>
+        <a href="https://api.imgbb.com/" target="_blank" rel="noopener noreferrer" class="btn-chip">🔑 ImgBB 대시보드</a>
+      </div>
+
+      <div class="info-note" id="imgbbNoteText">
+        ℹ️ ImgBB 무료 API는 응답 헤더로 잔여 호출 횟수를 제공하지 않으며, <strong>이미지 1장당 최대 32MB · 총 저장 용량 무제한(영구 보관)</strong>으로 이용할 수 있습니다. 단시간 내 연속 대량 업로드 시 일시적 속도 제한이 걸릴 수 있습니다.
+      </div>
+    </section>
+
+    <!-- 4. 토큰 및 저장소 경로 직접 설정 -->
+    <section class="card">
+      <div class="card-head">
+        <h2>⚙️ 연동 키 &amp; 저장소 설정</h2>
+      </div>
+      <form onsubmit="saveMonitorSettings(event)">
+        <label class="form-label">GitHub 저장소 (소유자/저장소명)</label>
+        <input type="text" id="inRepoPath" class="input-box" placeholder="예: ono-repo/ono-apps" required />
+
+        <label class="form-label">GitHub Personal Access Token (PAT)</label>
+        <input type="password" id="inGhToken" class="input-box" placeholder="ghp_... 또는 github_pat_..." />
+
+        <label class="form-label">ImgBB 무료 API Key</label>
+        <input type="password" id="inImgbbKey" class="input-box" placeholder="ImgBB API 키 입력" />
+
+        <button type="submit" class="btn-chip primary" style="width:100%; padding:11px; font-size:0.88rem;">설정 저장 후 다시 조회</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const GH_TOKEN_KEY = 'gh_app_studio_pat_v1';
+    const IMGBB_KEY = 'imgbb_free_api_key_v1';
+    const REPO_PATH_KEY = 'gh_app_studio_repo_path_v1';
+
+    let ghToken = localStorage.getItem(GH_TOKEN_KEY) || '';
+    let imgbbKey = localStorage.getItem(IMGBB_KEY) || '';
+    let repoPath = localStorage.getItem(REPO_PATH_KEY) || 'ono-repo/ono-apps';
+
+    function toggleDark() {
+      document.body.classList.toggle('dark');
+      localStorage.setItem('monitor_dark_v1', document.body.classList.contains('dark') ? '1' : '0');
+    }
+
+    function formatSizeKb(kb) {
+      if (kb < 1024) return `${kb.toLocaleString()} KB`;
+      const mb = kb / 1024;
+      if (mb < 1024) return `${mb.toFixed(2)} MB (${kb.toLocaleString()} KB)`;
+      return `${(mb / 1024).toFixed(2)} GB`;
+    }
+
+    function formatKoreanDateTime(isoOrUnix) {
+      const dt = typeof isoOrUnix === 'number' ? new Date(isoOrUnix * 1000) : new Date(isoOrUnix);
+      if (Number.isNaN(dt.getTime())) return '-';
+      return `${dt.getMonth() + 1}/${dt.getDate()} ${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
+    }
+
+    async function checkGitHubStats() {
+      const repoPill = document.getElementById('repoStatusPill');
+      const tokenPill = document.getElementById('tokenStatusPill');
+      document.getElementById('repoFullName').textContent = repoPath;
+
+      const headers = { 'Accept': 'application/vnd.github+json' };
+      if (ghToken) headers['Authorization'] = `Bearer ${ghToken}`;
+
+      try {
+        // 1. 저장소 용량 조회
+        const repoRes = await fetch(`https://api.github.com/repos/${repoPath}`, { headers });
+        if (repoRes.ok) {
+          const repoData = await repoRes.json();
+          const sizeKb = repoData.size || 0;
+          const limitKb = 1024 * 1024; // 1GB = 1,048,576 KB
+          const pct = Math.min(100, (sizeKb / limitKb) * 100);
+
+          document.getElementById('repoSizeText').textContent = formatSizeKb(sizeKb);
+          document.getElementById('repoUpdatedText').textContent = formatKoreanDateTime(repoData.pushed_at);
+          document.getElementById('repoPctText').textContent = `${pct.toFixed(2)}%`;
+          document.getElementById('repoUsageBar').style.width = `${Math.max(1, pct)}%`;
+
+          repoPill.textContent = repoData.private ? '● 비공개 저장소' : '● 공개 저장소';
+          repoPill.className = 'status-pill ok';
+        } else {
+          repoPill.textContent = '⚠️ 저장소 조회 실패';
+          repoPill.className = 'status-pill err';
+          document.getElementById('repoSizeText').textContent = '권한 또는 경로 확인';
+        }
+
+        // 2. API 호출 한도 & 토큰 만료일 조회
+        const rateRes = await fetch('https://api.github.com/rate_limit', { headers });
+        const expireHeader = rateRes.headers.get('GitHub-Authentication-Token-Expiration');
+        const rateData = await rateRes.json();
+
+        if (rateData && rateData.resources && rateData.resources.core) {
+          const core = rateData.resources.core;
+          const remPct = core.limit > 0 ? Math.round((core.remaining / core.limit) * 100) : 0;
+
+          document.getElementById('rateRemainText').textContent = `${core.remaining.toLocaleString()} / ${core.limit.toLocaleString()}회`;
+          document.getElementById('rateResetText').textContent = formatKoreanDateTime(core.reset);
+          document.getElementById('ratePctText').textContent = `${remPct}% 남음`;
+          document.getElementById('rateRemainBar').style.width = `${remPct}%`;
+        }
+
+        if (!ghToken) {
+          tokenPill.textContent = '● 토큰 미등록 (비로그인 60회 한도)';
+          tokenPill.className = 'status-pill warn';
+          document.getElementById('tokenExpireText').textContent = '토큰 없음';
+          document.getElementById('ghUserText').textContent = '비로그인';
+          document.getElementById('gistCountText').textContent = '토큰 필요';
+        } else if (rateRes.ok) {
+          tokenPill.textContent = '● 정상 인증됨';
+          tokenPill.className = 'status-pill ok';
+          document.getElementById('tokenExpireText').textContent = expireHeader
+            ? expireHeader.split(' ')[0]
+            : '만료 없음 (무기한)';
+
+          // 로그인 사용자 및 Gist 개수 조회
+          const [userRes, gistsRes] = await Promise.all([
+            fetch('https://api.github.com/user', { headers }),
+            fetch('https://api.github.com/gists?per_page=100', { headers })
+          ]);
+          if (userRes.ok) {
+            const u = await userRes.json();
+            document.getElementById('ghUserText').textContent = `@${u.login}`;
+          }
+          if (gistsRes.ok) {
+            const gList = await gistsRes.json();
+            document.getElementById('gistCountText').textContent = `${gList.length}개 저장 중`;
+          }
+        } else {
+          tokenPill.textContent = '✕ 토큰 만료 또는 오류';
+          tokenPill.className = 'status-pill err';
+          document.getElementById('tokenExpireText').textContent = '재발급 필요';
+          document.getElementById('ghUserText').textContent = '인증 실패';
+        }
+      } catch (e) {
+        repoPill.textContent = '⚠️ 네트워크 오류';
+        repoPill.className = 'status-pill err';
+      }
+    }
+
+    function renderImgbbCard() {
+      const pill = document.getElementById('imgbbStatusPill');
+      const stateEl = document.getElementById('imgbbKeyState');
+      if (imgbbKey) {
+        pill.textContent = '● API 키 등록됨';
+        pill.className = 'status-pill ok';
+        stateEl.textContent = `등록 완료 (${imgbbKey.slice(0, 4)}••••)`;
+      } else {
+        pill.textContent = '● 미설정';
+        pill.className = 'status-pill warn';
+        stateEl.textContent = '미등록 (기기 내 압축 사용 중)';
+      }
+    }
+
+    // 1x1 투명 PNG로 ImgBB API 키 유효성 즉시 점검
+    async function testImgbbConnection() {
+      if (!imgbbKey) {
+        alert('먼저 아래 [연동 키 설정]에 ImgBB API 키를 입력하고 저장해 주세요.');
+        return;
+      }
+      const pill = document.getElementById('imgbbStatusPill');
+      pill.textContent = '↻ 테스트 중...';
+      try {
+        const tinyPngBase64 = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
+        const fd = new FormData();
+        fd.append('image', tinyPngBase64);
+        fd.append('expiration', '60'); // 60초 후 자동 삭제되는 테스트 이미지
+
+        const res = await fetch(`https://api.imgbb.com/1/upload?key=${encodeURIComponent(imgbbKey)}`, {
+          method: 'POST',
+          body: fd
+        });
+        const data = await res.json();
+        if (data && data.success) {
+          pill.textContent = '● 정상 작동 확인됨';
+          pill.className = 'status-pill ok';
+          alert('✅ ImgBB API 키가 정상적으로 작동합니다!');
+        } else {
+          pill.textContent = '✕ 키 오류 또는 한도 초과';
+          pill.className = 'status-pill err';
+          alert(`⚠️ ImgBB 응답 오류: ${data?.error?.message || 'API 키를 확인해 주세요.'}`);
+        }
+      } catch (e) {
+        pill.textContent = '⚠️ 연결 실패';
+        pill.className = 'status-pill err';
+      }
+    }
+
+    function saveMonitorSettings(e) {
+      e.preventDefault();
+      repoPath = document.getElementById('inRepoPath').value.trim();
+      ghToken = document.getElementById('inGhToken').value.trim();
+      imgbbKey = document.getElementById('inImgbbKey').value.trim();
+
+      localStorage.setItem(REPO_PATH_KEY, repoPath);
+      localStorage.setItem(GH_TOKEN_KEY, ghToken);
+      localStorage.setItem(IMGBB_KEY, imgbbKey);
+
+      refreshAllStats();
+      alert('✅ 설정이 저장되었습니다.');
+    }
+
+    function refreshAllStats() {
+      document.getElementById('inRepoPath').value = repoPath;
+      document.getElementById('inGhToken').value = ghToken;
+      document.getElementById('inImgbbKey').value = imgbbKey;
+      renderImgbbCard();
+      checkGitHubStats();
+    }
+
+    if (localStorage.getItem('monitor_dark_v1') === '1') {
+      document.body.classList.add('dark');
+    }
+    refreshAllStats();
+  </script>
+</body>
+</html>
