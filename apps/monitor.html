@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>📊 GitHub &amp; 이미지 API 한도 모니터</title>
   <style>
     :root {
@@ -258,7 +259,7 @@
       <div class="metric-grid">
         <div class="metric-box">
           <span>대상 저장소</span>
-          <strong id="repoFullName">-</strong>
+          <strong id="repoFullName">chobi1520/poo-apps</strong>
         </div>
         <div class="metric-box">
           <span>현재 저장소 크기</span>
@@ -357,7 +358,7 @@
       </div>
       <form onsubmit="saveMonitorSettings(event)">
         <label class="form-label">GitHub 저장소 (소유자/저장소명)</label>
-        <input type="text" id="inRepoPath" class="input-box" placeholder="예: ono-repo/ono-apps" required />
+        <input type="text" id="inRepoPath" class="input-box" value="chobi1520/poo-apps" placeholder="chobi1520/poo-apps" required />
 
         <label class="form-label">GitHub Personal Access Token (PAT)</label>
         <input type="password" id="inGhToken" class="input-box" placeholder="ghp_... 또는 github_pat_..." />
@@ -374,10 +375,16 @@
     const GH_TOKEN_KEY = 'gh_app_studio_pat_v1';
     const IMGBB_KEY = 'imgbb_free_api_key_v1';
     const REPO_PATH_KEY = 'gh_app_studio_repo_path_v1';
+    const DEFAULT_REPO_PATH = 'chobi1520/poo-apps';
 
     let ghToken = localStorage.getItem(GH_TOKEN_KEY) || '';
     let imgbbKey = localStorage.getItem(IMGBB_KEY) || '';
-    let repoPath = localStorage.getItem(REPO_PATH_KEY) || 'ono-repo/ono-apps';
+    let savedRepo = localStorage.getItem(REPO_PATH_KEY);
+    if (!savedRepo || savedRepo === 'ono-repo/ono-apps') {
+      savedRepo = DEFAULT_REPO_PATH;
+      localStorage.setItem(REPO_PATH_KEY, DEFAULT_REPO_PATH);
+    }
+    let repoPath = savedRepo;
 
     function toggleDark() {
       document.body.classList.toggle('dark');
@@ -455,7 +462,6 @@
             ? expireHeader.split(' ')[0]
             : '만료 없음 (무기한)';
 
-          // 로그인 사용자 및 Gist 개수 조회
           const [userRes, gistsRes] = await Promise.all([
             fetch('https://api.github.com/user', { headers }),
             fetch('https://api.github.com/gists?per_page=100', { headers })
@@ -494,7 +500,6 @@
       }
     }
 
-    // 1x1 투명 PNG로 ImgBB API 키 유효성 즉시 점검
     async function testImgbbConnection() {
       if (!imgbbKey) {
         alert('먼저 아래 [연동 키 설정]에 ImgBB API 키를 입력하고 저장해 주세요.');
@@ -506,7 +511,7 @@
         const tinyPngBase64 = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
         const fd = new FormData();
         fd.append('image', tinyPngBase64);
-        fd.append('expiration', '60'); // 60초 후 자동 삭제되는 테스트 이미지
+        fd.append('expiration', '60');
 
         const res = await fetch(`https://api.imgbb.com/1/upload?key=${encodeURIComponent(imgbbKey)}`, {
           method: 'POST',
@@ -530,7 +535,7 @@
 
     function saveMonitorSettings(e) {
       e.preventDefault();
-      repoPath = document.getElementById('inRepoPath').value.trim();
+      repoPath = document.getElementById('inRepoPath').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\.git$/, '');
       ghToken = document.getElementById('inGhToken').value.trim();
       imgbbKey = document.getElementById('inImgbbKey').value.trim();
 
