@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:21:50",
+  "updatedAt": "2026. 12. 10. 오전 2:22:48",
   "autoSave": {
     "screen": "play",
     "day": 13,
-    "ap": 2,
+    "ap": 1,
     "stats": {
       "obsession": 20,
       "affection": 20,
       "confusion": 20,
-      "suspicion": 8
+      "suspicion": 7
     },
     "counts": {
       "lie": 15,
       "care": 1,
       "talk": 5,
-      "inspect": 16,
+      "inspect": 17,
       "intimate": 0
     },
     "flags": {
@@ -26,30 +26,30 @@
       "d11": true,
       "d12": true
     },
-    "shuichiExpr": "wary",
+    "shuichiExpr": "confused",
     "omaExpr": "grin",
-    "currentSceneId": "lie_4",
+    "currentSceneId": "insp_5",
     "queue": [
       {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "wary",
-        "oma": "grin",
-        "text": "어제 자면서 사이하라쨩이 뭐라고 잠꼬대했는지 알아?\n(사이하라 흉내) “오마 군에게 사랑받지 못하면 죽어버릴 거야~!” 라고 울먹였다니까!"
-      },
-      {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
+        "speaker": "지문",
+        "type": "narr",
         "shuichi": "confused",
         "oma": "grin",
-        "text": "……그런 얘기는 한 적 없어. 언제나 있는 오마 군의 거짓말이겠지."
+        "text": "침대 머리맡에 보라색 문어 인형과 파란 강아지 인형을 나란히 올려두었다."
       },
       {
         "speaker": "오마 코키치",
         "type": "oma",
         "shuichi": "blush",
-        "oma": "blush",
-        "text": "거짓말이라고 단정 짓지 말고 좀 더 생각해 봐! 잠결에 내 옷자락을 꽉 붙잡고 안 놔줬던 건 기억 안 나?"
+        "oma": "grin",
+        "text": "내가 잠시 자리 비울 때 외로워서 울지 말라고 내 분신을 두고 갈게! 나랑 닮았지?"
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "blush",
+        "oma": "grin",
+        "text": "……머리스타일이 조금 닮긴 했네. 아니, 안 외로우니까 필요 없어…… (하지만 손이 자꾸 인형 쪽으로 갔다.)"
       }
     ],
     "pendingNextDay": false,
