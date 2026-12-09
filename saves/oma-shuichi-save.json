@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:18:48",
+  "updatedAt": "2026. 12. 10. 오전 2:18:52",
   "autoSave": {
     "screen": "play",
     "day": 11,
@@ -8,7 +8,7 @@
       "obsession": 20,
       "affection": 20,
       "confusion": 20,
-      "suspicion": 6
+      "suspicion": 7
     },
     "counts": {
       "lie": 14,
@@ -29,53 +29,11 @@
     "currentSceneId": "insp_3",
     "queue": [
       {
-        "speaker": "지문",
-        "type": "narr",
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
         "shuichi": "wary",
         "oma": "grin",
-        "text": "방 구석의 택배 상자를 열어 보이자, 프릴이 달린 메이드복과 토끼 귀 머리띠가 튀어나왔다."
-      },
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "confused",
-        "oma": "grin",
-        "text": "짜잔~ 랜덤박스에서 나온 건데, 사이하라쨩이라면 잘 어울릴 것 같아서! 나중에 입어볼래?",
-        "choices": [
-          {
-            "label": "토끼 귀 머리띠만 씌워주고 귀엽다고 칭찬한다",
-            "eff": {
-              "affection": 2,
-              "confusion": 2,
-              "suspicion": -1
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "blush",
-                "oma": "blush",
-                "text": "……진짜 잠깐만이야. 그렇게 웃으면서 귀엽다고 하지 마……."
-              }
-            ]
-          },
-          {
-            "label": "“안 입으면 오늘 저녁은 없어~”라며 장난스럽게 협박한다",
-            "eff": {
-              "obsession": 2,
-              "suspicion": 1
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "wary",
-                "oma": "grin",
-                "text": "……치사하게 먹는 걸로 협박하지 마, 오마 군!"
-              }
-            ]
-          }
-        ]
+        "text": "……치사하게 먹는 걸로 협박하지 마, 오마 군!"
       }
     ],
     "pendingNextDay": true,
