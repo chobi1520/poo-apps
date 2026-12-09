@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:53:33",
+  "updatedAt": "2026. 12. 9. 오후 11:53:37",
   "autoSave": {
     "screen": "play",
     "day": 9,
-    "ap": 3,
+    "ap": 2,
     "stats": {
       "obsession": 20,
       "affection": 20,
@@ -11,7 +11,7 @@
       "suspicion": 0
     },
     "counts": {
-      "lie": 5,
+      "lie": 6,
       "care": 5,
       "talk": 5,
       "inspect": 5,
@@ -21,16 +21,30 @@
       "d4": true,
       "d8": true
     },
-    "shuichiExpr": "broken",
-    "omaExpr": "grin",
-    "currentSceneId": "day_9",
+    "shuichiExpr": "confused",
+    "omaExpr": "serious",
+    "currentSceneId": "lie_6",
     "queue": [
       {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "broken",
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "confused",
+        "oma": "serious",
+        "text": "사실 나, 불면증이라 최소 한 시간은 뒤척이지 않으면 못 자거든.\n근데 이상하지? 사이하라쨩이 옆에 있으면 눈 감자마자 금방 잠들어."
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "blush",
+        "oma": "serious",
+        "text": "……그건, 나한테 그런 말을 들으면…… 내가 무슨 표정을 지어야 할지 모르겠잖아."
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "blush",
         "oma": "grin",
-        "text": "12월 22일 아침이 밝았다. (18일 중 9일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라의 눈빛은 어제와 또 미세하게 달라져 있었다."
+        "text": "아차, 거짓말이라고 할 타이밍을 놓쳤네! 내 전용 죽부인인 주제에 건방지게 심쿵하고 있긴!"
       }
     ],
     "pendingNextDay": false,
@@ -69,6 +83,7 @@
     "insp_4",
     "day_8",
     "insp_5",
-    "ev_d8"
+    "ev_d8",
+    "day_9"
   ]
 }
