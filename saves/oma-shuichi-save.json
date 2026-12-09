@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 6:15:02",
+  "updatedAt": "2026. 12. 10. 오전 6:15:06",
   "autoSave": {
     "screen": "play",
     "day": 6,
-    "ap": 2,
+    "ap": 1,
     "stats": {
       "obsession": 10,
       "affection": 3,
@@ -13,7 +13,7 @@
     "counts": {
       "lie": 7,
       "care": 1,
-      "talk": 4,
+      "talk": 5,
       "inspect": 4,
       "intimate": 0
     },
@@ -21,16 +21,23 @@
       "d2": true,
       "d4": true
     },
-    "shuichiExpr": "confused",
-    "omaExpr": "grin",
-    "currentSceneId": "hsus_lie_1",
+    "shuichiExpr": "wary",
+    "omaExpr": "serious",
+    "currentSceneId": "hsus_talk_1",
     "queue": [
+      {
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "wary",
+        "oma": "serious",
+        "text": "사이하라쨩이 좁은 시야로 방 구석의 환기구와 문틈, 내 손목의 열쇠 위치까지 한 번에 훑어보았다."
+      },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "confused",
-        "oma": "grin",
-        "text": "……또 그런 식으로 진담과 농담을 섞어서 혼란을 주려는 거지!"
+        "shuichi": "wary",
+        "oma": "serious",
+        "text": "……오마군. 넌 왜 굳이 나한테 여지를 남기는 거야?\n완전히 차단할 수도 있었을 텐데, 일부러 허점을 만드는 이유가 있을 거 아냐."
       }
     ],
     "pendingNextDay": false,
