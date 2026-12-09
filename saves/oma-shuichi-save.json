@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:54:20",
+  "updatedAt": "2026. 12. 9. 오후 11:54:23",
   "autoSave": {
     "screen": "play",
     "day": 11,
-    "ap": 2,
+    "ap": 1,
     "stats": {
       "obsession": 20,
       "affection": 20,
@@ -14,30 +14,37 @@
       "lie": 7,
       "care": 7,
       "talk": 7,
-      "inspect": 5,
+      "inspect": 6,
       "intimate": 5
     },
     "flags": {
       "d4": true,
       "d8": true
     },
-    "shuichiExpr": "broken",
+    "shuichiExpr": "wary",
     "omaExpr": "serious",
-    "currentSceneId": "talk_4",
+    "currentSceneId": "insp_6",
     "queue": [
+      {
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "wary",
+        "oma": "serious",
+        "text": "사이하라의 셔츠 주머니에서 작은 녹음기를 발견했다. 내가 방에 들어올 때마다 내 말을 기록하려 했던 모양이다."
+      },
       {
         "speaker": "오마 코키치",
         "type": "oma",
-        "shuichi": "broken",
+        "shuichi": "confused",
         "oma": "serious",
-        "text": "사이하라쨩, 지금 무슨 생각해? 설마 또 탈출할 궁리하는 건 아니지?"
+        "text": "어라, 도청기랑 녹음기라니~ 탐정답긴 한데, 내 목소리가 그렇게 듣고 싶었으면 그냥 달라고 하지 그랬어?"
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "broken",
-        "oma": "serious",
-        "text": "……아니. 바깥에 나가도 뭘 해야 할지 이제 잘 기억이 안 나.\n그냥…… 오마 군이 다음에 언제 들어올지, 그 생각만 하고 있었어."
+        "shuichi": "blush",
+        "oma": "grin",
+        "text": "그, 그런 목적이 아니라…… 네 거짓말의 모순을 찾으려고 했을 뿐이야!"
       }
     ],
     "pendingNextDay": false,
