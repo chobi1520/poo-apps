@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:03:10",
+  "updatedAt": "2026. 12. 10. 오전 2:03:12",
   "autoSave": {
     "screen": "play",
     "day": 4,
-    "ap": 1,
+    "ap": 0,
     "stats": {
-      "obsession": 11,
-      "affection": 14,
+      "obsession": 12,
+      "affection": 16,
       "confusion": 20,
       "suspicion": 1
     },
     "counts": {
-      "lie": 5,
+      "lie": 6,
       "care": 1,
       "talk": 4,
       "inspect": 1,
@@ -20,31 +20,31 @@
     "flags": {},
     "shuichiExpr": "confused",
     "omaExpr": "serious",
-    "currentSceneId": "lie_3",
+    "currentSceneId": "lie_6",
     "queue": [
       {
         "speaker": "오마 코키치",
         "type": "oma",
         "shuichi": "confused",
         "oma": "serious",
-        "text": "나, 사이하라쨩이 처음이니까. 몸도 마음도!\n어쩌면…… 사이하라쨩은 날 위해 태어난 걸지도 몰라! 이 세상은 날 위해 준비된 거나 다름없으니까~"
+        "text": "사실 나, 불면증이라 최소 한 시간은 뒤척이지 않으면 못 자거든.\n근데 이상하지? 사이하라쨩이 옆에 있으면 눈 감자마자 금방 잠들어."
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "blush",
         "oma": "serious",
-        "text": "……보통 그런 건 남이 하는 말이 아닌데. 제발, 그런 말을 진심 같은 얼굴로 하지 마……!"
+        "text": "……그건, 나한테 그런 말을 들으면…… 내가 무슨 표정을 지어야 할지 모르겠잖아."
       },
       {
         "speaker": "오마 코키치",
         "type": "oma",
         "shuichi": "blush",
-        "oma": "blush",
-        "text": "거짓말이라는 생각은 안 해봤어? …아니지만. 니시시, 지금 내가 짓는 표정은 진짜일까 거짓일까?"
+        "oma": "grin",
+        "text": "아차, 거짓말이라고 할 타이밍을 놓쳤네! 내 전용 죽부인인 주제에 건방지게 심쿵하고 있긴!"
       }
     ],
-    "pendingNextDay": false,
+    "pendingNextDay": true,
     "endingId": null,
     "epilogueQueue": []
   },
@@ -107,6 +107,7 @@
     "day_17",
     "care_3",
     "day_18",
-    "talk_5"
+    "talk_5",
+    "lie_3"
   ]
 }
