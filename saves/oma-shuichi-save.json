@@ -1,61 +1,54 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:47:47",
+  "updatedAt": "2026. 12. 9. 오후 11:48:18",
   "autoSave": {
     "screen": "play",
     "day": 1,
-    "ap": 2,
+    "ap": 1,
     "stats": {
       "obsession": 4,
-      "affection": 2,
-      "confusion": 4,
+      "affection": 4,
+      "confusion": 6,
       "suspicion": 4
     },
     "counts": {
       "lie": 0,
       "care": 0,
-      "talk": 0,
+      "talk": 1,
       "inspect": 0,
       "intimate": 1
     },
     "flags": {},
-    "shuichiExpr": "blush",
+    "shuichiExpr": "confused",
     "omaExpr": "grin",
-    "currentSceneId": "int_1",
+    "currentSceneId": "talk_2",
     "queue": [
       {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "blush",
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "confused",
         "oma": "grin",
-        "text": "침대 위로 올라가 사이하라의 턱을 가볍게 쥐었다. 체크무늬 스카프 끝이 그의 뺨을 스치자, 숨결이 눈에 띄게 가빠졌다."
+        "text": "사이하라쨩, 심심한데 진실게임 할래? 원래부터 난 거짓말하면 두드러기가 생기는 체질이었는걸~\n첫 질문은 가볍게! 사이하라쨩, 내 얼굴에 대해 어떻게 생각해?"
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "blush",
-        "oma": "blush",
-        "text": "오, 오마 군…… 너무 가까워. 떨어져……!"
+        "oma": "grin",
+        "text": "……뭐야 갑자기. ……귀여워. 가끔 진지할 땐 멋있기도 하고……."
       },
       {
         "speaker": "오마 코키치",
         "type": "oma",
         "shuichi": "blush",
-        "oma": "intimate",
-        "text": "싫은데~? 사이하라쨩 목덜미에서 맥박이 미친 듯이 뛰는 게 다 느껴지거든.\n입으로는 떨어지라면서, 왜 고개는 못 돌려?"
-      },
-      {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "intimate",
-        "oma": "intimate",
-        "text": "하얀 목선에 입술을 묻고 혀로 핥은 뒤, 자국이 남도록 강하게 빨아올렸다. 얇은 피부가 붉게 물들자 사이하라의 입에서 참지 못한 신음이 터졌다."
+        "oma": "blush",
+        "text": "오~ 의외로 솔직하네? 그럼 다음 질문! 지금 이 수갑을 풀어주면, 넌 진짜 뒤도 안 돌아보고 도망칠 수 있어?"
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "intimate",
-        "oma": "intimate",
-        "text": "……으, 읏……! 하지 마, 오마 군……! 거긴…… 이상한 기분이……!"
+        "shuichi": "confused",
+        "oma": "serious",
+        "text": "당연히…… 그래야지. ……그런데 왜, 오마 군을 혼자 두고 가는 장면이 자꾸 마음에 걸리는 걸까."
       }
     ],
     "pendingNextDay": false,
@@ -74,6 +67,7 @@
     "care_2",
     "insp_1",
     "day_2",
-    "talk_2"
+    "talk_2",
+    "int_1"
   ]
 }
