@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:30:41",
+  "updatedAt": "2026. 12. 10. 오전 2:30:46",
   "autoSave": {
     "screen": "play",
     "day": 1,
     "ap": 1,
     "stats": {
-      "obsession": 5,
+      "obsession": 7,
       "affection": 0,
       "confusion": 4,
-      "suspicion": 11
+      "suspicion": 13
     },
     "counts": {
       "lie": 2,
@@ -18,57 +18,16 @@
       "intimate": 0
     },
     "flags": {},
-    "shuichiExpr": "confused",
-    "omaExpr": "cry",
+    "shuichiExpr": "wary",
+    "omaExpr": "grin",
     "currentSceneId": "lie_2",
     "queue": [
       {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "confused",
-        "oma": "cry",
-        "text": "우에에에엥—! 사이하라쨩 바보오오오!! 난 네가 날 진정한 이해자라고 생각해 줄 줄 알았는데!\n내 마음도 몰라주고 그렇게 차갑게 굴면, 열쇠를 어딘가 버려버릴지도 몰라!"
-      },
-      {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "confused",
-        "oma": "cry",
-        "text": "잠깐, 오마군……! 이번엔 눈물도 안 흘리면서…… 거짓 울음인 거 아는데도……",
-        "choices": [
-          {
-            "label": "눈물 닦는 척하며 사이하라쨩 품 안으로 쏙 파고든다",
-            "eff": {
-              "affection": 2,
-              "confusion": 2
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "blush",
-                "oma": "blush",
-                "text": "으, 으앗……! 결국 내가 위로해 주는 꼴이 됐잖아…… 진짜 못 말려, 오마군은."
-              }
-            ]
-          },
-          {
-            "label": "“열쇠는 이미 녹여서 반지로 만들어 버렸지롱~”",
-            "eff": {
-              "obsession": 2,
-              "suspicion": 2
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "wary",
-                "oma": "grin",
-                "text": "……어디까지가 농담이고 어디부터가 진짜인지 종잡을 수가 없네……."
-              }
-            ]
-          }
-        ]
+        "shuichi": "wary",
+        "oma": "grin",
+        "text": "……어디까지가 농담이고 어디부터가 진짜인지 종잡을 수가 없네……."
       }
     ],
     "pendingNextDay": false,
