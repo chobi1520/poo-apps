@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 6:16:53",
+  "updatedAt": "2026. 12. 10. 오전 6:16:59",
   "autoSave": {
     "screen": "play",
     "day": 11,
-    "ap": 2,
+    "ap": 1,
     "stats": {
       "obsession": 10,
       "affection": 7,
@@ -11,7 +11,7 @@
       "suspicion": 10
     },
     "counts": {
-      "lie": 14,
+      "lie": 15,
       "care": 2,
       "talk": 6,
       "inspect": 9,
@@ -26,28 +26,55 @@
     },
     "shuichiExpr": "wary",
     "omaExpr": "serious",
-    "currentSceneId": "insp_6",
+    "currentSceneId": "hsus_lie_1",
     "queue": [
       {
-        "speaker": "지문",
-        "type": "narr",
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
         "shuichi": "wary",
         "oma": "serious",
-        "text": "사이하라쨩의 셔츠 주머니에서 작은 녹음기를 발견했다. 내가 방에 들어올 때마다 내 말을 기록하려 했던 모양이다."
+        "text": "……오마군. 방금 말에서 두 번째 전제가 첫 번째랑 어긋났어.\n계속 거짓말로 덮으려 해봤자, 이제 네 패턴은 전부 읽혔어."
       },
       {
         "speaker": "오마 코키치",
         "type": "oma",
-        "shuichi": "confused",
-        "oma": "serious",
-        "text": "어라, 도청기랑 녹음기라니~ 사이하라쨩답긴 한데, 내 목소리가 그렇게 듣고 싶었으면 그냥 달라고 하지 그랬어?"
-      },
-      {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "blush",
+        "shuichi": "wary",
         "oma": "grin",
-        "text": "그, 그런 목적이 아니라…… 네 거짓말의 모순을 찾으려고 했을 뿐이야!"
+        "text": "오호라~ 꽤 날카로워졌네, 사이하라쨩! 그럼 이건 어때?",
+        "choices": [
+          {
+            "label": "“내 거짓말은 진심을 숨기기 위한 방패야. 꿰뚫어 볼 수 있겠어?”",
+            "eff": {
+              "suspicion": 1,
+              "obsession": 1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "wary",
+                "oma": "serious",
+                "text": "……그 방패 뒤에 무엇이 있는지, 끝까지 추적할 거야, 오마군."
+              }
+            ]
+          },
+          {
+            "label": "“사실은 다 들켰어~ 니시시, 무섭지?”라며 실토하는 척한다",
+            "eff": {
+              "suspicion": 1,
+              "confusion": 1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "confused",
+                "oma": "grin",
+                "text": "……또 그런 식으로 진담과 농담을 섞어서 혼란을 주려는 거지!"
+              }
+            ]
+          }
+        ]
       }
     ],
     "pendingNextDay": false,
