@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:52:52",
+  "updatedAt": "2026. 12. 9. 오후 11:52:57",
   "autoSave": {
     "screen": "play",
     "day": 7,
-    "ap": 2,
+    "ap": 1,
     "stats": {
       "obsession": 20,
       "affection": 20,
@@ -15,35 +15,49 @@
       "care": 4,
       "talk": 4,
       "inspect": 3,
-      "intimate": 3
+      "intimate": 4
     },
     "flags": {
       "d4": true
     },
-    "shuichiExpr": "broken",
-    "omaExpr": "serious",
-    "currentSceneId": "lie_5",
+    "shuichiExpr": "intimate",
+    "omaExpr": "intimate",
+    "currentSceneId": "int_4",
     "queue": [
       {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "broken",
-        "oma": "serious",
-        "text": "사실 바깥은 벌써 12월 31일이 지났어. 눈이 너무 많이 와서 이 방 말고는 다 얼어붙었거든."
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "intimate",
+        "oma": "intimate",
+        "text": "<strong>[19세 본방 전개]</strong>\n서랍에서 꺼낸 젤을 손바닥에 잔뜩 짜서 데운 뒤, 다리를 벌려 사이하라의 뒤쪽을 천천히 풀어냈다. 찌걱거리는 물소리가 정적을 채웠다."
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "broken",
-        "oma": "serious",
-        "text": "……그래? 그럼…… 오마 군이 나가면 위험하잖아.\n나가지 말고, 여기 내 옆에만 있어 줘……."
+        "shuichi": "intimate",
+        "oma": "intimate",
+        "text": "으으응……! 오마 군, 잠깐…… 너무 깊어…… 머리가, 아무 생각도 안 나……!"
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "intimate",
+        "oma": "intimate",
+        "text": "하아… 착해, 슈이치. 이제 거짓말 못 하겠지? 네 안이 이렇게 뜨겁게 조여오는데…\n넣을게. 힘 빼고, 내 이름 불러봐."
       },
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "broken",
-        "oma": "grin",
-        "text": "예전 같았으면 코웃음 쳤을 엉터리 거짓말을, 탐정은 아무 의심 없이 받아들였다. 그 순종적인 눈빛에 등골이 오싹할 만큼 기분이 좋았다."
+        "shuichi": "intimate",
+        "oma": "intimate",
+        "text": "묵직한 열기가 단숨에 끝까지 파고들자 사이하라가 고개를 젖히며 경련했다. 허리를 부딪칠 때마다 묶인 양팔이 내 목을 끌어안고 매달렸다."
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "intimate",
+        "oma": "intimate",
+        "text": "으아……! 코키치……! 이 감정이 뭔지 모르겠는데…… 제발 놓지 마……!"
       }
     ],
     "pendingNextDay": false,
