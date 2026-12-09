@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:51:34",
+  "updatedAt": "2026. 12. 9. 오후 11:51:42",
   "autoSave": {
     "screen": "play",
-    "day": 4,
-    "ap": 0,
+    "day": 5,
+    "ap": 3,
     "stats": {
       "obsession": 15,
       "affection": 18,
@@ -20,33 +20,19 @@
     "flags": {
       "d4": true
     },
-    "shuichiExpr": "confused",
-    "omaExpr": "serious",
-    "currentSceneId": "ev_d4",
+    "shuichiExpr": "broken",
+    "omaExpr": "grin",
+    "currentSceneId": "day_5",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "confused",
-        "oma": "serious",
-        "text": "12월 17일 밤. 조명이 꺼진 방 안에서 사이하라가 천장을 바라보며 중얼거렸다."
-      },
-      {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "confused",
-        "oma": "serious",
-        "text": "……이상해. 분명 납치당한 건데, 오마 군이 방을 나가면 오히려 불안해져.\n이건 그냥…… 닫힌 공간에 갇혀서 생기는 심리 현상일 뿐이야. 그럴 거야……."
-      },
-      {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "confused",
+        "shuichi": "broken",
         "oma": "grin",
-        "text": "문틈 너머로 그 혼잣말을 엿들으며, 나는 소리 없이 입꼬리를 올렸다. 니시시, 벌써 시작됐네."
+        "text": "12월 18일 아침이 밝았다. (18일 중 5일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라의 눈빛은 어제와 또 미세하게 달라져 있었다."
       }
     ],
-    "pendingNextDay": true,
+    "pendingNextDay": false,
     "endingId": null,
     "epilogueQueue": []
   },
@@ -69,6 +55,7 @@
     "day_4",
     "int_3",
     "insp_2",
-    "care_4"
+    "care_4",
+    "ev_d4"
   ]
 }
