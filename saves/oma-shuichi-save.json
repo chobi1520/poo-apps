@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:15:57",
+  "updatedAt": "2026. 12. 10. 오전 2:16:11",
   "autoSave": {
     "screen": "play",
     "day": 4,
     "ap": 1,
     "stats": {
-      "obsession": 18,
+      "obsession": 20,
       "affection": 8,
       "confusion": 20,
       "suspicion": 7
@@ -21,56 +21,15 @@
       "d2": true
     },
     "shuichiExpr": "confused",
-    "omaExpr": "serious",
+    "omaExpr": "grin",
     "currentSceneId": "lie_8",
     "queue": [
       {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "confused",
-        "oma": "serious",
-        "text": "난 거짓말쟁이잖아? 그러니까 내가 “사이하라쨩을 좋아해”라고 말하면 거짓말일지도 몰라.\n……반대로 “거짓말이야”라고 말한 게 거짓말일 수도 있고."
-      },
-      {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "blush",
-        "text": "……거짓말이라고 말한 게 거짓말이라는 거야? 흑인지 백인지 가려야 속이 시원한데, 오마 군은 정말 치사해.",
-        "choices": [
-          {
-            "label": "“정답은 사이하라쨩이 직접 입술로 확인해 봐~”",
-            "eff": {
-              "affection": 2,
-              "confusion": 2
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "blush",
-                "oma": "blush",
-                "text": "……그런 식으로 말하면 반칙이잖아. 얼굴 다 붉어졌는데……."
-              }
-            ]
-          },
-          {
-            "label": "“평생 답 안 알려줄 거야. 평생 나만 고민해.”",
-            "eff": {
-              "obsession": 2,
-              "confusion": 2
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "confused",
-                "oma": "grin",
-                "text": "……정말 얄미운데, 이상하게 머릿속에서 지워지질 않아……."
-              }
-            ]
-          }
-        ]
+        "shuichi": "confused",
+        "oma": "grin",
+        "text": "……정말 얄미운데, 이상하게 머릿속에서 지워지질 않아……."
       }
     ],
     "pendingNextDay": false,
