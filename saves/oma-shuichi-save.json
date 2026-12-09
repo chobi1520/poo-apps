@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:53:30",
+  "updatedAt": "2026. 12. 9. 오후 11:53:33",
   "autoSave": {
     "screen": "play",
-    "day": 8,
-    "ap": 0,
+    "day": 9,
+    "ap": 3,
     "stats": {
       "obsession": 20,
       "affection": 20,
@@ -21,33 +21,19 @@
       "d4": true,
       "d8": true
     },
-    "shuichiExpr": "confused",
-    "omaExpr": "blush",
-    "currentSceneId": "ev_d8",
+    "shuichiExpr": "broken",
+    "omaExpr": "grin",
+    "currentSceneId": "day_9",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "confused",
-        "oma": "blush",
-        "text": "12월 21일, 동짓날의 긴 밤. 잠든 척하던 사이하라가 어둠 속에서 조심스럽게 나를 불렀다."
-      },
-      {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "blush",
-        "text": "……오마 군. 아직 안 자고 있지?\n……추워서 그래. 잠깐만, 옆에 있어 주면 안 될까."
-      },
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "blush",
-        "oma": "intimate",
-        "text": "니시시… 드디어 솔직하게 부탁할 줄도 아네, 사이하라쨩. 이리 와. 내 품에 안기는 건 탐정으로서 패배가 아니니까."
+        "shuichi": "broken",
+        "oma": "grin",
+        "text": "12월 22일 아침이 밝았다. (18일 중 9일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라의 눈빛은 어제와 또 미세하게 달라져 있었다."
       }
     ],
-    "pendingNextDay": true,
+    "pendingNextDay": false,
     "endingId": null,
     "epilogueQueue": []
   },
@@ -82,6 +68,7 @@
     "int_4",
     "insp_4",
     "day_8",
-    "insp_5"
+    "insp_5",
+    "ev_d8"
   ]
 }
