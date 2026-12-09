@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:18:02",
+  "updatedAt": "2026. 12. 10. 오전 2:18:04",
   "autoSave": {
     "screen": "play",
     "day": 9,
-    "ap": 2,
+    "ap": 1,
     "stats": {
       "obsession": 20,
       "affection": 16,
       "confusion": 20,
-      "suspicion": 8
+      "suspicion": 6
     },
     "counts": {
       "lie": 12,
       "care": 1,
       "talk": 4,
-      "inspect": 8,
+      "inspect": 9,
       "intimate": 0
     },
     "flags": {
@@ -23,23 +23,30 @@
       "d6": true,
       "d8": true
     },
-    "shuichiExpr": "confused",
-    "omaExpr": "grin",
-    "currentSceneId": "insp_4",
+    "shuichiExpr": "wary",
+    "omaExpr": "serious",
+    "currentSceneId": "insp_6",
     "queue": [
+      {
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "wary",
+        "oma": "serious",
+        "text": "사이하라의 셔츠 주머니에서 작은 녹음기를 발견했다. 내가 방에 들어올 때마다 내 말을 기록하려 했던 모양이다."
+      },
       {
         "speaker": "오마 코키치",
         "type": "oma",
         "shuichi": "confused",
-        "oma": "grin",
-        "text": "흠~ 수갑 길이가 딱 좋네. 침대까지 닿으니까 내 전용 죽부인 역할도 완벽하고! 내 죽부인은 171cm여야 하니까 말야~"
+        "oma": "serious",
+        "text": "어라, 도청기랑 녹음기라니~ 탐정답긴 한데, 내 목소리가 그렇게 듣고 싶었으면 그냥 달라고 하지 그랬어?"
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "blush",
         "oma": "grin",
-        "text": "엄청 구체적인 수치네…… 아니, 그걸 왜 당연하다는 듯이 말하는 거야!"
+        "text": "그, 그런 목적이 아니라…… 네 거짓말의 모순을 찾으려고 했을 뿐이야!"
       }
     ],
     "pendingNextDay": false,
