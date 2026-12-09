@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:15:12",
+  "updatedAt": "2026. 12. 10. 오전 2:15:14",
   "autoSave": {
     "screen": "play",
     "day": 3,
-    "ap": 3,
+    "ap": 2,
     "stats": {
-      "obsession": 10,
+      "obsession": 12,
       "affection": 4,
-      "confusion": 12,
+      "confusion": 13,
       "suspicion": 7
     },
     "counts": {
-      "lie": 6,
+      "lie": 7,
       "care": 0,
       "talk": 0,
       "inspect": 0,
@@ -22,14 +22,28 @@
     },
     "shuichiExpr": "wary",
     "omaExpr": "grin",
-    "currentSceneId": "day_3",
+    "currentSceneId": "lie_7",
     "queue": [
       {
-        "speaker": "지문",
-        "type": "narr",
+        "speaker": "오마 코키치",
+        "type": "oma",
         "shuichi": "wary",
         "oma": "grin",
-        "text": "12월 16일 아침이 밝았다. (18일 중 3일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라의 눈빛은 어제와 또 미세하게 달라져 있었다."
+        "text": "있잖아, 사이하라쨩이 아끼던 추리소설 빨간 표지 그거, 내가 범인 이름에 형광펜으로 쫙 그어놨어! 의사가 범인이야!"
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "confused",
+        "oma": "grin",
+        "text": "……어쩐지. 아니, 이래놓고 또 거짓말인 거지? 지난번에도 결국 다른 사람이 범인이었잖아."
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "blush",
+        "oma": "grin",
+        "text": "니시시! 걸려들었네~ 사실은 책에 낙서 안 했고, 대신 사이하라쨩이 나만 생각하게 머릿속에 낙서해 놨어!"
       }
     ],
     "pendingNextDay": false,
