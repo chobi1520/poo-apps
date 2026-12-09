@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:31:37",
+  "updatedAt": "2026. 12. 10. 오전 2:31:42",
   "autoSave": {
     "screen": "play",
     "day": 3,
-    "ap": 1,
+    "ap": 0,
     "stats": {
       "obsession": 11,
-      "affection": 6,
-      "confusion": 14,
-      "suspicion": 20
+      "affection": 8,
+      "confusion": 15,
+      "suspicion": 19
     },
     "counts": {
       "lie": 4,
-      "care": 2,
+      "care": 3,
       "talk": 2,
       "inspect": 0,
       "intimate": 0
@@ -20,19 +20,33 @@
     "flags": {
       "d2": true
     },
-    "shuichiExpr": "wary",
-    "omaExpr": "serious",
-    "currentSceneId": "hsus_lie_1",
+    "shuichiExpr": "blush",
+    "omaExpr": "blush",
+    "currentSceneId": "care_5",
     "queue": [
+      {
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "blush",
+        "oma": "blush",
+        "text": "사이하라쨩의 차가운 손끝을 두 손으로 감싸 쥐고 입김을 불어주었다. 그의 뺨이 미세하게 달아올랐다."
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "blush",
+        "oma": "grin",
+        "text": "엄청 차갑잖아! 사이하라쨩 수족냉증인 거 아니야? 난 몸도 마음도 따뜻한 남자니까, 이리 내놔."
+      },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "wary",
-        "oma": "serious",
-        "text": "……그 방패 뒤에 무엇이 있는지, 끝까지 추적할 거야, 오마군."
+        "shuichi": "blush",
+        "oma": "blush",
+        "text": "……오마군은 따뜻해서 좋네. 아니, 그게 아니라…… 왜 내가 손을 빼지 않는 걸까."
       }
     ],
-    "pendingNextDay": false,
+    "pendingNextDay": true,
     "endingId": null,
     "epilogueQueue": []
   },
