@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:18:52",
+  "updatedAt": "2026. 12. 10. 오전 2:18:54",
   "autoSave": {
     "screen": "play",
     "day": 11,
@@ -22,18 +22,61 @@
       "d4": true,
       "d6": true,
       "d8": true,
-      "d10": true
+      "d10": true,
+      "d11": true
     },
-    "shuichiExpr": "wary",
+    "shuichiExpr": "blush",
     "omaExpr": "grin",
-    "currentSceneId": "insp_3",
+    "currentSceneId": "ev_d11",
     "queue": [
       {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "wary",
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "blush",
         "oma": "grin",
-        "text": "……치사하게 먹는 걸로 협박하지 마, 오마 군!"
+        "text": "<strong>[12월 24일 · 크리스마스 이브]</strong>\n작은 생크림 케이크에 초를 꽂아 들고 들어가자, 사이하라가 멍하니 불빛을 바라보았다."
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "blush",
+        "oma": "grin",
+        "text": "메리 크리스마스 이브, 사이하라쨩! 촛불 끄기 전에 소원 빌어볼까?",
+        "choices": [
+          {
+            "label": "“내년 크리스마스에도 사이하라쨩이 내 옆에 있게 해주세요~”",
+            "eff": {
+              "affection": 2,
+              "obsession": 2
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "blush",
+                "oma": "blush",
+                "text": "……소원을 입 밖으로 내면 안 이루어진다는데, 왜인지 이루어질 것 같아서 무섭네."
+              }
+            ]
+          },
+          {
+            "label": "“사이하라쨩이 바깥세상을 전부 잊어버리게 해주세요!”",
+            "eff": {
+              "obsession": 2,
+              "confusion": 2,
+              "suspicion": 1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "confused",
+                "oma": "grin",
+                "text": "……진담처럼 말하지 마, 오마 군."
+              }
+            ]
+          }
+        ]
       }
     ],
     "pendingNextDay": true,
