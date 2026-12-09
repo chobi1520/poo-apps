@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:00:04",
+  "updatedAt": "2026. 12. 9. 오후 11:00:18",
   "autoSave": {
     "screen": "play",
     "day": 4,
-    "ap": 3,
+    "ap": 2,
     "stats": {
-      "obsession": 12,
+      "obsession": 13,
       "affection": 18,
-      "confusion": 19,
-      "suspicion": 0
+      "confusion": 21,
+      "suspicion": 1
     },
     "counts": {
-      "lie": 0,
+      "lie": 1,
       "care": 1,
       "talk": 2,
       "inspect": 1,
@@ -24,15 +24,36 @@
       "day5NightDone": false,
       "hairpinFound": true
     },
-    "shuichiExpr": "blush",
+    "shuichiExpr": "wary",
     "omaExpr": "grin",
     "queue": [
       {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "blush",
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "wary",
         "oma": "grin",
-        "text": "4일차 아침이 밝았다.\n창문 없는 비밀 아지트 안, 침대 위 사이하라의 눈빛은 어제보다 한층 더 내 쪽으로 기울어 있었다."
+        "text": "있잖아, 사이하라쨩. 바깥 애들은 전부 네가 스스로 잠적했다고 믿고 있어.\n“탐정 일에 지쳐서 사라졌대”라고 내가 아주 그럴듯하게 꾸며놨거든. 니시시!"
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "wary",
+        "oma": "grin",
+        "text": "……그것도 거짓말, 이지? 내가 아무 말 없이 사라질 리 없다는 걸 모두가 알 텐데."
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "confused",
+        "oma": "serious",
+        "text": "글쎄? 세계 전부를 속이면 그건 “진실”이 되잖아?\n지금 여기 있는 사이하라쨩도…… 어쩌면 이미 자기 마음한테 속고 있는 걸지도 몰라."
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "blush",
+        "oma": "serious",
+        "text": "……무슨 소리를 하는 거야, 오마 군. 그런 애매한 말로 날 흔들지 마……."
       }
     ],
     "pendingNextDay": false,
