@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 6:12:34",
+  "updatedAt": "2026. 12. 10. 오전 6:12:43",
   "autoSave": {
     "screen": "play",
     "day": 2,
-    "ap": 1,
+    "ap": 0,
     "stats": {
       "obsession": 7,
       "affection": 2,
-      "confusion": 8,
-      "suspicion": 8
+      "confusion": 9,
+      "suspicion": 10
     },
     "counts": {
       "lie": 1,
       "care": 0,
       "talk": 2,
-      "inspect": 2,
+      "inspect": 3,
       "intimate": 0
     },
     "flags": {},
@@ -37,7 +37,7 @@
         "text": "……이 구조, 12월 31일에 맞춰 세팅돼 있네.\n오마군, 네가 노리는 결말이 뭔지 이제 윤곽이 잡혔어."
       }
     ],
-    "pendingNextDay": false,
+    "pendingNextDay": true,
     "endingId": null,
     "epilogueQueue": []
   },
