@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:24:08",
+  "updatedAt": "2026. 12. 10. 오전 2:24:12",
   "autoSave": {
     "screen": "play",
     "day": 16,
-    "ap": 2,
+    "ap": 1,
     "stats": {
       "obsession": 20,
       "affection": 20,
@@ -13,7 +13,7 @@
     "counts": {
       "lie": 18,
       "care": 2,
-      "talk": 6,
+      "talk": 7,
       "inspect": 20,
       "intimate": 0
     },
@@ -27,30 +27,58 @@
       "d12": true,
       "d14": true
     },
-    "shuichiExpr": "confused",
-    "omaExpr": "grin",
-    "currentSceneId": "insp_5",
+    "shuichiExpr": "wary",
+    "omaExpr": "serious",
+    "currentSceneId": "talk_1",
     "queue": [
       {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "confused",
-        "oma": "grin",
-        "text": "침대 머리맡에 보라색 문어 인형과 파란 강아지 인형을 나란히 올려두었다."
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "wary",
+        "oma": "serious",
+        "text": "오마 군…… 넌 예전부터 그랬어. 늘 거짓말 뒤에 숨어서, 진짜 속마음을 들키지 않으려 했지.\n날 여기 가둔 것도 결국 네가 꾸민 게임의 일부인 거야?"
       },
       {
         "speaker": "오마 코키치",
         "type": "oma",
-        "shuichi": "blush",
-        "oma": "grin",
-        "text": "내가 잠시 자리 비울 때 외로워서 울지 말라고 내 분신을 두고 갈게! 나랑 닮았지?"
-      },
-      {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "grin",
-        "text": "……머리스타일이 조금 닮긴 했네. 아니, 안 외로우니까 필요 없어…… (하지만 손이 자꾸 인형 쪽으로 갔다.)"
+        "shuichi": "confused",
+        "oma": "serious",
+        "text": "어라, 시시한 추리네. 게임이라니, 섭섭하잖아.",
+        "choices": [
+          {
+            "label": "“네 눈동자에 다른 사람이 비치는 게 죽을 만큼 싫었을 뿐이야.”",
+            "eff": {
+              "affection": 2,
+              "obsession": 2,
+              "suspicion": -1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "blush",
+                "oma": "serious",
+                "text": "……! 그런 식으로 말하면, 내가 무슨 표정을 지어야 할지 모르겠잖아……!"
+              }
+            ]
+          },
+          {
+            "label": "“맞아~ 초고교급 탐정을 무너뜨리는 최고의 게임이지!”",
+            "eff": {
+              "suspicion": 2,
+              "obsession": 1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "wary",
+                "oma": "grin",
+                "text": "……알았어. 그 말이 진짜든 거짓이든, 절대 네 뜻대로 무너지진 않을 거야."
+              }
+            ]
+          }
+        ]
       }
     ],
     "pendingNextDay": false,
