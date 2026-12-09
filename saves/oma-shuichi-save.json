@@ -1,43 +1,43 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 6:12:20",
+  "updatedAt": "2026. 12. 10. 오전 6:12:23",
   "autoSave": {
     "screen": "play",
     "day": 1,
-    "ap": 1,
+    "ap": 0,
     "stats": {
-      "obsession": 5,
+      "obsession": 6,
       "affection": 1,
-      "confusion": 5,
+      "confusion": 6,
       "suspicion": 5
     },
     "counts": {
       "lie": 1,
       "care": 0,
-      "talk": 1,
+      "talk": 2,
       "inspect": 0,
       "intimate": 0
     },
     "flags": {},
-    "shuichiExpr": "blush",
+    "shuichiExpr": "broken",
     "omaExpr": "serious",
-    "currentSceneId": "talk_7",
+    "currentSceneId": "talk_4",
     "queue": [
       {
         "speaker": "오마 코키치",
         "type": "oma",
-        "shuichi": "blush",
+        "shuichi": "broken",
         "oma": "serious",
-        "text": "있잖아, 사이하라쨩. 내가 아까 “좋아해”라고 했을 때, 넌 사실 조금 기뻤지?"
+        "text": "사이하라쨩, 지금 무슨 생각해? 설마 또 탈출할 궁리하는 건 아니지?"
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "blush",
-        "text": "……치사해. 내가 오마군한테 약한 걸 알면서 그런 식으로 떠보지 마.\n……싫지는 않았어. 오히려…… 조금 안심했을지도 몰라."
+        "shuichi": "broken",
+        "oma": "serious",
+        "text": "……아니. 바깥에 나가도 뭘 해야 할지 이제 잘 기억이 안 나.\n그냥…… 오마군이 다음에 언제 들어올지, 그 생각만 하고 있었어."
       }
     ],
-    "pendingNextDay": false,
+    "pendingNextDay": true,
     "endingId": null,
     "epilogueQueue": []
   },
