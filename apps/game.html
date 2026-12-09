@@ -1340,7 +1340,7 @@
     }
 
     /* =======================================================
-       게임 데이터: 12월 14일~31일 (18일) + 선택지 분기 시스템
+       게임 데이터: 12월 14일~31일 (18일) + 호칭 고정 + 경계 수치 보정
        ======================================================= */
     const ENDING_META = {
       true: {
@@ -1361,8 +1361,8 @@
         id: 'reverse',
         code: 'END 03 · REVERSE',
         title: '역전된 족쇄',
-        condition: '12월 31일 기준: 경계 ≥ 8 이면서 끌림 < 10',
-        hint: '도발하거나 경계심을 자극하는 선택지를 골라 경계 8 이상, 끌림 10 미만 상태를 유지하세요.'
+        condition: '12월 31일 기준: 경계 게이지 4 이상(내부 8 이상)이면서 끌림 10 미만',
+        hint: '도발하거나 경계심을 자극하는 선택지를 골라 경계 게이지 4 이상, 끌림 10 미만 상태를 유지하세요.'
       }
     };
 
@@ -1421,6 +1421,7 @@
     function openHintModal() {
       const box = document.getElementById('modalContent');
       const s = state.stats;
+      const to10 = (v) => Math.max(0, Math.min(10, Math.round(v / 2)));
       const predicted = predictCurrentEndingId();
       const predMeta = ENDING_META[predicted];
 
@@ -1435,7 +1436,7 @@
             🔮 현재 기준 예상 엔딩: ${predMeta.code} — ${predMeta.title}
           </div>
           <div style="font-size:13px; color:#eef0f7;">
-            현재 내부 수치 → 집착 <strong>${s.obsession}</strong> / 끌림 <strong>${s.affection}</strong> / 혼란 <strong>${s.confusion}</strong> / 경계 <strong>${s.suspicion}</strong> (남은 일차: ${Math.max(0, TOTAL_DAYS - state.day)}일)
+            현재 게이지 → 집착 <strong>${to10(s.obsession)}/10</strong> · 끌림 <strong>${to10(s.affection)}/10</strong> · 혼란 <strong>${to10(s.confusion)}/10</strong> · 경계 <strong>${to10(s.suspicion)}/10</strong> (남은 일차: ${Math.max(0, TOTAL_DAYS - state.day)}일)
           </div>
         </div>
 
@@ -1492,31 +1493,31 @@
     // 1. 거짓말하기 (11패턴 · 선택지 분기 포함)
     const LIE_SCENES = [
       {
-        id: 'lie_1', mood: 'wary', eff: { confusion: 1 },
+        id: 'lie_1', mood: 'wary', eff: { confusion: 1, suspicion: 1 },
         lines: [
           { speaker: '오마 코키치', type: 'oma', shuichi: 'wary', oma: 'grin', text: '있잖아, 사이하라쨩. 바깥 애들은 전부 네가 스스로 잠적했다고 믿고 있어.\n“탐정 일에 지쳐서 사라졌대”라고 내가 아주 그럴듯하게 꾸며놨거든. 니시시!' },
-          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'wary', oma: 'grin', text: '……그것도 거짓말, 이지? 내가 아무 말 없이 사라질 리 없다는 걸 모두가 알 텐데.' },
+          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'wary', oma: 'grin', text: '……그것도 거짓말, 이지? 내가 아무 말 없이 사라질 리 없다는 걸 오마군은 알 텐데.' },
           {
             speaker: '오마 코키치', type: 'oma', shuichi: 'confused', oma: 'serious',
-            text: '글쎄? 세계 전부를 속이면 그건 “진실”이 되잖아? 자, 탐정님은 어떻게 대답할래?',
+            text: '글쎄? 세계 전부를 속이면 그건 “진실”이 되잖아? 자, 사이하라쨩은 어떻게 대답할래?',
             choices: [
               {
                 label: '“네가 자발적으로 내 옆에 남은 거라고 소문냈어.”',
-                eff: { obsession: 2, confusion: 2 },
+                eff: { obsession: 2, confusion: 2, suspicion: 1 },
                 next: [
-                  { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'grin', text: '……! 말도 안 되는 소리를 그렇게 태연하게 하지 마…… 바깥 사람들이 오해하면 어쩌려고.' },
+                  { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'wary', oma: 'grin', text: '……! 말도 안 되는 소리를 그렇게 태연하게 하지 마…… 바깥 사람들이 오해하면 어쩌려고.' },
                   { speaker: '오마 코키치', type: 'oma', shuichi: 'blush', oma: 'grin', text: '오해가 아니라 예언이지~ 곧 진짜 그렇게 될 거니까! 니시시!' }
                 ]
               },
               {
-                label: '“사실 모두가 너 따윈 금방 잊어버렸어.”',
-                eff: { suspicion: 2, obsession: 1 },
+                label: '“사실 모두가 사이하라쨩 따윈 금방 잊어버렸어.”',
+                eff: { suspicion: 3, obsession: 1 },
                 next: [
-                  { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'wary', oma: 'serious', text: '……아니, 그럴 리 없어. 넌 언제나 사람이 가장 불안해하는 틈을 파고들려 하니까.' }
+                  { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'wary', oma: 'serious', text: '……아니, 그럴 리 없어. 오마군은 언제나 사람이 가장 불안해하는 틈을 파고들려 하니까.' }
                 ]
               },
               {
-                label: '“……방금 건 농담. 그냥 널 독점하고 싶었을 뿐이야.”',
+                label: '“……방금 건 농담. 그냥 사이하라쨩을 독점하고 싶었을 뿐이야.”',
                 eff: { affection: 2, suspicion: -1, confusion: 1 },
                 next: [
                   { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush', text: '……치사하게 갑자기 진심 같은 얼굴 하지 마. 그런 말 들으면 화도 못 내겠잖아…….' }
@@ -1527,23 +1528,23 @@
         ]
       },
       {
-        id: 'lie_2', mood: 'confused', eff: { confusion: 1 },
+        id: 'lie_2', mood: 'confused', eff: { confusion: 1, suspicion: 1 },
         lines: [
           { speaker: '오마 코키치', type: 'oma', shuichi: 'confused', oma: 'cry', text: '우에에에엥—! 사이하라쨩 바보오오오!! 난 네가 날 진정한 이해자라고 생각해 줄 줄 알았는데!\n내 마음도 몰라주고 그렇게 차갑게 굴면, 열쇠를 어딘가 버려버릴지도 몰라!' },
           {
             speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'confused', oma: 'cry',
-            text: '잠깐, 오마 군……! 이번엔 눈물도 안 흘리면서…… 거짓 울음인 거 아는데도……',
+            text: '잠깐, 오마군……! 이번엔 눈물도 안 흘리면서…… 거짓 울음인 거 아는데도……',
             choices: [
               {
-                label: '눈물 닦는 척하며 품 안으로 쏙 파고든다',
+                label: '눈물 닦는 척하며 사이하라쨩 품 안으로 쏙 파고든다',
                 eff: { affection: 2, confusion: 2 },
                 next: [
-                  { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush', text: '으, 으앗……! 결국 내가 위로해 주는 꼴이 됐잖아…… 진짜 못 말려, 오마 군은.' }
+                  { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush', text: '으, 으앗……! 결국 내가 위로해 주는 꼴이 됐잖아…… 진짜 못 말려, 오마군은.' }
                 ]
               },
               {
                 label: '“열쇠는 이미 녹여서 반지로 만들어 버렸지롱~”',
-                eff: { obsession: 2, suspicion: 1 },
+                eff: { obsession: 2, suspicion: 2 },
                 next: [
                   { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'wary', oma: 'grin', text: '……어디까지가 농담이고 어디부터가 진짜인지 종잡을 수가 없네…….' }
                 ]
@@ -1561,10 +1562,10 @@
         ]
       },
       {
-        id: 'lie_4', mood: 'any', eff: { obsession: 2, confusion: 2 },
+        id: 'lie_4', mood: 'any', eff: { obsession: 2, confusion: 2, suspicion: 1 },
         lines: [
-          { speaker: '오마 코키치', type: 'oma', shuichi: 'wary', oma: 'grin', text: '어제 자면서 사이하라쨩이 뭐라고 잠꼬대했는지 알아?\n(사이하라 흉내) “오마 군에게 사랑받지 못하면 죽어버릴 거야~!” 라고 울먹였다니까!' },
-          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'confused', oma: 'grin', text: '……그런 얘기는 한 적 없어. 언제나 있는 오마 군의 거짓말이겠지.' },
+          { speaker: '오마 코키치', type: 'oma', shuichi: 'wary', oma: 'grin', text: '어제 자면서 사이하라쨩이 뭐라고 잠꼬대했는지 알아?\n(사이하라쨩 흉내) “오마군에게 사랑받지 못하면 죽어버릴 거야~!” 라고 울먹였다니까!' },
+          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'confused', oma: 'grin', text: '……그런 얘기는 한 적 없어. 언제나 있는 오마군의 거짓말이겠지.' },
           { speaker: '오마 코키치', type: 'oma', shuichi: 'blush', oma: 'blush', text: '거짓말이라고 단정 짓지 말고 좀 더 생각해 봐! 잠결에 내 옷자락을 꽉 붙잡고 안 놔줬던 건 기억 안 나?' }
         ]
       },
@@ -1572,7 +1573,7 @@
         id: 'lie_5', mood: 'broken', eff: { obsession: 2, confusion: 2, affection: 1 },
         lines: [
           { speaker: '오마 코키치', type: 'oma', shuichi: 'broken', oma: 'serious', text: '사실 바깥은 벌써 12월 31일이 지났어. 눈이 너무 많이 와서 이 방 말고는 다 얼어붙었거든.' },
-          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'broken', oma: 'serious', text: '……그래? 그럼…… 오마 군이 나가면 위험하잖아.\n나가지 말고, 여기 내 옆에만 있어 줘…….' },
+          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'broken', oma: 'serious', text: '……그래? 그럼…… 오마군이 나가면 위험하잖아.\n나가지 말고, 여기 내 옆에만 있어 줘…….' },
           { speaker: '지문', type: 'narr', shuichi: 'broken', oma: 'grin', text: '예전 같았으면 코웃음 쳤을 엉터리 거짓말을, 탐정은 아무 의심 없이 받아들였다. 그 순종적인 눈빛에 등골이 오싹할 만큼 기분이 좋았다.' }
         ]
       },
@@ -1585,7 +1586,7 @@
         ]
       },
       {
-        id: 'lie_7', mood: 'any', eff: { obsession: 2, confusion: 1 },
+        id: 'lie_7', mood: 'any', eff: { obsession: 2, confusion: 1, suspicion: 1 },
         lines: [
           { speaker: '오마 코키치', type: 'oma', shuichi: 'wary', oma: 'grin', text: '있잖아, 사이하라쨩이 아끼던 추리소설 빨간 표지 그거, 내가 범인 이름에 형광펜으로 쫙 그어놨어! 의사가 범인이야!' },
           { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'confused', oma: 'grin', text: '……어쩐지. 아니, 이래놓고 또 거짓말인 거지? 지난번에도 결국 다른 사람이 범인이었잖아.' },
@@ -1598,7 +1599,7 @@
           { speaker: '오마 코키치', type: 'oma', shuichi: 'confused', oma: 'serious', text: '난 거짓말쟁이잖아? 그러니까 내가 “사이하라쨩을 좋아해”라고 말하면 거짓말일지도 몰라.\n……반대로 “거짓말이야”라고 말한 게 거짓말일 수도 있고.' },
           {
             speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush',
-            text: '……거짓말이라고 말한 게 거짓말이라는 거야? 흑인지 백인지 가려야 속이 시원한데, 오마 군은 정말 치사해.',
+            text: '……거짓말이라고 말한 게 거짓말이라는 거야? 흑인지 백인지 가려야 속이 시원한데, 오마군은 정말 치사해.',
             choices: [
               {
                 label: '“정답은 사이하라쨩이 직접 입술로 확인해 봐~”',
@@ -1609,7 +1610,7 @@
               },
               {
                 label: '“평생 답 안 알려줄 거야. 평생 나만 고민해.”',
-                eff: { obsession: 2, confusion: 2 },
+                eff: { obsession: 2, confusion: 2, suspicion: 1 },
                 next: [
                   { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'confused', oma: 'grin', text: '……정말 얄미운데, 이상하게 머릿속에서 지워지질 않아…….' }
                 ]
@@ -1619,7 +1620,7 @@
         ]
       },
       {
-        id: 'lie_9', mood: 'any', eff: { obsession: 2, suspicion: 1, confusion: 1 },
+        id: 'lie_9', mood: 'any', eff: { obsession: 2, suspicion: 2, confusion: 1 },
         lines: [
           { speaker: '오마 코키치', type: 'oma', shuichi: 'wary', oma: 'grin', text: '아까 복도에서 경찰 사이렌 소리가 들렸는데, 내가 “여긴 빈집이에요~”라고 싹싹 빌어서 돌려보냈지! 니시시!' },
           { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'wary', oma: 'serious', text: '……진짜야? 아니면 날 초조하게 만들려고 지어낸 얘기야?' },
@@ -1634,7 +1635,7 @@
         ]
       },
       {
-        id: 'lie_11', mood: 'wary', eff: { obsession: 2, suspicion: 1, confusion: 2 },
+        id: 'lie_11', mood: 'wary', eff: { obsession: 2, suspicion: 2, confusion: 2 },
         lines: [
           { speaker: '오마 코키치', type: 'oma', shuichi: 'wary', oma: 'grin', text: '이 방 벽지는 특수 방음이라 소리를 질러도 밖엔 고양이 울음소리로 들려! 심지어 내 목소리 톤으로 변환돼서 나간다니까?' },
           { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'confused', oma: 'grin', text: '……목소리 변환은 또 무슨 황당한 소리야. 그래도 방음이 꽤 잘 되는 건 사실이네…….' }
@@ -1647,7 +1648,7 @@
       {
         id: 'care_1', mood: 'wary', eff: { affection: 1, suspicion: -1 },
         lines: [
-          { speaker: '지문', type: 'narr', shuichi: 'confused', oma: 'grin', text: '갓 내린 따뜻한 커피와 랩으로 싼 샌드위치를 내밀었다. 사이하라가 경계하면서도 향기에 시선을 뺏겼다.' },
+          { speaker: '지문', type: 'narr', shuichi: 'confused', oma: 'grin', text: '갓 내린 따뜻한 커피와 랩으로 싼 샌드위치를 내밀었다. 사이하라쨩이 경계하면서도 향기에 시선을 뺏겼다.' },
           {
             speaker: '오마 코키치', type: 'oma', shuichi: 'confused', oma: 'grin',
             text: '사이하라쨩은 커피 중독이니까 없으면 죽겠지~ 어떻게 먹여줄까?',
@@ -1656,14 +1657,14 @@
                 label: '손이 묶여 있으니 직접 입에 대주고 먹여준다',
                 eff: { affection: 2, confusion: 2 },
                 next: [
-                  { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush', text: '……부끄럽지만, 고마워. 오마 군이 챙겨주니까 거절할 수가 없네.' }
+                  { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush', text: '……부끄럽지만, 고마워. 오마군이 챙겨주니까 거절할 수가 없네.' }
                 ]
               },
               {
                 label: '“독이 들었을지도 모르는데 마실 수 있어?”라며 떠본다',
-                eff: { obsession: 2, suspicion: 1 },
+                eff: { obsession: 2, suspicion: 2 },
                 next: [
-                  { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'wary', oma: 'grin', text: '……내가 쓰러지면 제일 곤란할 건 오마 군일 텐데. 그래도 확인하고 마실게.' }
+                  { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'wary', oma: 'grin', text: '……내가 쓰러지면 제일 곤란할 건 오마군일 텐데. 그래도 확인하고 마실게.' }
                 ]
               }
             ]
@@ -1673,10 +1674,10 @@
       {
         id: 'care_2', mood: 'confused', eff: { affection: 1, suspicion: -1 },
         lines: [
-          { speaker: '지문', type: 'narr', shuichi: 'confused', oma: 'blush', text: '수갑이 스쳐 붉어진 손목에 천천히 연고를 발라주었다. 평소와 다른 조심스러운 손길에 사이하라가 숨을 죽였다.' },
+          { speaker: '지문', type: 'narr', shuichi: 'confused', oma: 'blush', text: '수갑이 스쳐 붉어진 손목에 천천히 연고를 발라주었다. 평소와 다른 조심스러운 손길에 사이하라쨩이 숨을 죽였다.' },
           {
             speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'confused', oma: 'blush',
-            text: '……오마 군. 날 가둬둔 건 너잖아. 그런데 왜…… 꼭 소중한 걸 대하듯이 이렇게 조심스럽게 만져……?',
+            text: '……오마군. 날 가둬둔 건 너잖아. 그런데 왜…… 꼭 소중한 걸 대하듯이 이렇게 조심스럽게 만져……?',
             choices: [
               {
                 label: '손목 자국 위에 가볍게 입을 맞추며 속삭인다',
@@ -1708,39 +1709,39 @@
       {
         id: 'care_4', mood: 'broken', eff: { affection: 1, obsession: 2, confusion: 2 },
         lines: [
-          { speaker: '지문', type: 'narr', shuichi: 'broken', oma: 'blush', text: '따뜻한 수프를 숟가락으로 떠 입가에 대주자, 사이하라는 말없이 입을 벌려 받아먹었다.' },
-          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'broken', oma: 'blush', text: '……오마 군이 먹여주니까 따뜻해. 내가 직접 먹는 것보다 훨씬……\n오늘도 잘 먹었으니까, 이따가 또 안아줄 거지?' },
+          { speaker: '지문', type: 'narr', shuichi: 'broken', oma: 'blush', text: '따뜻한 수프를 숟가락으로 떠 입가에 대주자, 사이하라쨩은 말없이 입을 벌려 받아먹었다.' },
+          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'broken', oma: 'blush', text: '……오마군이 먹여주니까 따뜻해. 내가 직접 먹는 것보다 훨씬……\n오늘도 잘 먹었으니까, 이따가 또 안아줄 거지?' },
           { speaker: '오마 코키치', type: 'oma', shuichi: 'broken', oma: 'grin', text: '니시시… 응, 물론이지! 착하게 다 먹었으니까 밤에 잔뜩 상을 줄게.' }
         ]
       },
       {
         id: 'care_5', mood: 'any', eff: { affection: 2, confusion: 1, suspicion: -1 },
         lines: [
-          { speaker: '지문', type: 'narr', shuichi: 'blush', oma: 'blush', text: '사이하라의 차가운 손끝을 두 손으로 감싸 쥐고 입김을 불어주었다. 그의 뺨이 미세하게 달아올랐다.' },
+          { speaker: '지문', type: 'narr', shuichi: 'blush', oma: 'blush', text: '사이하라쨩의 차가운 손끝을 두 손으로 감싸 쥐고 입김을 불어주었다. 그의 뺨이 미세하게 달아올랐다.' },
           { speaker: '오마 코키치', type: 'oma', shuichi: 'blush', oma: 'grin', text: '엄청 차갑잖아! 사이하라쨩 수족냉증인 거 아니야? 난 몸도 마음도 따뜻한 남자니까, 이리 내놔.' },
-          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush', text: '……오마 군은 따뜻해서 좋네. 아니, 그게 아니라…… 왜 내가 손을 빼지 않는 걸까.' }
+          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush', text: '……오마군은 따뜻해서 좋네. 아니, 그게 아니라…… 왜 내가 손을 빼지 않는 걸까.' }
         ]
       },
       {
         id: 'care_6', mood: 'any', eff: { affection: 2, confusion: 1, suspicion: -1 },
         lines: [
           { speaker: '오마 코키치', type: 'oma', shuichi: 'confused', oma: 'grin', text: '오늘은 직접 빚은 만둣국이야! 먹어봐, 사이하라쨩! 아, 물론 독은 안 넣었어~' },
-          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'confused', oma: 'grin', text: '굳이 그런 말을 덧붙이니까 더 불안하잖아…… (한 숟가락 떠먹고 눈을 동그랗게 떴다.) ……맛있어. 오마 군, 의외로 요리 잘하네.' },
+          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'confused', oma: 'grin', text: '굳이 그런 말을 덧붙이니까 더 불안하잖아…… (한 숟가락 떠먹고 눈을 동그랗게 떴다.) ……맛있어. 오마군, 의외로 요리 잘하네.' },
           { speaker: '오마 코키치', type: 'oma', shuichi: 'blush', oma: 'blush', text: '당연하지! 내 애정이 듬뿍 담겼으니까~ 앞으로도 매일 내가 해주는 밥만 먹고 살자?' }
         ]
       },
       {
         id: 'care_7', mood: 'drawn', eff: { affection: 2, confusion: 2, suspicion: -1 },
         lines: [
-          { speaker: '지문', type: 'narr', shuichi: 'blush', oma: 'grin', text: '수건으로 젖은 머리를 꼼꼼히 닦아주고 빗질까지 해주었다. 사이하라는 졸린 듯 눈을 깜박였다.' },
-          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush', text: '……오마 군 손길, 이상하게 안심이 돼. 감금당한 주제에 이런 생각 하는 내가 이상한 거겠지.' },
+          { speaker: '지문', type: 'narr', shuichi: 'blush', oma: 'grin', text: '수건으로 젖은 머리를 꼼꼼히 닦아주고 빗질까지 해주었다. 사이하라쨩은 졸린 듯 눈을 깜박였다.' },
+          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush', text: '……오마군 손길, 이상하게 안심이 돼. 감금당한 주제에 이런 생각 하는 내가 이상한 거겠지.' },
           { speaker: '오마 코키치', type: 'oma', shuichi: 'blush', oma: 'blush', text: '이상한 거 아니야. 네가 있어야 할 자리가 원래 여기였을 뿐이니까.' }
         ]
       },
       {
         id: 'care_8', mood: 'any', eff: { affection: 2, confusion: 1, suspicion: -1 },
         lines: [
-          { speaker: '지문', type: 'narr', shuichi: 'blush', oma: 'grin', text: '따뜻한 우유에 꿀을 살짝 탄 머그잔을 건네자, 사이하라가 양손으로 감싸 쥐었다.' },
+          { speaker: '지문', type: 'narr', shuichi: 'blush', oma: 'grin', text: '따뜻한 우유에 꿀을 살짝 탄 머그잔을 건네자, 사이하라쨩이 양손으로 감싸 쥐었다.' },
           { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'grin', text: '……달고 따뜻하네. 밤에 잠이 잘 올 것 같아.' },
           { speaker: '오마 코키치', type: 'oma', shuichi: 'blush', oma: 'blush', text: '푹 자고 나면 내가 또 예쁘게 깨워줄게. 니시시~' }
         ]
@@ -1748,15 +1749,15 @@
       {
         id: 'care_9', mood: 'any', eff: { affection: 2, confusion: 1 },
         lines: [
-          { speaker: '지문', type: 'narr', shuichi: 'blush', oma: 'blush', text: '목이 뻐근해 보인다는 핑계로 뒤에서 어깨를 주물러 주자, 사이하라의 어깨가 스르르 내려앉았다.' },
-          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush', text: '……거기, 힘 조절 잘하네. ……오마 군 손가락이 닿으니까 이상하게 힘이 빠져.' }
+          { speaker: '지문', type: 'narr', shuichi: 'blush', oma: 'blush', text: '목이 뻐근해 보인다는 핑계로 뒤에서 어깨를 주물러 주자, 사이하라쨩의 어깨가 스르르 내려앉았다.' },
+          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush', text: '……거기, 힘 조절 잘하네. ……오마군 손가락이 닿으니까 이상하게 힘이 빠져.' }
         ]
       },
       {
         id: 'care_10', mood: 'any', eff: { affection: 2, obsession: 1, suspicion: -1 },
         lines: [
           { speaker: '오마 코키치', type: 'oma', shuichi: 'confused', oma: 'grin', text: '사과를 토끼 모양으로 깎아 왔어! 귀가 살짝 삐뚤어졌지만 애정 보정으로 봐줘~' },
-          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'grin', text: '……오마 군이 칼질을 직접 했다니 믿기지 않네. 잘 먹을게, 고마워.' }
+          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'grin', text: '……오마군이 칼질을 직접 했다니 믿기지 않네. 잘 먹을게, 고마워.' }
         ]
       }
     ];
@@ -1764,9 +1765,9 @@
     // 3. 대화 및 관찰 (10패턴 · 선택지 분기 포함)
     const TALK_SCENES = [
       {
-        id: 'talk_1', mood: 'wary', eff: { confusion: 1 },
+        id: 'talk_1', mood: 'wary', eff: { confusion: 1, suspicion: 1 },
         lines: [
-          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'wary', oma: 'serious', text: '오마 군…… 넌 예전부터 그랬어. 늘 거짓말 뒤에 숨어서, 진짜 속마음을 들키지 않으려 했지.\n날 여기 가둔 것도 결국 네가 꾸민 게임의 일부인 거야?' },
+          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'wary', oma: 'serious', text: '오마군…… 넌 예전부터 그랬어. 늘 거짓말 뒤에 숨어서, 진짜 속마음을 들키지 않으려 했지.\n날 여기 가둔 것도 결국 네가 꾸민 게임의 일부인 거야?' },
           {
             speaker: '오마 코키치', type: 'oma', shuichi: 'confused', oma: 'serious',
             text: '어라, 시시한 추리네. 게임이라니, 섭섭하잖아.',
@@ -1780,9 +1781,9 @@
               },
               {
                 label: '“맞아~ 초고교급 탐정을 무너뜨리는 최고의 게임이지!”',
-                eff: { suspicion: 2, obsession: 1 },
+                eff: { suspicion: 3, obsession: 1 },
                 next: [
-                  { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'wary', oma: 'grin', text: '……알았어. 그 말이 진짜든 거짓이든, 절대 네 뜻대로 무너지진 않을 거야.' }
+                  { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'wary', oma: 'grin', text: '……알았어. 그 말이 진짜든 거짓이든, 절대 오마군 뜻대로 무너지진 않을 거야.' }
                 ]
               }
             ]
@@ -1802,14 +1803,14 @@
                 label: '“지금 수갑을 풀어주면, 진짜 뒤도 안 돌아보고 도망칠 수 있어?”',
                 eff: { affection: 2, confusion: 2 },
                 next: [
-                  { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'confused', oma: 'serious', text: '당연히…… 그래야지. ……그런데 왜, 오마 군을 혼자 두고 가는 장면이 자꾸 마음에 걸리는 걸까.' }
+                  { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'confused', oma: 'serious', text: '당연히…… 그래야지. ……그런데 왜, 오마군을 혼자 두고 가는 장면이 자꾸 마음에 걸리는 걸까.' }
                 ]
               },
               {
                 label: '“내가 없으면 이제 잠도 못 자는 몸이 돼버렸지?”',
-                eff: { obsession: 2, confusion: 2 },
+                eff: { obsession: 2, confusion: 2, suspicion: 1 },
                 next: [
-                  { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'grin', text: '……부정하고 싶은데, 최근엔 정말 네 기척이 없으면 잠이 잘 안 와…….' }
+                  { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'grin', text: '……부정하고 싶은데, 최근엔 정말 오마군 기척이 없으면 잠이 잘 안 와…….' }
                 ]
               }
             ]
@@ -1820,16 +1821,16 @@
         id: 'talk_3', mood: 'drawn', eff: { affection: 2, confusion: 2 },
         lines: [
           { speaker: '오마 코키치', type: 'oma', shuichi: 'confused', oma: 'grin', text: '사이하라쨩은 매번 확인하고 싶어 하네~ 그렇게 내 진심이 궁금하면, 서로 심장소리 듣기 할까?' },
-          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'confused', oma: 'grin', text: '……좋아. 오마 군이 심장이 뛰는 사람이 맞긴 한지 궁금해서.' },
-          { speaker: '지문', type: 'narr', shuichi: 'blush', oma: 'blush', text: '그의 손을 잡아 내 왼쪽 가슴 위에 가져다 댔다. 빠르고 선명하게 뛰는 고동이 전해지자, 사이하라의 눈이 동그래졌다.' },
-          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush', text: '……정말, 빨리 뛰고 있어. 오마 군…… 나 때문에 이렇게 뛰는 거야?' }
+          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'confused', oma: 'grin', text: '……좋아. 오마군이 심장이 뛰는 사람이 맞긴 한지 궁금해서.' },
+          { speaker: '지문', type: 'narr', shuichi: 'blush', oma: 'blush', text: '그의 손을 잡아 내 왼쪽 가슴 위에 가져다 댔다. 빠르고 선명하게 뛰는 고동이 전해지자, 사이하라쨩의 눈이 동그래졌다.' },
+          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush', text: '……정말, 빨리 뛰고 있어. 오마군…… 나 때문에 이렇게 뛰는 거야?' }
         ]
       },
       {
         id: 'talk_4', mood: 'broken', eff: { obsession: 2, confusion: 2 },
         lines: [
           { speaker: '오마 코키치', type: 'oma', shuichi: 'broken', oma: 'serious', text: '사이하라쨩, 지금 무슨 생각해? 설마 또 탈출할 궁리하는 건 아니지?' },
-          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'broken', oma: 'serious', text: '……아니. 바깥에 나가도 뭘 해야 할지 이제 잘 기억이 안 나.\n그냥…… 오마 군이 다음에 언제 들어올지, 그 생각만 하고 있었어.' }
+          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'broken', oma: 'serious', text: '……아니. 바깥에 나가도 뭘 해야 할지 이제 잘 기억이 안 나.\n그냥…… 오마군이 다음에 언제 들어올지, 그 생각만 하고 있었어.' }
         ]
       },
       {
@@ -1838,42 +1839,42 @@
           { speaker: '오마 코키치', type: 'oma', shuichi: 'confused', oma: 'serious', text: '있잖아, 사이하라쨩. 넌 나 이전에 남자를 좋아해 본 적 있어? 당연히 없겠지? 여자 손도 못 잡아봤을 테니까!' },
           { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'serious', text: '왜 당연히 없는 건데…… 손 정도는 잡아봤는걸.' },
           { speaker: '오마 코키치', type: 'oma', shuichi: 'confused', oma: 'serious', text: '(순식간에 웃음기를 지우고) ……누구랑?' },
-          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'grin', text: '……기억도 안 나는 학교 친구들이야. (방금 오마 군 표정…… 진짜로 화난 것처럼 보였어. 왜인지 그게 싫지 않아…….)' }
+          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'grin', text: '……기억도 안 나는 학교 친구들이야. (방금 오마군 표정…… 진짜로 화난 것처럼 보였어. 왜인지 그게 싫지 않아…….)' }
         ]
       },
       {
         id: 'talk_6', mood: 'any', eff: { affection: 2, confusion: 1 },
         lines: [
           { speaker: '오마 코키치', type: 'oma', shuichi: 'confused', oma: 'blush', text: '사이하라쨩은 내 눈을 유독 자주 보더라? 내 눈이 그렇게 좋아?' },
-          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush', text: '……오마 군 눈은 무슨 생각인지 알 수 없을 정도로 깊어서, 보고 있으면 빨려 들어가는 기분인데…… 그 눈동자가 나만을 비추고 있을 때, 그게 참 신경 쓰여.' },
+          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush', text: '……오마군 눈은 무슨 생각인지 알 수 없을 정도로 깊어서, 보고 있으면 빨려 들어가는 기분인데…… 그 눈동자가 나만을 비추고 있을 때, 그게 참 신경 쓰여.' },
           { speaker: '오마 코키치', type: 'oma', shuichi: 'blush', oma: 'grin', text: '니시시~ 들켜버렸네. 사이하라쨩이 하트에 둘러싸여서 질식할 때까지 쳐다봐 줄게!' }
         ]
       },
       {
         id: 'talk_7', mood: 'drawn', eff: { affection: 2, obsession: 1, confusion: 2 },
         lines: [
-          { speaker: '오마 코키치', type: 'oma', shuichi: 'blush', oma: 'serious', text: '있잖아, 슈이치. 내가 아까 “좋아해”라고 했을 때, 넌 사실 조금 기뻤지?' },
-          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush', text: '……치사해. 내가 오마 군한테 약한 걸 알면서 그런 식으로 떠보지 마.\n……싫지는 않았어. 오히려…… 조금 안심했을지도 몰라.' }
+          { speaker: '오마 코키치', type: 'oma', shuichi: 'blush', oma: 'serious', text: '있잖아, 사이하라쨩. 내가 아까 “좋아해”라고 했을 때, 넌 사실 조금 기뻤지?' },
+          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush', text: '……치사해. 내가 오마군한테 약한 걸 알면서 그런 식으로 떠보지 마.\n……싫지는 않았어. 오히려…… 조금 안심했을지도 몰라.' }
         ]
       },
       {
         id: 'talk_8', mood: 'any', eff: { obsession: 1, affection: 2, confusion: 1 },
         lines: [
-          { speaker: '오마 코키치', type: 'oma', shuichi: 'confused', oma: 'grin', text: '탐정님, 오늘 내 행동에서 수상한 점이라도 찾았어? 어서 추리해 봐!' },
+          { speaker: '오마 코키치', type: 'oma', shuichi: 'confused', oma: 'grin', text: '사이하라쨩, 오늘 내 행동에서 수상한 점이라도 찾았어? 어서 추리해 봐!' },
           { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'grin', text: '……장난칠 때랑 진지할 때 눈빛이 너무 다른 것. 그리고…… 내 반응을 유독 세심하게 살피는 점.' },
           { speaker: '오마 코키치', type: 'oma', shuichi: 'blush', oma: 'blush', text: '정답~♡ 사이하라쨩 표정 하나 놓치면 손해 보는 기분이 들거든. 니시시.' }
         ]
       },
       {
-        id: 'talk_9', mood: 'any', eff: { obsession: 1, confusion: 1 },
+        id: 'talk_9', mood: 'any', eff: { obsession: 1, confusion: 1, suspicion: 1 },
         lines: [
           {
             speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'confused', oma: 'serious',
-            text: '오마 군…… 12월 31일이 지나면, 정말로 날 풀어줄 생각이야?',
+            text: '오마군…… 12월 31일이 지나면, 정말로 날 풀어줄 생각이야?',
             choices: [
               {
                 label: '“그때 네가 먼저 내 곁에 남겠다고 말하게 만들 거야.”',
-                eff: { obsession: 2, confusion: 2 },
+                eff: { obsession: 2, confusion: 2, suspicion: 1 },
                 next: [
                   { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'grin', text: '……그런 말도 안 되는 소리를, 왜 이렇게 자신만만하게 하는 거야…….' }
                 ]
@@ -1892,8 +1893,8 @@
       {
         id: 'talk_10', mood: 'drawn', eff: { affection: 2, obsession: 1, confusion: 2 },
         lines: [
-          { speaker: '지문', type: 'narr', shuichi: 'blush', oma: 'blush', text: '사이하라가 조용히 내 소매 끝을 손가락으로 만지작거렸다. 시선은 바닥을 향했지만 목소리는 또렷했다.' },
-          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush', text: '……코키치. 내가 이렇게 흔들리고 있다는 거, 알면서 그러는 거지?' }
+          { speaker: '지문', type: 'narr', shuichi: 'blush', oma: 'blush', text: '사이하라쨩이 조용히 내 소매 끝을 손가락으로 만지작거렸다. 시선은 바닥을 향했지만 목소리는 또렷했다.' },
+          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush', text: '……오마군. 내가 이렇게 흔들리고 있다는 거, 알면서 그러는 거지?' }
         ]
       }
     ];
@@ -1901,18 +1902,18 @@
     // 4. 방과 수갑 점검 (9패턴 · 선택지 분기 포함)
     const INSPECT_SCENES = [
       {
-        id: 'insp_1', mood: 'wary', eff: { suspicion: -1, confusion: 1 },
+        id: 'insp_1', mood: 'wary', eff: { suspicion: 1, confusion: 1 },
         lines: [
           { speaker: '지문', type: 'narr', shuichi: 'wary', oma: 'serious', text: '침대 매트리스 틈새를 들추자 구부러진 얇은 철사 조각이 나왔다. 수갑을 따기에 충분한 도구였다.' },
           {
             speaker: '오마 코키치', type: 'oma', shuichi: 'confused', oma: 'serious',
-            text: '어라~? 이거 어제부터 여기 있었네? 초고교급 탐정님이라면 벌써 풀고 도망쳤을 텐데, 왜 안 썼어?',
+            text: '어라~? 이거 어제부터 여기 있었네? 사이하라쨩이라면 벌써 풀고 도망쳤을 텐데, 왜 안 썼어?',
             choices: [
               {
                 label: '철사를 압수하고 수갑을 한 칸 더 꽉 조인다',
-                eff: { obsession: 2, suspicion: 2 },
+                eff: { obsession: 2, suspicion: 3 },
                 next: [
-                  { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'wary', oma: 'serious', text: '……윽. 역시 일부러 시험해 본 거였구나, 오마 군.' }
+                  { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'wary', oma: 'serious', text: '……윽. 역시 일부러 시험해 본 거였구나, 오마군.' }
                 ]
               },
               {
@@ -1927,9 +1928,9 @@
         ]
       },
       {
-        id: 'insp_2', mood: 'any', eff: { obsession: 2, affection: 1, confusion: 1 },
+        id: 'insp_2', mood: 'any', eff: { obsession: 2, affection: 1, confusion: 1, suspicion: 1 },
         lines: [
-          { speaker: '지문', type: 'narr', shuichi: 'confused', oma: 'grin', text: '수갑을 확인하는 척하며, 주머니에서 검은 펜을 꺼내 사이하라의 손목 안쪽에 「오마 코키치 것」이라고 적어버렸다.' },
+          { speaker: '지문', type: 'narr', shuichi: 'confused', oma: 'grin', text: '수갑을 확인하는 척하며, 주머니에서 검은 펜을 꺼내 사이하라쨩의 손목 안쪽에 「오마 코키치 것」이라고 적어버렸다.' },
           { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'grin', text: '뭐야 이건……! “오마 코키치 것”이라니, 사람을 물건 취급하지 마!' },
           { speaker: '오마 코키치', type: 'oma', shuichi: 'blush', oma: 'grin', text: '뭐냐니, 내 거에 이름 적어놓은 거지~ 아, 다행히 수성이니까 너무 울상 짓지 마.' },
           { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush', text: '……(수성이라 다행인데…… 왜인지 지우기 싫다는 생각이 드는 건 뭐지…….)' }
@@ -1952,9 +1953,9 @@
               },
               {
                 label: '“안 입으면 오늘 저녁은 없어~”라며 장난스럽게 협박한다',
-                eff: { obsession: 2, suspicion: 1 },
+                eff: { obsession: 2, suspicion: 2 },
                 next: [
-                  { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'wary', oma: 'grin', text: '……치사하게 먹는 걸로 협박하지 마, 오마 군!' }
+                  { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'wary', oma: 'grin', text: '……치사하게 먹는 걸로 협박하지 마, 오마군!' }
                 ]
               }
             ]
@@ -1977,18 +1978,18 @@
         ]
       },
       {
-        id: 'insp_6', mood: 'wary', eff: { obsession: 2, suspicion: -2 },
+        id: 'insp_6', mood: 'wary', eff: { obsession: 2, suspicion: 1 },
         lines: [
-          { speaker: '지문', type: 'narr', shuichi: 'wary', oma: 'serious', text: '사이하라의 셔츠 주머니에서 작은 녹음기를 발견했다. 내가 방에 들어올 때마다 내 말을 기록하려 했던 모양이다.' },
-          { speaker: '오마 코키치', type: 'oma', shuichi: 'confused', oma: 'serious', text: '어라, 도청기랑 녹음기라니~ 탐정답긴 한데, 내 목소리가 그렇게 듣고 싶었으면 그냥 달라고 하지 그랬어?' },
+          { speaker: '지문', type: 'narr', shuichi: 'wary', oma: 'serious', text: '사이하라쨩의 셔츠 주머니에서 작은 녹음기를 발견했다. 내가 방에 들어올 때마다 내 말을 기록하려 했던 모양이다.' },
+          { speaker: '오마 코키치', type: 'oma', shuichi: 'confused', oma: 'serious', text: '어라, 도청기랑 녹음기라니~ 사이하라쨩답긴 한데, 내 목소리가 그렇게 듣고 싶었으면 그냥 달라고 하지 그랬어?' },
           { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'grin', text: '그, 그런 목적이 아니라…… 네 거짓말의 모순을 찾으려고 했을 뿐이야!' }
         ]
       },
       {
-        id: 'insp_7', mood: 'any', eff: { obsession: 2, confusion: 1, suspicion: -1 },
+        id: 'insp_7', mood: 'any', eff: { obsession: 2, confusion: 1, suspicion: 1 },
         lines: [
-          { speaker: '지문', type: 'narr', shuichi: 'confused', oma: 'grin', text: '벽시계 뒷면을 열어 보자 작은 메모지가 붙어 있었다. 「사이하라가 오늘도 무사히 숨 쉬고 있음 · 확인 완료」라고 적혀 있었다.' },
-          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'serious', text: '……이런 데까지 메모를 남겨둔 거야? 오마 군, 진짜 집요하네…….' }
+          { speaker: '지문', type: 'narr', shuichi: 'confused', oma: 'grin', text: '벽시계 뒷면을 열어 보자 작은 메모지가 붙어 있었다. 「사이하라쨩이 오늘도 무사히 숨 쉬고 있음 · 확인 완료」라고 적혀 있었다.' },
+          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'serious', text: '……이런 데까지 메모를 남겨둔 거야? 오마군, 진짜 집요하네…….' }
         ]
       },
       {
@@ -1999,9 +2000,9 @@
         ]
       },
       {
-        id: 'insp_9', mood: 'wary', eff: { obsession: 2, suspicion: 1, confusion: 2 },
+        id: 'insp_9', mood: 'wary', eff: { obsession: 2, suspicion: 2, confusion: 2 },
         lines: [
-          { speaker: '지문', type: 'narr', shuichi: 'wary', oma: 'serious', text: '환풍구 그릴을 살피던 사이하라가 멈칫했다. 안쪽은 막혀 있었지만, 누군가 일부러 닦아둔 듯 깨끗했다.' },
+          { speaker: '지문', type: 'narr', shuichi: 'wary', oma: 'serious', text: '환풍구 그릴을 살피던 사이하라쨩이 멈칫했다. 안쪽은 막혀 있었지만, 누군가 일부러 닦아둔 듯 깨끗했다.' },
           { speaker: '오마 코키치', type: 'oma', shuichi: 'wary', oma: 'grin', text: '먼지라도 마시면 사이하라쨩 목 아프잖아~ 청소까지 해주는 상냥한 나한테 감사해야지? 니시시!' }
         ]
       }
@@ -2012,17 +2013,17 @@
       {
         id: 'int_1', eff: { obsession: 1, affection: 1, confusion: 1 },
         lines: [
-          { speaker: '지문', type: 'narr', shuichi: 'blush', oma: 'grin', text: '침대 위로 올라가 사이하라의 턱을 가볍게 쥐었다. 체크무늬 스카프 끝이 그의 뺨을 스치자, 숨결이 눈에 띄게 가빠졌다.' },
+          { speaker: '지문', type: 'narr', shuichi: 'blush', oma: 'grin', text: '침대 위로 올라가 사이하라쨩의 턱을 가볍게 쥐었다. 체크무늬 스카프 끝이 그의 뺨을 스치자, 숨결이 눈에 띄게 가빠졌다.' },
           {
             speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush',
-            text: '오, 오마 군…… 너무 가까워. 떨어져……!',
+            text: '오, 오마군…… 너무 가까워. 떨어져……!',
             choices: [
               {
                 label: '하얀 목선에 입술을 묻고 자국이 남도록 진하게 빨아올린다',
                 intimate: true,
                 eff: { obsession: 2, confusion: 2 },
                 next: [
-                  { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'intimate', oma: 'intimate', text: '……으, 읏……! 하지 마, 오마 군……! 거긴…… 이상한 기분이……!' }
+                  { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'intimate', oma: 'intimate', text: '……으, 읏……! 하지 마, 오마군……! 거긴…… 이상한 기분이……!' }
                 ]
               },
               {
@@ -2043,7 +2044,7 @@
           { speaker: '지문', type: 'narr', shuichi: 'intimate', oma: 'intimate', text: '그의 허벅지 위에 올라타 감색 교복 단추를 하나씩 풀었다. 수갑에 묶인 양손이 내 어깨를 밀어냈지만, 손끝이 떨리며 힘이 빠져나갔다.' },
           { speaker: '오마 코키치', type: 'oma', shuichi: 'intimate', oma: 'intimate', text: '니시시… 사이하라쨩의 몸, 따끈따끈해서 기분 좋네.\n셔츠만 벗겼는데도 숨을 헐떡이고, 젖꼭지가 이렇게 빳빳하게 섰잖아. 진짜 야해빠져서는…' },
           { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'intimate', oma: 'intimate', text: '아, 안 돼…… 보지 마……! 하아…… 말을 꼭 그렇게 노골적으로……!' },
-          { speaker: '지문', type: 'narr', shuichi: 'intimate', oma: 'intimate', text: '벌어진 셔츠 안으로 손을 넣어 말랑한 돌기를 살살 긁고 꼬집었다. 이어 바지 위로 뜨겁게 부풀어 오른 중심을 손바닥으로 짓누르자, 사이하라가 허리를 튕기며 시트를 움켜쥐었다.' }
+          { speaker: '지문', type: 'narr', shuichi: 'intimate', oma: 'intimate', text: '벌어진 셔츠 안으로 손을 넣어 말랑한 돌기를 살살 긁고 꼬집었다. 이어 바지 위로 뜨겁게 부풀어 오른 중심을 손바닥으로 짓누르자, 사이하라쨩이 허리를 튕기며 시트를 움켜쥐었다.' }
         ]
       },
       {
@@ -2052,23 +2053,23 @@
           { speaker: '지문', type: 'narr', shuichi: 'intimate', oma: 'intimate', text: '<strong>[19세 밀착 전개]</strong>\n바지 속으로 손을 밀어 넣어 단단하게 부풀어 오른 중심을 쥐고 위아래로 천천히 쓸어올렸다.' },
           { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'intimate', oma: 'intimate', text: '히익……! 그만, 그만해…… 으응…… 직접 만지니까 못 견디겠어……!' },
           { speaker: '오마 코키치', type: 'oma', shuichi: 'intimate', oma: 'intimate', text: '응응, 몸은 솔직하네! 입으로는 싫다면서 아랫입은 더 줘! 하고 있는 것 같은데?\n가도 좋으니까 참지 말고 내 손에 다 내보내.' },
-          { speaker: '지문', type: 'narr', shuichi: 'intimate', oma: 'intimate', text: '눈가에 맺힌 물기를 핥아 올리며 손의 속도를 높였다. 사이하라는 내 어깨를 부여잡고 짧은 비명과 함께 절정에 달했다.' }
+          { speaker: '지문', type: 'narr', shuichi: 'intimate', oma: 'intimate', text: '눈가에 맺힌 물기를 핥아 올리며 손의 속도를 높였다. 사이하라쨩은 내 어깨를 부여잡고 짧은 비명과 함께 절정에 달했다.' }
         ]
       },
       {
         id: 'int_4', eff: { obsession: 1, affection: 1, confusion: 1 },
         lines: [
-          { speaker: '지문', type: 'narr', shuichi: 'intimate', oma: 'intimate', text: '<strong>[19세 본방 전개]</strong>\n서랍에서 꺼낸 젤을 손바닥에 잔뜩 짜서 데운 뒤, 다리를 벌려 사이하라의 뒤쪽을 천천히 풀어냈다. 찌걱거리는 물소리가 정적을 채웠다.' },
+          { speaker: '지문', type: 'narr', shuichi: 'intimate', oma: 'intimate', text: '<strong>[19세 본방 전개]</strong>\n서랍에서 꺼낸 젤을 손바닥에 잔뜩 짜서 데운 뒤, 다리를 벌려 사이하라쨩의 뒤쪽을 천천히 풀어냈다. 찌걱거리는 물소리가 정적을 채웠다.' },
           {
             speaker: '오마 코키치', type: 'oma', shuichi: 'intimate', oma: 'intimate',
-            text: '하아… 착해, 슈이치. 이제 거짓말 못 하겠지? 넣을게. 어떻게 해줄까?',
+            text: '하아… 착해, 사이하라쨩. 이제 거짓말 못 하겠지? 넣을게. 어떻게 해줄까?',
             choices: [
               {
                 label: '손깍지를 끼고 눈을 맞추며 천천히 끝까지 파고든다',
                 intimate: true,
                 eff: { affection: 3, confusion: 1 },
                 next: [
-                  { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'intimate', oma: 'intimate', text: '으아……! 코키치……! 얼굴 보면서 하니까…… 제발 놓지 마……!' }
+                  { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'intimate', oma: 'intimate', text: '으아……! 오마군……! 얼굴 보면서 하니까…… 제발 놓지 마……!' }
                 ]
               },
               {
@@ -2086,7 +2087,7 @@
       {
         id: 'int_5', eff: { obsession: 2, affection: 2, confusion: 2 },
         lines: [
-          { speaker: '지문', type: 'narr', shuichi: 'intimate', oma: 'intimate', text: '<strong>[19세 심화 전개]</strong>\n사이하라를 침대 위에 엎드리게 한 뒤, 뒤에서 허리를 꽉 쥐고 깊숙이 밀어 넣었다. 수갑이 침대 기둥에 부딪치며 규칙적인 쇳소리를 냈다.' },
+          { speaker: '지문', type: 'narr', shuichi: 'intimate', oma: 'intimate', text: '<strong>[19세 심화 전개]</strong>\n사이하라쨩을 침대 위에 엎드리게 한 뒤, 뒤에서 허리를 꽉 쥐고 깊숙이 밀어 넣었다. 수갑이 침대 기둥에 부딪치며 규칙적인 쇳소리를 냈다.' },
           { speaker: '오마 코키치', type: 'oma', shuichi: 'intimate', oma: 'intimate', text: '니시시… 뒤 자극만으로 이렇게 흥분하다니, 사이하라쨩 이제 완전 솔직해졌네.\n여기, 기분 좋아? 안쪽 벽이 미친 듯이 조여오고 있는데.' },
           { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'intimate', oma: 'intimate', text: '하아, 으읏……! 안 놀린다고 했으면서……! 거기, 계속 닿아…… 나, 이상해질 것 같아……!' }
         ]
@@ -2094,17 +2095,17 @@
       {
         id: 'int_6', eff: { obsession: 2, affection: 3, confusion: 2 },
         lines: [
-          { speaker: '지문', type: 'narr', shuichi: 'intimate', oma: 'intimate', text: '<strong>[19세 극한 전개]</strong>\n침대에 누워 사이하라를 내 위로 끌어올렸다. 붉어진 얼굴로 망설이던 그가 천천히 허리를 낮추며 나를 받아들였다.' },
-          { speaker: '오마 코키치', type: 'oma', shuichi: 'intimate', oma: 'intimate', text: '하아… 스스로 움직여 볼래, 슈이치? 네가 나한테 얼마나 푹 빠졌는지 직접 보여줘.' },
-          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'intimate', oma: 'intimate', text: '으응……! 잘, 못할 텐데…… 아, 앗……! 오마 군이랑 하니까…… 오마 군이라서 좋은 거야……!' }
+          { speaker: '지문', type: 'narr', shuichi: 'intimate', oma: 'intimate', text: '<strong>[19세 극한 전개]</strong>\n침대에 누워 사이하라쨩을 내 위로 끌어올렸다. 붉어진 얼굴로 망설이던 그가 천천히 허리를 낮추며 나를 받아들였다.' },
+          { speaker: '오마 코키치', type: 'oma', shuichi: 'intimate', oma: 'intimate', text: '하아… 스스로 움직여 볼래, 사이하라쨩? 네가 나한테 얼마나 푹 빠졌는지 직접 보여줘.' },
+          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'intimate', oma: 'intimate', text: '으응……! 잘, 못할 텐데…… 아, 앗……! 오마군이랑 하니까…… 오마군이라서 좋은 거야……!' }
         ]
       },
       {
         id: 'int_7', eff: { obsession: 2, affection: 3, confusion: 2 },
         lines: [
           { speaker: '지문', type: 'narr', shuichi: 'intimate', oma: 'intimate', text: '<strong>[19세 몰입 전개]</strong>\n마주 보고 끌어안은 채 천천히, 그러나 집요하게 깊은 곳을 찔러 올렸다. 맞닿은 이마 사이로 뜨거운 숨결이 뒤섞였다.' },
-          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'intimate', oma: 'intimate', text: '하아, 코키치…… 얼굴 보면서 하니까…… 심장이 터질 것 같아……! 더, 더 꽉 안아줘……!' },
-          { speaker: '오마 코키치', type: 'oma', shuichi: 'intimate', oma: 'intimate', text: '사랑해, 슈이치…… 너도 이제 도망칠 생각 없지? 같이 가자.' }
+          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'intimate', oma: 'intimate', text: '하아, 오마군…… 얼굴 보면서 하니까…… 심장이 터질 것 같아……! 더, 더 꽉 안아줘……!' },
+          { speaker: '오마 코키치', type: 'oma', shuichi: 'intimate', oma: 'intimate', text: '사랑해, 사이하라쨩…… 너도 이제 도망칠 생각 없지? 같이 가자.' }
         ]
       }
     ];
@@ -2112,22 +2113,22 @@
     // 무한애호모드 전용 씬
     const ENDLESS_SCENES = {
       pet: [
-        { speaker: '지문', type: 'narr', shuichi: 'blush', oma: 'grin', text: '사이하라의 머리를 품에 안고 천천히 쓰다듬어 주었다. 그는 눈을 감고 내 체온에 기댔다.' },
-        { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush', text: '후후…… 오마 군 손, 따뜻해. 이제는 이렇게 닿아 있는 것만으로도 안심이 돼.' },
+        { speaker: '지문', type: 'narr', shuichi: 'blush', oma: 'grin', text: '사이하라쨩의 머리를 품에 안고 천천히 쓰다듬어 주었다. 그는 눈을 감고 내 체온에 기댔다.' },
+        { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush', text: '후후…… 오마군 손, 따뜻해. 이제는 이렇게 닿아 있는 것만으로도 안심이 돼.' },
         { speaker: '오마 코키치', type: 'oma', shuichi: 'blush', oma: 'blush', text: '니시시, 내 전용 죽부인이니까 평생 이렇게 안겨 있어야지? 어디도 못 가, 사이하라쨩.' }
       ],
       kiss: [
-        { speaker: '지문', type: 'narr', shuichi: 'intimate', oma: 'intimate', text: '볼과 입술, 턱선에 잘게 입을 맞추다 깊게 혀를 섞었다. 사이하라가 내 목에 팔을 감으며 호흡을 맞춰왔다.' },
-        { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'intimate', oma: 'intimate', text: '하아…… 오마 군, 더 해줘. 이제 부끄럽다고 도망치지 않을 테니까…….' }
+        { speaker: '지문', type: 'narr', shuichi: 'intimate', oma: 'intimate', text: '볼과 입술, 턱선에 잘게 입을 맞추다 깊게 혀를 섞었다. 사이하라쨩이 내 목에 팔을 감으며 호흡을 맞춰왔다.' },
+        { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'intimate', oma: 'intimate', text: '하아…… 오마군, 더 해줘. 이제 부끄럽다고 도망치지 않을 테니까…….' }
       ],
       r18: [
-        { speaker: '지문', type: 'narr', shuichi: 'intimate', oma: 'intimate', text: '<strong>[무한애호 · 19+ 밀착]</strong>\n서로의 옷을 벗겨내고 침대 위에서 몸을 겹쳤다. 이제는 수갑이 없어도 사이하라가 스스로 내 허리에 다리를 감아왔다.' },
-        { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'intimate', oma: 'intimate', text: '아, 앗……! 코키치…… 안쪽까지 가득 찼어…… 좋아해, 몇 번이고 더 안아줘……!' },
-        { speaker: '오마 코키치', type: 'oma', shuichi: 'intimate', oma: 'intimate', text: '하아… 나도 미치도록 사랑해, 슈이치. 시간 따윈 신경 쓰지 말고 밤새도록 하자.' }
+        { speaker: '지문', type: 'narr', shuichi: 'intimate', oma: 'intimate', text: '<strong>[무한애호 · 19+ 밀착]</strong>\n서로의 옷을 벗겨내고 침대 위에서 몸을 겹쳤다. 이제는 수갑이 없어도 사이하라쨩이 스스로 내 허리에 다리를 감아왔다.' },
+        { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'intimate', oma: 'intimate', text: '아, 앗……! 오마군…… 안쪽까지 가득 찼어…… 좋아해, 몇 번이고 더 안아줘……!' },
+        { speaker: '오마 코키치', type: 'oma', shuichi: 'intimate', oma: 'intimate', text: '하아… 나도 미치도록 사랑해, 사이하라쨩. 시간 따윈 신경 쓰지 말고 밤새도록 하자.' }
       ],
       cosplay: [
         { speaker: '오마 코키치', type: 'oma', shuichi: 'blush', oma: 'grin', text: '짜잔~! 오늘은 토끼 귀랑 메이드복 세트! 자, 맛있어져라 모에모에 큥~ 해봐, 사이하라쨩!' },
-        { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'grin', text: '으으…… 진짜 오늘만이야? ……맛있어져라, 모에모에… 큥. (오마 군이 그렇게 기뻐하니까 거절을 못 하겠네…….)' }
+        { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'grin', text: '으으…… 진짜 오늘만이야? ……맛있어져라, 모에모에… 큥. (오마군이 그렇게 기뻐하니까 거절을 못 하겠네…….)' }
       ]
     };
 
@@ -2135,7 +2136,7 @@
       screen: 'title',
       day: 1,
       ap: 3,
-      stats: { obsession: 2, affection: 0, confusion: 2, suspicion: 4 },
+      stats: { obsession: 2, affection: 0, confusion: 2, suspicion: 6 },
       counts: { lie: 0, care: 0, talk: 0, inspect: 0, intimate: 0 },
       flags: {},
       shuichiExpr: 'wary',
@@ -2199,7 +2200,7 @@
         screen: 'play',
         day: 1,
         ap: 3,
-        stats: { obsession: 2, affection: 0, confusion: 2, suspicion: 4 },
+        stats: { obsession: 2, affection: 0, confusion: 2, suspicion: 6 },
         counts: { lie: 0, care: 0, talk: 0, inspect: 0, intimate: 0 },
         flags: {},
         shuichiExpr: 'wary',
@@ -2208,7 +2209,7 @@
         queue: [
           { speaker: '지문', type: 'narr', shuichi: 'wary', oma: 'grin', text: '12월 14일. 창문 없는 지하 비밀 아지트.\n침대 기둥에 연결된 수갑이 짤랑거리는 소리가 정적을 갈랐다.' },
           { speaker: '오마 코키치', type: 'oma', shuichi: 'wary', oma: 'grin', text: '니시시… 드디어 일어났네, 사이하라쨩?\n12월 14일부터 31일까지, 딱 18일 동안 나랑 같이 두근두근 비밀 생활을 해보자고!' },
-          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'wary', oma: 'grin', text: '……오마 군. 여긴 대체 어디야……?\n내 손목에 이걸 채워두고, 무슨 생각을 하는 거야…….' },
+          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'wary', oma: 'grin', text: '……오마군. 여긴 대체 어디야……?\n내 손목에 이걸 채워두고, 무슨 생각을 하는 거야…….' },
           {
             speaker: '오마 코키치', type: 'oma', shuichi: 'confused', oma: 'blush',
             text: '무슨 생각이라니, 너무해! 첫날부터 어떤 태도로 나갈까?',
@@ -2221,7 +2222,7 @@
                 ]
               },
               {
-                label: '“탐정님의 추리력이 어디까지 통하는지 시험해 볼 생각이야. 니시시!”',
+                label: '“사이하라쨩의 추리력이 어디까지 통하는지 시험해 볼 생각이야. 니시시!”',
                 eff: { suspicion: 2, obsession: 1 },
                 next: [
                   { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'wary', oma: 'grin', text: '……알았어. 그 트릭, 반드시 내가 먼저 풀어보일게.' }
@@ -2229,9 +2230,9 @@
               },
               {
                 label: '“12월 31일까지 넌 오직 내 것이라는 뜻이야.”',
-                eff: { obsession: 2, confusion: 1 },
+                eff: { obsession: 2, confusion: 1, suspicion: 1 },
                 next: [
-                  { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'confused', oma: 'serious', text: '……농담으로 들리지 않는 눈빛이네, 오마 군.' }
+                  { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'confused', oma: 'serious', text: '……농담으로 들리지 않는 눈빛이네, 오마군.' }
                 ]
               }
             ]
@@ -2252,7 +2253,7 @@
       state.currentSceneId = null;
       state.queue = [
         { speaker: '오마 코키치', type: 'oma', shuichi: 'blush', oma: 'grin', text: '니시시… 무한애호모드 해금 축하해! 이제 날짜도, 수갑도 상관없이 마음껏 사이하라쨩을 귀여워해 줄 수 있어!' },
-        { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'grin', text: '……오마 군이 원한다면, 얼마든지 같이 있을게. 후후.' }
+        { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'grin', text: '……오마군이 원한다면, 얼마든지 같이 있을게. 후후.' }
       ];
       render();
     }
@@ -2441,21 +2442,21 @@
           state.flags.d4 = true; state.stats.confusion = Math.min(20, state.stats.confusion + 2);
           state.currentSceneId = 'ev_d4';
           state.queue = [
-            { speaker: '지문', type: 'narr', shuichi: 'confused', oma: 'serious', text: '12월 17일 밤. 조명이 꺼진 방 안에서 사이하라가 천장을 바라보며 중얼거렸다.' },
+            { speaker: '지문', type: 'narr', shuichi: 'confused', oma: 'serious', text: '12월 17일 밤. 조명이 꺼진 방 안에서 사이하라쨩이 천장을 바라보며 중얼거렸다.' },
             {
               speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'confused', oma: 'serious',
-              text: '……이상해. 분명 납치당한 건데, 오마 군이 방을 나가면 오히려 불안해져. 이건 그냥…… 닫힌 공간에 갇혀서 생기는 심리 현상일 뿐이야…….',
+              text: '……이상해. 분명 납치당한 건데, 오마군이 방을 나가면 오히려 불안해져. 이건 그냥…… 닫힌 공간에 갇혀서 생기는 심리 현상일 뿐이야…….',
               choices: [
                 {
                   label: '문을 열고 들어가 조용히 곁에 누워 손을 잡아준다',
                   eff: { affection: 2, suspicion: -1 },
                   next: [
-                    { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush', text: '……오마 군? ……고마워. 옆에 있어 줘서.' }
+                    { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush', text: '……오마군? ……고마워. 옆에 있어 줘서.' }
                   ]
                 },
                 {
                   label: '문틈 너머로 “내일 아침까지 얌전히 그리워해~”라고 속삭인다',
-                  eff: { obsession: 2, confusion: 2 },
+                  eff: { obsession: 2, confusion: 2, suspicion: 1 },
                   next: [
                     { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'confused', oma: 'grin', text: '……듣고 있었어?! 치사해, 정말…….' }
                   ]
@@ -2483,21 +2484,21 @@
           state.stats.confusion = Math.min(20, state.stats.confusion + 1);
           state.currentSceneId = 'ev_d8';
           state.queue = [
-            { speaker: '지문', type: 'narr', shuichi: 'confused', oma: 'blush', text: '12월 21일, 동짓날의 긴 밤. 잠든 척하던 사이하라가 어둠 속에서 조심스럽게 나를 불렀다.' },
+            { speaker: '지문', type: 'narr', shuichi: 'confused', oma: 'blush', text: '12월 21일, 동짓날의 긴 밤. 잠든 척하던 사이하라쨩이 어둠 속에서 조심스럽게 나를 불렀다.' },
             {
               speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush',
-              text: '……오마 군. 아직 안 자고 있지? ……추워서 그래. 잠깐만, 옆에 있어 주면 안 될까.',
+              text: '……오마군. 아직 안 자고 있지? ……추워서 그래. 잠깐만, 옆에 있어 주면 안 될까.',
               choices: [
                 {
                   label: '이불 속으로 들어가 등을 토닥이며 품에 안아준다',
                   eff: { affection: 3, suspicion: -1 },
                   next: [
-                    { speaker: '오마 코키치', type: 'oma', shuichi: 'blush', oma: 'blush', text: '니시시… 내 품에 안기는 건 탐정으로서 패배가 아니니까, 푹 자.' }
+                    { speaker: '오마 코키치', type: 'oma', shuichi: 'blush', oma: 'blush', text: '니시시… 내 품에 안기는 건 사이하라쨩으로서 패배가 아니니까, 푹 자.' }
                   ]
                 },
                 {
                   label: '“대신 내일 하루 종일 내 말 다 들어줘야 해~”라며 조건을 건다',
-                  eff: { obsession: 2, confusion: 2 },
+                  eff: { obsession: 2, confusion: 2, suspicion: 1 },
                   next: [
                     { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'grin', text: '……알았어. 그러니까 지금은 옆에 있어 줘.' }
                   ]
@@ -2513,7 +2514,7 @@
           state.flags.d10 = true; state.stats.confusion = Math.min(20, state.stats.confusion + 2); state.stats.affection = Math.min(20, state.stats.affection + 1);
           state.currentSceneId = 'ev_d10';
           state.queue = [
-            { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'serious', text: '……오마 군. 내 모자는 어디 갔어? ……굳이 안 찾아도 괜찮지만.' },
+            { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'serious', text: '……오마군. 내 모자는 어디 갔어? ……굳이 안 찾아도 괜찮지만.' },
             { speaker: '오마 코키치', type: 'oma', shuichi: 'blush', oma: 'grin', text: '니시시, 모자 없어도 사이하라쨩은 충분히 귀엽거든~ 내일 크리스마스 이브 기대하라고!' }
           ];
           state.pendingNextDay = true; state.shuichiExpr = 'blush'; state.omaExpr = 'grin';
@@ -2525,7 +2526,7 @@
           state.stats.obsession = Math.min(20, state.stats.obsession + 1);
           state.currentSceneId = 'ev_d11';
           state.queue = [
-            { speaker: '지문', type: 'narr', shuichi: 'blush', oma: 'grin', text: '<strong>[12월 24일 · 크리스마스 이브]</strong>\n작은 생크림 케이크에 초를 꽂아 들고 들어가자, 사이하라가 멍하니 불빛을 바라보았다.' },
+            { speaker: '지문', type: 'narr', shuichi: 'blush', oma: 'grin', text: '<strong>[12월 24일 · 크리스마스 이브]</strong>\n작은 생크림 케이크에 초를 꽂아 들고 들어가자, 사이하라쨩이 멍하니 불빛을 바라보았다.' },
             {
               speaker: '오마 코키치', type: 'oma', shuichi: 'blush', oma: 'grin',
               text: '메리 크리스마스 이브, 사이하라쨩! 촛불 끄기 전에 소원 빌어볼까?',
@@ -2539,9 +2540,9 @@
                 },
                 {
                   label: '“사이하라쨩이 바깥세상을 전부 잊어버리게 해주세요!”',
-                  eff: { obsession: 2, confusion: 2, suspicion: 1 },
+                  eff: { obsession: 2, confusion: 2, suspicion: 2 },
                   next: [
-                    { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'confused', oma: 'grin', text: '……진담처럼 말하지 마, 오마 군.' }
+                    { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'confused', oma: 'grin', text: '……진담처럼 말하지 마, 오마군.' }
                   ]
                 }
               ]
@@ -2558,21 +2559,21 @@
           state.stats.confusion = Math.min(20, state.stats.confusion + 2);
           state.currentSceneId = 'ev_d12';
           state.queue = [
-            { speaker: '지문', type: 'narr', shuichi: 'blush', oma: 'intimate', text: '<strong>[12월 25일 밤 · 크리스마스 19세 특별 이벤트]</strong>\n밤이 깊어지자, 먼저 내 소매를 붙잡아 당긴 것은 의외로 사이하라였다.' },
-            { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'intimate', text: '오마 군…… 가지 마.\n나, 이제 네가 무슨 거짓말을 해도 상관없을 것 같아…… 그냥, 지금처럼 만져줘.' },
-            { speaker: '오마 코키치', type: 'oma', shuichi: 'intimate', oma: 'intimate', text: '니시시…… 드디어 본심이 터졌네, 슈이치. 네가 먼저 원한 거니까, 오늘 밤은 절대 봐주지 않을 거야.' },
-            { speaker: '지문', type: 'narr', shuichi: 'intimate', oma: 'intimate', text: '침대 위로 밀어 넘어뜨리고 옷을 벗겨내자, 사이하라가 붉게 달아오른 얼굴로 다리를 벌려 나를 받아들였다. 깊게 얽힌 숨결과 맞부딪치는 살결 소리가 크리스마스의 밤을 가득 채웠다.' }
+            { speaker: '지문', type: 'narr', shuichi: 'blush', oma: 'intimate', text: '<strong>[12월 25일 밤 · 크리스마스 19세 특별 이벤트]</strong>\n밤이 깊어지자, 먼저 내 소매를 붙잡아 당긴 것은 의외로 사이하라쨩이었다.' },
+            { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'intimate', text: '오마군…… 가지 마.\n나, 이제 네가 무슨 거짓말을 해도 상관없을 것 같아…… 그냥, 지금처럼 만져줘.' },
+            { speaker: '오마 코키치', type: 'oma', shuichi: 'intimate', oma: 'intimate', text: '니시시…… 드디어 본심이 터졌네, 사이하라쨩. 네가 먼저 원한 거니까, 오늘 밤은 절대 봐주지 않을 거야.' },
+            { speaker: '지문', type: 'narr', shuichi: 'intimate', oma: 'intimate', text: '침대 위로 밀어 넘어뜨리고 옷을 벗겨내자, 사이하라쨩이 붉게 달아오른 얼굴로 다리를 벌려 나를 받아들였다. 깊게 얽힌 숨결과 맞부딪치는 살결 소리가 크리스마스의 밤을 가득 채웠다.' }
           ];
           state.pendingNextDay = true; state.shuichiExpr = 'intimate'; state.omaExpr = 'intimate';
           autoSaveToGithub(); render(); return;
         }
 
         if (state.day === 14 && !state.flags.d14) {
-          state.flags.d14 = true; state.stats.obsession = Math.min(20, state.stats.obsession + 2);
+          state.flags.d14 = true; state.stats.obsession = Math.min(20, state.stats.obsession + 2); state.stats.suspicion = Math.min(20, state.stats.suspicion + 1);
           state.currentSceneId = 'ev_d14';
           state.queue = [
             { speaker: '지문', type: 'narr', shuichi: 'confused', oma: 'serious', text: '12월 27일 밤. 12월도 막바지로 치닫자, 방 안의 공기가 한층 더 무겁고 짙어졌다.' },
-            { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'confused', oma: 'serious', text: '……남은 날이 얼마 안 남았네. 오마 군은…… 마지막 날에 어떤 선택을 할 거야?' }
+            { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'confused', oma: 'serious', text: '……남은 날이 얼마 안 남았네. 오마군은…… 마지막 날에 어떤 선택을 할 거야?' }
           ];
           state.pendingNextDay = true; state.shuichiExpr = 'confused'; state.omaExpr = 'serious';
           autoSaveToGithub(); render(); return;
@@ -2582,8 +2583,8 @@
           state.flags.d16 = true; state.stats.affection = Math.min(20, state.stats.affection + 2); state.stats.confusion = Math.min(20, state.stats.confusion + 2);
           state.currentSceneId = 'ev_d16';
           state.queue = [
-            { speaker: '지문', type: 'narr', shuichi: 'blush', oma: 'blush', text: '12월 29일 밤. 사이하라가 조용히 내 이름을 불렀다. 장난기가 섞이지 않은 낮고 차분한 목소리였다.' },
-            { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush', text: '……코키치. 12월 31일이 와도, 나…… 쉽게 못 놓을 것 같아.' }
+            { speaker: '지문', type: 'narr', shuichi: 'blush', oma: 'blush', text: '12월 29일 밤. 사이하라쨩이 조용히 내 이름을 불렀다. 장난기가 섞이지 않은 낮고 차분한 목소리였다.' },
+            { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush', text: '……오마군. 12월 31일이 와도, 나…… 쉽게 못 놓을 것 같아.' }
           ];
           state.pendingNextDay = true; state.shuichiExpr = 'blush'; state.omaExpr = 'blush';
           autoSaveToGithub(); render(); return;
@@ -2598,24 +2599,24 @@
               text: '12월 30일 밤! 내일이면 드디어 12월 31일이네, 사이하라쨩. 마지막 밤을 앞두고 어떤 말을 남길까?',
               choices: [
                 {
-                  label: '“내일 밤엔 네가 원하는 대로 전부 맡겨줄게.” (진심 루트 보정)',
+                  label: '“내일 밤엔 사이하라쨩이 원하는 대로 전부 맡겨줄게.” (진심 루트 보정)',
                   eff: { affection: 3, suspicion: -2 },
                   next: [
-                    { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush', text: '……기억해 둘게, 코키치. 내일 밤엔 거짓말로 도망치지 마.' }
+                    { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush', text: '……기억해 둘게, 오마군. 내일 밤엔 거짓말로 도망치지 마.' }
                   ]
                 },
                 {
                   label: '“내일 밤엔 바깥세상 기억마저 전부 지워줄게.” (집착 루트 보정)',
                   eff: { obsession: 3, confusion: 2 },
                   next: [
-                    { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'broken', oma: 'grin', text: '……응. 오마 군만 있으면 다른 건 아무것도 필요 없어…….' }
+                    { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'broken', oma: 'grin', text: '……응. 오마군만 있으면 다른 건 아무것도 필요 없어…….' }
                   ]
                 },
                 {
                   label: '“날 이길 수 있으면 직접 열쇠를 뺏어봐!” (역전 루트 보정)',
-                  eff: { suspicion: 3, affection: -1 },
+                  eff: { suspicion: 4, affection: -1 },
                   next: [
-                    { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'wary', oma: 'grin', text: '……후회하지 마, 오마 군. 내일 밤엔 반드시 내가 주도권을 잡을 테니까.' }
+                    { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'wary', oma: 'grin', text: '……후회하지 마, 오마군. 내일 밤엔 반드시 내가 주도권을 잡을 테니까.' }
                   ]
                 }
               ]
@@ -2639,7 +2640,7 @@
         state.queue = [
           {
             speaker: '지문', type: 'narr', shuichi: state.shuichiExpr, oma: 'grin',
-            text: `${getDateLabel(state.day)} 아침이 밝았다. (18일 중 ${state.day}일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라의 눈빛은 어제와 또 미세하게 달라져 있었다.`
+            text: `${getDateLabel(state.day)} 아침이 밝았다. (18일 중 ${state.day}일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라쨩의 눈빛은 어제와 또 미세하게 달라져 있었다.`
           }
         ];
         autoSaveToGithub();
@@ -2660,11 +2661,11 @@
         return {
           shuichi: 'intimate', oma: 'blush',
           text:
-            '12월 31일 밤. 18일째의 마지막 날.\n나는 사이하라의 수갑을 풀고, 아지트 출입문 열쇠를 그의 손바닥에 올려놓았다.\n' +
+            '12월 31일 밤. 18일째의 마지막 날.\n나는 사이하라쨩의 수갑을 풀고, 아지트 출입문 열쇠를 그의 손바닥에 올려놓았다.\n' +
             '“자, 이제 가도 돼, 사이하라쨩. 내가 널 사랑한다는 것도…… 뭐, 거짓말이었으니까.”\n\n' +
-            '마지막까지 거짓말 뒤에 숨으려던 내 손목을, 사이하라가 거칠게 잡아채며 벽으로 밀어붙였다.\n' +
+            '마지막까지 거짓말 뒤에 숨으려던 내 손목을, 사이하라쨩이 거칠게 잡아채며 벽으로 밀어붙였다.\n' +
             '철컥—. 그는 스스로 문의 잠금장치를 걸어 잠그고, 떨리는 숨결로 내 입술을 덮쳤다.\n\n' +
-            '“거짓말하지 마, 코키치…… 네가 나를 사랑하는 것도, 내가 너한테서 도망치지 못하게 된 것도… 이제 다 알아버렸단 말이야.”'
+            '“거짓말하지 마, 오마군…… 네가 나를 사랑하는 것도, 내가 너한테서 도망치지 못하게 된 것도… 이제 다 알아버렸단 말이야.”'
         };
       }
       if (eid === 'obsession') {
@@ -2672,8 +2673,8 @@
           shuichi: 'broken', oma: 'grin',
           text:
             '12월 31일 밤. 나는 일부러 수갑을 풀어둔 채 방문을 살짝 열어두었다.\n' +
-            '하지만 사이하라는 침대 끝에서 한 발짝도 움직이지 않았다.\n\n' +
-            '“……오마 군, 문 닫아줘. 바깥은 너무 시끄럽고 무서워.\n' +
+            '하지만 사이하라쨩은 침대 끝에서 한 발짝도 움직이지 않았다.\n\n' +
+            '“……오마군, 문 닫아줘. 바깥은 너무 시끄럽고 무서워.\n' +
             '난 이제 네가 주는 것만 먹고, 네가 만져줄 때만 살아있는 기분이 들어.”\n\n' +
             '초점이 흐려진 금회색 눈동자가 간절하게 나를 올려다보았다. 탐정의 이성은 완전히 녹아내려, 오직 나의 집착과 온기만이 그의 세계가 되었다.'
         };
@@ -2681,40 +2682,40 @@
       return {
         shuichi: 'wary', oma: 'blush',
         text:
-          '12월 31일 밤. 방심한 순간, 수갑을 풀어낸 사이하라가 순식간에 나를 침대 위로 제압했다.\n' +
+          '12월 31일 밤. 방심한 순간, 수갑을 풀어낸 사이하라쨩이 순식간에 나를 침대 위로 제압했다.\n' +
           '차가운 쇠사슬이 이번에는 내 손목에 채워졌다. 탈출에 성공한 탐정이었지만, 그는 문 쪽으로 가지 않았다.\n\n' +
           '“……네 트릭도, 자물쇠 구조도 전부 파악했어. 언제든 경찰을 부를 수 있어.”\n' +
-          '내 위에 올라탄 사이하라의 뺨이 뜨겁게 달아올라 있었다. 그가 내 체크무늬 스카프를 쥐며 거칠게 속삭였다.\n\n' +
-          '“그런데 왜… 네가 날 사랑한다고 했던 그 말이 거짓말인지 아닌지 확인하기 전에는 못 나가겠는 거야. 대답해, 코키치. 지금 여기서 증명해.”'
+          '내 위에 올라탄 사이하라쨩의 뺨이 뜨겁게 달아올라 있었다. 그가 내 체크무늬 스카프를 쥐며 거칠게 속삭였다.\n\n' +
+          '“그런데 왜… 네가 날 사랑한다고 했던 그 말이 거짓말인지 아닌지 확인하기 전에는 못 나가겠는 거야. 대답해, 오마군. 지금 여기서 증명해.”'
       };
     }
 
     function getEpilogueLines(eid) {
       if (eid === 'true') {
         return [
-          { speaker: '지문', type: 'narr', shuichi: 'intimate', oma: 'intimate', text: '<strong>[END 01 후일담 · 19+]</strong>\n잠긴 문 앞에서 침대까지 채 세 걸음도 가지 못한 채, 우리는 서로의 옷을 뜯어내듯 벗겨냈다. 수갑이 풀린 사이하라의 양손이 내 허리를 부서질 듯 끌어안았다.' },
-          { speaker: '오마 코키치', type: 'oma', shuichi: 'intimate', oma: 'intimate', text: '하아… 니시시, 슈이치… 그렇게 급하게 굴면 내가 도망이라도 갈 줄 알아?\n이제 수갑도 없는데, 왜 네가 먼저 다리를 벌리고 내 허리를 감아오는 거야?' },
-          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'intimate', oma: 'intimate', text: '시끄러워…… 또 거짓말로 도망치기 전에, 네 안에 내 흔적을 남겨둘 거야…….\n빨리 들어와, 코키치…… 더 깊게 안아줘……!' },
-          { speaker: '지문', type: 'narr', shuichi: 'intimate', oma: 'intimate', text: '뜨겁게 젖어든 안쪽으로 단숨에 파고들자, 사이하라가 목을 뒤로 젖히며 길게 신음을 토해냈다. 땀에 젖은 앞머리를 쓸어 올려주며 나는 그의 젖꼭지와 목덜미에 집요하게 입술을 찍어 내렸다.' },
-          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'intimate', oma: 'intimate', text: '아, 앗……! 코키치, 거기…… 너무 세게 부딪쳐서…… 으읏……!\n사랑해…… 이 말, 네가 먼저 듣고 싶었잖아…… 하아, 나도 너를……!' },
-          { speaker: '오마 코키치', type: 'oma', shuichi: 'intimate', oma: 'intimate', text: '하아… 미치겠네, 진짜. 오늘 밤은 절대 못 자, 슈이치. 새해가 밝을 때까지 몇 번이고 다시 할 거니까.' }
+          { speaker: '지문', type: 'narr', shuichi: 'intimate', oma: 'intimate', text: '<strong>[END 01 후일담 · 19+]</strong>\n잠긴 문 앞에서 침대까지 채 세 걸음도 가지 못한 채, 우리는 서로의 옷을 뜯어내듯 벗겨냈다. 수갑이 풀린 사이하라쨩의 양손이 내 허리를 부서질 듯 끌어안았다.' },
+          { speaker: '오마 코키치', type: 'oma', shuichi: 'intimate', oma: 'intimate', text: '하아… 니시시, 사이하라쨩… 그렇게 급하게 굴면 내가 도망이라도 갈 줄 알아?\n이제 수갑도 없는데, 왜 네가 먼저 다리를 벌리고 내 허리를 감아오는 거야?' },
+          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'intimate', oma: 'intimate', text: '시끄러워…… 또 거짓말로 도망치기 전에, 네 안에 내 흔적을 남겨둘 거야…….\n빨리 들어와, 오마군…… 더 깊게 안아줘……!' },
+          { speaker: '지문', type: 'narr', shuichi: 'intimate', oma: 'intimate', text: '뜨겁게 젖어든 안쪽으로 단숨에 파고들자, 사이하라쨩이 목을 뒤로 젖히며 길게 신음을 토해냈다. 땀에 젖은 앞머리를 쓸어 올려주며 나는 그의 젖꼭지와 목덜미에 집요하게 입술을 찍어 내렸다.' },
+          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'intimate', oma: 'intimate', text: '아, 앗……! 오마군, 거기…… 너무 세게 부딪쳐서…… 으읏……!\n사랑해…… 이 말, 네가 먼저 듣고 싶었잖아…… 하아, 나도 너를……!' },
+          { speaker: '오마 코키치', type: 'oma', shuichi: 'intimate', oma: 'intimate', text: '하아… 미치겠네, 진짜. 오늘 밤은 절대 못 자, 사이하라쨩. 새해가 밝을 때까지 몇 번이고 다시 할 거니까.' }
         ];
       }
       if (eid === 'obsession') {
         return [
-          { speaker: '지문', type: 'narr', shuichi: 'broken', oma: 'grin', text: '<strong>[END 02 후일담 · 19+]</strong>\n문을 잠그고 돌아서자, 사이하라가 스스로 셔츠 단추를 풀며 침대 가장자리에 무릎을 꿇었다. 초점 없는 눈동자였지만 내 손끝이 닿자마자 몸이 민감하게 떨렸다.' },
-          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'intimate', oma: 'intimate', text: '……오마 군. 나, 오늘도 착하게 기다렸어.\n그러니까…… 어제처럼 만져줘. 머릿속이 하얘질 때까지, 아무 생각도 안 나게 해줘…….' },
+          { speaker: '지문', type: 'narr', shuichi: 'broken', oma: 'grin', text: '<strong>[END 02 후일담 · 19+]</strong>\n문을 잠그고 돌아서자, 사이하라쨩이 스스로 셔츠 단추를 풀며 침대 가장자리에 무릎을 꿇었다. 초점 없는 눈동자였지만 내 손끝이 닿자마자 몸이 민감하게 떨렸다.' },
+          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'intimate', oma: 'intimate', text: '……오마군. 나, 오늘도 착하게 기다렸어.\n그러니까…… 어제처럼 만져줘. 머릿속이 하얘질 때까지, 아무 생각도 안 나게 해줘…….' },
           { speaker: '오마 코키치', type: 'oma', shuichi: 'intimate', oma: 'intimate', text: '니시시… 정말 예쁘게 망가졌네, 내 탐정님. 바깥세상 따윈 전부 잊어버리고 내 체온만 기억하면 돼.' },
           { speaker: '지문', type: 'narr', shuichi: 'intimate', oma: 'intimate', text: '그를 침대에 엎드리게 한 뒤, 뒤에서 허리를 꽉 쥐고 천천히 밀어 넣었다. 저항 한 번 없이 뜨겁게 조여오는 감각에, 나는 그의 귓바퀴를 깨물며 허리를 거칠게 쳐올렸다.' },
-          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'intimate', oma: 'intimate', text: '흐아, 앗……! 오마 군……! 더, 더 세게…… 제발 버리지 마…… 계속 안에 채워줘……!' }
+          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'intimate', oma: 'intimate', text: '흐아, 앗……! 오마군……! 더, 더 세게…… 제발 버리지 마…… 계속 안에 채워줘……!' }
         ];
       }
       return [
-        { speaker: '지문', type: 'narr', shuichi: 'wary', oma: 'blush', text: '<strong>[END 03 후일담 · 19+]</strong>\n수갑에 묶인 내 손목 위로 사이하라의 차가운 손이 겹쳐졌다. 그는 내 하얀 구속복의 버클을 거칠게 풀어헤치고, 드러난 가슴과 목선에 이를 세워 깨물었다.' },
+        { speaker: '지문', type: 'narr', shuichi: 'wary', oma: 'blush', text: '<strong>[END 03 후일담 · 19+]</strong>\n수갑에 묶인 내 손목 위로 사이하라쨩의 차가운 손이 겹쳐졌다. 그는 내 하얀 구속복의 버클을 거칠게 풀어헤치고, 드러난 가슴과 목선에 이를 세워 깨물었다.' },
         { speaker: '오마 코키치', type: 'oma', shuichi: 'intimate', oma: 'intimate', text: '으읏…! 야, 사이하라쨩… 진짜로 물면 어떡해? 니시시… 아, 잠깐, 거긴 만지지 마……!' },
-        { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'intimate', oma: 'intimate', text: '거짓말쟁이한테 주도권을 줄 생각은 없어, 코키치.\n날 이렇게 미치게 만들어 놓고…… 정작 네 몸은 내 손길 한 번에 이렇게 떨고 있잖아.' },
-        { speaker: '지문', type: 'narr', shuichi: 'intimate', oma: 'intimate', text: '사이하라가 내 허벅지를 벌리고 그 사이로 몸을 낮췄다. 집요하고 거친 손길이 내 중심을 쥐어 흔들고, 젖은 손가락이 뒤쪽을 파고들자 내 입에서 참지 못한 신음이 터졌다.' },
-        { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'intimate', oma: 'intimate', text: '확인해야 하니까…… 네가 정말로 나만 보고 있는지, 지금 내 아래서 울면서 증명해.\n도망칠 생각 마, 코키치. 이제 이 방의 열쇠는 내가 갖고 있으니까……!' }
+        { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'intimate', oma: 'intimate', text: '거짓말쟁이한테 주도권을 줄 생각은 없어, 오마군.\n날 이렇게 미치게 만들어 놓고…… 정작 네 몸은 내 손길 한 번에 이렇게 떨고 있잖아.' },
+        { speaker: '지문', type: 'narr', shuichi: 'intimate', oma: 'intimate', text: '사이하라쨩이 내 허벅지를 벌리고 그 사이로 몸을 낮췄다. 집요하고 거친 손길이 내 중심을 쥐어 흔들고, 젖은 손가락이 뒤쪽을 파고들자 내 입에서 참지 못한 신음이 터졌다.' },
+        { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'intimate', oma: 'intimate', text: '확인해야 하니까…… 네가 정말로 나만 보고 있는지, 지금 내 아래서 울면서 증명해.\n도망칠 생각 마, 오마군. 이제 이 방의 열쇠는 내가 갖고 있으니까……!' }
       ];
     }
 
