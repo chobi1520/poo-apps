@@ -39,7 +39,7 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding-bottom: 56px;
+      padding-bottom: 24px;
       overflow-x: clip;
     }
 
@@ -605,15 +605,15 @@
       color: var(--muted);
     }
 
-    /* 모달 (화면 중앙 배치) */
+    /* 모달 (상단 배치) */
     .modal-bg {
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.55);
       display: none;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
-      padding: 16px;
+      padding: 20px 16px 16px;
       z-index: 200;
     }
 
@@ -850,16 +850,29 @@
     let currentGistId = null;
     let lastAppliedFontScale = null;
 
-    function notifyParentFrameResize() {
+    function notifyParentFrameResize(forceReset = false) {
       if (window.parent && window.parent !== window) {
         try {
           const frameEl = window.parent.document.getElementById('embeddedAppFrame');
-          if (frameEl && document.body) {
-            const h = Math.max(
-              document.body.scrollHeight || 0,
-              document.documentElement.scrollHeight || 0
-            );
-            if (h > 0) frameEl.style.height = (h + 24) + 'px';
+          if (!frameEl) return;
+
+          if (forceReset) {
+            frameEl.style.minHeight = '0px';
+            frameEl.style.height = 'auto';
+          }
+
+          const headerEl = document.querySelector('header.sticky-nav');
+          const visibleMain = Array.from(document.querySelectorAll('main')).find(
+            m => getComputedStyle(m).display !== 'none'
+          );
+
+          const headerH = headerEl ? headerEl.getBoundingClientRect().height : 0;
+          const mainH = visibleMain ? visibleMain.getBoundingClientRect().height : 0;
+          const totalH = Math.ceil(headerH + mainH + 28);
+
+          if (totalH > 0) {
+            frameEl.style.minHeight = '0px';
+            frameEl.style.height = totalH + 'px';
           }
         } catch (e) {}
       }
@@ -881,8 +894,8 @@
 
       lastAppliedFontScale = clampedScale;
       document.documentElement.style.fontSize = `${(BASE_MEMO_FONT_PX * clampedScale) / 100}px`;
-      requestAnimationFrame(notifyParentFrameResize);
-      setTimeout(notifyParentFrameResize, 120);
+      requestAnimationFrame(() => notifyParentFrameResize(false));
+      setTimeout(() => notifyParentFrameResize(false), 120);
     }
 
     syncHubFontScale();
@@ -897,7 +910,7 @@
     if (window.ResizeObserver) {
       window.addEventListener('DOMContentLoaded', () => {
         if (document.body) {
-          const ro = new ResizeObserver(notifyParentFrameResize);
+          const ro = new ResizeObserver(() => notifyParentFrameResize(false));
           ro.observe(document.body);
         }
       });
@@ -968,7 +981,7 @@
       if (open) {
         document.getElementById('postTitleInput').focus();
       }
-      setTimeout(notifyParentFrameResize, 60);
+      setTimeout(() => notifyParentFrameResize(true), 60);
     }
 
     function openLightbox(src) {
@@ -1073,7 +1086,7 @@
       document.getElementById('sectionPostDetail').style.display = 'none';
       document.getElementById('sectionDday').style.display = !isMemo ? 'flex' : 'none';
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      setTimeout(notifyParentFrameResize, 80);
+      setTimeout(() => notifyParentFrameResize(true), 60);
     }
 
     function openPostDetail(postId) {
@@ -1129,7 +1142,8 @@
       `;
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      setTimeout(notifyParentFrameResize, 80);
+      notifyParentFrameResize(true);
+      setTimeout(() => notifyParentFrameResize(true), 60);
     }
 
     function backToPostList() {
@@ -1137,6 +1151,7 @@
       document.getElementById('sectionPostDetail').style.display = 'none';
       document.getElementById('sectionMemo').style.display = 'flex';
       renderPosts();
+      setTimeout(() => notifyParentFrameResize(true), 60);
     }
 
     function normalizeHashtags(rawTags) {
@@ -1401,7 +1416,7 @@
       }).join('');
 
       renderPostPagination(totalPages);
-      setTimeout(notifyParentFrameResize, 60);
+      setTimeout(() => notifyParentFrameResize(true), 60);
     }
 
     function renderPostPagination(totalPages) {
@@ -1517,7 +1532,7 @@
       viewYear = dt.getFullYear();
       viewMonth = dt.getMonth();
       renderCalendar();
-      setTimeout(notifyParentFrameResize, 60);
+      setTimeout(() => notifyParentFrameResize(true), 60);
     }
 
     function togglePastDdayView() {
@@ -1606,7 +1621,7 @@
           ? '선택한 날짜에 등록된 D-Day가 없습니다.'
           : (showPastDdays ? '지난 D-Day 일정이 없습니다.' : '예정된 D-Day 일정이 없습니다.');
         grid.innerHTML = `<div class="dday-card" style="text-align:center; padding:30px 16px; color:var(--muted);">${emptyMsg}</div>`;
-        setTimeout(notifyParentFrameResize, 60);
+        setTimeout(() => notifyParentFrameResize(true), 60);
         return;
       }
 
@@ -1653,7 +1668,7 @@
         `;
       }).join('');
 
-      setTimeout(notifyParentFrameResize, 60);
+      setTimeout(() => notifyParentFrameResize(true), 60);
     }
 
     function openDdayModal(editId = null) {
