@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:56:21",
+  "updatedAt": "2026. 12. 9. 오후 11:56:25",
   "autoSave": {
     "screen": "play",
     "day": 17,
-    "ap": 2,
+    "ap": 1,
     "stats": {
       "obsession": 20,
       "affection": 20,
@@ -13,7 +13,7 @@
     "counts": {
       "lie": 12,
       "care": 10,
-      "talk": 10,
+      "talk": 11,
       "inspect": 10,
       "intimate": 7
     },
@@ -23,37 +23,23 @@
       "d11": true,
       "d12": true
     },
-    "shuichiExpr": "confused",
-    "omaExpr": "grin",
-    "currentSceneId": "care_3",
+    "shuichiExpr": "broken",
+    "omaExpr": "serious",
+    "currentSceneId": "talk_4",
     "queue": [
       {
         "speaker": "오마 코키치",
         "type": "oma",
-        "shuichi": "confused",
-        "oma": "grin",
-        "text": "짜잔~! 두부가 잔뜩 들어간 된장국이랑 두부 구이! 허리에 좋은 음식 잔뜩 해왔으니까 맛있게 먹어!"
+        "shuichi": "broken",
+        "oma": "serious",
+        "text": "사이하라쨩, 지금 무슨 생각해? 설마 또 탈출할 궁리하는 건 아니지?"
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "grin",
-        "text": "……병 주고 약 주고. 왜 굳이 허리에 좋은 음식이라고 강조하는 거야……."
-      },
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "blush",
-        "oma": "blush",
-        "text": "사이하라쨩이 조금 더 포동포동해지면 쓸데없는 벌레가 덜 붙을지도 모르잖아? 자, 아앙~ 해봐!"
-      },
-      {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "blush",
-        "text": "……아. (거절해도 소용없다는 걸 알아서 얌전히 받아먹고 말았다…… 나, 지금 뭐 하는 거지.)"
+        "shuichi": "broken",
+        "oma": "serious",
+        "text": "……아니. 바깥에 나가도 뭘 해야 할지 이제 잘 기억이 안 나.\n그냥…… 오마 군이 다음에 언제 들어올지, 그 생각만 하고 있었어."
       }
     ],
     "pendingNextDay": false,
@@ -114,6 +100,7 @@
     "talk_3",
     "day_16",
     "int_7",
-    "day_17"
+    "day_17",
+    "care_3"
   ]
 }
