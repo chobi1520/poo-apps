@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 10:59:14",
+  "updatedAt": "2026. 12. 9. 오후 10:59:15",
   "autoSave": {
     "screen": "play",
     "day": 3,
-    "ap": 3,
+    "ap": 2,
     "stats": {
-      "obsession": 9,
+      "obsession": 10,
       "affection": 12,
-      "confusion": 12,
-      "suspicion": 1
+      "confusion": 14,
+      "suspicion": 0
     },
     "counts": {
       "lie": 0,
       "care": 1,
       "talk": 1,
-      "inspect": 0,
+      "inspect": 1,
       "intimate": 4
     },
     "flags": {
@@ -22,17 +22,38 @@
       "day3NightDone": false,
       "day4NightDone": false,
       "day5NightDone": false,
-      "hairpinFound": false
+      "hairpinFound": true
     },
-    "shuichiExpr": "blush",
-    "omaExpr": "grin",
+    "shuichiExpr": "wary",
+    "omaExpr": "serious",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
+        "shuichi": "wary",
+        "oma": "serious",
+        "text": "침대 매트리스 틈새를 들추자 구부러진 얇은 철사 조각이 나왔다. 수갑을 따기에 충분한 도구였다."
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "confused",
+        "oma": "serious",
+        "text": "어라~? 이거 어제부터 여기 있었네?\n근데 이상하다, 사이하라쨩. 초고교급 탐정님이라면 내가 잠든 사이에 벌써 풀고 도망쳤을 텐데, 왜 안 썼어?"
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "blush",
+        "oma": "serious",
+        "text": "그, 그건…… 밖의 상황을 먼저 파악해야 했으니까……!"
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
         "shuichi": "blush",
         "oma": "grin",
-        "text": "3일차 아침이 밝았다.\n창문 없는 비밀 아지트 안, 침대 위 사이하라의 눈빛은 어제보다 한층 더 내 쪽으로 기울어 있었다."
+        "text": "거짓말~♡ 사실은 나랑 조금 더 있고 싶어서 스스로 타이밍을 미룬 거잖아?\n니시시, 거짓말은 내 전문인데 사이하라쨩까지 따라 하면 어떡해!"
       }
     ],
     "pendingNextDay": false,
