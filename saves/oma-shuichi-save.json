@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:32:55",
+  "updatedAt": "2026. 12. 10. 오전 2:33:09",
   "autoSave": {
     "screen": "play",
     "day": 7,
-    "ap": 3,
+    "ap": 2,
     "stats": {
       "obsession": 20,
       "affection": 20,
@@ -14,7 +14,7 @@
       "lie": 5,
       "care": 6,
       "talk": 7,
-      "inspect": 0,
+      "inspect": 1,
       "intimate": 0
     },
     "flags": {
@@ -22,16 +22,23 @@
       "d4": true,
       "d6": true
     },
-    "shuichiExpr": "broken",
-    "omaExpr": "grin",
-    "currentSceneId": "day_7",
+    "shuichiExpr": "wary",
+    "omaExpr": "serious",
+    "currentSceneId": "hsus_insp_1",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "broken",
-        "oma": "grin",
-        "text": "12월 20일 아침이 밝았다. (18일 중 7일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라쨩의 눈빛은 어제와 또 미세하게 달라져 있었다."
+        "shuichi": "wary",
+        "oma": "serious",
+        "text": "수갑의 잠금핀 구조를 살피던 사이하라쨩이 조용히 눈을 가늘게 떴다. 단순한 족쇄가 아니라 시간차 해정 장치의 흔적이 보였다."
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "wary",
+        "oma": "serious",
+        "text": "……이 구조, 12월 31일에 맞춰 세팅돼 있네.\n오마군, 네가 노리는 결말이 뭔지 이제 윤곽이 잡혔어."
       }
     ],
     "pendingNextDay": false,
