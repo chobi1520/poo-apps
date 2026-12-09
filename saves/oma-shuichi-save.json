@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 6:12:43",
+  "updatedAt": "2026. 12. 10. 오전 6:12:47",
   "autoSave": {
     "screen": "play",
     "day": 2,
@@ -7,8 +7,8 @@
     "stats": {
       "obsession": 7,
       "affection": 2,
-      "confusion": 9,
-      "suspicion": 10
+      "confusion": 10,
+      "suspicion": 9
     },
     "counts": {
       "lie": 1,
@@ -17,24 +17,26 @@
       "inspect": 3,
       "intimate": 0
     },
-    "flags": {},
+    "flags": {
+      "d2": true
+    },
     "shuichiExpr": "wary",
-    "omaExpr": "serious",
-    "currentSceneId": "hsus_insp_1",
+    "omaExpr": "grin",
+    "currentSceneId": "ev_d2",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
         "shuichi": "wary",
-        "oma": "serious",
-        "text": "수갑의 잠금핀 구조를 살피던 사이하라쨩이 조용히 눈을 가늘게 떴다. 단순한 족쇄가 아니라 시간차 해정 장치의 흔적이 보였다."
+        "oma": "grin",
+        "text": "12월 15일 밤. 침대 머리맡에 작은 탁상시계와 책 한 권이 새로 놓여 있었다."
       },
       {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
+        "speaker": "오마 코키치",
+        "type": "oma",
         "shuichi": "wary",
-        "oma": "serious",
-        "text": "……이 구조, 12월 31일에 맞춰 세팅돼 있네.\n오마군, 네가 노리는 결말이 뭔지 이제 윤곽이 잡혔어."
+        "oma": "grin",
+        "text": "시간 감각 잃어버리면 재미없잖아~ 밤낮 구분 정도는 하게 해줄게, 사이하라쨩!"
       }
     ],
     "pendingNextDay": true,
