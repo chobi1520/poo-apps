@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:56:07",
+  "updatedAt": "2026. 12. 9. 오후 11:56:12",
   "autoSave": {
     "screen": "play",
     "day": 16,
-    "ap": 2,
+    "ap": 1,
     "stats": {
       "obsession": 20,
       "affection": 20,
@@ -14,7 +14,7 @@
       "lie": 11,
       "care": 9,
       "talk": 10,
-      "inspect": 9,
+      "inspect": 10,
       "intimate": 7
     },
     "flags": {
@@ -23,30 +23,23 @@
       "d11": true,
       "d12": true
     },
-    "shuichiExpr": "intimate",
-    "omaExpr": "intimate",
-    "currentSceneId": "int_7",
+    "shuichiExpr": "confused",
+    "omaExpr": "grin",
+    "currentSceneId": "insp_4",
     "queue": [
       {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "intimate",
-        "oma": "intimate",
-        "text": "<strong>[19세 몰입 전개]</strong>\n마주 보고 끌어안은 채 천천히, 그러나 집요하게 깊은 곳을 찔러 올렸다. 맞닿은 이마 사이로 뜨거운 숨결이 뒤섞였다."
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "confused",
+        "oma": "grin",
+        "text": "흠~ 수갑 길이가 딱 좋네. 침대까지 닿으니까 내 전용 죽부인 역할도 완벽하고! 내 죽부인은 171cm여야 하니까 말야~"
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "intimate",
-        "oma": "intimate",
-        "text": "하아, 코키치…… 얼굴 보면서 하니까…… 심장이 터질 것 같아……! 더, 더 꽉 안아줘……!"
-      },
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "intimate",
-        "oma": "intimate",
-        "text": "사랑해, 슈이치…… 너도 이제 도망칠 생각 없지? 같이 가자."
+        "shuichi": "blush",
+        "oma": "grin",
+        "text": "엄청 구체적인 수치네…… 아니, 그걸 왜 당연하다는 듯이 말하는 거야!"
       }
     ],
     "pendingNextDay": false,
@@ -105,6 +98,7 @@
     "int_6",
     "day_15",
     "talk_3",
-    "day_16"
+    "day_16",
+    "int_7"
   ]
 }
