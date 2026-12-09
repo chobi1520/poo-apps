@@ -1,49 +1,69 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:15:14",
+  "updatedAt": "2026. 12. 10. 오전 2:15:20",
   "autoSave": {
     "screen": "play",
     "day": 3,
-    "ap": 2,
+    "ap": 1,
     "stats": {
-      "obsession": 12,
+      "obsession": 13,
       "affection": 4,
-      "confusion": 13,
+      "confusion": 14,
       "suspicion": 7
     },
     "counts": {
       "lie": 7,
       "care": 0,
-      "talk": 0,
+      "talk": 1,
       "inspect": 0,
       "intimate": 0
     },
     "flags": {
       "d2": true
     },
-    "shuichiExpr": "wary",
-    "omaExpr": "grin",
-    "currentSceneId": "lie_7",
+    "shuichiExpr": "confused",
+    "omaExpr": "serious",
+    "currentSceneId": "talk_9",
     "queue": [
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "wary",
-        "oma": "grin",
-        "text": "있잖아, 사이하라쨩이 아끼던 추리소설 빨간 표지 그거, 내가 범인 이름에 형광펜으로 쫙 그어놨어! 의사가 범인이야!"
-      },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "confused",
-        "oma": "grin",
-        "text": "……어쩐지. 아니, 이래놓고 또 거짓말인 거지? 지난번에도 결국 다른 사람이 범인이었잖아."
-      },
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "blush",
-        "oma": "grin",
-        "text": "니시시! 걸려들었네~ 사실은 책에 낙서 안 했고, 대신 사이하라쨩이 나만 생각하게 머릿속에 낙서해 놨어!"
+        "oma": "serious",
+        "text": "오마 군…… 12월 31일이 지나면, 정말로 날 풀어줄 생각이야?",
+        "choices": [
+          {
+            "label": "“그때 네가 먼저 내 곁에 남겠다고 말하게 만들 거야.”",
+            "eff": {
+              "obsession": 2,
+              "confusion": 2
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "blush",
+                "oma": "grin",
+                "text": "……그런 말도 안 되는 소리를, 왜 이렇게 자신만만하게 하는 거야……."
+              }
+            ]
+          },
+          {
+            "label": "“그날이 오면 열쇠는 너한테 넘겨줄게. 선택은 네 몫이야.”",
+            "eff": {
+              "affection": 2,
+              "suspicion": -2
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "blush",
+                "oma": "blush",
+                "text": "……정말이야? ……그런데 막상 선택권을 준다고 하니까, 오히려 망설여지네."
+              }
+            ]
+          }
+        ]
       }
     ],
     "pendingNextDay": false,
@@ -115,6 +135,7 @@
     "lie_10",
     "lie_11",
     "lie_9",
-    "ev_d2"
+    "ev_d2",
+    "lie_7"
   ]
 }
