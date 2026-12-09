@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 6:15:36",
+  "updatedAt": "2026. 12. 10. 오전 6:15:42",
   "autoSave": {
     "screen": "play",
     "day": 8,
-    "ap": 2,
+    "ap": 1,
     "stats": {
       "obsession": 10,
       "affection": 5,
@@ -13,7 +13,7 @@
     "counts": {
       "lie": 9,
       "care": 2,
-      "talk": 5,
+      "talk": 6,
       "inspect": 6,
       "intimate": 0
     },
@@ -22,23 +22,23 @@
       "d4": true,
       "d6": true
     },
-    "shuichiExpr": "confused",
-    "omaExpr": "grin",
-    "currentSceneId": "insp_4",
+    "shuichiExpr": "broken",
+    "omaExpr": "serious",
+    "currentSceneId": "talk_4",
     "queue": [
       {
         "speaker": "오마 코키치",
         "type": "oma",
-        "shuichi": "confused",
-        "oma": "grin",
-        "text": "흠~ 수갑 길이가 딱 좋네. 침대까지 닿으니까 내 전용 죽부인 역할도 완벽하고! 내 죽부인은 171cm여야 하니까 말야~"
+        "shuichi": "broken",
+        "oma": "serious",
+        "text": "사이하라쨩, 지금 무슨 생각해? 설마 또 탈출할 궁리하는 건 아니지?"
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "grin",
-        "text": "엄청 구체적인 수치네…… 아니, 그걸 왜 당연하다는 듯이 말하는 거야!"
+        "shuichi": "broken",
+        "oma": "serious",
+        "text": "……아니. 바깥에 나가도 뭘 해야 할지 이제 잘 기억이 안 나.\n그냥…… 오마군이 다음에 언제 들어올지, 그 생각만 하고 있었어."
       }
     ],
     "pendingNextDay": false,
