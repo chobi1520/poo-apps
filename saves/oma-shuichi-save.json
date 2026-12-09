@@ -1,35 +1,61 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:03:17",
+  "updatedAt": "2026. 12. 10. 오전 2:13:18",
   "autoSave": {
     "screen": "play",
-    "day": 5,
+    "day": 1,
     "ap": 3,
     "stats": {
-      "obsession": 12,
-      "affection": 16,
-      "confusion": 20,
-      "suspicion": 1
+      "obsession": 2,
+      "affection": 0,
+      "confusion": 2,
+      "suspicion": 4
     },
     "counts": {
-      "lie": 6,
-      "care": 1,
-      "talk": 4,
-      "inspect": 1,
+      "lie": 0,
+      "care": 0,
+      "talk": 0,
+      "inspect": 0,
       "intimate": 0
     },
-    "flags": {
-      "d4": true
-    },
-    "shuichiExpr": "broken",
+    "flags": {},
+    "shuichiExpr": "wary",
     "omaExpr": "grin",
-    "currentSceneId": "day_5",
+    "currentSceneId": "intro",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "broken",
+        "shuichi": "wary",
         "oma": "grin",
-        "text": "12월 18일 아침이 밝았다. (18일 중 5일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라의 눈빛은 어제와 또 미세하게 달라져 있었다."
+        "text": "12월 14일. 창문 없는 지하 비밀 아지트.\n침대 기둥에 연결된 수갑이 짤랑거리는 소리가 정적을 갈랐다."
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "wary",
+        "oma": "grin",
+        "text": "니시시… 드디어 일어났네, 사이하라쨩?\n12월 14일부터 31일까지, 딱 18일 동안 나랑 같이 두근두근 비밀 생활을 해보자고!"
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "wary",
+        "oma": "grin",
+        "text": "……오마 군. 여긴 대체 어디야……?\n내 손목에 이걸 채워두고, 무슨 생각을 하는 거야……."
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "confused",
+        "oma": "blush",
+        "text": "무슨 생각이라니, 너무해! 나는 그냥 사이하라쨩을 너무너무 좋아해서, 아무도 못 보게 나만 갖고 싶었을 뿐인데?\n……뭐, 거짓말이지만!"
+      },
+      {
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "wary",
+        "oma": "serious",
+        "text": "잘 돌본다고 곁에 남는 것도, 기댄다고 믿는 것도 아니다.\n18일 동안 그의 표정과 말, 그리고 상태 게이지에 드러나는 마음의 변화를 지켜보아야 한다."
       }
     ],
     "pendingNextDay": false,
