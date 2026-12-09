@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:21:31",
+  "updatedAt": "2026. 12. 10. 오전 2:21:34",
   "autoSave": {
     "screen": "play",
     "day": 12,
-    "ap": 1,
+    "ap": 0,
     "stats": {
       "obsession": 20,
       "affection": 20,
       "confusion": 20,
-      "suspicion": 7
+      "suspicion": 6
     },
     "counts": {
       "lie": 14,
       "care": 1,
       "talk": 5,
-      "inspect": 15,
+      "inspect": 16,
       "intimate": 0
     },
     "flags": {
@@ -25,26 +25,61 @@
       "d10": true,
       "d11": true
     },
-    "shuichiExpr": "confused",
-    "omaExpr": "grin",
-    "currentSceneId": "insp_4",
+    "shuichiExpr": "wary",
+    "omaExpr": "serious",
+    "currentSceneId": "insp_1",
     "queue": [
+      {
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "wary",
+        "oma": "serious",
+        "text": "침대 매트리스 틈새를 들추자 구부러진 얇은 철사 조각이 나왔다. 수갑을 따기에 충분한 도구였다."
+      },
       {
         "speaker": "오마 코키치",
         "type": "oma",
         "shuichi": "confused",
-        "oma": "grin",
-        "text": "흠~ 수갑 길이가 딱 좋네. 침대까지 닿으니까 내 전용 죽부인 역할도 완벽하고! 내 죽부인은 171cm여야 하니까 말야~"
-      },
-      {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "grin",
-        "text": "엄청 구체적인 수치네…… 아니, 그걸 왜 당연하다는 듯이 말하는 거야!"
+        "oma": "serious",
+        "text": "어라~? 이거 어제부터 여기 있었네? 초고교급 탐정님이라면 벌써 풀고 도망쳤을 텐데, 왜 안 썼어?",
+        "choices": [
+          {
+            "label": "철사를 압수하고 수갑을 한 칸 더 꽉 조인다",
+            "eff": {
+              "obsession": 2,
+              "suspicion": 2
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "wary",
+                "oma": "serious",
+                "text": "……윽. 역시 일부러 시험해 본 거였구나, 오마 군."
+              }
+            ]
+          },
+          {
+            "label": "“사실은 나랑 더 있고 싶어서 안 쓴 거지?”라며 놀린다",
+            "eff": {
+              "affection": 2,
+              "confusion": 2,
+              "suspicion": -1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "blush",
+                "oma": "grin",
+                "text": "그, 그런 목적이 아니라……! ……그래도 완전히 부정 못 하겠는 게 분해."
+              }
+            ]
+          }
+        ]
       }
     ],
-    "pendingNextDay": false,
+    "pendingNextDay": true,
     "endingId": null,
     "epilogueQueue": []
   },
