@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 10:59:15",
+  "updatedAt": "2026. 12. 9. 오후 10:59:45",
   "autoSave": {
     "screen": "play",
     "day": 3,
-    "ap": 2,
+    "ap": 1,
     "stats": {
       "obsession": 10,
-      "affection": 12,
-      "confusion": 14,
+      "affection": 14,
+      "confusion": 15,
       "suspicion": 0
     },
     "counts": {
       "lie": 0,
       "care": 1,
-      "talk": 1,
+      "talk": 2,
       "inspect": 1,
       "intimate": 4
     },
@@ -24,36 +24,36 @@
       "day5NightDone": false,
       "hairpinFound": true
     },
-    "shuichiExpr": "wary",
+    "shuichiExpr": "confused",
     "omaExpr": "serious",
     "queue": [
-      {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "wary",
-        "oma": "serious",
-        "text": "침대 매트리스 틈새를 들추자 구부러진 얇은 철사 조각이 나왔다. 수갑을 따기에 충분한 도구였다."
-      },
       {
         "speaker": "오마 코키치",
         "type": "oma",
         "shuichi": "confused",
         "oma": "serious",
-        "text": "어라~? 이거 어제부터 여기 있었네?\n근데 이상하다, 사이하라쨩. 초고교급 탐정님이라면 내가 잠든 사이에 벌써 풀고 도망쳤을 텐데, 왜 안 썼어?"
+        "text": "있잖아, 사이하라쨩. 솔직하게 대답해 봐.\n지금 이 수갑을 풀어주면, 넌 진짜로 뒤도 안 돌아보고 경찰에 날 신고할 수 있어?"
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "blush",
+        "shuichi": "confused",
         "oma": "serious",
-        "text": "그, 그건…… 밖의 상황을 먼저 파악해야 했으니까……!"
+        "text": "당연히…… 그래야지. 그게 옳은 일이니까…….\n……그런데 왜, 네가 혼자 남겨진 모습을 떠올리면 가슴이 답답해지는 걸까."
       },
       {
         "speaker": "오마 코키치",
         "type": "oma",
         "shuichi": "blush",
-        "oma": "grin",
-        "text": "거짓말~♡ 사실은 나랑 조금 더 있고 싶어서 스스로 타이밍을 미룬 거잖아?\n니시시, 거짓말은 내 전문인데 사이하라쨩까지 따라 하면 어떡해!"
+        "oma": "blush",
+        "text": "그건 네가 착해서가 아니야, 슈이치.\n네가 이미 나한테 마음을 뺏겨버렸기 때문이잖아? 니시시… 틀려?"
+      },
+      {
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "blush",
+        "oma": "blush",
+        "text": "탐정은 반박하지 못했다. 평소처럼 논리적으로 부정해야 하는데, 입술만 달싹이며 귀끝까지 붉어졌다."
       }
     ],
     "pendingNextDay": false,
