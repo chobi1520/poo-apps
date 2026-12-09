@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:55:37",
+  "updatedAt": "2026. 12. 9. 오후 11:55:41",
   "autoSave": {
     "screen": "play",
     "day": 14,
-    "ap": 2,
+    "ap": 1,
     "stats": {
       "obsession": 20,
       "affection": 20,
@@ -15,7 +15,7 @@
       "care": 8,
       "talk": 9,
       "inspect": 8,
-      "intimate": 5
+      "intimate": 6
     },
     "flags": {
       "d4": true,
@@ -23,37 +23,30 @@
       "d11": true,
       "d12": true
     },
-    "shuichiExpr": "confused",
-    "omaExpr": "grin",
-    "currentSceneId": "insp_2",
+    "shuichiExpr": "intimate",
+    "omaExpr": "intimate",
+    "currentSceneId": "int_6",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "confused",
-        "oma": "grin",
-        "text": "수갑을 확인하는 척하며, 주머니에서 검은 펜을 꺼내 사이하라의 손목 안쪽에 「오마 코키치 것」이라고 적어버렸다."
-      },
-      {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "grin",
-        "text": "뭐야 이건……! “오마 코키치 것”이라니, 사람을 물건 취급하지 마!"
+        "shuichi": "intimate",
+        "oma": "intimate",
+        "text": "<strong>[19세 극한 전개]</strong>\n침대에 누워 사이하라를 내 위로 끌어올렸다. 붉어진 얼굴로 망설이던 그가 천천히 허리를 낮추며 나를 받아들였다."
       },
       {
         "speaker": "오마 코키치",
         "type": "oma",
-        "shuichi": "blush",
-        "oma": "grin",
-        "text": "뭐냐니, 내 거에 이름 적어놓은 거지~ 아, 다행히 수성이니까 너무 울상 짓지 마."
+        "shuichi": "intimate",
+        "oma": "intimate",
+        "text": "하아… 스스로 움직여 볼래, 슈이치? 네가 나한테 얼마나 푹 빠졌는지 직접 보여줘."
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "blush",
-        "text": "……(수성이라 다행인데…… 왜인지 지우기 싫다는 생각이 드는 건 뭐지…….)"
+        "shuichi": "intimate",
+        "oma": "intimate",
+        "text": "으응……! 잘, 못할 텐데…… 아, 앗……! 오마 군이랑 하니까…… 오마 군이라서 좋은 거야……!"
       }
     ],
     "pendingNextDay": false,
