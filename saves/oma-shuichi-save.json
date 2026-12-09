@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:24:37",
+  "updatedAt": "2026. 12. 10. 오전 2:24:43",
   "autoSave": {
     "screen": "play",
     "day": 17,
-    "ap": 3,
+    "ap": 2,
     "stats": {
       "obsession": 20,
       "affection": 20,
       "confusion": 20,
-      "suspicion": 9
+      "suspicion": 8
     },
     "counts": {
       "lie": 19,
       "care": 2,
       "talk": 7,
-      "inspect": 20,
+      "inspect": 21,
       "intimate": 0
     },
     "flags": {
@@ -28,16 +28,23 @@
       "d14": true,
       "d16": true
     },
-    "shuichiExpr": "broken",
+    "shuichiExpr": "confused",
     "omaExpr": "grin",
-    "currentSceneId": "day_17",
+    "currentSceneId": "insp_7",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "broken",
+        "shuichi": "confused",
         "oma": "grin",
-        "text": "12월 30일 아침이 밝았다. (18일 중 17일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라의 눈빛은 어제와 또 미세하게 달라져 있었다."
+        "text": "벽시계 뒷면을 열어 보자 작은 메모지가 붙어 있었다. 「사이하라가 오늘도 무사히 숨 쉬고 있음 · 확인 완료」라고 적혀 있었다."
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "blush",
+        "oma": "serious",
+        "text": "……이런 데까지 메모를 남겨둔 거야? 오마 군, 진짜 집요하네……."
       }
     ],
     "pendingNextDay": false,
