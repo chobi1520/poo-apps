@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:54:08",
+  "updatedAt": "2026. 12. 9. 오후 11:54:16",
   "autoSave": {
     "screen": "play",
-    "day": 10,
-    "ap": 0,
+    "day": 11,
+    "ap": 3,
     "stats": {
       "obsession": 20,
       "affection": 20,
@@ -21,33 +21,19 @@
       "d4": true,
       "d8": true
     },
-    "shuichiExpr": "intimate",
-    "omaExpr": "intimate",
-    "currentSceneId": "int_5",
+    "shuichiExpr": "broken",
+    "omaExpr": "grin",
+    "currentSceneId": "day_11",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "intimate",
-        "oma": "intimate",
-        "text": "<strong>[19세 심화 전개]</strong>\n사이하라를 침대 위에 엎드리게 한 뒤, 뒤에서 허리를 꽉 쥐고 깊숙이 밀어 넣었다. 수갑이 침대 기둥에 부딪치며 규칙적인 쇳소리를 냈다."
-      },
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "intimate",
-        "oma": "intimate",
-        "text": "니시시… 뒤 자극만으로 이렇게 흥분하다니, 사이하라쨩 이제 완전 솔직해졌네.\n여기, 기분 좋아? 안쪽 벽이 미친 듯이 조여오고 있는데."
-      },
-      {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "intimate",
-        "oma": "intimate",
-        "text": "하아, 으읏……! 안 놀린다고 했으면서……! 거기, 계속 닿아…… 나, 이상해질 것 같아……!"
+        "shuichi": "broken",
+        "oma": "grin",
+        "text": "12월 24일 아침이 밝았다. (18일 중 11일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라의 눈빛은 어제와 또 미세하게 달라져 있었다."
       }
     ],
-    "pendingNextDay": true,
+    "pendingNextDay": false,
     "endingId": null,
     "epilogueQueue": []
   },
@@ -88,6 +74,7 @@
     "lie_6",
     "care_6",
     "talk_6",
-    "day_10"
+    "day_10",
+    "int_5"
   ]
 }
