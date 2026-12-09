@@ -226,6 +226,7 @@
       image-rendering: pixelated;
       image-rendering: crisp-edges;
       display: block;
+      transform-origin: center center;
     }
 
     .empty-sprite-slot {
@@ -454,7 +455,7 @@
     }
 
     .ending-list, .slot-list, .sprite-editor-list {
-      margin-top: 14px;
+      margin-top: 12px;
       display: flex;
       flex-direction: column;
       gap: 9px;
@@ -478,14 +479,71 @@
     }
 
     .sprite-mini-preview {
-      width: 64px;
-      height: 64px;
+      width: 60px;
+      height: 60px;
       border-radius: 8px;
       background: #0a0b10;
       border: 1px solid var(--border);
       object-fit: cover;
       image-rendering: pixelated;
       flex-shrink: 0;
+    }
+
+    /* 얼굴 크기 맞추기 비교 패널 */
+    .align-panel {
+      background: #10121a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .align-preview-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .align-box {
+      width: 112px;
+      height: 112px;
+      border: 1px solid #3c425c;
+      border-radius: 8px;
+      background: #0a0b10;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* 눈높이 기준선 */
+    .align-box::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 44%;
+      border-top: 1px dashed rgba(133, 206, 209, 0.45);
+      pointer-events: none;
+    }
+
+    .align-sliders {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      font-size: 11.5px;
+    }
+
+    .align-col {
+      background: var(--panel-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .align-col input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      margin: 2px 0 6px;
     }
 
     .setting-grid {
@@ -534,7 +592,7 @@
 
     .modal-box {
       width: 100%;
-      max-width: 510px;
+      max-width: 520px;
       max-height: 88vh;
       overflow-y: auto;
       background: var(--panel);
@@ -549,6 +607,7 @@
       .sprite-box { width: 158px; height: 158px; }
       .duo-stage { gap: 10px; }
       .actions-wrap { grid-template-columns: 1fr; }
+      .align-sliders { grid-template-columns: 1fr; }
       .dialogue-text { font-size: 14.5px; }
     }
   </style>
@@ -562,7 +621,7 @@
 
   <script>
     /* =======================================================
-       GitHub 저장소 직접 저장 (세이브 + 단순화 얼굴 도트)
+       GitHub 저장소 직접 저장 (세이브 + 얼굴 크기 보정 도트)
        ======================================================= */
     const HUB_TOKEN_KEY = 'gh_app_studio_pat_v1';
     const REPO_SAVE_PATH = 'saves/oma-shuichi-save.json';
@@ -585,12 +644,15 @@
       endings: []
     };
 
-    // 토끼아저씨 스타일 단순 흑백 도트 + 얼굴 클로즈업 설정
     let pixelSprites = {
-      pixelSize: 84,       // 68 (큼직) | 84 (추천) | 104 (세밀)
-      tones: '3tone',      // 3tone (토끼아저씨 3색 흑백) | 2tone (완전 2색 흑백) | 4tone (4색)
-      zoom: 'face',        // face (얼굴 위주·추천) | close (얼굴 초근접) | bust (상반신)
-      outline: 'white',    // white | none
+      pixelSize: 84,
+      tones: '3tone',
+      zoom: 'face',
+      outline: 'white',
+      adjust: {
+        oma: { scale: 100, y: 0 },
+        shuichi: { scale: 116, y: -6 } // 아호게 때문에 작아 보이는 사이하라 기본 보정
+      },
       images: {}
     };
 
@@ -690,6 +752,10 @@
               tones: spParsed.tones || '3tone',
               zoom: spParsed.zoom || 'face',
               outline: spParsed.outline || 'white',
+              adjust: {
+                oma: { scale: 100, y: 0, ...(spParsed.adjust?.oma || {}) },
+                shuichi: { scale: 116, y: -6, ...(spParsed.adjust?.shuichi || {}) }
+              },
               images: spParsed.images || {}
             };
           }
@@ -741,7 +807,7 @@
         alert('GitHub에 연결되어 있지 않습니다. 푸딩허브에서 먼저 로그인해 주세요.');
         return false;
       }
-      setSyncStatus('saving', '↻ 도트 이미지 저장 중...');
+      setSyncStatus('saving', '↻ 도트 설정 저장 중...');
       try {
         try {
           const latest = await ghFetch(`https://api.github.com/repos/${ghOwner}/${ghRepo}/contents/${REPO_SPRITE_PATH}`);
@@ -749,7 +815,7 @@
         } catch { ghSpriteSha = null; }
 
         const body = {
-          message: 'Update simplified face-closeup monochrome pixel sprites',
+          message: 'Update monochrome pixel sprites & face alignment',
           content: utf8ToBase64(JSON.stringify(pixelSprites))
         };
         if (ghSpriteSha) body.sha = ghSpriteSha;
@@ -768,7 +834,7 @@
     }
 
     /* =======================================================
-       얼굴 위주 자동 크롭 + 토끼아저씨 스타일 단순 흑백 도트 변환기
+       얼굴 위주 자동 크롭 + 단순 흑백 도트 변환기
        ======================================================= */
     function convertFileToMonoPixelArt(file, options, callback) {
       const targetSize = options.pixelSize || 84;
@@ -780,7 +846,6 @@
       reader.onload = (e) => {
         const img = new Image();
         img.onload = () => {
-          // 1단계: 원본 이미지의 투명 여백을 제거한 실제 캐릭터 영역(Bounding Box) 탐지
           const tmp = document.createElement('canvas');
           tmp.width = img.width;
           tmp.height = img.height;
@@ -807,26 +872,20 @@
           const contentH = maxY - minY;
           const centerX = minX + contentW / 2;
 
-          // 2단계: 얼굴 위주 크롭 영역 계산
-          // 반신/전신 스프라이트 모두 상단(minY)부터 일정 비율이 얼굴과 어깨
           let cropSize;
           let cropY = minY;
           if (zoomMode === 'close') {
-            // 얼굴 초근접
             cropSize = Math.min(contentW * 0.72, contentH * 0.42);
             cropY = minY + contentH * 0.02;
           } else if (zoomMode === 'face') {
-            // 얼굴 + 목/어깨 위주 (추천)
             cropSize = Math.min(contentW * 0.88, contentH * 0.56);
             cropY = minY;
           } else {
-            // 상반신
             cropSize = Math.min(contentW, contentH * 0.85);
             cropY = minY;
           }
           const cropX = centerX - cropSize / 2;
 
-          // 3단계: 도트 캔버스에 그리기
           const pad = 2;
           const innerSize = targetSize - pad * 2;
           const canvas = document.createElement('canvas');
@@ -843,7 +902,6 @@
           const d = imgData.data;
           const opaque = new Uint8Array(targetSize * targetSize);
 
-          // 4단계: 토끼아저씨 스타일 단순 흑백 톤 매핑
           for (let y = 0; y < targetSize; y++) {
             for (let x = 0; x < targetSize; x++) {
               const idx = y * targetSize + x;
@@ -855,20 +913,16 @@
               opaque[idx] = 1;
 
               let gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-              // 대비를 높여 선과 피부/머리를 깔끔하게 분리
               gray = (gray - 128) * 1.28 + 128;
 
               let c;
               if (tones === '2tone') {
-                // 2색 완전 흑백 (인디 호러/만화 스타일)
                 c = gray < 122 ? 16 : 244;
               } else if (tones === '3tone') {
-                // 3색 흑백 (검정 / 중간 회색 / 흰색) — 추천
                 if (gray < 82) c = 18;
                 else if (gray < 176) c = 136;
                 else c = 246;
               } else {
-                // 4색 흑백
                 if (gray < 68) c = 18;
                 else if (gray < 130) c = 98;
                 else if (gray < 192) c = 178;
@@ -882,7 +936,6 @@
             }
           }
 
-          // 5단계: 1px 흰색 실루엣 테두리선 생성
           if (outlineMode === 'white') {
             for (let y = 0; y < targetSize; y++) {
               for (let x = 0; x < targetSize; x++) {
@@ -934,6 +987,25 @@
       pixelSprites[key] = key === 'pixelSize' ? Number(val) : val;
     }
 
+    function getCharTransformStyle(charKey) {
+      const adj = (pixelSprites.adjust && pixelSprites.adjust[charKey]) || { scale: 100, y: 0 };
+      return `transform: scale(${adj.scale / 100}) translateY(${adj.y}%);`;
+    }
+
+    function updateCharAdjust(charKey, prop, val) {
+      if (!pixelSprites.adjust) {
+        pixelSprites.adjust = { oma: { scale: 100, y: 0 }, shuichi: { scale: 116, y: -6 } };
+      }
+      pixelSprites.adjust[charKey][prop] = Number(val);
+
+      // 실시간 미리보기 & 본 화면 즉시 반영
+      const lbl = document.getElementById(`lbl_${charKey}_${prop}`);
+      if (lbl) lbl.textContent = `${val}%`;
+      const prevImg = document.getElementById(`align_prev_${charKey}`);
+      if (prevImg) prevImg.style.cssText = getCharTransformStyle(charKey);
+      render();
+    }
+
     async function saveSpritesAndClose() {
       const ok = await commitSpritesToGithub();
       if (ok) {
@@ -954,7 +1026,7 @@
     function renderSpriteBox(charKey, expr, charName) {
       const src = getSpriteSrc(charKey, expr);
       if (src) {
-        return `<img class="pixel-sprite-img" src="${src}" alt="${charName}" />`;
+        return `<img class="pixel-sprite-img" src="${src}" alt="${charName}" style="${getCharTransformStyle(charKey)}" />`;
       }
       return `
         <div class="empty-sprite-slot" onclick="openSpriteModal()">
@@ -966,11 +1038,43 @@
 
     function openSpriteModal() {
       const box = document.getElementById('modalContent');
+      const omaSrc = getSpriteSrc('oma', 'grin');
+      const shuSrc = getSpriteSrc('shuichi', 'wary');
+      const omaAdj = pixelSprites.adjust?.oma || { scale: 100, y: 0 };
+      const shuAdj = pixelSprites.adjust?.shuichi || { scale: 116, y: -6 };
+
       box.innerHTML = `
-        <h3>🖼️ 얼굴 위주 단순 흑백 도트 변환기</h3>
-        <p style="font-size:12px; color:#a0a8c0; margin-bottom:10px;">
-          위키 PNG 파일을 선택하면 투명 여백을 제거하고 <strong>얼굴 위주 클로즈업 + 단순 흑백 도트 + 1px 테두리선</strong>으로 변환합니다.
-        </p>
+        <h3>🖼️ 얼굴 크기 맞추기 & 흑백 도트 변환</h3>
+
+        <div class="align-panel">
+          <div style="font-size:12px; font-weight:800; color:#85CED1; margin-bottom:8px; text-align:center;">
+            👀 나란히 비교 미리보기 (점선에 눈높이를 맞춰보세요)
+          </div>
+          <div class="align-preview-row">
+            <div class="align-box">
+              ${omaSrc ? `<img id="align_prev_oma" class="pixel-sprite-img" src="${omaSrc}" style="${getCharTransformStyle('oma')}" />` : ''}
+            </div>
+            <div class="align-box">
+              ${shuSrc ? `<img id="align_prev_shuichi" class="pixel-sprite-img" src="${shuSrc}" style="${getCharTransformStyle('shuichi')}" />` : ''}
+            </div>
+          </div>
+          <div class="align-sliders">
+            <div class="align-col">
+              <div style="font-weight:800; color:#d3b5ff; margin-bottom:4px;">오마 코키치</div>
+              <div>크기: <span id="lbl_oma_scale">${omaAdj.scale}%</span></div>
+              <input type="range" min="80" max="150" value="${omaAdj.scale}" oninput="updateCharAdjust('oma','scale',this.value)" />
+              <div>상하 위치: <span id="lbl_oma_y">${omaAdj.y}%</span></div>
+              <input type="range" min="-25" max="25" value="${omaAdj.y}" oninput="updateCharAdjust('oma','y',this.value)" />
+            </div>
+            <div class="align-col">
+              <div style="font-weight:800; color:#9ee3e6; margin-bottom:4px;">사이하라 슈이치</div>
+              <div>크기: <span id="lbl_shuichi_scale">${shuAdj.scale}%</span></div>
+              <input type="range" min="80" max="150" value="${shuAdj.scale}" oninput="updateCharAdjust('shuichi','scale',this.value)" />
+              <div>상하 위치: <span id="lbl_shuichi_y">${shuAdj.y}%</span></div>
+              <input type="range" min="-25" max="25" value="${shuAdj.y}" oninput="updateCharAdjust('shuichi','y',this.value)" />
+            </div>
+          </div>
+        </div>
 
         <div class="setting-grid">
           <label>얼굴 확대 비율
@@ -1560,7 +1664,7 @@
             <p class="title-sub">플레이어: 오마 코키치  /  감금 대상: 사이하라 슈이치\n\n얼굴 클로즈업 단순 흑백 도트로 즐기는 심리전 감금 게임.\n모든 세이브와 도트 이미지는 GitHub 저장소에 동기화됩니다.</p>
             <button class="primary-btn" onclick="startNewGame()">처음부터 시작하기</button>
             ${cloudData.autoSave ? `<button class="secondary-btn" onclick="loadAutoSave()">⚡ 자동저장 이어서 하기 (DAY ${cloudData.autoSave.day})</button>` : ''}
-            <button class="secondary-btn" onclick="openSpriteModal()">🖼️ 도트 이미지 설정 (얼굴 클로즈업)</button>
+            <button class="secondary-btn" onclick="openSpriteModal()">🖼️ 도트 이미지 & 크기 맞추기</button>
             <button class="secondary-btn" onclick="openSaveModal()">☁️ GitHub 세이브 슬롯 불러오기</button>
             <button class="secondary-btn" onclick="openEndingsModal()">📖 엔딩 도감 & 후일담 (${unlocked.length} / 3)</button>
           </div>
