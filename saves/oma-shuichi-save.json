@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:02:33",
+  "updatedAt": "2026. 12. 10. 오전 2:02:37",
   "autoSave": {
     "screen": "play",
     "day": 1,
-    "ap": 1,
+    "ap": 0,
     "stats": {
-      "obsession": 3,
-      "affection": 3,
-      "confusion": 6,
+      "obsession": 4,
+      "affection": 4,
+      "confusion": 8,
       "suspicion": 4
     },
     "counts": {
-      "lie": 1,
+      "lie": 2,
       "care": 0,
       "talk": 1,
       "inspect": 0,
@@ -44,7 +44,7 @@
         "text": "타하~! 걸렸네! 가짜인 거 알면서도 결국 내 쪽으로 몸을 기울였잖아?\n사이하라쨩은 역시 나한테 약하니까 말야. 니시시!"
       }
     ],
-    "pendingNextDay": false,
+    "pendingNextDay": true,
     "endingId": null,
     "epilogueQueue": []
   },
