@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:48:18",
+  "updatedAt": "2026. 12. 9. 오후 11:48:42",
   "autoSave": {
     "screen": "play",
     "day": 1,
-    "ap": 1,
+    "ap": 0,
     "stats": {
-      "obsession": 4,
-      "affection": 4,
-      "confusion": 6,
+      "obsession": 5,
+      "affection": 5,
+      "confusion": 8,
       "suspicion": 4
     },
     "counts": {
-      "lie": 0,
+      "lie": 1,
       "care": 0,
       "talk": 1,
       "inspect": 0,
@@ -19,39 +19,32 @@
     },
     "flags": {},
     "shuichiExpr": "confused",
-    "omaExpr": "grin",
-    "currentSceneId": "talk_2",
+    "omaExpr": "cry",
+    "currentSceneId": "lie_2",
     "queue": [
       {
         "speaker": "오마 코키치",
         "type": "oma",
         "shuichi": "confused",
-        "oma": "grin",
-        "text": "사이하라쨩, 심심한데 진실게임 할래? 원래부터 난 거짓말하면 두드러기가 생기는 체질이었는걸~\n첫 질문은 가볍게! 사이하라쨩, 내 얼굴에 대해 어떻게 생각해?"
-      },
-      {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "grin",
-        "text": "……뭐야 갑자기. ……귀여워. 가끔 진지할 땐 멋있기도 하고……."
-      },
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "blush",
-        "oma": "blush",
-        "text": "오~ 의외로 솔직하네? 그럼 다음 질문! 지금 이 수갑을 풀어주면, 넌 진짜 뒤도 안 돌아보고 도망칠 수 있어?"
+        "oma": "cry",
+        "text": "우에에에엥—! 사이하라쨩 바보오오오!! 난 네가 날 진정한 이해자라고 생각해 줄 줄 알았는데!\n내 마음도 몰라주고 그렇게 차갑게 굴면, 열쇠를 어딘가 버려버릴지도 몰라!"
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "confused",
-        "oma": "serious",
-        "text": "당연히…… 그래야지. ……그런데 왜, 오마 군을 혼자 두고 가는 장면이 자꾸 마음에 걸리는 걸까."
+        "oma": "cry",
+        "text": "잠깐, 오마 군……! 이번엔 눈물도 안 흘리면서…… 거짓 울음인 거 아는데도, 그렇게 울면……"
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "blush",
+        "oma": "grin",
+        "text": "타하~! 걸렸네! 가짜인 거 알면서도 결국 내 쪽으로 몸을 기울였잖아?\n사이하라쨩은 역시 나한테 약하니까 말야. 니시시!"
       }
     ],
-    "pendingNextDay": false,
+    "pendingNextDay": true,
     "endingId": null,
     "epilogueQueue": []
   },
