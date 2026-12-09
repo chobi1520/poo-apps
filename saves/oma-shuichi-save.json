@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:48:42",
+  "updatedAt": "2026. 12. 9. 오후 11:48:52",
   "autoSave": {
     "screen": "play",
-    "day": 1,
-    "ap": 0,
+    "day": 2,
+    "ap": 3,
     "stats": {
       "obsession": 5,
       "affection": 5,
@@ -19,32 +19,18 @@
     },
     "flags": {},
     "shuichiExpr": "confused",
-    "omaExpr": "cry",
-    "currentSceneId": "lie_2",
+    "omaExpr": "grin",
+    "currentSceneId": "day_2",
     "queue": [
       {
-        "speaker": "오마 코키치",
-        "type": "oma",
+        "speaker": "지문",
+        "type": "narr",
         "shuichi": "confused",
-        "oma": "cry",
-        "text": "우에에에엥—! 사이하라쨩 바보오오오!! 난 네가 날 진정한 이해자라고 생각해 줄 줄 알았는데!\n내 마음도 몰라주고 그렇게 차갑게 굴면, 열쇠를 어딘가 버려버릴지도 몰라!"
-      },
-      {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "confused",
-        "oma": "cry",
-        "text": "잠깐, 오마 군……! 이번엔 눈물도 안 흘리면서…… 거짓 울음인 거 아는데도, 그렇게 울면……"
-      },
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "blush",
         "oma": "grin",
-        "text": "타하~! 걸렸네! 가짜인 거 알면서도 결국 내 쪽으로 몸을 기울였잖아?\n사이하라쨩은 역시 나한테 약하니까 말야. 니시시!"
+        "text": "12월 15일 아침이 밝았다. (18일 중 2일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라의 눈빛은 어제와 또 미세하게 달라져 있었다."
       }
     ],
-    "pendingNextDay": true,
+    "pendingNextDay": false,
     "endingId": null,
     "epilogueQueue": []
   },
