@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 10:59:09",
+  "updatedAt": "2026. 12. 9. 오후 10:59:12",
   "autoSave": {
     "screen": "play",
     "day": 2,
@@ -7,7 +7,7 @@
     "stats": {
       "obsession": 9,
       "affection": 12,
-      "confusion": 11,
+      "confusion": 12,
       "suspicion": 1
     },
     "counts": {
@@ -18,7 +18,7 @@
       "intimate": 4
     },
     "flags": {
-      "day2NightDone": false,
+      "day2NightDone": true,
       "day3NightDone": false,
       "day4NightDone": false,
       "day5NightDone": false,
@@ -28,32 +28,25 @@
     "omaExpr": "serious",
     "queue": [
       {
-        "speaker": "오마 코키치",
-        "type": "oma",
+        "speaker": "지문",
+        "type": "narr",
         "shuichi": "confused",
         "oma": "serious",
-        "text": "있잖아, 사이하라쨩. 솔직하게 대답해 봐.\n지금 이 수갑을 풀어주면, 넌 진짜로 뒤도 안 돌아보고 경찰에 날 신고할 수 있어?"
+        "text": "2일차 밤. 조명이 꺼진 방 안에서 사이하라가 천장을 바라보며 중얼거렸다."
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "confused",
         "oma": "serious",
-        "text": "당연히…… 그래야지. 그게 옳은 일이니까…….\n……그런데 왜, 네가 혼자 남겨진 모습을 떠올리면 가슴이 답답해지는 걸까."
-      },
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "blush",
-        "oma": "blush",
-        "text": "그건 네가 착해서가 아니야, 슈이치.\n네가 이미 나한테 마음을 뺏겨버렸기 때문이잖아? 니시시… 틀려?"
+        "text": "……이상해. 분명 납치당한 건데, 오마 군이 방을 나가면 오히려 불안해져.\n이건 그냥…… 닫힌 공간에 갇혀서 생기는 심리 현상일 뿐이야. 그럴 거야……."
       },
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "blush",
-        "oma": "blush",
-        "text": "탐정은 반박하지 못했다. 평소처럼 논리적으로 부정해야 하는데, 입술만 달싹이며 귀끝까지 붉어졌다."
+        "shuichi": "confused",
+        "oma": "grin",
+        "text": "문틈 너머로 그 혼잣말을 엿들으며, 나는 소리 없이 입꼬리를 올렸다. 니시시, 벌써 시작됐네."
       }
     ],
     "pendingNextDay": true,
