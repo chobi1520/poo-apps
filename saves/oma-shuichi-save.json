@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 6:12:47",
+  "updatedAt": "2026. 12. 10. 오전 6:12:49",
   "autoSave": {
     "screen": "play",
-    "day": 2,
-    "ap": 0,
+    "day": 3,
+    "ap": 3,
     "stats": {
       "obsession": 7,
       "affection": 2,
@@ -20,26 +20,19 @@
     "flags": {
       "d2": true
     },
-    "shuichiExpr": "wary",
+    "shuichiExpr": "broken",
     "omaExpr": "grin",
-    "currentSceneId": "ev_d2",
+    "currentSceneId": "day_3",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "wary",
+        "shuichi": "broken",
         "oma": "grin",
-        "text": "12월 15일 밤. 침대 머리맡에 작은 탁상시계와 책 한 권이 새로 놓여 있었다."
-      },
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "wary",
-        "oma": "grin",
-        "text": "시간 감각 잃어버리면 재미없잖아~ 밤낮 구분 정도는 하게 해줄게, 사이하라쨩!"
+        "text": "12월 16일 아침이 밝았다. (18일 중 3일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라쨩의 눈빛은 어제와 또 미세하게 달라져 있었다."
       }
     ],
-    "pendingNextDay": true,
+    "pendingNextDay": false,
     "endingId": null,
     "epilogueQueue": []
   },
