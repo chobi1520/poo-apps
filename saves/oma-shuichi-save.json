@@ -1,57 +1,50 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:51:10",
+  "updatedAt": "2026. 12. 9. 오후 11:51:26",
   "autoSave": {
     "screen": "play",
     "day": 4,
-    "ap": 1,
+    "ap": 0,
     "stats": {
-      "obsession": 13,
-      "affection": 17,
+      "obsession": 15,
+      "affection": 18,
       "confusion": 20,
       "suspicion": 0
     },
     "counts": {
       "lie": 2,
-      "care": 2,
+      "care": 3,
       "talk": 2,
       "inspect": 2,
       "intimate": 3
     },
     "flags": {},
-    "shuichiExpr": "confused",
-    "omaExpr": "grin",
-    "currentSceneId": "insp_2",
+    "shuichiExpr": "broken",
+    "omaExpr": "blush",
+    "currentSceneId": "care_4",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "confused",
-        "oma": "grin",
-        "text": "수갑을 확인하는 척하며, 주머니에서 검은 펜을 꺼내 사이하라의 손목 안쪽에 「오마 코키치 것」이라고 적어버렸다."
+        "shuichi": "broken",
+        "oma": "blush",
+        "text": "따뜻한 수프를 숟가락으로 떠 입가에 대주자, 사이하라는 말없이 입을 벌려 받아먹었다."
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "grin",
-        "text": "뭐야 이건……! “오마 코키치 것”이라니, 사람을 물건 취급하지 마!"
+        "shuichi": "broken",
+        "oma": "blush",
+        "text": "……오마 군이 먹여주니까 따뜻해. 내가 직접 먹는 것보다 훨씬……\n오늘도 잘 먹었으니까, 이따가 또 안아줄 거지?"
       },
       {
         "speaker": "오마 코키치",
         "type": "oma",
-        "shuichi": "blush",
+        "shuichi": "broken",
         "oma": "grin",
-        "text": "뭐냐니, 내 거에 이름 적어놓은 거지~ 아, 다행히 수성이니까 너무 울상 짓지 마."
-      },
-      {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "blush",
-        "text": "……(수성이라 다행인데…… 왜인지 지우기 싫다는 생각이 드는 건 뭐지…….)"
+        "text": "니시시… 응, 물론이지! 착하게 다 먹었으니까 밤에 잔뜩 상을 줄게."
       }
     ],
-    "pendingNextDay": false,
+    "pendingNextDay": true,
     "endingId": null,
     "epilogueQueue": []
   },
@@ -72,6 +65,7 @@
     "int_2",
     "day_3",
     "day_4",
-    "int_3"
+    "int_3",
+    "insp_2"
   ]
 }
