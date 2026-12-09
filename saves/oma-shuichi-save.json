@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:15:20",
+  "updatedAt": "2026. 12. 10. 오전 2:15:30",
   "autoSave": {
     "screen": "play",
     "day": 3,
     "ap": 1,
     "stats": {
-      "obsession": 13,
+      "obsession": 15,
       "affection": 4,
-      "confusion": 14,
+      "confusion": 16,
       "suspicion": 7
     },
     "counts": {
@@ -20,50 +20,16 @@
     "flags": {
       "d2": true
     },
-    "shuichiExpr": "confused",
-    "omaExpr": "serious",
+    "shuichiExpr": "blush",
+    "omaExpr": "grin",
     "currentSceneId": "talk_9",
     "queue": [
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "confused",
-        "oma": "serious",
-        "text": "오마 군…… 12월 31일이 지나면, 정말로 날 풀어줄 생각이야?",
-        "choices": [
-          {
-            "label": "“그때 네가 먼저 내 곁에 남겠다고 말하게 만들 거야.”",
-            "eff": {
-              "obsession": 2,
-              "confusion": 2
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "blush",
-                "oma": "grin",
-                "text": "……그런 말도 안 되는 소리를, 왜 이렇게 자신만만하게 하는 거야……."
-              }
-            ]
-          },
-          {
-            "label": "“그날이 오면 열쇠는 너한테 넘겨줄게. 선택은 네 몫이야.”",
-            "eff": {
-              "affection": 2,
-              "suspicion": -2
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "blush",
-                "oma": "blush",
-                "text": "……정말이야? ……그런데 막상 선택권을 준다고 하니까, 오히려 망설여지네."
-              }
-            ]
-          }
-        ]
+        "shuichi": "blush",
+        "oma": "grin",
+        "text": "……그런 말도 안 되는 소리를, 왜 이렇게 자신만만하게 하는 거야……."
       }
     ],
     "pendingNextDay": false,
