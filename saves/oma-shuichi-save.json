@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:33:21",
+  "updatedAt": "2026. 12. 10. 오전 2:33:23",
   "autoSave": {
     "screen": "play",
-    "day": 7,
-    "ap": 0,
+    "day": 8,
+    "ap": 3,
     "stats": {
       "obsession": 20,
       "affection": 20,
@@ -22,19 +22,19 @@
       "d4": true,
       "d6": true
     },
-    "shuichiExpr": "blush",
-    "omaExpr": "blush",
-    "currentSceneId": "insp_3",
+    "shuichiExpr": "broken",
+    "omaExpr": "grin",
+    "currentSceneId": "day_8",
     "queue": [
       {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "blush",
-        "text": "……진짜 잠깐만이야. 그렇게 웃으면서 귀엽다고 하지 마……."
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "broken",
+        "oma": "grin",
+        "text": "12월 21일 아침이 밝았다. (18일 중 8일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라쨩의 눈빛은 어제와 또 미세하게 달라져 있었다."
       }
     ],
-    "pendingNextDay": true,
+    "pendingNextDay": false,
     "endingId": null,
     "epilogueQueue": []
   },
