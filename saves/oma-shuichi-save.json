@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:36:45",
+  "updatedAt": "2026. 12. 10. 오전 2:36:46",
   "autoSave": {
     "screen": "play",
     "day": 17,
-    "ap": 3,
+    "ap": 2,
     "stats": {
       "obsession": 20,
       "affection": 20,
@@ -11,7 +11,7 @@
       "suspicion": 20
     },
     "counts": {
-      "lie": 25,
+      "lie": 26,
       "care": 8,
       "talk": 11,
       "inspect": 4,
@@ -28,16 +28,57 @@
       "d14": true,
       "d16": true
     },
-    "shuichiExpr": "broken",
-    "omaExpr": "grin",
-    "currentSceneId": "day_17",
+    "shuichiExpr": "confused",
+    "omaExpr": "cry",
+    "currentSceneId": "lie_2",
     "queue": [
       {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "broken",
-        "oma": "grin",
-        "text": "12월 30일 아침이 밝았다. (18일 중 17일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라쨩의 눈빛은 어제와 또 미세하게 달라져 있었다."
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "confused",
+        "oma": "cry",
+        "text": "우에에에엥—! 사이하라쨩 바보오오오!! 난 네가 날 진정한 이해자라고 생각해 줄 줄 알았는데!\n내 마음도 몰라주고 그렇게 차갑게 굴면, 열쇠를 어딘가 버려버릴지도 몰라!"
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "confused",
+        "oma": "cry",
+        "text": "잠깐, 오마군……! 이번엔 눈물도 안 흘리면서…… 거짓 울음인 거 아는데도……",
+        "choices": [
+          {
+            "label": "눈물 닦는 척하며 사이하라쨩 품 안으로 쏙 파고든다",
+            "eff": {
+              "affection": 2,
+              "confusion": 2
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "blush",
+                "oma": "blush",
+                "text": "으, 으앗……! 결국 내가 위로해 주는 꼴이 됐잖아…… 진짜 못 말려, 오마군은."
+              }
+            ]
+          },
+          {
+            "label": "“열쇠는 이미 녹여서 반지로 만들어 버렸지롱~”",
+            "eff": {
+              "obsession": 2,
+              "suspicion": 2
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "wary",
+                "oma": "grin",
+                "text": "……어디까지가 농담이고 어디부터가 진짜인지 종잡을 수가 없네……."
+              }
+            ]
+          }
+        ]
       }
     ],
     "pendingNextDay": false,
