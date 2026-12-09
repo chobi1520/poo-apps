@@ -1,57 +1,50 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:02:58",
+  "updatedAt": "2026. 12. 10. 오전 2:03:03",
   "autoSave": {
     "screen": "play",
     "day": 3,
-    "ap": 1,
+    "ap": 0,
     "stats": {
-      "obsession": 7,
-      "affection": 10,
-      "confusion": 17,
+      "obsession": 8,
+      "affection": 12,
+      "confusion": 19,
       "suspicion": 1
     },
     "counts": {
-      "lie": 2,
+      "lie": 3,
       "care": 1,
       "talk": 4,
       "inspect": 1,
       "intimate": 0
     },
     "flags": {},
-    "shuichiExpr": "wary",
+    "shuichiExpr": "confused",
     "omaExpr": "serious",
-    "currentSceneId": "insp_1",
+    "currentSceneId": "lie_8",
     "queue": [
-      {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "wary",
-        "oma": "serious",
-        "text": "침대 매트리스 틈새를 들추자 구부러진 얇은 철사 조각이 나왔다. 수갑을 따기에 충분한 도구였다."
-      },
       {
         "speaker": "오마 코키치",
         "type": "oma",
         "shuichi": "confused",
         "oma": "serious",
-        "text": "어라~? 이거 어제부터 여기 있었네? 초고교급 탐정님이라면 내가 잠든 사이에 벌써 풀고 도망쳤을 텐데, 왜 안 썼어?"
+        "text": "난 거짓말쟁이잖아? 그러니까 내가 “사이하라쨩을 좋아해”라고 말하면 거짓말일지도 몰라.\n……반대로 “거짓말이야”라고 말한 게 거짓말일 수도 있고."
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "blush",
-        "oma": "serious",
-        "text": "그, 그건…… 밖의 상황을 먼저 파악해야 했으니까……!"
+        "oma": "blush",
+        "text": "……거짓말이라고 말한 게 거짓말이라는 거야? 흑인지 백인지 가려야 속이 시원한데, 오마 군은 정말 치사해."
       },
       {
         "speaker": "오마 코키치",
         "type": "oma",
         "shuichi": "blush",
-        "oma": "grin",
-        "text": "거짓말~♡ 사실은 나랑 조금 더 있고 싶어서 스스로 타이밍을 미룬 거잖아? 니시시!"
+        "oma": "blush",
+        "text": "응, 맞아. 내가 너한테 푹 빠져버린 건 절대 거짓말 아니야. 니시시."
       }
     ],
-    "pendingNextDay": false,
+    "pendingNextDay": true,
     "endingId": null,
     "epilogueQueue": []
   },
