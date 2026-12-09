@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:16:29",
+  "updatedAt": "2026. 12. 10. 오전 2:16:33",
   "autoSave": {
     "screen": "play",
     "day": 5,
-    "ap": 3,
+    "ap": 2,
     "stats": {
       "obsession": 20,
       "affection": 8,
       "confusion": 20,
-      "suspicion": 7
+      "suspicion": 8
     },
     "counts": {
-      "lie": 9,
+      "lie": 10,
       "care": 0,
       "talk": 3,
       "inspect": 0,
@@ -21,16 +21,23 @@
       "d2": true,
       "d4": true
     },
-    "shuichiExpr": "broken",
+    "shuichiExpr": "wary",
     "omaExpr": "grin",
-    "currentSceneId": "day_5",
+    "currentSceneId": "lie_11",
     "queue": [
       {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "broken",
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "wary",
         "oma": "grin",
-        "text": "12월 18일 아침이 밝았다. (18일 중 5일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라의 눈빛은 어제와 또 미세하게 달라져 있었다."
+        "text": "이 방 벽지는 특수 방음이라 소리를 질러도 밖엔 고양이 울음소리로 들려! 심지어 내 목소리 톤으로 변환돼서 나간다니까?"
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "confused",
+        "oma": "grin",
+        "text": "……목소리 변환은 또 무슨 황당한 소리야. 그래도 방음이 꽤 잘 되는 건 사실이네……."
       }
     ],
     "pendingNextDay": false,
