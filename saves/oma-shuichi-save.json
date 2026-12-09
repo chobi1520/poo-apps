@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:31:44",
+  "updatedAt": "2026. 12. 10. 오전 2:31:47",
   "autoSave": {
     "screen": "play",
     "day": 4,
-    "ap": 3,
+    "ap": 2,
     "stats": {
-      "obsession": 11,
-      "affection": 8,
+      "obsession": 12,
+      "affection": 10,
       "confusion": 15,
-      "suspicion": 19
+      "suspicion": 18
     },
     "counts": {
       "lie": 4,
-      "care": 3,
+      "care": 4,
       "talk": 2,
       "inspect": 0,
       "intimate": 0
@@ -22,14 +22,21 @@
     },
     "shuichiExpr": "confused",
     "omaExpr": "grin",
-    "currentSceneId": "day_4",
+    "currentSceneId": "care_10",
     "queue": [
       {
-        "speaker": "지문",
-        "type": "narr",
+        "speaker": "오마 코키치",
+        "type": "oma",
         "shuichi": "confused",
         "oma": "grin",
-        "text": "12월 17일 아침이 밝았다. (18일 중 4일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라쨩의 눈빛은 어제와 또 미세하게 달라져 있었다."
+        "text": "사과를 토끼 모양으로 깎아 왔어! 귀가 살짝 삐뚤어졌지만 애정 보정으로 봐줘~"
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "blush",
+        "oma": "grin",
+        "text": "……오마군이 칼질을 직접 했다니 믿기지 않네. 잘 먹을게, 고마워."
       }
     ],
     "pendingNextDay": false,
