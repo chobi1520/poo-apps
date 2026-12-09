@@ -1,47 +1,47 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:03:07",
+  "updatedAt": "2026. 12. 10. 오전 2:03:10",
   "autoSave": {
     "screen": "play",
     "day": 4,
-    "ap": 2,
+    "ap": 1,
     "stats": {
-      "obsession": 10,
-      "affection": 12,
+      "obsession": 11,
+      "affection": 14,
       "confusion": 20,
       "suspicion": 1
     },
     "counts": {
-      "lie": 4,
+      "lie": 5,
       "care": 1,
       "talk": 4,
       "inspect": 1,
       "intimate": 0
     },
     "flags": {},
-    "shuichiExpr": "wary",
-    "omaExpr": "grin",
-    "currentSceneId": "lie_4",
+    "shuichiExpr": "confused",
+    "omaExpr": "serious",
+    "currentSceneId": "lie_3",
     "queue": [
       {
         "speaker": "오마 코키치",
         "type": "oma",
-        "shuichi": "wary",
-        "oma": "grin",
-        "text": "어제 자면서 사이하라쨩이 뭐라고 잠꼬대했는지 알아?\n(사이하라 흉내) “오마 군에게 사랑받지 못하면 죽어버릴 거야~!” 라고 울먹였다니까!"
+        "shuichi": "confused",
+        "oma": "serious",
+        "text": "나, 사이하라쨩이 처음이니까. 몸도 마음도!\n어쩌면…… 사이하라쨩은 날 위해 태어난 걸지도 몰라! 이 세상은 날 위해 준비된 거나 다름없으니까~"
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "confused",
-        "oma": "grin",
-        "text": "……그런 얘기는 한 적 없어. 언제나 있는 오마 군의 거짓말이겠지."
+        "shuichi": "blush",
+        "oma": "serious",
+        "text": "……보통 그런 건 남이 하는 말이 아닌데. 제발, 그런 말을 진심 같은 얼굴로 하지 마……!"
       },
       {
         "speaker": "오마 코키치",
         "type": "oma",
         "shuichi": "blush",
         "oma": "blush",
-        "text": "거짓말이라고 단정 짓지 말고 좀 더 생각해 봐! 잠결에 내 옷자락을 꽉 붙잡고 안 놔줬던 건 기억 안 나?"
+        "text": "거짓말이라는 생각은 안 해봤어? …아니지만. 니시시, 지금 내가 짓는 표정은 진짜일까 거짓일까?"
       }
     ],
     "pendingNextDay": false,
