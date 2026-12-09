@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:31:47",
+  "updatedAt": "2026. 12. 10. 오전 2:31:49",
   "autoSave": {
     "screen": "play",
     "day": 4,
-    "ap": 2,
+    "ap": 1,
     "stats": {
-      "obsession": 12,
-      "affection": 10,
-      "confusion": 15,
+      "obsession": 14,
+      "affection": 11,
+      "confusion": 17,
       "suspicion": 18
     },
     "counts": {
       "lie": 4,
-      "care": 4,
+      "care": 5,
       "talk": 2,
       "inspect": 0,
       "intimate": 0
@@ -20,23 +20,30 @@
     "flags": {
       "d2": true
     },
-    "shuichiExpr": "confused",
-    "omaExpr": "grin",
-    "currentSceneId": "care_10",
+    "shuichiExpr": "broken",
+    "omaExpr": "blush",
+    "currentSceneId": "care_4",
     "queue": [
       {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "confused",
-        "oma": "grin",
-        "text": "사과를 토끼 모양으로 깎아 왔어! 귀가 살짝 삐뚤어졌지만 애정 보정으로 봐줘~"
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "broken",
+        "oma": "blush",
+        "text": "따뜻한 수프를 숟가락으로 떠 입가에 대주자, 사이하라쨩은 말없이 입을 벌려 받아먹었다."
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "blush",
+        "shuichi": "broken",
+        "oma": "blush",
+        "text": "……오마군이 먹여주니까 따뜻해. 내가 직접 먹는 것보다 훨씬……\n오늘도 잘 먹었으니까, 이따가 또 안아줄 거지?"
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "broken",
         "oma": "grin",
-        "text": "……오마군이 칼질을 직접 했다니 믿기지 않네. 잘 먹을게, 고마워."
+        "text": "니시시… 응, 물론이지! 착하게 다 먹었으니까 밤에 잔뜩 상을 줄게."
       }
     ],
     "pendingNextDay": false,
