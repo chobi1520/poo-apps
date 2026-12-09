@@ -36,8 +36,8 @@
       background-color: var(--bg-color);
       color: var(--text-primary);
       line-height: 1.55;
-      min-height: 100vh;
-      padding-bottom: 56px;
+      min-height: auto;
+      padding-bottom: 16px;
       overflow-x: clip;
     }
 
@@ -148,7 +148,7 @@
     /* 메인 컨테이너 */
     .container {
       max-width: 680px;
-      margin: 16px auto 0;
+      margin: 14px auto 0;
       padding: 0 16px;
     }
 
@@ -159,7 +159,7 @@
       border-radius: var(--card-radius);
       padding: 16px;
       box-shadow: var(--shadow);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .title-input-box {
@@ -259,7 +259,7 @@
     .feed-list {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     /* 개별 북마크 포스트 카드 */
@@ -527,7 +527,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 24px;
+      margin-top: 20px;
     }
 
     .page-btn {
@@ -554,15 +554,15 @@
       cursor: not-allowed;
     }
 
-    /* 공통 모달 */
+    /* 공통 모달 (상단 배치) */
     .modal-bg {
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.5);
       display: none;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
-      padding: 16px;
+      padding: 20px 16px 16px;
       z-index: 200;
     }
 
@@ -575,11 +575,12 @@
       color: var(--text-primary);
       width: 100%;
       max-width: 480px;
-      max-height: 90vh;
+      max-height: 86vh;
       overflow-y: auto;
       border-radius: 20px;
       padding: 22px;
       border: 1px solid var(--border-color);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.2);
     }
 
     .modal-card h3 {
@@ -616,7 +617,7 @@
 
     .empty-box {
       text-align: center;
-      padding: 48px 20px;
+      padding: 36px 20px;
       background: var(--surface-color);
       border: 1px dashed var(--border-color);
       border-radius: var(--card-radius);
@@ -724,12 +725,17 @@
       if (window.parent && window.parent !== window) {
         try {
           const frameEl = window.parent.document.getElementById('embeddedAppFrame');
-          if (frameEl && document.body) {
-            const h = Math.max(
-              document.body.scrollHeight || 0,
-              document.documentElement.scrollHeight || 0
-            );
-            if (h > 0) frameEl.style.height = (h + 24) + 'px';
+          if (!frameEl) return;
+
+          frameEl.style.minHeight = '0px';
+          const headerEl = document.querySelector('header.sticky-header');
+          const mainEl = document.querySelector('main.container');
+          const headerH = headerEl ? headerEl.getBoundingClientRect().height : 0;
+          const mainH = mainEl ? mainEl.getBoundingClientRect().height : 0;
+          const totalH = Math.ceil(headerH + mainH + 24);
+
+          if (totalH > 0) {
+            frameEl.style.height = totalH + 'px';
           }
         } catch (e) {}
       }
@@ -872,7 +878,7 @@
             title: '푸딩피드🍮',
             categories: Array.isArray(parsed.categories) && parsed.categories.length > 0
               ? parsed.categories
-              : ['영상', 'SNS', '링'],
+              : ['영상', 'SNS', '링크'],
             posts: Array.isArray(parsed.posts) ? parsed.posts : []
           };
         } else {
@@ -1186,7 +1192,10 @@
 
     function openCatModal() {
       renderCatManageList();
-      document.getElementById('catModal').classList.add('open');
+      const modal = document.getElementById('catModal');
+      modal.classList.add('open');
+      const card = modal.querySelector('.modal-card');
+      if (card) card.scrollTop = 0;
     }
 
     function closeCatModal() {
@@ -1320,7 +1329,10 @@
       document.getElementById('editTextInput').value = post.text || '';
       document.getElementById('editEmbedInput').value = post.embed || '';
       document.getElementById('editTagInput').value = (post.tags || []).join(', ');
-      document.getElementById('editModal').classList.add('open');
+      const modal = document.getElementById('editModal');
+      modal.classList.add('open');
+      const card = modal.querySelector('.modal-card');
+      if (card) card.scrollTop = 0;
     }
 
     function closeEditModal() {
@@ -1388,6 +1400,7 @@
       if (pageItems.length === 0) {
         listEl.innerHTML = `<div class="empty-box">표시할 북마크가 없습니다.<br/>제목과 함께 링크, 유튜브 영상, 재생목록, SNS 임베드 코드를 붙여넣어 피드를 채워보세요!</div>`;
         document.getElementById('paginationBar').innerHTML = '';
+        setTimeout(notifyParentFrameResize, 60);
         return;
       }
 
