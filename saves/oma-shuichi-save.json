@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:56:34",
+  "updatedAt": "2026. 12. 9. 오후 11:56:40",
   "autoSave": {
     "screen": "play",
     "day": 18,
-    "ap": 2,
+    "ap": 1,
     "stats": {
       "obsession": 20,
       "affection": 20,
@@ -11,7 +11,7 @@
       "suspicion": 0
     },
     "counts": {
-      "lie": 12,
+      "lie": 13,
       "care": 10,
       "talk": 11,
       "inspect": 11,
@@ -23,30 +23,30 @@
       "d11": true,
       "d12": true
     },
-    "shuichiExpr": "intimate",
-    "omaExpr": "intimate",
-    "currentSceneId": "int_7",
+    "shuichiExpr": "broken",
+    "omaExpr": "serious",
+    "currentSceneId": "lie_5",
     "queue": [
       {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "intimate",
-        "oma": "intimate",
-        "text": "<strong>[19세 몰입 전개]</strong>\n마주 보고 끌어안은 채 천천히, 그러나 집요하게 깊은 곳을 찔러 올렸다. 맞닿은 이마 사이로 뜨거운 숨결이 뒤섞였다."
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "broken",
+        "oma": "serious",
+        "text": "사실 바깥은 벌써 12월 31일이 지났어. 눈이 너무 많이 와서 이 방 말고는 다 얼어붙었거든."
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "intimate",
-        "oma": "intimate",
-        "text": "하아, 코키치…… 얼굴 보면서 하니까…… 심장이 터질 것 같아……! 더, 더 꽉 안아줘……!"
+        "shuichi": "broken",
+        "oma": "serious",
+        "text": "……그래? 그럼…… 오마 군이 나가면 위험하잖아.\n나가지 말고, 여기 내 옆에만 있어 줘……."
       },
       {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "intimate",
-        "oma": "intimate",
-        "text": "사랑해, 슈이치…… 너도 이제 도망칠 생각 없지? 같이 가자."
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "broken",
+        "oma": "grin",
+        "text": "예전 같았으면 코웃음 쳤을 엉터리 거짓말을, 탐정은 아무 의심 없이 받아들였다. 그 순종적인 눈빛에 등골이 오싹할 만큼 기분이 좋았다."
       }
     ],
     "pendingNextDay": false,
