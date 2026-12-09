@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:17:43",
+  "updatedAt": "2026. 12. 10. 오전 2:17:46",
   "autoSave": {
     "screen": "play",
     "day": 8,
-    "ap": 1,
+    "ap": 0,
     "stats": {
       "obsession": 20,
       "affection": 15,
       "confusion": 20,
-      "suspicion": 8
+      "suspicion": 9
     },
     "counts": {
       "lie": 12,
       "care": 1,
       "talk": 4,
-      "inspect": 6,
+      "inspect": 7,
       "intimate": 0
     },
     "flags": {
@@ -22,33 +22,26 @@
       "d4": true,
       "d6": true
     },
-    "shuichiExpr": "confused",
-    "omaExpr": "grin",
-    "currentSceneId": "insp_5",
+    "shuichiExpr": "wary",
+    "omaExpr": "serious",
+    "currentSceneId": "insp_9",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "confused",
-        "oma": "grin",
-        "text": "침대 머리맡에 보라색 문어 인형과 파란 강아지 인형을 나란히 올려두었다."
+        "shuichi": "wary",
+        "oma": "serious",
+        "text": "환풍구 그릴을 살피던 사이하라가 멈칫했다. 안쪽은 막혀 있었지만, 누군가 일부러 닦아둔 듯 깨끗했다."
       },
       {
         "speaker": "오마 코키치",
         "type": "oma",
-        "shuichi": "blush",
+        "shuichi": "wary",
         "oma": "grin",
-        "text": "내가 잠시 자리 비울 때 외로워서 울지 말라고 내 분신을 두고 갈게! 나랑 닮았지?"
-      },
-      {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "grin",
-        "text": "……머리스타일이 조금 닮긴 했네. 아니, 안 외로우니까 필요 없어…… (하지만 손이 자꾸 인형 쪽으로 갔다.)"
+        "text": "먼지라도 마시면 사이하라쨩 목 아프잖아~ 청소까지 해주는 상냥한 나한테 감사해야지? 니시시!"
       }
     ],
-    "pendingNextDay": false,
+    "pendingNextDay": true,
     "endingId": null,
     "epilogueQueue": []
   },
