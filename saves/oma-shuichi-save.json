@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:35:11",
+  "updatedAt": "2026. 12. 10. 오전 2:36:12",
   "autoSave": {
     "screen": "play",
-    "day": 10,
-    "ap": 2,
+    "day": 14,
+    "ap": 0,
     "stats": {
       "obsession": 20,
       "affection": 20,
@@ -11,9 +11,9 @@
       "suspicion": 20
     },
     "counts": {
-      "lie": 9,
-      "care": 6,
-      "talk": 9,
+      "lie": 19,
+      "care": 8,
+      "talk": 11,
       "inspect": 4,
       "intimate": 0
     },
@@ -21,21 +21,32 @@
       "d2": true,
       "d4": true,
       "d6": true,
-      "d8": true
+      "d8": true,
+      "d10": true,
+      "d11": true,
+      "d12": true,
+      "d14": true
     },
-    "shuichiExpr": "wary",
+    "shuichiExpr": "confused",
     "omaExpr": "serious",
-    "currentSceneId": "hsus_lie_1",
+    "currentSceneId": "ev_d14",
     "queue": [
+      {
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "confused",
+        "oma": "serious",
+        "text": "12월 27일 밤. 12월도 막바지로 치닫자, 방 안의 공기가 한층 더 무겁고 짙어졌다."
+      },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "wary",
+        "shuichi": "confused",
         "oma": "serious",
-        "text": "……그 방패 뒤에 무엇이 있는지, 끝까지 추적할 거야, 오마군."
+        "text": "……남은 날이 얼마 안 남았네. 오마군은…… 마지막 날에 어떤 선택을 할 거야?"
       }
     ],
-    "pendingNextDay": false,
+    "pendingNextDay": true,
     "endingId": null,
     "epilogueQueue": []
   },
