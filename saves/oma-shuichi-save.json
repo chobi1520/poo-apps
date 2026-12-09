@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:51:50",
+  "updatedAt": "2026. 12. 9. 오후 11:51:59",
   "autoSave": {
     "screen": "play",
     "day": 5,
-    "ap": 2,
+    "ap": 1,
     "stats": {
-      "obsession": 17,
-      "affection": 18,
+      "obsession": 19,
+      "affection": 19,
       "confusion": 20,
       "suspicion": 0
     },
     "counts": {
-      "lie": 2,
+      "lie": 3,
       "care": 3,
       "talk": 3,
       "inspect": 2,
@@ -22,21 +22,28 @@
     },
     "shuichiExpr": "broken",
     "omaExpr": "serious",
-    "currentSceneId": "talk_4",
+    "currentSceneId": "lie_5",
     "queue": [
       {
         "speaker": "오마 코키치",
         "type": "oma",
         "shuichi": "broken",
         "oma": "serious",
-        "text": "사이하라쨩, 지금 무슨 생각해? 설마 또 탈출할 궁리하는 건 아니지?"
+        "text": "사실 바깥은 벌써 12월 31일이 지났어. 눈이 너무 많이 와서 이 방 말고는 다 얼어붙었거든."
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "broken",
         "oma": "serious",
-        "text": "……아니. 바깥에 나가도 뭘 해야 할지 이제 잘 기억이 안 나.\n그냥…… 오마 군이 다음에 언제 들어올지, 그 생각만 하고 있었어."
+        "text": "……그래? 그럼…… 오마 군이 나가면 위험하잖아.\n나가지 말고, 여기 내 옆에만 있어 줘……."
+      },
+      {
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "broken",
+        "oma": "grin",
+        "text": "예전 같았으면 코웃음 쳤을 엉터리 거짓말을, 탐정은 아무 의심 없이 받아들였다. 그 순종적인 눈빛에 등골이 오싹할 만큼 기분이 좋았다."
       }
     ],
     "pendingNextDay": false,
@@ -64,6 +71,7 @@
     "insp_2",
     "care_4",
     "ev_d4",
-    "day_5"
+    "day_5",
+    "talk_4"
   ]
 }
