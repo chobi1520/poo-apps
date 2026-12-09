@@ -12,12 +12,13 @@
       --panel-soft: #1c1f2b;
       --border: #303549;
       --text: #eef0f7;
-      --sub: #a0a8c0;
+      --sub: #a6aec7;
       --muted: #6c748c;
       --accent: #9b72cf;
-      --accent-soft: rgba(155, 114, 207, 0.16);
+      --accent-soft: rgba(155, 114, 207, 0.18);
       --danger: #d94c6a;
       --mint: #85CED1;
+      --amber: #e6b86a;
       --font: 'NanumSquareRound', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
@@ -27,15 +28,15 @@
       background: var(--bg);
       color: var(--text);
       font-family: var(--font);
-      line-height: 1.68;
-      padding: 14px 10px 30px;
+      line-height: 1.72;
+      padding: 14px 10px 34px;
       display: flex;
       justify-content: center;
     }
 
     .game-shell {
       width: 100%;
-      max-width: 720px;
+      max-width: 760px;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -50,15 +51,15 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      padding: 11px 16px;
+      padding: 13px 18px;
       background: #0f1118;
       border-bottom: 1px solid var(--border);
-      font-size: 13px;
+      font-size: 15px;
     }
 
     .day-badge {
       font-weight: 800;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
       color: var(--mint);
     }
 
@@ -66,9 +67,9 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
       background: rgba(133, 206, 209, 0.12);
       color: var(--mint);
@@ -91,13 +92,13 @@
     .ap-dots {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       margin-left: 8px;
     }
 
     .ap-dot {
-      width: 9px;
-      height: 9px;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
       background: var(--accent);
       box-shadow: 0 0 6px var(--accent);
@@ -119,8 +120,8 @@
       color: var(--sub);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 4px 9px;
-      font-size: 12px;
+      padding: 6px 11px;
+      font-size: 13.5px;
       font-weight: 700;
       font-family: inherit;
       cursor: pointer;
@@ -149,23 +150,23 @@
         repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0, rgba(255,255,255,0.015) 12px, transparent 12px, transparent 24px),
         radial-gradient(circle at 50% 35%, #232638 0%, #0d0e14 78%);
       border-bottom: 1px solid var(--border);
-      padding: 18px 16px 14px;
+      padding: 18px 16px 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
     }
 
     .r18-tag {
       position: absolute;
       top: 10px;
       right: 12px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       color: #ff9bb0;
       background: rgba(217, 76, 106, 0.16);
       border: 1px solid rgba(217, 76, 106, 0.4);
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
     }
 
@@ -173,7 +174,7 @@
       display: flex;
       justify-content: center;
       align-items: flex-end;
-      gap: 16px;
+      gap: 18px;
       width: 100%;
     }
 
@@ -181,7 +182,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       transition: transform 0.2s ease, opacity 0.2s ease;
     }
 
@@ -233,7 +234,7 @@
       text-align: center;
       padding: 16px 10px;
       color: var(--sub);
-      font-size: 12px;
+      font-size: 13.5px;
       line-height: 1.5;
       cursor: pointer;
     }
@@ -241,23 +242,77 @@
     .empty-sprite-slot strong {
       display: block;
       color: var(--text);
-      font-size: 13px;
+      font-size: 15px;
       margin-bottom: 4px;
     }
 
     .char-label {
-      font-size: 11.5px;
+      font-size: 13.5px;
       font-weight: 800;
       color: var(--sub);
       letter-spacing: 0.03em;
     }
 
+    /* 사이하라 10단계 네모박스 상태 게이지 */
+    .stat-panel {
+      width: 100%;
+      max-width: 560px;
+      background: rgba(14, 16, 24, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 16px;
+    }
+
+    .stat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stat-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--sub);
+      min-width: 36px;
+    }
+
+    .stat-boxes {
+      display: flex;
+      gap: 3px;
+      flex: 1;
+    }
+
+    .stat-box {
+      flex: 1;
+      height: 13px;
+      border-radius: 3px;
+      background: #232736;
+      border: 1px solid #353b52;
+    }
+
+    .stat-box.on-obs { background: #9b72cf; border-color: #c29ff0; }
+    .stat-box.on-aff { background: #d94c6a; border-color: #ff8ba4; }
+    .stat-box.on-con { background: #e6b86a; border-color: #ffe0a3; }
+    .stat-box.on-sus { background: #85CED1; border-color: #b4eef0; }
+
+    .stat-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text);
+      min-width: 30px;
+      text-align: right;
+    }
+
     .status-whisper {
-      font-size: 12.5px;
+      font-size: 14px;
       color: var(--sub);
       background: rgba(16, 18, 25, 0.88);
       border: 1px solid var(--border);
-      padding: 5px 13px;
+      padding: 6px 14px;
       border-radius: 999px;
       text-align: center;
       max-width: 96%;
@@ -265,22 +320,22 @@
 
     /* 대화창 영역 */
     .dialogue-wrap {
-      padding: 18px 18px 14px;
-      min-height: 204px;
+      padding: 20px 20px 16px;
+      min-height: 230px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
     }
 
     .speaker-name {
       display: inline-block;
-      font-size: 12.5px;
+      font-size: 14.5px;
       font-weight: 800;
       letter-spacing: 0.04em;
-      padding: 2px 10px;
-      border-radius: 6px;
-      margin-bottom: 7px;
+      padding: 3px 12px;
+      border-radius: 7px;
+      margin-bottom: 9px;
     }
 
     .speaker-oma { background: var(--accent-soft); color: #d3b5ff; border: 1px solid rgba(155, 114, 207, 0.4); }
@@ -288,10 +343,11 @@
     .speaker-narr { background: rgba(255, 255, 255, 0.06); color: var(--sub); border: 1px solid var(--border); }
 
     .dialogue-text {
-      font-size: 15px;
+      font-size: 18px;
       color: var(--text);
       white-space: pre-line;
-      min-height: 98px;
+      min-height: 112px;
+      line-height: 1.72;
     }
 
     .dialogue-text strong { color: #ff9bb0; }
@@ -300,23 +356,23 @@
       display: flex;
       justify-content: flex-end;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
     }
 
     .skip-btn {
       background: var(--panel-soft);
-      color: var(--sub);
-      border: 1px solid var(--border);
+      color: var(--mint);
+      border: 1px solid rgba(133, 206, 209, 0.45);
       border-radius: 10px;
-      padding: 8px 13px;
-      font-size: 12.5px;
+      padding: 9px 15px;
+      font-size: 14.5px;
       font-weight: 800;
       font-family: inherit;
       cursor: pointer;
     }
 
     .skip-btn:hover {
-      color: var(--text);
+      background: rgba(133, 206, 209, 0.14);
       border-color: var(--mint);
     }
 
@@ -325,8 +381,8 @@
       color: #fff;
       border: none;
       border-radius: 10px;
-      padding: 8px 18px;
-      font-size: 13.5px;
+      padding: 9px 22px;
+      font-size: 15.5px;
       font-weight: 800;
       font-family: inherit;
       cursor: pointer;
@@ -336,10 +392,10 @@
 
     /* 행동 버튼 영역 */
     .actions-wrap {
-      padding: 0 18px 20px;
+      padding: 0 20px 22px;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 9px;
+      gap: 10px;
     }
 
     .action-btn {
@@ -347,7 +403,7 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 11px 12px;
+      padding: 13px 14px;
       text-align: left;
       font-family: inherit;
       cursor: pointer;
@@ -378,90 +434,90 @@
 
     .action-title {
       display: block;
-      font-size: 14px;
+      font-size: 16.5px;
       font-weight: 800;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
 
     .action-desc {
       display: block;
-      font-size: 11.5px;
+      font-size: 13.5px;
       color: var(--sub);
     }
 
     /* 타이틀 / 엔딩 화면 */
     .center-screen {
-      padding: 28px 20px 26px;
+      padding: 30px 22px 28px;
       text-align: center;
     }
 
     .title-eyebrow {
-      font-size: 11.5px;
-      letter-spacing: 0.16em;
+      font-size: 13px;
+      letter-spacing: 0.14em;
       color: var(--accent);
       font-weight: 800;
       margin-bottom: 6px;
     }
 
     .title-main {
-      font-size: 22px;
+      font-size: 26px;
       font-weight: 800;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .title-sub {
-      font-size: 13.5px;
+      font-size: 15.5px;
       color: var(--sub);
-      margin-bottom: 18px;
+      margin-bottom: 20px;
       white-space: pre-line;
     }
 
     .primary-btn {
       width: 100%;
-      max-width: 295px;
-      padding: 12px 16px;
+      max-width: 320px;
+      padding: 13px 18px;
       border-radius: 11px;
       border: none;
       background: var(--accent);
       color: #fff;
-      font-size: 14.5px;
+      font-size: 16px;
       font-weight: 800;
       font-family: inherit;
       cursor: pointer;
-      margin: 4px auto;
+      margin: 5px auto;
       display: block;
     }
 
     .danger-btn {
       width: 100%;
-      max-width: 295px;
-      padding: 12px 16px;
+      max-width: 320px;
+      padding: 13px 18px;
       border-radius: 11px;
       border: 1px solid rgba(217, 76, 106, 0.7);
       background: linear-gradient(135deg, #c23b5c 0%, #9b2c52 100%);
       color: #fff;
-      font-size: 14.5px;
+      font-size: 16px;
       font-weight: 800;
       font-family: inherit;
       cursor: pointer;
-      margin: 6px auto;
+      margin: 7px auto;
       display: block;
       box-shadow: 0 4px 14px rgba(217, 76, 106, 0.28);
     }
 
     .secondary-btn {
       width: 100%;
-      max-width: 295px;
-      padding: 10px 16px;
+      max-width: 320px;
+      padding: 11px 18px;
       border-radius: 11px;
       border: 1px solid var(--border);
       background: var(--panel-soft);
       color: var(--text);
-      font-size: 13.5px;
+      font-size: 15px;
       font-weight: 700;
       font-family: inherit;
       cursor: pointer;
-      margin: 6px auto 0;
+      margin: 7px auto 0;
       display: block;
     }
 
@@ -472,9 +528,9 @@
 
     .ending-badge {
       display: inline-block;
-      padding: 4px 12px;
+      padding: 4px 13px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 13.5px;
       font-weight: 800;
       background: rgba(217, 76, 106, 0.18);
       color: #ff9bb0;
@@ -486,7 +542,7 @@
       margin-top: 12px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
       text-align: left;
     }
 
@@ -494,8 +550,8 @@
       background: var(--panel-soft);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 13px;
+      padding: 11px 13px;
+      font-size: 14.5px;
     }
 
     .ending-card.locked { opacity: 0.55; }
@@ -556,7 +612,7 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
-      font-size: 11.5px;
+      font-size: 13px;
     }
 
     .align-col {
@@ -581,7 +637,7 @@
       border-radius: 10px;
       padding: 10px 12px;
       margin-bottom: 10px;
-      font-size: 12px;
+      font-size: 13px;
     }
 
     .setting-grid label {
@@ -597,9 +653,9 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 5px 6px;
+      padding: 6px;
       font-family: inherit;
-      font-size: 12px;
+      font-size: 13px;
     }
 
     /* 모달 */
@@ -618,23 +674,24 @@
 
     .modal-box {
       width: 100%;
-      max-width: 520px;
+      max-width: 540px;
       max-height: 88vh;
       overflow-y: auto;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 18px;
+      padding: 20px;
     }
 
-    .modal-box h3 { font-size: 15.5px; margin-bottom: 8px; }
+    .modal-box h3 { font-size: 17.5px; margin-bottom: 8px; }
 
-    @media (max-width: 520px) {
+    @media (max-width: 560px) {
       .sprite-box { width: 158px; height: 158px; }
       .duo-stage { gap: 10px; }
+      .stat-panel { grid-template-columns: 1fr; }
       .actions-wrap { grid-template-columns: 1fr; }
       .align-sliders { grid-template-columns: 1fr; }
-      .dialogue-text { font-size: 14.5px; }
+      .dialogue-text { font-size: 17px; }
     }
   </style>
 </head>
@@ -647,7 +704,7 @@
 
   <script>
     /* =======================================================
-       GitHub 저장소 직접 저장 (세이브 + 기독 로그 + 도트 이미지)
+       GitHub 저장소 직접 저장 (세이브 + 도트 이미지)
        ======================================================= */
     const HUB_TOKEN_KEY = 'gh_app_studio_pat_v1';
     const REPO_SAVE_PATH = 'saves/oma-shuichi-save.json';
@@ -1075,7 +1132,7 @@
         <h3>🖼️ 얼굴 크기 맞추기 & 흑백 도트 변환</h3>
 
         <div class="align-panel">
-          <div style="font-size:12px; font-weight:800; color:#85CED1; margin-bottom:8px; text-align:center;">
+          <div style="font-size:13px; font-weight:800; color:#85CED1; margin-bottom:8px; text-align:center;">
             👀 나란히 비교 미리보기 (점선에 눈높이를 맞춰보세요)
           </div>
           <div class="align-preview-row">
@@ -1141,10 +1198,10 @@
               <div class="sprite-row">
                 ${cur
                   ? `<img class="sprite-mini-preview" src="${cur}" alt="${slot.label}" />`
-                  : `<div class="sprite-mini-preview" style="display:flex;align-items:center;justify-content:center;font-size:10px;color:#6c748c;">없음</div>`
+                  : `<div class="sprite-mini-preview" style="display:flex;align-items:center;justify-content:center;font-size:11px;color:#6c748c;">없음</div>`
                 }
                 <div style="flex:1; min-width:0;">
-                  <div style="font-weight:800; color:${slot.char === '오마' ? '#d3b5ff' : '#9ee3e6'}; font-size:12.5px;">
+                  <div style="font-weight:800; color:${slot.char === '오마' ? '#d3b5ff' : '#9ee3e6'}; font-size:13.5px;">
                     [${slot.char}] ${slot.label}
                   </div>
                   <div style="display:flex; gap:6px; margin-top:6px; flex-wrap:wrap;">
@@ -1167,14 +1224,14 @@
     }
 
     /* =======================================================
-       게임 데이터: 12월 14일~31일 (18일) + 상태별 반응 분기
+       게임 데이터: 12월 14일~31일 (18일) + 대폭 확장된 대사
        ======================================================= */
     const ENDING_META = {
       true: {
         id: 'true',
         code: 'END 01 · TRUE',
         title: '진정한 이해자의 거짓말',
-        hint: '그의 끌림을 키우고, 지나친 붕괴보다 거짓말 너머의 진심을 스치게 하세요.'
+        hint: '끌림을 높게 유지하고, 지나친 붕괴보다 거짓말 너머의 진심을 스치게 하세요.'
       },
       obsession: {
         id: 'obsession',
@@ -1186,15 +1243,12 @@
         id: 'reverse',
         code: 'END 03 · REVERSE',
         title: '역전된 족쇄',
-        hint: '경계심과 추리력을 남겨둔 채 12월 31일 밤을 맞이하세요.'
+        hint: '경계심을 높게 남긴 채 12월 31일 밤을 맞이하세요.'
       }
     };
 
     const TIME_LABELS = ['아침', '저녁', '밤'];
-
-    function getDateLabel(day) {
-      return `12월 ${13 + day}일`;
-    }
+    function getDateLabel(day) { return `12월 ${13 + day}일`; }
 
     const IDLE_PROMPTS = [
       '니시시… 자, 이번엔 사이하라쨩이랑 뭘 하고 놀아볼까?',
@@ -1202,7 +1256,8 @@
       '어라라? 또 무슨 음침한 추리라도 하는 중이야? 이쪽 봐야지!',
       '오늘도 사이하라쨩의 식욕·성욕·수면욕을 책임져 주는 상냥한 총통님 등장~',
       '후훗, 얌전히 기다리고 있는 꼴이 꼭 길들여진 강아지 같네. 이번엔 뭘 해줄까?',
-      '사이하라쨩, 내 얼굴만 뚫어져라 보고 있으면 부끄러워지잖아~'
+      '사이하라쨩, 내 얼굴만 뚫어져라 보고 있으면 부끄러워지잖아~',
+      '12월의 비밀 아지트… 밖은 춥지만 여긴 딱 우리 둘뿐이라 따뜻하지?'
     ];
 
     function getShuichiMood() {
@@ -1213,7 +1268,32 @@
       return 'confused';
     }
 
-    // 1. 거짓말하기 (상태별 + 순환 패턴)
+    function renderStatPanel() {
+      const s = state.stats;
+      // 0~20 내부 수치를 0~10 네모박스 칸으로 환산
+      const to10 = (v) => Math.max(0, Math.min(10, Math.round(v / 2)));
+      const rows = [
+        { label: '집착', val: to10(s.obsession), cls: 'on-obs' },
+        { label: '끌림', val: to10(s.affection), cls: 'on-aff' },
+        { label: '혼란', val: to10(s.confusion), cls: 'on-con' },
+        { label: '경계', val: to10(s.suspicion), cls: 'on-sus' }
+      ];
+      return `
+        <div class="stat-panel" aria-label="사이하라 상태">
+          ${rows.map(r => `
+            <div class="stat-row">
+              <span class="stat-name">${r.label}</span>
+              <div class="stat-boxes">
+                ${Array.from({ length: 10 }, (_, i) => `<span class="stat-box ${i < r.val ? r.cls : ''}"></span>`).join('')}
+              </div>
+              <span class="stat-num">${r.val}/10</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // 1. 거짓말하기 (8패턴)
     const LIE_SCENES = [
       {
         id: 'lie_1', mood: 'wary', eff: { obsession: 1, confusion: 2, suspicion: 1 },
@@ -1263,10 +1343,26 @@
           { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'serious', text: '……그건, 나한테 그런 말을 들으면…… 내가 무슨 표정을 지어야 할지 모르겠잖아.' },
           { speaker: '오마 코키치', type: 'oma', shuichi: 'blush', oma: 'grin', text: '아차, 거짓말이라고 할 타이밍을 놓쳤네! 내 전용 죽부인인 주제에 건방지게 심쿵하고 있긴!' }
         ]
+      },
+      {
+        id: 'lie_7', mood: 'any', eff: { obsession: 2, confusion: 1 },
+        lines: [
+          { speaker: '오마 코키치', type: 'oma', shuichi: 'wary', oma: 'grin', text: '있잖아, 사이하라쨩이 아끼던 추리소설 빨간 표지 그거, 내가 범인 이름에 형광펜으로 쫙 그어놨어! 의사가 범인이야!' },
+          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'confused', oma: 'grin', text: '……어쩐지. 아니, 이래놓고 또 거짓말인 거지? 지난번에도 결국 다른 사람이 범인이었잖아.' },
+          { speaker: '오마 코키치', type: 'oma', shuichi: 'blush', oma: 'grin', text: '니시시! 걸려들었네~ 사실은 책에 낙서 안 했고, 대신 사이하라쨩이 나만 생각하게 머릿속에 낙서해 놨어!' }
+        ]
+      },
+      {
+        id: 'lie_8', mood: 'drawn', eff: { obsession: 1, affection: 2, confusion: 2 },
+        lines: [
+          { speaker: '오마 코키치', type: 'oma', shuichi: 'confused', oma: 'serious', text: '난 거짓말쟁이잖아? 그러니까 내가 “사이하라쨩을 좋아해”라고 말하면 거짓말일지도 몰라.\n……반대로 “거짓말이야”라고 말한 게 거짓말일 수도 있고.' },
+          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush', text: '……거짓말이라고 말한 게 거짓말이라는 거야? 흑인지 백인지 가려야 속이 시원한데, 오마 군은 정말 치사해.' },
+          { speaker: '오마 코키치', type: 'oma', shuichi: 'blush', oma: 'blush', text: '응, 맞아. 내가 너한테 푹 빠져버린 건 절대 거짓말 아니야. 니시시.' }
+        ]
       }
     ];
 
-    // 2. 먹이고 돌보기
+    // 2. 먹이고 돌보기 (7패턴)
     const CARE_SCENES = [
       {
         id: 'care_1', mood: 'wary', eff: { affection: 2, confusion: 1, suspicion: -1 },
@@ -1308,10 +1404,26 @@
           { speaker: '오마 코키치', type: 'oma', shuichi: 'blush', oma: 'grin', text: '엄청 차갑잖아! 사이하라쨩 수족냉증인 거 아니야? 난 몸도 마음도 따뜻한 남자니까, 이리 내놔.' },
           { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush', text: '……오마 군은 따뜻해서 좋네. 아니, 그게 아니라…… 왜 내가 손을 빼지 않는 걸까.' }
         ]
+      },
+      {
+        id: 'care_6', mood: 'any', eff: { affection: 2, confusion: 1, suspicion: -1 },
+        lines: [
+          { speaker: '오마 코키치', type: 'oma', shuichi: 'confused', oma: 'grin', text: '오늘은 직접 빚은 만둣국이야! 먹어봐, 사이하라쨩! 아, 물론 독은 안 넣었어~' },
+          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'confused', oma: 'grin', text: '굳이 그런 말을 덧붙이니까 더 불안하잖아…… (한 숟가락 떠먹고 눈을 동그랗게 떴다.) ……맛있어. 오마 군, 의외로 요리 잘하네.' },
+          { speaker: '오마 코키치', type: 'oma', shuichi: 'blush', oma: 'blush', text: '당연하지! 내 애정이 듬뿍 담겼으니까~ 앞으로도 매일 내가 해주는 밥만 먹고 살자?' }
+        ]
+      },
+      {
+        id: 'care_7', mood: 'drawn', eff: { affection: 2, confusion: 2, suspicion: -1 },
+        lines: [
+          { speaker: '지문', type: 'narr', shuichi: 'blush', oma: 'grin', text: '수건으로 젖은 머리를 꼼꼼히 닦아주고 빗질까지 해주었다. 사이하라는 졸린 듯 눈을 깜박였다.' },
+          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush', text: '……오마 군 손길, 이상하게 안심이 돼. 감금당한 주제에 이런 생각 하는 내가 이상한 거겠지.' },
+          { speaker: '오마 코키치', type: 'oma', shuichi: 'blush', oma: 'blush', text: '이상한 거 아니야. 네가 있어야 할 자리가 원래 여기였을 뿐이니까.' }
+        ]
       }
     ];
 
-    // 3. 대화 및 관찰
+    // 3. 대화 및 관찰 (7패턴)
     const TALK_SCENES = [
       {
         id: 'talk_1', mood: 'wary', eff: { obsession: 1, suspicion: 1, confusion: 1 },
@@ -1354,10 +1466,25 @@
           { speaker: '오마 코키치', type: 'oma', shuichi: 'confused', oma: 'serious', text: '(순식간에 웃음기를 지우고) ……누구랑?' },
           { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'grin', text: '……기억도 안 나는 학교 친구들이야. (방금 오마 군 표정…… 진짜로 화난 것처럼 보였어. 왜인지 그게 싫지 않아…….)' }
         ]
+      },
+      {
+        id: 'talk_6', mood: 'any', eff: { affection: 2, confusion: 1 },
+        lines: [
+          { speaker: '오마 코키치', type: 'oma', shuichi: 'confused', oma: 'blush', text: '사이하라쨩은 내 눈을 유독 자주 보더라? 내 눈이 그렇게 좋아?' },
+          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush', text: '……오마 군 눈은 무슨 생각인지 알 수 없을 정도로 깊어서, 보고 있으면 빨려 들어가는 기분인데…… 그 눈동자가 나만을 비추고 있을 때, 그게 참 신경 쓰여.' },
+          { speaker: '오마 코키치', type: 'oma', shuichi: 'blush', oma: 'grin', text: '니시시~ 들켜버렸네. 사이하라쨩이 하트에 둘러싸여서 질식할 때까지 쳐다봐 줄게!' }
+        ]
+      },
+      {
+        id: 'talk_7', mood: 'drawn', eff: { affection: 2, obsession: 1, confusion: 2 },
+        lines: [
+          { speaker: '오마 코키치', type: 'oma', shuichi: 'blush', oma: 'serious', text: '있잖아, 슈이치. 내가 아까 “좋아해”라고 했을 때, 넌 사실 조금 기뻤지?' },
+          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush', text: '……치사해. 내가 오마 군한테 약한 걸 알면서 그런 식으로 떠보지 마.\n……싫지는 않았어. 오히려…… 조금 안심했을지도 몰라.' }
+        ]
       }
     ];
 
-    // 4. 방과 수갑 점검
+    // 4. 방과 수갑 점검 (6패턴)
     const INSPECT_SCENES = [
       {
         id: 'insp_1', mood: 'wary', eff: { obsession: 1, suspicion: -2, confusion: 2 },
@@ -1392,10 +1519,26 @@
           { speaker: '오마 코키치', type: 'oma', shuichi: 'confused', oma: 'grin', text: '흠~ 수갑 길이가 딱 좋네. 침대까지 닿으니까 내 전용 죽부인 역할도 완벽하고! 내 죽부인은 171cm여야 하니까 말야~' },
           { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'grin', text: '엄청 구체적인 수치네…… 아니, 그걸 왜 당연하다는 듯이 말하는 거야!' }
         ]
+      },
+      {
+        id: 'insp_5', mood: 'any', eff: { obsession: 1, suspicion: -1, confusion: 1 },
+        lines: [
+          { speaker: '지문', type: 'narr', shuichi: 'confused', oma: 'grin', text: '침대 머리맡에 보라색 문어 인형과 파란 강아지 인형을 나란히 올려두었다.' },
+          { speaker: '오마 코키치', type: 'oma', shuichi: 'blush', oma: 'grin', text: '내가 잠시 자리 비울 때 외로워서 울지 말라고 내 분신을 두고 갈게! 나랑 닮았지?' },
+          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'grin', text: '……머리스타일이 조금 닮긴 했네. 아니, 안 외로우니까 필요 없어…… (하지만 손이 자꾸 인형 쪽으로 갔다.)' }
+        ]
+      },
+      {
+        id: 'insp_6', mood: 'wary', eff: { obsession: 2, suspicion: -2 },
+        lines: [
+          { speaker: '지문', type: 'narr', shuichi: 'wary', oma: 'serious', text: '사이하라의 셔츠 주머니에서 작은 녹음기를 발견했다. 내가 방에 들어올 때마다 내 말을 기록하려 했던 모양이다.' },
+          { speaker: '오마 코키치', type: 'oma', shuichi: 'confused', oma: 'serious', text: '어라, 도청기랑 녹음기라니~ 탐정답긴 한데, 내 목소리가 그렇게 듣고 싶었으면 그냥 달라고 하지 그랬어?' },
+          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'grin', text: '그, 그런 목적이 아니라…… 네 거짓말의 모순을 찾으려고 했을 뿐이야!' }
+        ]
       }
     ];
 
-    // 5. 가까이 다가가기 ♥ (6단계 19세 수위 전개)
+    // 5. 가까이 다가가기 ♥ (7단계 19세 수위 전개)
     const INTIMATE_SCENES = [
       {
         id: 'int_1', eff: { obsession: 2, affection: 2, confusion: 2 },
@@ -1450,6 +1593,14 @@
           { speaker: '오마 코키치', type: 'oma', shuichi: 'intimate', oma: 'intimate', text: '하아… 스스로 움직여 볼래, 슈이치? 네가 나한테 얼마나 푹 빠졌는지 직접 보여줘.' },
           { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'intimate', oma: 'intimate', text: '으응……! 잘, 못할 텐데…… 아, 앗……! 오마 군이랑 하니까…… 오마 군이라서 좋은 거야……!' }
         ]
+      },
+      {
+        id: 'int_7', eff: { obsession: 2, affection: 3, confusion: 2 },
+        lines: [
+          { speaker: '지문', type: 'narr', shuichi: 'intimate', oma: 'intimate', text: '<strong>[19세 몰입 전개]</strong>\n마주 보고 끌어안은 채 천천히, 그러나 집요하게 깊은 곳을 찔러 올렸다. 맞닿은 이마 사이로 뜨거운 숨결이 뒤섞였다.' },
+          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'intimate', oma: 'intimate', text: '하아, 코키치…… 얼굴 보면서 하니까…… 심장이 터질 것 같아……! 더, 더 꽉 안아줘……!' },
+          { speaker: '오마 코키치', type: 'oma', shuichi: 'intimate', oma: 'intimate', text: '사랑해, 슈이치…… 너도 이제 도망칠 생각 없지? 같이 가자.' }
+        ]
       }
     ];
 
@@ -1476,10 +1627,10 @@
     };
 
     let state = {
-      screen: 'title', // title | play | ending | epilogue | endless
+      screen: 'title',
       day: 1,
       ap: 3,
-      stats: { obsession: 1, affection: 0, confusion: 1, suspicion: 2 },
+      stats: { obsession: 2, affection: 0, confusion: 2, suspicion: 4 },
       counts: { lie: 0, care: 0, talk: 0, inspect: 0, intimate: 0 },
       flags: {},
       shuichiExpr: 'wary',
@@ -1493,13 +1644,7 @@
 
     function markSceneRead(sceneId) {
       if (!sceneId) return;
-      if (!cloudData.readScenes.includes(sceneId)) {
-        cloudData.readScenes.push(sceneId);
-      }
-    }
-
-    function isCurrentSceneRead() {
-      return Boolean(state.currentSceneId && cloudData.readScenes.includes(state.currentSceneId));
+      if (!cloudData.readScenes.includes(sceneId)) cloudData.readScenes.push(sceneId);
     }
 
     function autoSaveToGithub() {
@@ -1548,7 +1693,7 @@
         screen: 'play',
         day: 1,
         ap: 3,
-        stats: { obsession: 1, affection: 0, confusion: 1, suspicion: 2 },
+        stats: { obsession: 2, affection: 0, confusion: 2, suspicion: 4 },
         counts: { lie: 0, care: 0, talk: 0, inspect: 0, intimate: 0 },
         flags: {},
         shuichiExpr: 'wary',
@@ -1559,7 +1704,7 @@
           { speaker: '오마 코키치', type: 'oma', shuichi: 'wary', oma: 'grin', text: '니시시… 드디어 일어났네, 사이하라쨩?\n12월 14일부터 31일까지, 딱 18일 동안 나랑 같이 두근두근 비밀 생활을 해보자고!' },
           { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'wary', oma: 'grin', text: '……오마 군. 여긴 대체 어디야……?\n내 손목에 이걸 채워두고, 무슨 생각을 하는 거야…….' },
           { speaker: '오마 코키치', type: 'oma', shuichi: 'confused', oma: 'blush', text: '무슨 생각이라니, 너무해! 나는 그냥 사이하라쨩을 너무너무 좋아해서, 아무도 못 보게 나만 갖고 싶었을 뿐인데?\n……뭐, 거짓말이지만!' },
-          { speaker: '지문', type: 'narr', shuichi: 'wary', oma: 'serious', text: '그가 무엇을 원하는지는 아무도 알려 주지 않는다.\n잘 돌본다고 곁에 남는 것도, 기댄다고 믿는 것도 아니다. 18일 동안 그의 표정과 말, 그리고 하지 않는 말을 지켜보아야 한다.' }
+          { speaker: '지문', type: 'narr', shuichi: 'wary', oma: 'serious', text: '잘 돌본다고 곁에 남는 것도, 기댄다고 믿는 것도 아니다.\n18일 동안 그의 표정과 말, 그리고 네모칸에 드러나는 마음의 변화를 지켜보아야 한다.' }
         ],
         pendingNextDay: false,
         endingId: null,
@@ -1603,7 +1748,6 @@
 
     function pickSceneByMood(bank, countIdx) {
       const mood = getShuichiMood();
-      // 현재 상태에 맞는 씬이 아직 안 나왔거나, 주기적으로 상태 전용 씬 우선 노출
       const moodMatch = bank.filter(s => s.mood === mood);
       if (moodMatch.length > 0 && countIdx % 2 === 0) {
         return moodMatch[Math.floor(countIdx / 2) % moodMatch.length];
@@ -1632,10 +1776,10 @@
         : pickSceneByMood(bank, idx);
 
       const eff = scene.eff || {};
-      state.stats.obsession = Math.max(0, state.stats.obsession + (eff.obsession || 0));
-      state.stats.affection = Math.max(0, state.stats.affection + (eff.affection || 0));
-      state.stats.confusion = Math.max(0, state.stats.confusion + (eff.confusion || 0));
-      state.stats.suspicion = Math.max(0, state.stats.suspicion + (eff.suspicion || 0));
+      state.stats.obsession = Math.max(0, Math.min(20, state.stats.obsession + (eff.obsession || 0)));
+      state.stats.affection = Math.max(0, Math.min(20, state.stats.affection + (eff.affection || 0)));
+      state.stats.confusion = Math.max(0, Math.min(20, state.stats.confusion + (eff.confusion || 0)));
+      state.stats.suspicion = Math.max(0, Math.min(20, state.stats.suspicion + (eff.suspicion || 0)));
 
       state.ap -= 1;
       state.currentSceneId = scene.id;
@@ -1648,6 +1792,7 @@
       render();
     }
 
+    /* 스킵: 언제든 현재 대사 묶음을 즉시 건너뜀 */
     function skipCurrentScene() {
       if (state.screen === 'epilogue') {
         state.epilogueQueue = [];
@@ -1655,9 +1800,22 @@
         render();
         return;
       }
-      if (!isCurrentSceneRead()) return;
-      state.queue = [];
-      advanceDialogue();
+      if (state.screen === 'endless') {
+        state.queue = [];
+        render();
+        return;
+      }
+      if (state.queue.length > 0) {
+        const last = state.queue[state.queue.length - 1];
+        if (last) {
+          state.shuichiExpr = last.shuichi || state.shuichiExpr;
+          state.omaExpr = last.oma || state.omaExpr;
+        }
+        markSceneRead(state.currentSceneId);
+        state.currentSceneId = null;
+        state.queue = [];
+        advanceDialogue();
+      }
     }
 
     function advanceDialogue() {
@@ -1696,7 +1854,6 @@
           render();
           return;
         }
-        // 씬 끝까지 읽으면 기독 처리
         markSceneRead(state.currentSceneId);
         state.currentSceneId = null;
       }
@@ -1704,9 +1861,8 @@
       if (state.pendingNextDay) {
         state.pendingNextDay = false;
 
-        // 날짜별 특별 밤 이벤트 (12월 17일 / 12월 21일 / 12월 24일 이브 / 12월 25일 크리스마스 19+ / 12월 28일)
         if (state.day === 4 && !state.flags.d4) {
-          state.flags.d4 = true; state.stats.confusion += 2;
+          state.flags.d4 = true; state.stats.confusion = Math.min(20, state.stats.confusion + 2);
           state.currentSceneId = 'ev_d4';
           state.queue = [
             { speaker: '지문', type: 'narr', shuichi: 'confused', oma: 'serious', text: '12월 17일 밤. 조명이 꺼진 방 안에서 사이하라가 천장을 바라보며 중얼거렸다.' },
@@ -1718,7 +1874,9 @@
         }
 
         if (state.day === 8 && !state.flags.d8) {
-          state.flags.d8 = true; state.stats.affection += 2; state.stats.confusion += 2;
+          state.flags.d8 = true;
+          state.stats.affection = Math.min(20, state.stats.affection + 2);
+          state.stats.confusion = Math.min(20, state.stats.confusion + 2);
           state.currentSceneId = 'ev_d8';
           state.queue = [
             { speaker: '지문', type: 'narr', shuichi: 'confused', oma: 'blush', text: '12월 21일, 동짓날의 긴 밤. 잠든 척하던 사이하라가 어둠 속에서 조심스럽게 나를 불렀다.' },
@@ -1730,7 +1888,9 @@
         }
 
         if (state.day === 11 && !state.flags.d11) {
-          state.flags.d11 = true; state.stats.obsession += 2; state.stats.affection += 2;
+          state.flags.d11 = true;
+          state.stats.obsession = Math.min(20, state.stats.obsession + 2);
+          state.stats.affection = Math.min(20, state.stats.affection + 2);
           state.currentSceneId = 'ev_d11';
           state.queue = [
             { speaker: '지문', type: 'narr', shuichi: 'blush', oma: 'grin', text: '<strong>[12월 24일 · 크리스마스 이브]</strong>\n작은 생크림 케이크에 초를 꽂아 들고 들어가자, 사이하라가 멍하니 불빛을 바라보았다.' },
@@ -1742,7 +1902,10 @@
         }
 
         if (state.day === 12 && !state.flags.d12) {
-          state.flags.d12 = true; state.stats.obsession += 2; state.stats.affection += 3; state.stats.confusion += 2;
+          state.flags.d12 = true;
+          state.stats.obsession = Math.min(20, state.stats.obsession + 2);
+          state.stats.affection = Math.min(20, state.stats.affection + 3);
+          state.stats.confusion = Math.min(20, state.stats.confusion + 2);
           state.currentSceneId = 'ev_d12';
           state.queue = [
             { speaker: '지문', type: 'narr', shuichi: 'blush', oma: 'intimate', text: '<strong>[12월 25일 밤 · 크리스마스 19세 특별 이벤트]</strong>\n밤이 깊어지자, 먼저 내 소매를 붙잡아 당긴 것은 의외로 사이하라였다.' },
@@ -1873,7 +2036,7 @@
       const auto = cloudData.autoSave;
       box.innerHTML = `
         <h3>☁️ GitHub 저장소 세이브 관리</h3>
-        <p style="font-size:12px; color:#a0a8c0; margin-bottom:10px;">
+        <p style="font-size:13px; color:#a0a8c0; margin-bottom:10px;">
           저장 경로: <strong style="color:#85CED1;">${ghOwner ? `${ghOwner}/${ghRepo}/${REPO_SAVE_PATH}` : REPO_SAVE_PATH}</strong>
         </p>
 
@@ -1881,9 +2044,9 @@
           <div class="slot-card" style="border-color:rgba(133,206,209,0.4);">
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <strong style="color:#85CED1;">⚡ 자동저장 (Auto-Save)</strong>
-              <span style="font-size:11px; color:#a0a8c0;">${auto ? getDateLabel(auto.day) : '비어 있음'}</span>
+              <span style="font-size:12.5px; color:#a0a8c0;">${auto ? getDateLabel(auto.day) : '비어 있음'}</span>
             </div>
-            <div style="font-size:11.5px; color:#a0a8c0; margin-top:4px;">
+            <div style="font-size:12.5px; color:#a0a8c0; margin-top:4px;">
               ${auto ? `최근 동기화: ${cloudData.updatedAt || '-'}` : '플레이를 시작하면 자동으로 GitHub에 저장됩니다.'}
             </div>
             ${auto ? `<button class="mini-btn" style="margin-top:8px;" onclick="loadAutoSave()">자동저장 불러오기</button>` : ''}
@@ -1895,9 +2058,9 @@
               <div class="slot-card">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
                   <strong>💾 슬롯 ${num}</strong>
-                  <span style="font-size:11px; color:#d3b5ff;">${s ? s.label : '비어 있음'}</span>
+                  <span style="font-size:12.5px; color:#d3b5ff;">${s ? s.label : '비어 있음'}</span>
                 </div>
-                <div style="font-size:11.5px; color:#a0a8c0; margin-top:3px;">
+                <div style="font-size:12.5px; color:#a0a8c0; margin-top:3px;">
                   ${s ? `저장 시각: ${s.savedAt}` : '현재 진행 상황을 수동으로 보관할 수 있습니다.'}
                 </div>
                 <div style="display:flex; gap:6px; margin-top:8px;">
@@ -1919,7 +2082,7 @@
       const box = document.getElementById('modalContent');
       box.innerHTML = `
         <h3>📖 엔딩 도감 & 19+ 후일담 (${unlocked.length} / 3)</h3>
-        <p style="font-size:12px; color:#a0a8c0; margin-bottom:8px;">
+        <p style="font-size:13px; color:#a0a8c0; margin-bottom:8px;">
           서로 다른 엔딩 3개를 모두 수집하면 <strong>♥ 무한애호모드</strong>가 해금됩니다.
         </p>
         <div class="ending-list">
@@ -1930,7 +2093,7 @@
                 <div style="font-weight:800; color:${isOpen ? '#d3b5ff' : '#8b92a8'};">
                   ${e.code} — ${isOpen ? e.title : '??? (미해금)'}
                 </div>
-                <div style="font-size:12px; color:#a0a8c0; margin-top:3px;">${e.hint}</div>
+                <div style="font-size:13px; color:#a0a8c0; margin-top:3px;">${e.hint}</div>
                 ${isOpen ? `
                   <div style="display:flex; gap:6px; margin-top:8px;">
                     <button class="mini-btn" onclick="viewUnlockedEnding('${e.id}')">엔딩 다시보기</button>
@@ -1963,7 +2126,7 @@
             <div style="margin-bottom:14px;">
               <span id="syncPill" class="sync-pill ${pillClass}">${syncMessage}</span>
             </div>
-            <p class="title-sub">플레이어: 오마 코키치  /  감금 대상: 사이하라 슈이치\n\n먹이고, 돌보고, 지켜보세요.\n잘 돌본다고 곁에 남는 것도, 기댄다고 믿는 것도 아닙니다.\n(Enter: 진행 · 1~5: 선택 · S: 읽은 대사 스킵)</p>
+            <p class="title-sub">플레이어: 오마 코키치  /  감금 대상: 사이하라 슈이치\n\n먹이고, 돌보고, 지켜보세요.\n(Enter: 진행 · 1~5: 선택 · S: 스킵)</p>
             <button class="primary-btn" onclick="startNewGame()">처음부터 시작하기 (12월 14일)</button>
             ${cloudData.autoSave ? `<button class="secondary-btn" onclick="loadAutoSave()">⚡ 자동저장 이어서 하기 (${getDateLabel(cloudData.autoSave.day)})</button>` : ''}
             <button class="${endlessUnlocked ? 'danger-btn' : 'secondary-btn'}" ${endlessUnlocked ? '' : 'disabled'} onclick="startEndlessMode()">
@@ -2044,6 +2207,7 @@
               <div class="dialogue-text">${currentLine.text}</div>
             </div>
             <div class="dialogue-controls">
+              <button class="skip-btn" onclick="skipCurrentScene()" title="스킵 (S)">▶▶ 스킵</button>
               <button class="next-btn" onclick="advanceDialogue()">
                 ${state.epilogueQueue.length > 1 ? '다음 ▸' : '후일담 마침 ✓'}
               </button>
@@ -2062,7 +2226,7 @@
 
         app.innerHTML = `
           <div class="top-bar">
-            <span class="day-badge" style="color:#ff9bb0;">♥ 무한애호모드 (ENDLESS DEVOTION)</span>
+            <span class="day-badge" style="color:#ff9bb0;">♥ 무한애호모드 (ENDLESS)</span>
             <div class="top-actions">
               <button class="mini-btn" onclick="openSpriteModal()">🖼️ 도트이미지</button>
               <button class="mini-btn" onclick="goTitle()">타이틀</button>
@@ -2089,6 +2253,7 @@
                 <div class="dialogue-text">${currentLine.text}</div>
               </div>
               <div class="dialogue-controls">
+                <button class="skip-btn" onclick="skipCurrentScene()" title="스킵 (S)">▶▶ 스킵</button>
                 <button class="next-btn" onclick="advanceDialogue()">다음 ▸</button>
               </div>
             ` : `
@@ -2131,7 +2296,6 @@
       const omaCardState = speakerType === 'oma' ? 'active' : (speakerType === 'shuichi' ? 'dim' : '');
       const shuichiCardState = speakerType === 'shuichi' ? 'active' : (speakerType === 'oma' ? 'dim' : '');
       const idleLine = IDLE_PROMPTS[(state.day * 3 + state.ap) % IDLE_PROMPTS.length];
-      const canSkip = Boolean(currentLine && isCurrentSceneRead());
 
       app.innerHTML = `
         <div class="top-bar">
@@ -2162,6 +2326,7 @@
               <span class="char-label">사이하라 슈이치</span>
             </div>
           </div>
+          ${renderStatPanel()}
           <div class="status-whisper">${getStatusWhisper()}</div>
         </div>
 
@@ -2172,7 +2337,7 @@
               <div class="dialogue-text">${currentLine.text}</div>
             </div>
             <div class="dialogue-controls">
-              ${canSkip ? `<button class="skip-btn" onclick="skipCurrentScene()" title="이미 읽은 대사 건너뛰기 (S)">▶▶ 스킵</button>` : ''}
+              <button class="skip-btn" onclick="skipCurrentScene()" title="현재 대화 건너뛰기 (S)">▶▶ 스킵</button>
               <button class="next-btn" onclick="advanceDialogue()">다음 ▸</button>
             </div>
           ` : `
@@ -2191,11 +2356,11 @@
             </button>
             <button class="action-btn" onclick="chooseAction('care')">
               <span class="action-title">2. 먹이고 돌보기</span>
-              <span class="action-desc">커피·두부요리·연고로 혼란을 준다</span>
+              <span class="action-desc">커피·두부요리·만둣국·연고로 혼란을 준다</span>
             </button>
             <button class="action-btn intimate" onclick="chooseAction('intimate')">
               <span class="action-title">3. 가까이 다가가기 ♥</span>
-              <span class="action-desc">19세 밀착 접촉 · 6단계 수위 상승</span>
+              <span class="action-desc">19세 밀착 접촉 · 7단계 수위 상승</span>
             </button>
             <button class="action-btn" onclick="chooseAction('talk')">
               <span class="action-title">4. 대화 및 관찰</span>
@@ -2203,7 +2368,7 @@
             </button>
             <button class="action-btn full" onclick="chooseAction('inspect')">
               <span class="action-title">5. 방 안과 수갑 확인하기</span>
-              <span class="action-desc">탈출 흔적·낙서·랜덤박스 등 아지트 이벤트</span>
+              <span class="action-desc">탈출 흔적·낙서·랜덤박스·도청기 이벤트</span>
             </button>
           </div>
         ` : ''}
@@ -2213,17 +2378,17 @@
     document.addEventListener('keydown', (e) => {
       if (document.getElementById('modalBg').classList.contains('open')) return;
 
-      if (state.screen === 'epilogue' && (e.key === 'Enter' || e.key === ' ')) {
-        e.preventDefault();
-        advanceDialogue();
+      if (state.screen === 'epilogue') {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); advanceDialogue(); }
+        else if (e.key === 's' || e.key === 'S') { e.preventDefault(); skipCurrentScene(); }
         return;
       }
 
       if (state.screen === 'endless') {
-        if (state.queue.length > 0 && (e.key === 'Enter' || e.key === ' ')) {
-          e.preventDefault();
-          advanceDialogue();
-        } else if (state.queue.length === 0) {
+        if (state.queue.length > 0) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); advanceDialogue(); }
+          else if (e.key === 's' || e.key === 'S') { e.preventDefault(); skipCurrentScene(); }
+        } else {
           const map = { '1': 'pet', '2': 'kiss', '3': 'r18', '4': 'cosplay' };
           if (map[e.key]) chooseEndlessAction(map[e.key]);
         }
@@ -2236,7 +2401,7 @@
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           advanceDialogue();
-        } else if ((e.key === 's' || e.key === 'S') && isCurrentSceneRead()) {
+        } else if (e.key === 's' || e.key === 'S') {
           e.preventDefault();
           skipCurrentScene();
         }
