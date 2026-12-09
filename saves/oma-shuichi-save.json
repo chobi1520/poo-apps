@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:36:19",
+  "updatedAt": "2026. 12. 10. 오전 2:36:21",
   "autoSave": {
     "screen": "play",
     "day": 15,
-    "ap": 1,
+    "ap": 0,
     "stats": {
       "obsession": 20,
       "affection": 20,
@@ -11,7 +11,7 @@
       "suspicion": 20
     },
     "counts": {
-      "lie": 21,
+      "lie": 22,
       "care": 8,
       "talk": 11,
       "inspect": 4,
@@ -36,10 +36,51 @@
         "type": "shuichi",
         "shuichi": "wary",
         "oma": "serious",
-        "text": "……그 방패 뒤에 무엇이 있는지, 끝까지 추적할 거야, 오마군."
+        "text": "……오마군. 방금 말에서 두 번째 전제가 첫 번째랑 어긋났어.\n계속 거짓말로 덮으려 해봤자, 이제 네 패턴은 전부 읽혔어."
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "wary",
+        "oma": "grin",
+        "text": "오호라~ 꽤 날카로워졌네, 사이하라쨩! 그럼 이건 어때?",
+        "choices": [
+          {
+            "label": "“내 거짓말은 진심을 숨기기 위한 방패야. 꿰뚫어 볼 수 있겠어?”",
+            "eff": {
+              "suspicion": 2,
+              "obsession": 2
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "wary",
+                "oma": "serious",
+                "text": "……그 방패 뒤에 무엇이 있는지, 끝까지 추적할 거야, 오마군."
+              }
+            ]
+          },
+          {
+            "label": "“사실은 다 들켰어~ 니시시, 무섭지?”라며 실토하는 척한다",
+            "eff": {
+              "suspicion": 2,
+              "confusion": 2
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "confused",
+                "oma": "grin",
+                "text": "……또 그런 식으로 진담과 농담을 섞어서 혼란을 주려는 거지!"
+              }
+            ]
+          }
+        ]
       }
     ],
-    "pendingNextDay": false,
+    "pendingNextDay": true,
     "endingId": null,
     "epilogueQueue": []
   },
