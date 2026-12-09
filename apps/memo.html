@@ -236,6 +236,9 @@
       border-radius: 11px;
       padding: 9px 11px;
       font-size: 0.78rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .attach-box label {
@@ -303,14 +306,6 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
       word-break: break-word;
-    }
-
-    .read-more-hint {
-      display: inline-block;
-      margin-top: 6px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--accent);
     }
 
     .post-full-body {
@@ -700,8 +695,7 @@
 
           <div class="attach-box">
             <label>🔗 링크 / 🎬 동영상 URL</label>
-            <input type="url" id="postLinkUrl" class="input-box" style="margin-bottom:6px; padding:7px 9px; font-size:0.8rem;" placeholder="🔗 블로그/ 링크 (https://...)" />
-            <input type="url" id="postVideoUrl" class="input-box" style="margin-bottom:0; padding:7px 9px; font-size:0.8rem;" placeholder="🎬 유튜브 또는 동영상 URL" />
+            <input type="url" id="postMediaLinkUrl" class="input-box" style="margin-bottom:0; padding:7px 9px; font-size:0.8rem;" placeholder="https://... (링크·유튜브·동영상)" />
           </div>
         </div>
 
@@ -806,12 +800,8 @@
           <div class="upload-status" id="editUploadStatus"></div>
         </div>
         <div class="form-group">
-          <label>🔗 링크 URL</label>
-          <input type="url" id="editPostLink" class="input-box" placeholder="https://..." />
-        </div>
-        <div class="form-group">
-          <label>🎬 동영상 URL (유튜브 / MP4)</label>
-          <input type="url" id="editPostVideo" class="input-box" placeholder="https://youtu.be/... 또는 https://...mp4" />
+          <label>🔗 링크 / 🎬 동영상 URL</label>
+          <input type="url" id="editPostMediaLink" class="input-box" placeholder="https://... (링크·유튜브·동영상)" />
         </div>
         <button type="submit" class="btn-chip primary" style="width:100%; padding:12px; font-size:0.92rem;">수정 저장하기</button>
       </form>
@@ -938,8 +928,7 @@
           body: '목록에서는 본문이 3줄까지만 간략히 보이며, 글 제목이나 본문을 클릭하면 전체 내용을 읽고 이전 글·다음 글로 이동할 수 있습니다.\n첨부된 이미지를 누르면 원본 크기로 크게 볼 수 있습니다.',
           tags: '블로그, 메모, 기록',
           img: '',
-          link: '',
-          video: ''
+          mediaUrl: ''
         }
       ],
       ddays: [
@@ -952,6 +941,22 @@
         }
       ]
     };
+
+    function getPostMediaUrl(post) {
+      return ((post && (post.mediaUrl || post.video || post.link)) || '').trim();
+    }
+
+    function isEmbeddableVideoUrl(rawUrl) {
+      const url = (rawUrl || '').trim();
+      if (!url) return false;
+      if (/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/.test(url)) {
+        return true;
+      }
+      if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) {
+        return true;
+      }
+      return false;
+    }
 
     function toggleWriteForm(open) {
       const btn = document.getElementById('openWriteFormBtn');
@@ -1079,6 +1084,8 @@
       const newerPost = idx > 0 ? appData.posts[idx - 1] : null;
       const olderPost = idx < appData.posts.length - 1 ? appData.posts[idx + 1] : null;
       const tagFormatted = normalizeHashtags(p.tags);
+      const mediaUrl = getPostMediaUrl(p);
+      const isVideo = isEmbeddableVideoUrl(mediaUrl);
 
       document.getElementById('postDetailCard').innerHTML = `
         <div class="post-meta">
@@ -1095,14 +1102,14 @@
 
         <div class="post-full-body">${escapeHtml(p.body)}</div>
 
-        ${p.link ? `<a href="${escapeAttr(p.link)}" target="_blank" rel="noopener noreferrer" class="post-link-card">🔗 ${escapeHtml(p.link)}</a>` : ''}
+        ${mediaUrl && !isVideo ? `<a href="${escapeAttr(mediaUrl)}" target="_blank" rel="noopener noreferrer" class="post-link-card">🔗 ${escapeHtml(mediaUrl)}</a>` : ''}
         ${p.img ? `
           <div class="post-media-wrap detail-media-wrap">
             <img src="${escapeAttr(p.img)}" alt="${escapeAttr(p.title)}" onclick="openLightbox(this.src)" />
             <span class="zoom-badge">🔍 터치하여 원본 보기</span>
           </div>
         ` : ''}
-        ${p.video ? buildVideoEmbedHtml(p.video) : ''}
+        ${mediaUrl && isVideo ? buildVideoEmbedHtml(mediaUrl) : ''}
         ${tagFormatted ? `<div class="post-tags">${escapeHtml(tagFormatted)}</div>` : ''}
 
         <div class="detail-nav-bar">
@@ -1142,12 +1149,14 @@
       if (!p) return;
 
       const tagText = normalizeHashtags(p.tags);
+      const mediaUrl = getPostMediaUrl(p);
+      const isVideo = isEmbeddableVideoUrl(mediaUrl);
+
       const plainLines = [
         p.title,
         '',
         p.body,
-        p.link ? `\n🔗 링크: ${p.link}` : '',
-        p.video ? `\n🎬 동영상: ${p.video}` : '',
+        mediaUrl ? `\n${isVideo ? '🎬 동영상' : '🔗 링크'}: ${mediaUrl}` : '',
         p.img && !p.img.startsWith('data:') ? `\n🖼️ 이미지: ${p.img}` : '',
         tagText ? `\n${tagText}` : ''
       ].filter(line => line !== undefined).join('\n').trim();
@@ -1159,11 +1168,8 @@
       if (p.img) {
         htmlParts.push(`<p><img src="${escapeAttr(p.img)}" alt="${escapeAttr(p.title)}" style="max-width:100%;"></p>`);
       }
-      if (p.link) {
-        htmlParts.push(`<p>🔗 <a href="${escapeAttr(p.link)}">${escapeHtml(p.link)}</a></p>`);
-      }
-      if (p.video) {
-        htmlParts.push(`<p>🎬 <a href="${escapeAttr(p.video)}">${escapeHtml(p.video)}</a></p>`);
+      if (mediaUrl) {
+        htmlParts.push(`<p>${isVideo ? '🎬' : '🔗'} <a href="${escapeAttr(mediaUrl)}">${escapeHtml(mediaUrl)}</a></p>`);
       }
       if (tagText) {
         htmlParts.push(`<p>${escapeHtml(tagText)}</p>`);
@@ -1219,7 +1225,7 @@
 
       return `
         <a href="${escapeAttr(url)}" target="_blank" rel="noopener noreferrer" class="post-link-card">
-          🎬 동영상 열기: ${escapeHtml(url)}
+          🔗 ${escapeHtml(url)}
         </a>
       `;
     }
@@ -1377,7 +1383,6 @@
             <div class="post-click-area" onclick="openPostDetail(${p.id})">
               <h3 class="post-title">${escapeHtml(p.title)}</h3>
               <div class="post-preview">${escapeHtml(p.body)}</div>
-              <span class="read-more-hint">전체 내용 읽기 →</span>
             </div>
             ${p.img ? `
               <div class="post-media-wrap">
@@ -1415,8 +1420,7 @@
       const body = document.getElementById('postBodyInput').value.trim();
       const tags = document.getElementById('postTagsInput').value.trim();
       const img = document.getElementById('postImgUrl').value.trim();
-      const link = document.getElementById('postLinkUrl').value.trim();
-      const video = document.getElementById('postVideoUrl').value.trim();
+      const mediaUrl = document.getElementById('postMediaLinkUrl').value.trim();
       if (!title || !body) return;
 
       appData.posts.unshift({
@@ -1426,8 +1430,7 @@
         body,
         tags,
         img,
-        link,
-        video
+        mediaUrl
       });
 
       document.getElementById('postTitleInput').value = '';
@@ -1436,8 +1439,7 @@
       document.getElementById('postImgUrl').value = '';
       document.getElementById('postImgFile').value = '';
       document.getElementById('createUploadStatus').textContent = '';
-      document.getElementById('postLinkUrl').value = '';
-      document.getElementById('postVideoUrl').value = '';
+      document.getElementById('postMediaLinkUrl').value = '';
 
       toggleWriteForm(false);
 
@@ -1455,8 +1457,7 @@
       document.getElementById('editPostTags').value = target.tags || '';
       document.getElementById('editPostImg').value = target.img || '';
       document.getElementById('editUploadStatus').textContent = '';
-      document.getElementById('editPostLink').value = target.link || '';
-      document.getElementById('editPostVideo').value = target.video || '';
+      document.getElementById('editPostMediaLink').value = getPostMediaUrl(target);
       document.getElementById('editPostModal').classList.add('open');
     }
 
@@ -1470,14 +1471,17 @@
       const idx = appData.posts.findIndex(p => p.id === id);
       if (idx === -1) return;
 
+      const nextMediaUrl = document.getElementById('editPostMediaLink').value.trim();
+
       appData.posts[idx] = {
         ...appData.posts[idx],
         title: document.getElementById('editPostTitle').value.trim(),
         body: document.getElementById('editPostBody').value.trim(),
         tags: document.getElementById('editPostTags').value.trim(),
         img: document.getElementById('editPostImg').value.trim(),
-        link: document.getElementById('editPostLink').value.trim(),
-        video: document.getElementById('editPostVideo').value.trim()
+        mediaUrl: nextMediaUrl,
+        link: '',
+        video: ''
       };
 
       closeEditPostModal();
