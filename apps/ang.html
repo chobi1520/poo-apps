@@ -4,7 +4,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>🎵 앙스타!! 공략 &amp; 계산기</title>
+  <title>🎵 앙!!공략</title>
   <style>
     :root {
       --bg: #f4f5fa;
@@ -370,7 +370,7 @@
       </div>
 
       <nav class="main-tabs" aria-label="공략 메뉴">
-        <button type="button" id="tabGacha" class="tab-btn active" onclick="switchTab('gacha')">💎 가챠/천장</button>
+        <button type="button" id="tabGacha" class="tab-btn active" onclick="switchTab('gacha')">💎 가챠</button>
         <button type="button" id="tabEvent" class="tab-btn" onclick="switchTab('event')">🎯 이벤트</button>
         <button type="button" id="tabSong" class="tab-btn" onclick="switchTab('song')">🎵 효율곡</button>
       </nav>
@@ -381,7 +381,7 @@
   <main id="sec-gacha">
     <section class="card">
       <div class="card-head">
-        <h2>💎 스카우트 천장 &amp; 보유 재화 계산기</h2>
+        <h2>💎 스카우트 계산기</h2>
         <span style="font-size:0.76rem; color:var(--muted);">1연 = 350 다이아 · 10연 = 3,500 다이아</span>
       </div>
 
@@ -410,14 +410,14 @@
     <!-- 가챠 기록 메모 섹션 (스카우트/배너별 모아보기 지원) -->
     <section class="card">
       <div class="card-head">
-        <h2>📝 스카우트(가챠) 기록 메모</h2>
+        <h2>📝 가챠 기록 메모</h2>
         <span style="font-size:0.8rem; font-weight:800; color:var(--pink);" id="totalLoggedPulls">누적 기록: 0연</span>
       </div>
 
       <form onsubmit="addGachaLog(event)" style="display:flex; flex-direction:column; gap:8px;">
         <div class="form-grid">
           <div class="form-group">
-            <label>스카우트 / 배너 이름 (기존 이름 자동완성)</label>
+            <label>스카우트 / 배너 이름</label>
             <input type="text" id="logBannerInput" list="bannerSuggestions" class="input-box" placeholder="예: 피처 스카우트, 테마 스카우트" required />
             <datalist id="bannerSuggestions"></datalist>
           </div>
