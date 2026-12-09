@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:35:00",
+  "updatedAt": "2026. 12. 10. 오전 2:35:05",
   "autoSave": {
     "screen": "play",
     "day": 9,
-    "ap": 1,
+    "ap": 0,
     "stats": {
       "obsession": 20,
       "affection": 20,
@@ -11,7 +11,7 @@
       "suspicion": 20
     },
     "counts": {
-      "lie": 7,
+      "lie": 8,
       "care": 6,
       "talk": 9,
       "inspect": 4,
@@ -23,33 +23,33 @@
       "d6": true,
       "d8": true
     },
-    "shuichiExpr": "confused",
+    "shuichiExpr": "broken",
     "omaExpr": "serious",
-    "currentSceneId": "lie_6",
+    "currentSceneId": "lie_5",
     "queue": [
       {
         "speaker": "오마 코키치",
         "type": "oma",
-        "shuichi": "confused",
+        "shuichi": "broken",
         "oma": "serious",
-        "text": "사실 나, 불면증이라 최소 한 시간은 뒤척이지 않으면 못 자거든.\n근데 이상하지? 사이하라쨩이 옆에 있으면 눈 감자마자 금방 잠들어."
+        "text": "사실 바깥은 벌써 12월 31일이 지났어. 눈이 너무 많이 와서 이 방 말고는 다 얼어붙었거든."
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "blush",
+        "shuichi": "broken",
         "oma": "serious",
-        "text": "……그건, 나한테 그런 말을 들으면…… 내가 무슨 표정을 지어야 할지 모르겠잖아."
+        "text": "……그래? 그럼…… 오마군이 나가면 위험하잖아.\n나가지 말고, 여기 내 옆에만 있어 줘……."
       },
       {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "blush",
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "broken",
         "oma": "grin",
-        "text": "아차, 거짓말이라고 할 타이밍을 놓쳤네! 내 전용 죽부인인 주제에 건방지게 심쿵하고 있긴!"
+        "text": "예전 같았으면 코웃음 쳤을 엉터리 거짓말을, 탐정은 아무 의심 없이 받아들였다. 그 순종적인 눈빛에 등골이 오싹할 만큼 기분이 좋았다."
       }
     ],
-    "pendingNextDay": false,
+    "pendingNextDay": true,
     "endingId": null,
     "epilogueQueue": []
   },
