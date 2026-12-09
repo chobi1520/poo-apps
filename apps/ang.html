@@ -398,7 +398,7 @@
     <div class="nav-inner">
       <div class="top-bar">
         <div>
-          <strong style="font-size:0.98rem;">🎵 앙!! 계산기</strong>
+          <strong style="font-size:0.98rem;">🎵 앙스타!! 공략 &amp; 계산기</strong>
           <div id="syncStatus" style="font-size:0.7rem; color:var(--green); font-weight:700;">● 자동 저장 중</div>
         </div>
       </div>
@@ -539,34 +539,6 @@
       gachaLogs: []
     };
 
-    function notifyParentFrameResize(forceReset = false) {
-      if (window.parent && window.parent !== window) {
-        try {
-          const frameEl = window.parent.document.getElementById('embeddedAppFrame');
-          if (!frameEl) return;
-
-          if (forceReset) {
-            frameEl.style.minHeight = '0px';
-            frameEl.style.height = 'auto';
-          }
-
-          const headerEl = document.querySelector('header.sticky-nav');
-          const visibleMain = Array.from(document.querySelectorAll('main')).find(
-            m => getComputedStyle(m).display !== 'none'
-          );
-
-          const headerH = headerEl ? headerEl.getBoundingClientRect().height : 0;
-          const mainH = visibleMain ? visibleMain.getBoundingClientRect().height : 0;
-          const totalH = Math.ceil(headerH + mainH + 24);
-
-          if (totalH > 0) {
-            frameEl.style.minHeight = '0px';
-            frameEl.style.height = totalH + 'px';
-          }
-        } catch (e) {}
-      }
-    }
-
     function syncHubFontScale() {
       let rawScale = Number(localStorage.getItem(FONT_SCALE_KEY)) || 0;
       if (!rawScale && window.parent && window.parent !== window) {
@@ -583,8 +555,6 @@
 
       lastAppliedFontScale = clampedScale;
       document.documentElement.style.fontSize = `${(BASE_ENSTARS_FONT_PX * clampedScale) / 100}px`;
-      requestAnimationFrame(() => notifyParentFrameResize(false));
-      setTimeout(() => notifyParentFrameResize(false), 120);
     }
 
     syncHubFontScale();
@@ -594,16 +564,7 @@
         syncHubFontScale();
       }
     });
-    setInterval(syncHubFontScale, 250);
-
-    if (window.ResizeObserver) {
-      window.addEventListener('DOMContentLoaded', () => {
-        if (document.body) {
-          const ro = new ResizeObserver(() => notifyParentFrameResize(false));
-          ro.observe(document.body);
-        }
-      });
-    }
+    setInterval(syncHubFontScale, 400);
 
     function fitMobileEmbeds() {
       const targetDesktopWidth = 640;
@@ -645,7 +606,6 @@
           songWrap.style.height = 'auto';
         }
       }
-      notifyParentFrameResize(true);
     }
 
     window.addEventListener('resize', fitMobileEmbeds);
@@ -657,7 +617,6 @@
         document.getElementById(`sec-${t}`).style.display = t === tab ? 'flex' : 'none';
       });
       fitMobileEmbeds();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     async function ghFetch(url, options = {}) {
@@ -761,7 +720,6 @@
       `;
 
       saveState();
-      notifyParentFrameResize(true);
     }
 
     function setBannerFilter(bannerName) {
@@ -776,7 +734,6 @@
     function goGachaLogPage(page) {
       logPage = page;
       renderGachaLogs();
-      document.getElementById('bannerFilterBar').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     function renderLogPagination(totalPages) {
@@ -874,7 +831,6 @@
       if (!filteredLogs.length) {
         listEl.innerHTML = `<div style="text-align:center; padding:20px 10px; color:var(--muted); font-size:0.86rem;">아직 기록된 가챠 내역이 없습니다.</div>`;
         renderLogPagination(0);
-        setTimeout(() => notifyParentFrameResize(true), 60);
         return;
       }
 
@@ -899,7 +855,6 @@
       `).join('');
 
       renderLogPagination(totalPages);
-      setTimeout(() => notifyParentFrameResize(true), 60);
     }
 
     function escapeHtml(str) {
