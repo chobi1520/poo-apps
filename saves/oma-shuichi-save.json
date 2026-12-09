@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:52:28",
+  "updatedAt": "2026. 12. 9. 오후 11:52:32",
   "autoSave": {
     "screen": "play",
     "day": 6,
-    "ap": 2,
+    "ap": 1,
     "stats": {
       "obsession": 20,
       "affection": 19,
@@ -11,7 +11,7 @@
       "suspicion": 0
     },
     "counts": {
-      "lie": 3,
+      "lie": 4,
       "care": 3,
       "talk": 4,
       "inspect": 3,
@@ -20,23 +20,30 @@
     "flags": {
       "d4": true
     },
-    "shuichiExpr": "broken",
-    "omaExpr": "serious",
-    "currentSceneId": "talk_4",
+    "shuichiExpr": "wary",
+    "omaExpr": "grin",
+    "currentSceneId": "lie_4",
     "queue": [
       {
         "speaker": "오마 코키치",
         "type": "oma",
-        "shuichi": "broken",
-        "oma": "serious",
-        "text": "사이하라쨩, 지금 무슨 생각해? 설마 또 탈출할 궁리하는 건 아니지?"
+        "shuichi": "wary",
+        "oma": "grin",
+        "text": "어제 자면서 사이하라쨩이 뭐라고 잠꼬대했는지 알아?\n(사이하라 흉내) “오마 군에게 사랑받지 못하면 죽어버릴 거야~!” 라고 울먹였다니까!"
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "broken",
-        "oma": "serious",
-        "text": "……아니. 바깥에 나가도 뭘 해야 할지 이제 잘 기억이 안 나.\n그냥…… 오마 군이 다음에 언제 들어올지, 그 생각만 하고 있었어."
+        "shuichi": "confused",
+        "oma": "grin",
+        "text": "……그런 얘기는 한 적 없어. 언제나 있는 오마 군의 거짓말이겠지."
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "blush",
+        "oma": "blush",
+        "text": "거짓말이라고 단정 짓지 말고 좀 더 생각해 봐! 잠결에 내 옷자락을 꽉 붙잡고 안 놔줬던 건 기억 안 나?"
       }
     ],
     "pendingNextDay": false,
