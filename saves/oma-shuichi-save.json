@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:56:04",
+  "updatedAt": "2026. 12. 9. 오후 11:56:07",
   "autoSave": {
     "screen": "play",
     "day": 16,
-    "ap": 3,
+    "ap": 2,
     "stats": {
       "obsession": 20,
       "affection": 20,
@@ -15,7 +15,7 @@
       "care": 9,
       "talk": 10,
       "inspect": 9,
-      "intimate": 6
+      "intimate": 7
     },
     "flags": {
       "d4": true,
@@ -23,16 +23,30 @@
       "d11": true,
       "d12": true
     },
-    "shuichiExpr": "broken",
-    "omaExpr": "grin",
-    "currentSceneId": "day_16",
+    "shuichiExpr": "intimate",
+    "omaExpr": "intimate",
+    "currentSceneId": "int_7",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "broken",
-        "oma": "grin",
-        "text": "12월 29일 아침이 밝았다. (18일 중 16일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라의 눈빛은 어제와 또 미세하게 달라져 있었다."
+        "shuichi": "intimate",
+        "oma": "intimate",
+        "text": "<strong>[19세 몰입 전개]</strong>\n마주 보고 끌어안은 채 천천히, 그러나 집요하게 깊은 곳을 찔러 올렸다. 맞닿은 이마 사이로 뜨거운 숨결이 뒤섞였다."
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "intimate",
+        "oma": "intimate",
+        "text": "하아, 코키치…… 얼굴 보면서 하니까…… 심장이 터질 것 같아……! 더, 더 꽉 안아줘……!"
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "intimate",
+        "oma": "intimate",
+        "text": "사랑해, 슈이치…… 너도 이제 도망칠 생각 없지? 같이 가자."
       }
     ],
     "pendingNextDay": false,
@@ -90,6 +104,7 @@
     "day_14",
     "int_6",
     "day_15",
-    "talk_3"
+    "talk_3",
+    "day_16"
   ]
 }
