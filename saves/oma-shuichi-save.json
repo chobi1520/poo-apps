@@ -1,61 +1,47 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:18:35",
+  "updatedAt": "2026. 12. 9. 오후 11:21:29",
   "autoSave": {
     "screen": "play",
     "day": 1,
-    "ap": 3,
+    "ap": 2,
     "stats": {
-      "obsession": 1,
-      "affection": 0,
-      "confusion": 1,
+      "obsession": 2,
+      "affection": 1,
+      "confusion": 3,
       "suspicion": 2
     },
     "counts": {
-      "lie": 0,
+      "lie": 1,
       "care": 0,
       "talk": 0,
       "inspect": 0,
       "intimate": 0
     },
     "flags": {},
-    "shuichiExpr": "wary",
-    "omaExpr": "grin",
-    "currentSceneId": "intro",
+    "shuichiExpr": "confused",
+    "omaExpr": "cry",
+    "currentSceneId": "lie_2",
     "queue": [
-      {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "wary",
-        "oma": "grin",
-        "text": "12월 14일. 창문 없는 지하 비밀 아지트.\n침대 기둥에 연결된 수갑이 짤랑거리는 소리가 정적을 갈랐다."
-      },
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "wary",
-        "oma": "grin",
-        "text": "니시시… 드디어 일어났네, 사이하라쨩?\n12월 14일부터 31일까지, 딱 18일 동안 나랑 같이 두근두근 비밀 생활을 해보자고!"
-      },
-      {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "wary",
-        "oma": "grin",
-        "text": "……오마 군. 여긴 대체 어디야……?\n내 손목에 이걸 채워두고, 무슨 생각을 하는 거야……."
-      },
       {
         "speaker": "오마 코키치",
         "type": "oma",
         "shuichi": "confused",
-        "oma": "blush",
-        "text": "무슨 생각이라니, 너무해! 나는 그냥 사이하라쨩을 너무너무 좋아해서, 아무도 못 보게 나만 갖고 싶었을 뿐인데?\n……뭐, 거짓말이지만!"
+        "oma": "cry",
+        "text": "우에에에엥—! 사이하라쨩 바보오오오!! 난 네가 날 진정한 이해자라고 생각해 줄 줄 알았는데!\n내 마음도 몰라주고 그렇게 차갑게 굴면, 열쇠를 어딘가 버려버릴지도 몰라!"
       },
       {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "wary",
-        "oma": "serious",
-        "text": "그가 무엇을 원하는지는 아무도 알려 주지 않는다.\n잘 돌본다고 곁에 남는 것도, 기댄다고 믿는 것도 아니다. 18일 동안 그의 표정과 말, 그리고 하지 않는 말을 지켜보아야 한다."
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "confused",
+        "oma": "cry",
+        "text": "잠깐, 오마 군……! 이번엔 눈물도 안 흘리면서…… 거짓 울음인 거 아는데도, 그렇게 울면……"
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "blush",
+        "oma": "grin",
+        "text": "타하~! 걸렸네! 가짜인 거 알면서도 결국 내 쪽으로 몸을 기울였잖아?\n사이하라쨩은 역시 나한테 약하니까 말야. 니시시!"
       }
     ],
     "pendingNextDay": false,
@@ -68,5 +54,7 @@
     "3": null
   },
   "endings": [],
-  "readScenes": []
+  "readScenes": [
+    "intro"
+  ]
 }
