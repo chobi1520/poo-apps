@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:18:25",
+  "updatedAt": "2026. 12. 9. 오후 11:18:35",
   "autoSave": {
     "screen": "play",
     "day": 1,
@@ -17,28 +17,24 @@
       "inspect": 0,
       "intimate": 0
     },
-    "flags": {
-      "day2NightDone": false,
-      "day3NightDone": false,
-      "day4NightDone": false,
-      "day5NightDone": false
-    },
+    "flags": {},
     "shuichiExpr": "wary",
     "omaExpr": "grin",
+    "currentSceneId": "intro",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
         "shuichi": "wary",
         "oma": "grin",
-        "text": "창문 하나 없는 지하 아지트. 침대 기둥에 연결된 수갑이 짤랑거리는 소리가 정적을 갈랐다.\n그 쇳소리만 들어도 가슴이 간질거릴 만큼 기분이 좋았다."
+        "text": "12월 14일. 창문 없는 지하 비밀 아지트.\n침대 기둥에 연결된 수갑이 짤랑거리는 소리가 정적을 갈랐다."
       },
       {
         "speaker": "오마 코키치",
         "type": "oma",
         "shuichi": "wary",
         "oma": "grin",
-        "text": "니시시… 드디어 일어났네, 사이하라쨩?\n설마 초고교급 탐정님이 내 장난에 이렇게 허무하게 넘어올 줄은 몰랐는데 말야!"
+        "text": "니시시… 드디어 일어났네, 사이하라쨩?\n12월 14일부터 31일까지, 딱 18일 동안 나랑 같이 두근두근 비밀 생활을 해보자고!"
       },
       {
         "speaker": "사이하라 슈이치",
@@ -55,18 +51,11 @@
         "text": "무슨 생각이라니, 너무해! 나는 그냥 사이하라쨩을 너무너무 좋아해서, 아무도 못 보게 나만 갖고 싶었을 뿐인데?\n……뭐, 거짓말이지만!"
       },
       {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "confused",
-        "oma": "serious",
-        "text": "……거짓말이라고 하기엔, 오마 군의 눈이 전혀 웃고 있지 않아.\n대체 뭘 하려는 거야……?"
-      },
-      {
         "speaker": "지문",
         "type": "narr",
         "shuichi": "wary",
         "oma": "serious",
-        "text": "거짓말이 아니었다. 나는 이 탐정을 미치도록 사랑한다.\n앞으로 7일. 네가 나를 증오하는 척하면서 사실은 얼마나 흔들리고 있는지, 직접 증명해 보이겠어."
+        "text": "그가 무엇을 원하는지는 아무도 알려 주지 않는다.\n잘 돌본다고 곁에 남는 것도, 기댄다고 믿는 것도 아니다. 18일 동안 그의 표정과 말, 그리고 하지 않는 말을 지켜보아야 한다."
       }
     ],
     "pendingNextDay": false,
@@ -78,5 +67,6 @@
     "2": null,
     "3": null
   },
-  "endings": []
+  "endings": [],
+  "readScenes": []
 }
