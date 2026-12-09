@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:53:59",
+  "updatedAt": "2026. 12. 9. 오후 11:54:01",
   "autoSave": {
     "screen": "play",
     "day": 10,
-    "ap": 3,
+    "ap": 2,
     "stats": {
       "obsession": 20,
       "affection": 20,
@@ -11,7 +11,7 @@
       "suspicion": 0
     },
     "counts": {
-      "lie": 6,
+      "lie": 7,
       "care": 6,
       "talk": 6,
       "inspect": 5,
@@ -22,15 +22,29 @@
       "d8": true
     },
     "shuichiExpr": "broken",
-    "omaExpr": "grin",
-    "currentSceneId": "day_10",
+    "omaExpr": "serious",
+    "currentSceneId": "lie_5",
     "queue": [
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "broken",
+        "oma": "serious",
+        "text": "사실 바깥은 벌써 12월 31일이 지났어. 눈이 너무 많이 와서 이 방 말고는 다 얼어붙었거든."
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "broken",
+        "oma": "serious",
+        "text": "……그래? 그럼…… 오마 군이 나가면 위험하잖아.\n나가지 말고, 여기 내 옆에만 있어 줘……."
+      },
       {
         "speaker": "지문",
         "type": "narr",
         "shuichi": "broken",
         "oma": "grin",
-        "text": "12월 23일 아침이 밝았다. (18일 중 10일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라의 눈빛은 어제와 또 미세하게 달라져 있었다."
+        "text": "예전 같았으면 코웃음 쳤을 엉터리 거짓말을, 탐정은 아무 의심 없이 받아들였다. 그 순종적인 눈빛에 등골이 오싹할 만큼 기분이 좋았다."
       }
     ],
     "pendingNextDay": false,
@@ -73,6 +87,7 @@
     "day_9",
     "lie_6",
     "care_6",
-    "talk_6"
+    "talk_6",
+    "day_10"
   ]
 }
