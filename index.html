@@ -1425,8 +1425,8 @@
           <div class="bgm-top-row">
             <span class="bgm-label">🎵 BGM PLAYER</span>
             <div class="bgm-top-btns">
-              <button type="button" class="bgm-pill-btn" onclick="openBgmModal()" title="노래 또는 재생목록 추가">+ 추가</button>
-              <button type="button" class="bgm-pill-btn" onclick="openBgmPlaylistModal()" title="재생목록 및 개별 곡 보기">📋 목록(<span id="bgmCountBadge">0</span>)</button>
+              <button type="button" class="bgm-pill-btn" onclick="openBgmModal()" title="노래 또는 재생목록 추가">+</button>
+              <button type="button" class="bgm-pill-btn" onclick="openBgmPlaylistModal()" title="재생목록 및 개별 곡 보기">★</button>
             </div>
           </div>
           <div id="bgmNowTitle" class="bgm-now-title" onclick="openBgmPlaylistModal()" title="클릭하여 전체 목록 및 개별 곡 보기">등록된 곡이 없습니다</div>
@@ -1485,7 +1485,7 @@
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
         <h3 style="margin:0;">📋 BGM 플레이리스트 & 개별 곡</h3>
         <div style="display:flex; gap:6px;">
-          <button type="button" class="mini-btn code" onclick="closeBgmPlaylistModal(); openBgmModal();">+ 곡/재생목록 추가</button>
+          <button type="button" class="mini-btn code" onclick="closeBgmPlaylistModal(); openBgmModal();">+</button>
           <button type="button" class="mini-btn" onclick="closeBgmPlaylistModal()">닫기</button>
         </div>
       </div>
@@ -1513,7 +1513,7 @@
   <!-- BGM 곡/재생목록 추가 모달 -->
   <div id="bgmModal" class="modal-bg" onclick="if(event.target===this) closeBgmModal()">
     <div class="modal-card">
-      <h3>🎵 BGM 노래 또는 재생목록 추가</h3>
+      <h3>🎵 BGM 추가</h3>
       <form onsubmit="handleAddBgmTrack(event)">
         <label class="field-label">유튜브 링크 (단일 영상 또는 재생목록 list=... 링크)</label>
         <input type="text" id="bgmUrlInput" class="input-box" placeholder="https://www.youtube.com/playlist?list=... 또는 https://youtu.be/..." required />
