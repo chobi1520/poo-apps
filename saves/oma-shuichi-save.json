@@ -1,57 +1,50 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:02:46",
+  "updatedAt": "2026. 12. 10. 오전 2:02:50",
   "autoSave": {
     "screen": "play",
     "day": 2,
-    "ap": 1,
+    "ap": 0,
     "stats": {
       "obsession": 4,
-      "affection": 8,
-      "confusion": 12,
-      "suspicion": 4
+      "affection": 10,
+      "confusion": 13,
+      "suspicion": 3
     },
     "counts": {
       "lie": 2,
-      "care": 0,
+      "care": 1,
       "talk": 3,
       "inspect": 0,
       "intimate": 0
     },
     "flags": {},
     "shuichiExpr": "confused",
-    "omaExpr": "grin",
-    "currentSceneId": "talk_2",
+    "omaExpr": "blush",
+    "currentSceneId": "care_2",
     "queue": [
       {
-        "speaker": "오마 코키치",
-        "type": "oma",
+        "speaker": "지문",
+        "type": "narr",
         "shuichi": "confused",
-        "oma": "grin",
-        "text": "사이하라쨩, 심심한데 진실게임 할래? 원래부터 난 거짓말하면 두드러기가 생기는 체질이었는걸~\n첫 질문은 가볍게! 사이하라쨩, 내 얼굴에 대해 어떻게 생각해?"
+        "oma": "blush",
+        "text": "수갑이 스쳐 붉어진 손목에 천천히 연고를 발라주었다. 평소와 다른 조심스러운 손길에 사이하라가 숨을 죽였다."
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "grin",
-        "text": "……뭐야 갑자기. ……귀여워. 가끔 진지할 땐 멋있기도 하고……."
+        "shuichi": "confused",
+        "oma": "blush",
+        "text": "……오마 군. 날 가둬둔 건 너잖아.\n그런데 왜…… 꼭 소중한 걸 대하듯이 이렇게 조심스럽게 만져……?"
       },
       {
         "speaker": "오마 코키치",
         "type": "oma",
         "shuichi": "blush",
         "oma": "blush",
-        "text": "오~ 의외로 솔직하네? 그럼 다음 질문! 지금 이 수갑을 풀어주면, 넌 진짜 뒤도 안 돌아보고 도망칠 수 있어?"
-      },
-      {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "confused",
-        "oma": "serious",
-        "text": "당연히…… 그래야지. ……그런데 왜, 오마 군을 혼자 두고 가는 장면이 자꾸 마음에 걸리는 걸까."
+        "text": "소중하니까 당연하지! 내 보물인 사이하라쨩한테 흉터라도 남으면 곤란하니까 말야.\n……뭐, 망가뜨릴 땐 내 손으로 예쁘게 망가뜨리고 싶어서 그런 걸지도 모르고. 니시시."
       }
     ],
-    "pendingNextDay": false,
+    "pendingNextDay": true,
     "endingId": null,
     "epilogueQueue": []
   },
