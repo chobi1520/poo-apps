@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:53:28",
+  "updatedAt": "2026. 12. 9. 오후 11:53:30",
   "autoSave": {
     "screen": "play",
     "day": 8,
@@ -18,32 +18,33 @@
       "intimate": 4
     },
     "flags": {
-      "d4": true
+      "d4": true,
+      "d8": true
     },
-    "shuichiExpr": "broken",
+    "shuichiExpr": "confused",
     "omaExpr": "blush",
-    "currentSceneId": "care_4",
+    "currentSceneId": "ev_d8",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "broken",
+        "shuichi": "confused",
         "oma": "blush",
-        "text": "따뜻한 수프를 숟가락으로 떠 입가에 대주자, 사이하라는 말없이 입을 벌려 받아먹었다."
+        "text": "12월 21일, 동짓날의 긴 밤. 잠든 척하던 사이하라가 어둠 속에서 조심스럽게 나를 불렀다."
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "broken",
+        "shuichi": "blush",
         "oma": "blush",
-        "text": "……오마 군이 먹여주니까 따뜻해. 내가 직접 먹는 것보다 훨씬……\n오늘도 잘 먹었으니까, 이따가 또 안아줄 거지?"
+        "text": "……오마 군. 아직 안 자고 있지?\n……추워서 그래. 잠깐만, 옆에 있어 주면 안 될까."
       },
       {
         "speaker": "오마 코키치",
         "type": "oma",
-        "shuichi": "broken",
-        "oma": "grin",
-        "text": "니시시… 응, 물론이지! 착하게 다 먹었으니까 밤에 잔뜩 상을 줄게."
+        "shuichi": "blush",
+        "oma": "intimate",
+        "text": "니시시… 드디어 솔직하게 부탁할 줄도 아네, 사이하라쨩. 이리 와. 내 품에 안기는 건 탐정으로서 패배가 아니니까."
       }
     ],
     "pendingNextDay": true,
