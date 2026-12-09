@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:15:30",
+  "updatedAt": "2026. 12. 10. 오전 2:15:36",
   "autoSave": {
     "screen": "play",
     "day": 3,
-    "ap": 1,
+    "ap": 0,
     "stats": {
-      "obsession": 15,
-      "affection": 4,
-      "confusion": 16,
+      "obsession": 16,
+      "affection": 6,
+      "confusion": 18,
       "suspicion": 7
     },
     "counts": {
       "lie": 7,
       "care": 0,
-      "talk": 1,
+      "talk": 2,
       "inspect": 0,
       "intimate": 0
     },
@@ -21,18 +21,25 @@
       "d2": true
     },
     "shuichiExpr": "blush",
-    "omaExpr": "grin",
-    "currentSceneId": "talk_9",
+    "omaExpr": "blush",
+    "currentSceneId": "talk_10",
     "queue": [
+      {
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "blush",
+        "oma": "blush",
+        "text": "사이하라가 조용히 내 소매 끝을 손가락으로 만지작거렸다. 시선은 바닥을 향했지만 목소리는 또렷했다."
+      },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "blush",
-        "oma": "grin",
-        "text": "……그런 말도 안 되는 소리를, 왜 이렇게 자신만만하게 하는 거야……."
+        "oma": "blush",
+        "text": "……코키치. 내가 이렇게 흔들리고 있다는 거, 알면서 그러는 거지?"
       }
     ],
-    "pendingNextDay": false,
+    "pendingNextDay": true,
     "endingId": null,
     "epilogueQueue": []
   },
@@ -102,6 +109,7 @@
     "lie_11",
     "lie_9",
     "ev_d2",
-    "lie_7"
+    "lie_7",
+    "talk_9"
   ]
 }
