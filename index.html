@@ -2841,55 +2841,81 @@
       renderBoard();
     }
 
+    let iframeResizeDebounceTimer = null;
+    let lastIframeMeasuredHeight = 0;
+
     function hideInnerFloatingControls(iframeEl) {
+      if (!iframeEl) return;
       iframeEl.style.minHeight = '0px';
+      lastIframeMeasuredHeight = 0;
+
+      const applyHeightSafely = () => {
+        try {
+          const prevScrollY = window.scrollY;
+          const doc = iframeEl.contentDocument || (iframeEl.contentWindow && iframeEl.contentWindow.document);
+          let nextH = 0;
+
+          if (doc && doc.body) {
+            const rawH = Math.max(
+              doc.body.scrollHeight || 0,
+              doc.documentElement ? (doc.documentElement.scrollHeight || 0) : 0
+            );
+            if (rawH > 0) nextH = rawH + 12;
+          }
+
+          if (nextH > 0 && Math.abs(nextH - lastIframeMeasuredHeight) >= 8) {
+            lastIframeMeasuredHeight = nextH;
+            iframeEl.style.height = nextH + 'px';
+            if (Math.abs(window.scrollY - prevScrollY) > 2) {
+              window.scrollTo({ top: prevScrollY, behavior: 'instant' });
+            }
+          }
+        } catch (e) {}
+      };
+
+      const scheduleHeightCheck = () => {
+        clearTimeout(iframeResizeDebounceTimer);
+        iframeResizeDebounceTimer = setTimeout(applyHeightSafely, 150);
+      };
+
       try {
-        const doc = iframeEl.contentDocument || iframeEl.contentWindow.document;
-        if (!doc) return;
+        const doc = iframeEl.contentDocument || (iframeEl.contentWindow && iframeEl.contentWindow.document);
+        if (doc) {
+          const style = doc.createElement('style');
+          style.textContent = `
+            html, body {
+              overflow-y: hidden !important;
+              height: auto !important;
+              min-height: 0 !important;
+              background: transparent !important;
+            }
+            body {
+              padding-top: 4px !important;
+              padding-bottom: 12px !important;
+            }
+            #puddingFloatingDock, .floating-dock, .floating-top-bar, .scroll-top-btn,
+            .back-btn, a[href$="../index.html"], a[href$="/index.html"],
+            [aria-label*="글씨"], [title*="글씨"], [title*="맨 위"], [title*="맨 아래"] {
+              display: none !important;
+            }
+          `;
+          doc.head.appendChild(style);
 
-        const style = doc.createElement('style');
-        style.textContent = `
-          html, body {
-            overflow-y: hidden !important;
-            height: auto !important;
-            min-height: 0 !important;
-            background: transparent !important;
+          doc.querySelectorAll('a, button').forEach(el => {
+            const txt = (el.textContent || '').trim();
+            if (txt === '← 허브' || txt === '허브' || txt === '허브로' || txt.includes('← 허브')) {
+              el.style.display = 'none';
+            }
+          });
+
+          applyHeightSafely();
+          setTimeout(scheduleHeightCheck, 300);
+          setTimeout(scheduleHeightCheck, 900);
+
+          if (window.ResizeObserver && doc.body) {
+            const ro = new ResizeObserver(scheduleHeightCheck);
+            ro.observe(doc.body);
           }
-          body {
-            padding-top: 4px !important;
-            padding-bottom: 12px !important;
-          }
-          #puddingFloatingDock, .floating-dock, .floating-top-bar, .scroll-top-btn,
-          .back-btn, a[href$="../index.html"], a[href$="/index.html"],
-          [aria-label*="글씨"], [title*="글씨"], [title*="맨 위"], [title*="맨 아래"] {
-            display: none !important;
-          }
-        `;
-        doc.head.appendChild(style);
-
-        doc.querySelectorAll('a, button').forEach(el => {
-          const txt = (el.textContent || '').trim();
-          if (txt === '← 허브' || txt === '허브' || txt === '허브로' || txt.includes('← 허브')) {
-            el.style.display = 'none';
-          }
-        });
-
-        const syncHeight = () => {
-          iframeEl.style.minHeight = '0px';
-          const h = Math.max(
-            doc.body ? doc.body.scrollHeight : 0,
-            doc.documentElement ? doc.documentElement.scrollHeight : 0
-          );
-          if (h > 0) iframeEl.style.height = (h + 12) + 'px';
-        };
-
-        syncHeight();
-        setTimeout(syncHeight, 250);
-        setTimeout(syncHeight, 800);
-
-        if (window.ResizeObserver && doc.body) {
-          const ro = new ResizeObserver(syncHeight);
-          ro.observe(doc.body);
         }
       } catch (e) {}
     }
