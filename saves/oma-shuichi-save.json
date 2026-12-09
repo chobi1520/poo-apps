@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:55:51",
+  "updatedAt": "2026. 12. 9. 오후 11:55:54",
   "autoSave": {
     "screen": "play",
-    "day": 14,
-    "ap": 0,
+    "day": 15,
+    "ap": 3,
     "stats": {
       "obsession": 20,
       "affection": 20,
@@ -23,40 +23,19 @@
       "d11": true,
       "d12": true
     },
-    "shuichiExpr": "wary",
+    "shuichiExpr": "broken",
     "omaExpr": "grin",
-    "currentSceneId": "insp_3",
+    "currentSceneId": "day_15",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "wary",
+        "shuichi": "broken",
         "oma": "grin",
-        "text": "방 구석의 택배 상자를 열어 보이자, 프릴이 달린 메이드복과 토끼 귀 머리띠가 튀어나왔다."
-      },
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "confused",
-        "oma": "grin",
-        "text": "짜잔~ 랜덤박스에서 나온 건데, 사이하라쨩이라면 잘 어울릴 것 같아서! 나중에 입어볼래?"
-      },
-      {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "grin",
-        "text": "뭐야 그게……!! 치마잖아! 난 남자고, 그런 취미 절대 없으니까 반품해!"
-      },
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "blush",
-        "oma": "blush",
-        "text": "에~ 여자가 좋았으면 여자애를 데려왔겠지. 난 사이하라쨩이 좋으니까 귀여운 모습을 잔뜩 보고 싶은 거야! 니시시~"
+        "text": "12월 28일 아침이 밝았다. (18일 중 15일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라의 눈빛은 어제와 또 미세하게 달라져 있었다."
       }
     ],
-    "pendingNextDay": true,
+    "pendingNextDay": false,
     "endingId": null,
     "epilogueQueue": []
   },
