@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 10:57:38",
+  "updatedAt": "2026. 12. 9. 오후 10:58:04",
   "autoSave": {
     "screen": "play",
     "day": 1,
-    "ap": 2,
+    "ap": 1,
     "stats": {
-      "obsession": 3,
-      "affection": 2,
-      "confusion": 3,
+      "obsession": 5,
+      "affection": 4,
+      "confusion": 5,
       "suspicion": 2
     },
     "counts": {
@@ -15,7 +15,7 @@
       "care": 0,
       "talk": 0,
       "inspect": 0,
-      "intimate": 1
+      "intimate": 2
     },
     "flags": {
       "day2NightDone": false,
@@ -24,43 +24,43 @@
       "day5NightDone": false,
       "hairpinFound": false
     },
-    "shuichiExpr": "blush",
-    "omaExpr": "grin",
+    "shuichiExpr": "intimate",
+    "omaExpr": "intimate",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "blush",
-        "oma": "grin",
-        "text": "침대 위로 올라가 사이하라의 턱을 가볍게 쥐었다. 체크무늬 스카프 끝이 그의 뺨을 스치자, 숨결이 눈에 띄게 가빠졌다."
-      },
-      {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "blush",
-        "text": "오, 오마 군…… 너무 가까워. 떨어져……!"
+        "shuichi": "intimate",
+        "oma": "intimate",
+        "text": "그의 허벅지 위에 올라타 감색 교복 단추를 하나씩 풀었다. 수갑에 묶인 양손이 내 어깨를 밀어냈지만, 손끝이 떨리며 힘이 빠져나갔다."
       },
       {
         "speaker": "오마 코키치",
         "type": "oma",
-        "shuichi": "blush",
+        "shuichi": "intimate",
         "oma": "intimate",
-        "text": "싫은데~? 사이하라쨩 목덜미에서 맥박이 미친 듯이 뛰는 게 다 느껴지거든.\n입으로는 떨어지라면서, 왜 고개는 못 돌려?"
+        "text": "니시시… 사이하라쨩, 네 몸은 너보다 훨씬 정직하네.\n셔츠만 벗겼는데도 숨을 헐떡이고, 젖꼭지가 이렇게 빳빳하게 섰잖아."
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "intimate",
+        "oma": "intimate",
+        "text": "아, 안 돼…… 보지 마……! 하아…… 너, 나한테 대체 무슨 짓을……!"
       },
       {
         "speaker": "지문",
         "type": "narr",
         "shuichi": "intimate",
         "oma": "intimate",
-        "text": "하얀 목선에 입술을 묻고 혀로 핥은 뒤, 자국이 남도록 강하게 빨아올렸다. 얇은 피부가 붉게 물들자 사이하라의 입에서 참지 못한 신음이 터졌다."
+        "text": "벌어진 셔츠 안으로 손을 넣어 민감한 가슴을 집요하게 꼬집고 쓸어내렸다. 이어 바지 위로 뜨겁게 부풀어 오른 중심을 손바닥으로 짓누르자, 사이하라가 허리를 튕기며 시트를 움켜쥐었다."
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "intimate",
         "oma": "intimate",
-        "text": "……으, 읏……! 하지 마, 오마 군……! 거긴…… 이상한 기분이……!"
+        "text": "으윽……! 싫어, 이러면 안 되는데…… 왜, 오마 군 손이 닿는데 이렇게 뜨거워지는 거야……!"
       }
     ],
     "pendingNextDay": false,
