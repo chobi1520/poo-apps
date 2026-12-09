@@ -605,14 +605,15 @@
       color: var(--muted);
     }
 
-    /* 모달 */
+    /* 모달 (화면 중앙 배치) */
     .modal-bg {
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.55);
       display: none;
-      align-items: flex-end;
+      align-items: center;
       justify-content: center;
+      padding: 16px;
       z-index: 200;
     }
 
@@ -624,10 +625,11 @@
       background: var(--card);
       width: 100%;
       max-width: 580px;
-      max-height: 90vh;
+      max-height: 86vh;
       overflow-y: auto;
-      border-radius: 22px 22px 0 0;
-      padding: 22px 18px 28px;
+      border-radius: 20px;
+      padding: 20px 18px 24px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
     }
 
     .form-group {
@@ -990,7 +992,10 @@
 
     function openImgbbModal() {
       document.getElementById('imgbbKeyInput').value = imgbbApiKey;
-      document.getElementById('imgbbModal').classList.add('open');
+      const modal = document.getElementById('imgbbModal');
+      modal.classList.add('open');
+      const sheet = modal.querySelector('.modal-sheet');
+      if (sheet) sheet.scrollTop = 0;
     }
 
     function closeImgbbModal() {
@@ -1458,7 +1463,10 @@
       document.getElementById('editPostImg').value = target.img || '';
       document.getElementById('editUploadStatus').textContent = '';
       document.getElementById('editPostMediaLink').value = getPostMediaUrl(target);
-      document.getElementById('editPostModal').classList.add('open');
+      const modal = document.getElementById('editPostModal');
+      modal.classList.add('open');
+      const sheet = modal.querySelector('.modal-sheet');
+      if (sheet) sheet.scrollTop = 0;
     }
 
     function closeEditPostModal() {
@@ -1664,7 +1672,10 @@
         document.getElementById('inDdayDate').value = selectedDdayDate || futureDateStr(14);
         document.getElementById('inDdayNote').value = '';
       }
-      document.getElementById('ddayModal').classList.add('open');
+      const modal = document.getElementById('ddayModal');
+      modal.classList.add('open');
+      const sheet = modal.querySelector('.modal-sheet');
+      if (sheet) sheet.scrollTop = 0;
     }
 
     function closeDdayModal() {
