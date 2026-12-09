@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 6:15:15",
+  "updatedAt": "2026. 12. 10. 오전 6:15:17",
   "autoSave": {
     "screen": "play",
-    "day": 6,
-    "ap": 0,
+    "day": 7,
+    "ap": 3,
     "stats": {
       "obsession": 10,
       "affection": 3,
@@ -22,26 +22,19 @@
       "d4": true,
       "d6": true
     },
-    "shuichiExpr": "confused",
-    "omaExpr": "blush",
-    "currentSceneId": "ev_d6",
+    "shuichiExpr": "broken",
+    "omaExpr": "grin",
+    "currentSceneId": "day_7",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "confused",
-        "oma": "serious",
-        "text": "12월 19일 밤. 문고리를 잡은 손끝이 잠시 멈췄다. 안에서 낮은 숨소리가 들려왔다."
-      },
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "confused",
-        "oma": "blush",
-        "text": "어라, 자는 줄 알았는데 깨어 있었네? 내가 안 오니까 기다렸어, 사이하라쨩?"
+        "shuichi": "broken",
+        "oma": "grin",
+        "text": "12월 20일 아침이 밝았다. (18일 중 7일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라쨩의 눈빛은 어제와 또 미세하게 달라져 있었다."
       }
     ],
-    "pendingNextDay": true,
+    "pendingNextDay": false,
     "endingId": null,
     "epilogueQueue": []
   },
