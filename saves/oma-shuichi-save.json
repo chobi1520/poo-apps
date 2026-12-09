@@ -1,71 +1,14 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:56:48",
-  "autoSave": {
-    "screen": "play",
-    "day": 18,
-    "ap": 0,
-    "stats": {
-      "obsession": 20,
-      "affection": 20,
-      "confusion": 20,
-      "suspicion": 0
-    },
-    "counts": {
-      "lie": 13,
-      "care": 10,
-      "talk": 12,
-      "inspect": 11,
-      "intimate": 8
-    },
-    "flags": {
-      "d4": true,
-      "d8": true,
-      "d11": true,
-      "d12": true
-    },
-    "shuichiExpr": "confused",
-    "omaExpr": "serious",
-    "currentSceneId": "talk_5",
-    "queue": [
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "confused",
-        "oma": "serious",
-        "text": "있잖아, 사이하라쨩. 넌 나 이전에 남자를 좋아해 본 적 있어? 당연히 없겠지? 여자 손도 못 잡아봤을 테니까!"
-      },
-      {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "serious",
-        "text": "왜 당연히 없는 건데…… 손 정도는 잡아봤는걸."
-      },
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "confused",
-        "oma": "serious",
-        "text": "(순식간에 웃음기를 지우고) ……누구랑?"
-      },
-      {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "grin",
-        "text": "……기억도 안 나는 학교 친구들이야. (방금 오마 군 표정…… 진짜로 화난 것처럼 보였어. 왜인지 그게 싫지 않아…….)"
-      }
-    ],
-    "pendingNextDay": true,
-    "endingId": null,
-    "epilogueQueue": []
-  },
+  "updatedAt": "2026. 12. 9. 오후 11:56:57",
+  "autoSave": null,
   "slots": {
     "1": null,
     "2": null,
     "3": null
   },
-  "endings": [],
+  "endings": [
+    "true"
+  ],
   "readScenes": [
     "intro",
     "lie_2",
@@ -116,6 +59,7 @@
     "int_7",
     "day_17",
     "care_3",
-    "day_18"
+    "day_18",
+    "talk_5"
   ]
 }
