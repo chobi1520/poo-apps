@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 6:12:23",
+  "updatedAt": "2026. 12. 10. 오전 6:12:25",
   "autoSave": {
     "screen": "play",
-    "day": 1,
-    "ap": 0,
+    "day": 2,
+    "ap": 3,
     "stats": {
       "obsession": 6,
       "affection": 1,
@@ -18,26 +18,19 @@
       "intimate": 0
     },
     "flags": {},
-    "shuichiExpr": "broken",
-    "omaExpr": "serious",
-    "currentSceneId": "talk_4",
+    "shuichiExpr": "wary",
+    "omaExpr": "grin",
+    "currentSceneId": "day_2",
     "queue": [
       {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "broken",
-        "oma": "serious",
-        "text": "사이하라쨩, 지금 무슨 생각해? 설마 또 탈출할 궁리하는 건 아니지?"
-      },
-      {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "broken",
-        "oma": "serious",
-        "text": "……아니. 바깥에 나가도 뭘 해야 할지 이제 잘 기억이 안 나.\n그냥…… 오마군이 다음에 언제 들어올지, 그 생각만 하고 있었어."
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "wary",
+        "oma": "grin",
+        "text": "12월 15일 아침이 밝았다. (18일 중 2일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라쨩의 눈빛은 어제와 또 미세하게 달라져 있었다."
       }
     ],
-    "pendingNextDay": true,
+    "pendingNextDay": false,
     "endingId": null,
     "epilogueQueue": []
   },
