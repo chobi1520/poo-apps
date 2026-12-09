@@ -1,33 +1,47 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:48:52",
+  "updatedAt": "2026. 12. 9. 오후 11:49:01",
   "autoSave": {
     "screen": "play",
     "day": 2,
-    "ap": 3,
+    "ap": 2,
     "stats": {
       "obsession": 5,
-      "affection": 5,
-      "confusion": 8,
-      "suspicion": 4
+      "affection": 7,
+      "confusion": 9,
+      "suspicion": 3
     },
     "counts": {
       "lie": 1,
-      "care": 0,
+      "care": 1,
       "talk": 1,
       "inspect": 0,
       "intimate": 1
     },
     "flags": {},
     "shuichiExpr": "confused",
-    "omaExpr": "grin",
-    "currentSceneId": "day_2",
+    "omaExpr": "blush",
+    "currentSceneId": "care_2",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
         "shuichi": "confused",
-        "oma": "grin",
-        "text": "12월 15일 아침이 밝았다. (18일 중 2일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라의 눈빛은 어제와 또 미세하게 달라져 있었다."
+        "oma": "blush",
+        "text": "수갑이 스쳐 붉어진 손목에 천천히 연고를 발라주었다. 평소와 다른 조심스러운 손길에 사이하라가 숨을 죽였다."
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "confused",
+        "oma": "blush",
+        "text": "……오마 군. 날 가둬둔 건 너잖아.\n그런데 왜…… 꼭 소중한 걸 대하듯이 이렇게 조심스럽게 만져……?"
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "blush",
+        "oma": "blush",
+        "text": "소중하니까 당연하지! 내 보물인 사이하라쨩한테 흉터라도 남으면 곤란하니까 말야.\n……뭐, 망가뜨릴 땐 내 손으로 예쁘게 망가뜨리고 싶어서 그런 걸지도 모르고. 니시시."
       }
     ],
     "pendingNextDay": false,
