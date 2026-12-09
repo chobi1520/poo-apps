@@ -985,8 +985,8 @@
     .embedded-page-iframe {
       width: 100%;
       max-width: 100%;
-      min-height: 420px;
-      height: 500px;
+      min-height: 180px;
+      height: auto;
       border: none;
       display: block;
       overflow: hidden;
@@ -1165,10 +1165,6 @@
       .app-grid {
         grid-template-columns: minmax(0, 1fr);
         gap: 16px;
-      }
-
-      .embedded-page-iframe {
-        height: 1050px;
       }
     }
 
@@ -2006,9 +2002,6 @@
       const sourceBarEl = document.getElementById('bgmModalSourceBox');
       const btnEl = document.getElementById('bgmPlayPauseBtn');
       const modeBtn = document.getElementById('bgmRepeatModeBtn');
-      const countBadge = document.getElementById('bgmCountBadge');
-
-      if (countBadge) countBadge.textContent = String(list.length);
 
       if (modeBtn) {
         const modeLabels = {
@@ -2849,6 +2842,7 @@
     }
 
     function hideInnerFloatingControls(iframeEl) {
+      iframeEl.style.minHeight = '0px';
       try {
         const doc = iframeEl.contentDocument || iframeEl.contentWindow.document;
         if (!doc) return;
@@ -2863,7 +2857,7 @@
           }
           body {
             padding-top: 4px !important;
-            padding-bottom: 16px !important;
+            padding-bottom: 12px !important;
           }
           #puddingFloatingDock, .floating-dock, .floating-top-bar, .scroll-top-btn,
           .back-btn, a[href$="../index.html"], a[href$="/index.html"],
@@ -2881,16 +2875,17 @@
         });
 
         const syncHeight = () => {
+          iframeEl.style.minHeight = '0px';
           const h = Math.max(
             doc.body ? doc.body.scrollHeight : 0,
             doc.documentElement ? doc.documentElement.scrollHeight : 0
           );
-          if (h > 0) iframeEl.style.height = (h + 24) + 'px';
+          if (h > 0) iframeEl.style.height = (h + 12) + 'px';
         };
 
         syncHeight();
-        setTimeout(syncHeight, 300);
-        setTimeout(syncHeight, 1000);
+        setTimeout(syncHeight, 250);
+        setTimeout(syncHeight, 800);
 
         if (window.ResizeObserver && doc.body) {
           const ro = new ResizeObserver(syncHeight);
