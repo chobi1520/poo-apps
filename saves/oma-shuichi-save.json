@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:31:54",
+  "updatedAt": "2026. 12. 10. 오전 2:31:55",
   "autoSave": {
     "screen": "play",
     "day": 4,
@@ -7,7 +7,7 @@
     "stats": {
       "obsession": 14,
       "affection": 13,
-      "confusion": 18,
+      "confusion": 20,
       "suspicion": 17
     },
     "counts": {
@@ -18,32 +18,61 @@
       "intimate": 0
     },
     "flags": {
-      "d2": true
+      "d2": true,
+      "d4": true
     },
     "shuichiExpr": "confused",
-    "omaExpr": "grin",
-    "currentSceneId": "care_6",
+    "omaExpr": "serious",
+    "currentSceneId": "ev_d4",
     "queue": [
       {
-        "speaker": "오마 코키치",
-        "type": "oma",
+        "speaker": "지문",
+        "type": "narr",
         "shuichi": "confused",
-        "oma": "grin",
-        "text": "오늘은 직접 빚은 만둣국이야! 먹어봐, 사이하라쨩! 아, 물론 독은 안 넣었어~"
+        "oma": "serious",
+        "text": "12월 17일 밤. 조명이 꺼진 방 안에서 사이하라쨩이 천장을 바라보며 중얼거렸다."
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "confused",
-        "oma": "grin",
-        "text": "굳이 그런 말을 덧붙이니까 더 불안하잖아…… (한 숟가락 떠먹고 눈을 동그랗게 떴다.) ……맛있어. 오마군, 의외로 요리 잘하네."
-      },
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "blush",
-        "oma": "blush",
-        "text": "당연하지! 내 애정이 듬뿍 담겼으니까~ 앞으로도 매일 내가 해주는 밥만 먹고 살자?"
+        "oma": "serious",
+        "text": "……이상해. 분명 납치당한 건데, 오마군이 방을 나가면 오히려 불안해져. 이건 그냥…… 닫힌 공간에 갇혀서 생기는 심리 현상일 뿐이야…….",
+        "choices": [
+          {
+            "label": "문을 열고 들어가 조용히 곁에 누워 손을 잡아준다",
+            "eff": {
+              "affection": 2,
+              "suspicion": -1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "blush",
+                "oma": "blush",
+                "text": "……오마군? ……고마워. 옆에 있어 줘서."
+              }
+            ]
+          },
+          {
+            "label": "문틈 너머로 “내일 아침까지 얌전히 그리워해~”라고 속삭인다",
+            "eff": {
+              "obsession": 2,
+              "confusion": 2,
+              "suspicion": 1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "confused",
+                "oma": "grin",
+                "text": "……듣고 있었어?! 치사해, 정말……."
+              }
+            ]
+          }
+        ]
       }
     ],
     "pendingNextDay": true,
