@@ -56,7 +56,7 @@
       word-break: break-word;
     }
 
-    /* 숨김 유튜브 오디오 플레이어 */
+    /* 숨김 유튜브 오디오 전용 플레이어 */
     .yt-hidden-host {
       position: fixed;
       width: 1px;
@@ -305,11 +305,11 @@
       border-color: var(--point-red);
     }
 
-    /* BGM 플레이어 카드 */
+    /* 컴팩트 BGM 플레이어 카드 */
     .bgm-card {
       background: var(--card-bg);
       border-radius: var(--radius-card);
-      padding: 15px 16px;
+      padding: 14px 16px;
       box-shadow: 0 8px 24px rgba(18, 68, 74, 0.12);
       width: 100%;
     }
@@ -329,6 +329,33 @@
       color: var(--point-red);
     }
 
+    .bgm-top-btns {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .bgm-pill-btn {
+      height: 1.45rem;
+      padding: 0 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+      background: var(--card-soft);
+      color: var(--point-red);
+      font-size: 0.7rem;
+      font-weight: 700;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+
+    .bgm-pill-btn:hover {
+      border-color: var(--point-red);
+      background: color-mix(in srgb, var(--point-red) 12%, transparent);
+    }
+
     .bgm-now-title {
       font-size: 0.8rem;
       font-weight: 700;
@@ -339,39 +366,14 @@
       margin-bottom: 10px;
       line-height: 1.42;
       white-space: normal;
-      overflow: visible;
-      text-overflow: clip;
       overflow-wrap: anywhere;
       word-break: break-word;
+      cursor: pointer;
+      transition: background-color 0.15s;
     }
 
-    .bgm-source-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      background: var(--card-soft);
-      border: 1px solid var(--border-light);
-      border-radius: 9px;
-      padding: 5px 8px;
-      margin-bottom: 10px;
-      font-size: 0.68rem;
-      color: var(--text-sub);
-    }
-
-    .bgm-source-url {
-      flex: 1;
-      min-width: 0;
-      color: var(--point-red);
-      text-decoration: none;
-      white-space: normal;
-      overflow-wrap: anywhere;
-      word-break: break-all;
-      line-height: 1.35;
-    }
-
-    .bgm-source-url:hover {
-      text-decoration: underline;
+    .bgm-now-title:hover {
+      background: color-mix(in srgb, #85CED1 22%, transparent);
     }
 
     .bgm-controls {
@@ -380,7 +382,6 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 8px;
     }
 
     .bgm-ctrl-btn {
@@ -419,40 +420,71 @@
       border-color: var(--point-red);
     }
 
-    .bgm-playlist {
+    /* 플레이리스트 전용 모달 내부 스타일 */
+    .pl-modal-source {
       display: flex;
-      flex-direction: column;
-      gap: 5px;
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border-light);
-      max-height: 220px;
-      overflow-y: auto;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--card-soft);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      font-size: 0.72rem;
     }
 
-    .bgm-playlist.collapsed {
-      display: none;
+    .pl-modal-source a {
+      flex: 1;
+      min-width: 0;
+      color: var(--point-red);
+      text-decoration: none;
+      overflow-wrap: anywhere;
+      word-break: break-all;
+    }
+
+    .pl-modal-source a:hover {
+      text-decoration: underline;
+    }
+
+    .pl-section-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--text-sub);
+      margin: 10px 0 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pl-list-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
     }
 
     .bgm-track-item {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 6px;
-      padding: 6px 8px;
-      border-radius: 8px;
-      background: transparent;
-      font-size: 0.75rem;
-      line-height: 1.38;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--card-soft);
+      border: 1px solid transparent;
+      font-size: 0.78rem;
+      line-height: 1.4;
       cursor: pointer;
     }
 
     .bgm-track-item:hover {
-      background: var(--card-soft);
+      border-color: var(--point-red);
     }
 
     .bgm-track-item.active {
-      background: color-mix(in srgb, #85CED1 26%, transparent);
+      background: color-mix(in srgb, #85CED1 28%, transparent);
+      border-color: var(--point-red);
       color: var(--point-red);
       font-weight: 700;
     }
@@ -461,8 +493,6 @@
       flex: 1;
       min-width: 0;
       white-space: normal;
-      overflow: visible;
-      text-overflow: clip;
       overflow-wrap: anywhere;
       word-break: break-word;
     }
@@ -470,7 +500,7 @@
     .bgm-item-actions {
       display: flex;
       align-items: center;
-      gap: 3px;
+      gap: 4px;
       flex-shrink: 0;
     }
 
@@ -479,9 +509,9 @@
       border: none;
       background: transparent;
       color: var(--text-muted);
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 2px 4px;
+      padding: 2px 5px;
       cursor: pointer;
       text-decoration: none;
       line-height: 1;
@@ -1036,15 +1066,15 @@
       cursor: not-allowed;
     }
 
-    /* 우측 상단 플로팅 버튼 (A+ A- / ∧ / ∨) */
+    /* 우측 상단 플로팅 버튼 (슬림 사이즈: A+ A- / ∧ / ∨) */
     .floating-dock {
       position: fixed;
-      top: 14px;
-      right: 14px;
+      top: 10px;
+      right: 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       z-index: 160;
       opacity: 0;
       pointer-events: none;
@@ -1060,36 +1090,36 @@
 
     .dock-font-pair {
       display: flex;
-      gap: 4px;
+      gap: 3px;
     }
 
     .dock-font-btn {
-      width: 34px;
-      height: 28px;
-      border-radius: 7px;
+      width: 26px;
+      height: 21px;
+      border-radius: 6px;
       border: none;
       background: #163238;
       color: #ffffff;
-      font-size: 12px;
+      font-size: 10px;
       font-weight: 700;
       font-family: inherit;
       cursor: pointer;
     }
 
     .dock-arrow-btn {
-      width: 42px;
-      height: 42px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       border: none;
       background: #ffffff;
       color: #163238;
-      font-size: 15px;
+      font-size: 11px;
       font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 3px 10px rgba(18, 68, 74, 0.2);
+      box-shadow: 0 2px 8px rgba(18, 68, 74, 0.2);
     }
 
     /* 모바일 반응형 */
@@ -1339,7 +1369,7 @@
   <!-- 2. 메인 허브 화면 -->
   <div id="hubWrap" class="hub-wrap">
 
-    <!-- 우측 상단 플로팅 버튼 (A+ A- / ∧ / ∨) -->
+    <!-- 우측 상단 플로팅 버튼 (슬림 A+ A- / ∧ / ∨) -->
     <div id="floatingDock" class="floating-dock" aria-label="글씨 크기 및 스크롤 이동">
       <div class="dock-font-pair">
         <button type="button" class="dock-font-btn" onclick="changeFontSize(1)" title="글씨 크게">A+</button>
@@ -1374,24 +1404,22 @@
           </div>
         </section>
 
-        <!-- BGM 오디오 플레이어 카드 -->
+        <!-- 컴팩트 BGM 오디오 플레이어 카드 -->
         <section class="bgm-card" aria-label="BGM 플레이어">
           <div class="bgm-top-row">
             <span class="bgm-label">🎵 BGM PLAYER</span>
-            <div style="display:flex; gap:4px;">
-              <button type="button" class="cat-edit-icon-btn" onclick="openBgmModal()" title="노래 또는 재생목록 추가">+</button>
-              <button type="button" class="cat-edit-icon-btn" onclick="toggleBgmList()" title="재생목록 접기/펼치기" id="bgmListToggleBtn">▾</button>
+            <div class="bgm-top-btns">
+              <button type="button" class="bgm-pill-btn" onclick="openBgmModal()" title="노래 또는 재생목록 추가">+ 추가</button>
+              <button type="button" class="bgm-pill-btn" onclick="openBgmPlaylistModal()" title="재생목록 및 개별 곡 보기">📋 목록(<span id="bgmCountBadge">0</span>)</button>
             </div>
           </div>
-          <div id="bgmNowTitle" class="bgm-now-title">등록된 곡이 없습니다</div>
-          <div id="bgmSourceBar" class="bgm-source-bar" style="display:none;"></div>
+          <div id="bgmNowTitle" class="bgm-now-title" onclick="openBgmPlaylistModal()" title="클릭하여 전체 목록 및 개별 곡 보기">등록된 곡이 없습니다</div>
           <div class="bgm-controls">
             <button type="button" class="bgm-ctrl-btn" onclick="prevBgmTrack()" title="이전 곡">⏮</button>
             <button type="button" class="bgm-ctrl-btn play-main" id="bgmPlayPauseBtn" onclick="toggleBgmPlay()" title="재생/일시정지">▶</button>
             <button type="button" class="bgm-ctrl-btn" onclick="nextBgmTrack()" title="다음 곡">⏭</button>
             <button type="button" class="bgm-ctrl-btn mode-btn" id="bgmRepeatModeBtn" onclick="cycleBgmRepeatMode()" title="재생 모드 전환">🔁 전체</button>
           </div>
-          <div id="bgmPlaylist" class="bgm-playlist"></div>
         </section>
 
         <!-- 접기/펼치기 CATEGORY 카드 -->
@@ -1432,6 +1460,35 @@
           <nav class="pagination-bar" id="paginationBar" aria-label="페이지 이동"></nav>
         </section>
       </main>
+    </div>
+  </div>
+
+  <!-- BGM 재생목록 & 개별 곡 상세 창(모달) -->
+  <div id="bgmPlaylistModal" class="modal-bg" onclick="if(event.target===this) closeBgmPlaylistModal()">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0;">📋 BGM 플레이리스트 & 개별 곡</h3>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="mini-btn code" onclick="closeBgmPlaylistModal(); openBgmModal();">+ 곡/재생목록 추가</button>
+          <button type="button" class="mini-btn" onclick="closeBgmPlaylistModal()">닫기</button>
+        </div>
+      </div>
+
+      <div id="bgmModalSourceBox" class="pl-modal-source" style="display:none;"></div>
+
+      <div class="pl-section-label">
+        <span>저장된 플레이리스트 / 곡</span>
+        <span id="bgmSavedCountText" style="font-weight:600;"></span>
+      </div>
+      <div id="bgmPlaylist" class="pl-list-box"></div>
+
+      <div id="bgmInnerPlaylistSection" style="display:none;">
+        <div class="pl-section-label">
+          <span>📂 현재 재생목록 안의 개별 곡</span>
+          <span id="bgmInnerCountText" style="font-weight:600;"></span>
+        </div>
+        <div id="bgmInnerTracksList" class="pl-list-box"></div>
+      </div>
     </div>
   </div>
 
@@ -1626,9 +1683,10 @@
     let ytApiReady = false;
     let currentBgmIndex = 0;
     let isBgmPlaying = false;
-    let isBgmListCollapsed = false;
     let bgmRepeatMode = localStorage.getItem(BGM_MODE_KEY) || 'all';
     let currentPlayingTrackTitle = '';
+    const ytTitleCache = {};
+    const ytTitleFetching = new Set();
 
     (function loadYoutubeIframeApi() {
       const tag = document.createElement('script');
@@ -1670,6 +1728,27 @@
       if (track.playlistId) return `https://www.youtube.com/playlist?list=${encodeURIComponent(track.playlistId)}`;
       if (track.videoId) return `https://www.youtube.com/watch?v=${encodeURIComponent(track.videoId)}`;
       return '';
+    }
+
+    async function fetchYoutubeVideoTitle(videoId) {
+      if (!videoId || ytTitleCache[videoId] || ytTitleFetching.has(videoId)) return;
+      ytTitleFetching.add(videoId);
+      try {
+        const oembedUrl = `https://www.youtube.com/oembed?url=${encodeURIComponent('https://www.youtube.com/watch?v=' + videoId)}&format=json`;
+        const res = await fetch(oembedUrl);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.title) {
+            ytTitleCache[videoId] = data.title;
+            if (document.getElementById('bgmPlaylistModal').classList.contains('open')) {
+              renderInnerPlaylistTracks();
+            }
+          }
+        }
+      } catch (e) {
+      } finally {
+        ytTitleFetching.delete(videoId);
+      }
     }
 
     function applyTrackToYtPlayer(track, autoPlay = true) {
@@ -1715,6 +1794,7 @@
             const data = ytPlayer.getVideoData ? ytPlayer.getVideoData() : null;
             if (data && data.title) {
               currentPlayingTrackTitle = data.title;
+              if (data.video_id) ytTitleCache[data.video_id] = data.title;
             }
             if (event.data === YT.PlayerState.PLAYING) {
               isBgmPlaying = true;
@@ -1723,6 +1803,9 @@
                 track.title = data.title;
               }
               updateBgmUiState();
+              if (document.getElementById('bgmPlaylistModal').classList.contains('open')) {
+                renderInnerPlaylistTracks();
+              }
             } else if (event.data === YT.PlayerState.PAUSED) {
               isBgmPlaying = false;
               updateBgmUiState();
@@ -1779,12 +1862,81 @@
       }
     }
 
+    function openBgmPlaylistModal() {
+      renderBgmPlayer();
+      renderInnerPlaylistTracks();
+      document.getElementById('bgmPlaylistModal').classList.add('open');
+    }
+
+    function closeBgmPlaylistModal() {
+      document.getElementById('bgmPlaylistModal').classList.remove('open');
+    }
+
+    function playInnerPlaylistIndex(plIdx) {
+      if (!ytPlayer || typeof ytPlayer.playVideoAt !== 'function') return;
+      ytPlayer.playVideoAt(plIdx);
+      isBgmPlaying = true;
+      updateBgmUiState();
+      renderInnerPlaylistTracks();
+    }
+
+    function renderInnerPlaylistTracks() {
+      const sectionEl = document.getElementById('bgmInnerPlaylistSection');
+      const listEl = document.getElementById('bgmInnerTracksList');
+      const countEl = document.getElementById('bgmInnerCountText');
+      if (!sectionEl || !listEl || !countEl) return;
+
+      const list = hubData.bgmList || [];
+      const curTrack = list[currentBgmIndex];
+      if (!curTrack || !curTrack.playlistId || !ytPlayer || typeof ytPlayer.getPlaylist !== 'function') {
+        sectionEl.style.display = 'none';
+        listEl.innerHTML = '';
+        return;
+      }
+
+      const plIds = ytPlayer.getPlaylist();
+      const activePlIdx = typeof ytPlayer.getPlaylistIndex === 'function' ? ytPlayer.getPlaylistIndex() : -1;
+
+      if (!Array.isArray(plIds) || plIds.length === 0) {
+        sectionEl.style.display = 'block';
+        countEl.textContent = '';
+        listEl.innerHTML = `<div style="font-size:0.75rem; color:var(--text-sub); padding:8px;">재생을 한 번 시작하면 플레이리스트 안의 개별 곡 목록이 표시됩니다.</div>`;
+        return;
+      }
+
+      sectionEl.style.display = 'block';
+      countEl.textContent = `총 ${plIds.length}곡`;
+
+      plIds.slice(0, 60).forEach(vid => {
+        if (!ytTitleCache[vid]) fetchYoutubeVideoTitle(vid);
+      });
+
+      listEl.innerHTML = plIds.map((vid, idx) => {
+        const isCurrent = idx === activePlIdx;
+        const titleText = (isCurrent && currentPlayingTrackTitle)
+          ? currentPlayingTrackTitle
+          : (ytTitleCache[vid] || `트랙 ${idx + 1} (${vid})`);
+        const ytUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(vid)}&list=${encodeURIComponent(curTrack.playlistId)}`;
+        return `
+          <div class="bgm-track-item ${isCurrent ? 'active' : ''}" onclick="playInnerPlaylistIndex(${idx})">
+            <span class="bgm-track-name">${idx + 1}. ${escapeHtml(titleText)}</span>
+            <span class="bgm-item-actions" onclick="event.stopPropagation()">
+              <a href="${escapeHtml(ytUrl)}" target="_blank" rel="noopener noreferrer" class="bgm-link-btn" title="유튜브에서 열기">🔗</a>
+            </span>
+          </div>
+        `;
+      }).join('');
+    }
+
     function updateBgmUiState() {
       const list = hubData.bgmList || [];
       const nowEl = document.getElementById('bgmNowTitle');
-      const sourceBarEl = document.getElementById('bgmSourceBar');
+      const sourceBarEl = document.getElementById('bgmModalSourceBox');
       const btnEl = document.getElementById('bgmPlayPauseBtn');
       const modeBtn = document.getElementById('bgmRepeatModeBtn');
+      const countBadge = document.getElementById('bgmCountBadge');
+
+      if (countBadge) countBadge.textContent = String(list.length);
 
       if (modeBtn) {
         const modeLabels = {
@@ -1798,7 +1950,7 @@
       if (!nowEl || !btnEl) return;
 
       if (!list.length) {
-        nowEl.textContent = '등록된 곡이 없습니다 (+ 버튼으로 추가)';
+        nowEl.textContent = '등록된 곡이 없습니다 (+ 추가 버튼)';
         if (sourceBarEl) {
           sourceBarEl.style.display = 'none';
           sourceBarEl.innerHTML = '';
@@ -1820,8 +1972,8 @@
         if (trackUrl) {
           sourceBarEl.style.display = 'flex';
           sourceBarEl.innerHTML = `
-            <a href="${escapeHtml(trackUrl)}" target="_blank" rel="noopener noreferrer" class="bgm-source-url">${escapeHtml(trackUrl)}</a>
-            <button type="button" class="mini-btn" onclick="copyBgmUrl('${escapeHtml(trackUrl)}')" title="주소 복사">복사</button>
+            <a href="${escapeHtml(trackUrl)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(trackUrl)}">${escapeHtml(trackUrl)}</a>
+            <button type="button" class="mini-btn" onclick="copyBgmUrl('${escapeHtml(trackUrl)}')">주소복사</button>
           `;
         } else {
           sourceBarEl.style.display = 'none';
@@ -1829,7 +1981,7 @@
         }
       }
 
-      document.querySelectorAll('.bgm-track-item').forEach((el, idx) => {
+      document.querySelectorAll('#bgmPlaylist .bgm-track-item').forEach((el, idx) => {
         el.classList.toggle('active', idx === currentBgmIndex);
       });
     }
@@ -1837,25 +1989,28 @@
     function renderBgmPlayer() {
       const list = hubData.bgmList || [];
       const listEl = document.getElementById('bgmPlaylist');
-      if (!listEl) return;
+      const savedCountEl = document.getElementById('bgmSavedCountText');
+      if (savedCountEl) savedCountEl.textContent = `총 ${list.length}개`;
 
-      if (!list.length) {
-        listEl.innerHTML = '';
-      } else {
-        listEl.innerHTML = list.map((t, idx) => {
-          const prefix = t.playlistId ? '📂 ' : '';
-          const label = t.title || t.videoId || t.playlistId;
-          const url = getTrackYoutubeUrl(t);
-          return `
-            <div class="bgm-track-item ${idx === currentBgmIndex ? 'active' : ''}" onclick="playBgmAt(${idx})">
-              <span class="bgm-track-name">${idx + 1}. ${prefix}${escapeHtml(label)}</span>
-              <span class="bgm-item-actions" onclick="event.stopPropagation()">
-                ${url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="bgm-link-btn" title="${escapeHtml(url)}">🔗</a>` : ''}
-                <button type="button" class="bgm-del-btn" onclick="removeBgmTrack(${idx})" title="삭제">✕</button>
-              </span>
-            </div>
-          `;
-        }).join('');
+      if (listEl) {
+        if (!list.length) {
+          listEl.innerHTML = `<div style="font-size:0.76rem; color:var(--text-sub); padding:8px;">아직 등록된 곡이나 재생목록이 없습니다.</div>`;
+        } else {
+          listEl.innerHTML = list.map((t, idx) => {
+            const prefix = t.playlistId ? '📂 ' : '';
+            const label = t.title || t.videoId || t.playlistId;
+            const url = getTrackYoutubeUrl(t);
+            return `
+              <div class="bgm-track-item ${idx === currentBgmIndex ? 'active' : ''}" onclick="playBgmAt(${idx})">
+                <span class="bgm-track-name">${idx + 1}. ${prefix}${escapeHtml(label)}</span>
+                <span class="bgm-item-actions" onclick="event.stopPropagation()">
+                  ${url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="bgm-link-btn" title="${escapeHtml(url)}">🔗</a>` : ''}
+                  <button type="button" class="bgm-del-btn" onclick="removeBgmTrack(${idx})" title="삭제">✕</button>
+                </span>
+              </div>
+            `;
+          }).join('');
+        }
       }
       updateBgmUiState();
     }
@@ -1868,6 +2023,7 @@
       applyTrackToYtPlayer(track, true);
       isBgmPlaying = true;
       renderBgmPlayer();
+      setTimeout(renderInnerPlaylistTracks, 600);
     }
 
     function toggleBgmPlay() {
@@ -1925,14 +2081,6 @@
       } else {
         renderBgmPlayer();
       }
-    }
-
-    function toggleBgmList() {
-      isBgmListCollapsed = !isBgmListCollapsed;
-      const listEl = document.getElementById('bgmPlaylist');
-      const btnEl = document.getElementById('bgmListToggleBtn');
-      if (listEl) listEl.classList.toggle('collapsed', isBgmListCollapsed);
-      if (btnEl) btnEl.textContent = isBgmListCollapsed ? '▸' : '▾';
     }
 
     function openBgmModal() {
@@ -1996,6 +2144,7 @@
       }
 
       renderBgmPlayer();
+      renderInnerPlaylistTracks();
       if (currentGistId) await syncToGithub();
     }
 
