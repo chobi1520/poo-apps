@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:34:54",
+  "updatedAt": "2026. 12. 10. 오전 2:35:00",
   "autoSave": {
     "screen": "play",
     "day": 9,
-    "ap": 2,
+    "ap": 1,
     "stats": {
       "obsession": 20,
       "affection": 20,
@@ -11,7 +11,7 @@
       "suspicion": 20
     },
     "counts": {
-      "lie": 6,
+      "lie": 7,
       "care": 6,
       "talk": 9,
       "inspect": 4,
@@ -23,23 +23,30 @@
       "d6": true,
       "d8": true
     },
-    "shuichiExpr": "wary",
+    "shuichiExpr": "confused",
     "omaExpr": "serious",
-    "currentSceneId": "hsus_insp_1",
+    "currentSceneId": "lie_6",
     "queue": [
       {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "wary",
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "confused",
         "oma": "serious",
-        "text": "수갑의 잠금핀 구조를 살피던 사이하라쨩이 조용히 눈을 가늘게 떴다. 단순한 족쇄가 아니라 시간차 해정 장치의 흔적이 보였다."
+        "text": "사실 나, 불면증이라 최소 한 시간은 뒤척이지 않으면 못 자거든.\n근데 이상하지? 사이하라쨩이 옆에 있으면 눈 감자마자 금방 잠들어."
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "wary",
+        "shuichi": "blush",
         "oma": "serious",
-        "text": "……이 구조, 12월 31일에 맞춰 세팅돼 있네.\n오마군, 네가 노리는 결말이 뭔지 이제 윤곽이 잡혔어."
+        "text": "……그건, 나한테 그런 말을 들으면…… 내가 무슨 표정을 지어야 할지 모르겠잖아."
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "blush",
+        "oma": "grin",
+        "text": "아차, 거짓말이라고 할 타이밍을 놓쳤네! 내 전용 죽부인인 주제에 건방지게 심쿵하고 있긴!"
       }
     ],
     "pendingNextDay": false,
