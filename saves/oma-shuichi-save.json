@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:35:40",
+  "updatedAt": "2026. 12. 9. 오후 11:47:47",
   "autoSave": {
     "screen": "play",
     "day": 1,
-    "ap": 3,
+    "ap": 2,
     "stats": {
-      "obsession": 2,
-      "affection": 0,
-      "confusion": 2,
+      "obsession": 4,
+      "affection": 2,
+      "confusion": 4,
       "suspicion": 4
     },
     "counts": {
@@ -15,47 +15,47 @@
       "care": 0,
       "talk": 0,
       "inspect": 0,
-      "intimate": 0
+      "intimate": 1
     },
     "flags": {},
-    "shuichiExpr": "wary",
+    "shuichiExpr": "blush",
     "omaExpr": "grin",
-    "currentSceneId": "intro",
+    "currentSceneId": "int_1",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "wary",
+        "shuichi": "blush",
         "oma": "grin",
-        "text": "12월 14일. 창문 없는 지하 비밀 아지트.\n침대 기둥에 연결된 수갑이 짤랑거리는 소리가 정적을 갈랐다."
-      },
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "wary",
-        "oma": "grin",
-        "text": "니시시… 드디어 일어났네, 사이하라쨩?\n12월 14일부터 31일까지, 딱 18일 동안 나랑 같이 두근두근 비밀 생활을 해보자고!"
+        "text": "침대 위로 올라가 사이하라의 턱을 가볍게 쥐었다. 체크무늬 스카프 끝이 그의 뺨을 스치자, 숨결이 눈에 띄게 가빠졌다."
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "wary",
-        "oma": "grin",
-        "text": "……오마 군. 여긴 대체 어디야……?\n내 손목에 이걸 채워두고, 무슨 생각을 하는 거야……."
+        "shuichi": "blush",
+        "oma": "blush",
+        "text": "오, 오마 군…… 너무 가까워. 떨어져……!"
       },
       {
         "speaker": "오마 코키치",
         "type": "oma",
-        "shuichi": "confused",
-        "oma": "blush",
-        "text": "무슨 생각이라니, 너무해! 나는 그냥 사이하라쨩을 너무너무 좋아해서, 아무도 못 보게 나만 갖고 싶었을 뿐인데?\n……뭐, 거짓말이지만!"
+        "shuichi": "blush",
+        "oma": "intimate",
+        "text": "싫은데~? 사이하라쨩 목덜미에서 맥박이 미친 듯이 뛰는 게 다 느껴지거든.\n입으로는 떨어지라면서, 왜 고개는 못 돌려?"
       },
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "wary",
-        "oma": "serious",
-        "text": "잘 돌본다고 곁에 남는 것도, 기댄다고 믿는 것도 아니다.\n18일 동안 그의 표정과 말, 그리고 네모칸에 드러나는 마음의 변화를 지켜보아야 한다."
+        "shuichi": "intimate",
+        "oma": "intimate",
+        "text": "하얀 목선에 입술을 묻고 혀로 핥은 뒤, 자국이 남도록 강하게 빨아올렸다. 얇은 피부가 붉게 물들자 사이하라의 입에서 참지 못한 신음이 터졌다."
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "intimate",
+        "oma": "intimate",
+        "text": "……으, 읏……! 하지 마, 오마 군……! 거긴…… 이상한 기분이……!"
       }
     ],
     "pendingNextDay": false,
