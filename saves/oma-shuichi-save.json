@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:54:31",
+  "updatedAt": "2026. 12. 9. 오후 11:54:35",
   "autoSave": {
     "screen": "play",
     "day": 11,
@@ -19,39 +19,33 @@
     },
     "flags": {
       "d4": true,
-      "d8": true
+      "d8": true,
+      "d11": true
     },
-    "shuichiExpr": "wary",
-    "omaExpr": "serious",
-    "currentSceneId": "insp_1",
+    "shuichiExpr": "blush",
+    "omaExpr": "grin",
+    "currentSceneId": "ev_d11",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "wary",
-        "oma": "serious",
-        "text": "침대 매트리스 틈새를 들추자 구부러진 얇은 철사 조각이 나왔다. 수갑을 따기에 충분한 도구였다."
-      },
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "confused",
-        "oma": "serious",
-        "text": "어라~? 이거 어제부터 여기 있었네? 초고교급 탐정님이라면 내가 잠든 사이에 벌써 풀고 도망쳤을 텐데, 왜 안 썼어?"
-      },
-      {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
         "shuichi": "blush",
-        "oma": "serious",
-        "text": "그, 그건…… 밖의 상황을 먼저 파악해야 했으니까……!"
+        "oma": "grin",
+        "text": "<strong>[12월 24일 · 크리스마스 이브]</strong>\n작은 생크림 케이크에 초를 꽂아 들고 들어가자, 사이하라가 멍하니 불빛을 바라보았다."
       },
       {
         "speaker": "오마 코키치",
         "type": "oma",
         "shuichi": "blush",
         "oma": "grin",
-        "text": "거짓말~♡ 사실은 나랑 조금 더 있고 싶어서 스스로 타이밍을 미룬 거잖아? 니시시!"
+        "text": "메리 크리스마스 이브, 사이하라쨩! 바깥은 커플들 천지라 시끄러울 텐데, 여기엔 딱 우리 둘뿐이라 최고지?"
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "blush",
+        "oma": "blush",
+        "text": "……오마 군. 이상하게도, 네가 이렇게 웃어줄 때마다 여기서 나가야 한다는 사실을 자꾸 잊어버리게 돼."
       }
     ],
     "pendingNextDay": true,
