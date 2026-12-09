@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:53:46",
+  "updatedAt": "2026. 12. 9. 오후 11:53:51",
   "autoSave": {
     "screen": "play",
     "day": 9,
-    "ap": 1,
+    "ap": 0,
     "stats": {
       "obsession": 20,
       "affection": 20,
@@ -13,7 +13,7 @@
     "counts": {
       "lie": 6,
       "care": 6,
-      "talk": 5,
+      "talk": 6,
       "inspect": 5,
       "intimate": 4
     },
@@ -22,32 +22,32 @@
       "d8": true
     },
     "shuichiExpr": "confused",
-    "omaExpr": "grin",
-    "currentSceneId": "care_6",
+    "omaExpr": "blush",
+    "currentSceneId": "talk_6",
     "queue": [
       {
         "speaker": "오마 코키치",
         "type": "oma",
         "shuichi": "confused",
-        "oma": "grin",
-        "text": "오늘은 직접 빚은 만둣국이야! 먹어봐, 사이하라쨩! 아, 물론 독은 안 넣었어~"
+        "oma": "blush",
+        "text": "사이하라쨩은 내 눈을 유독 자주 보더라? 내 눈이 그렇게 좋아?"
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "confused",
-        "oma": "grin",
-        "text": "굳이 그런 말을 덧붙이니까 더 불안하잖아…… (한 숟가락 떠먹고 눈을 동그랗게 떴다.) ……맛있어. 오마 군, 의외로 요리 잘하네."
+        "shuichi": "blush",
+        "oma": "blush",
+        "text": "……오마 군 눈은 무슨 생각인지 알 수 없을 정도로 깊어서, 보고 있으면 빨려 들어가는 기분인데…… 그 눈동자가 나만을 비추고 있을 때, 그게 참 신경 쓰여."
       },
       {
         "speaker": "오마 코키치",
         "type": "oma",
         "shuichi": "blush",
-        "oma": "blush",
-        "text": "당연하지! 내 애정이 듬뿍 담겼으니까~ 앞으로도 매일 내가 해주는 밥만 먹고 살자?"
+        "oma": "grin",
+        "text": "니시시~ 들켜버렸네. 사이하라쨩이 하트에 둘러싸여서 질식할 때까지 쳐다봐 줄게!"
       }
     ],
-    "pendingNextDay": false,
+    "pendingNextDay": true,
     "endingId": null,
     "epilogueQueue": []
   },
@@ -85,6 +85,7 @@
     "insp_5",
     "ev_d8",
     "day_9",
-    "lie_6"
+    "lie_6",
+    "care_6"
   ]
 }
