@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:36:52",
+  "updatedAt": "2026. 12. 10. 오전 2:36:54",
   "autoSave": {
     "screen": "play",
     "day": 17,
-    "ap": 1,
+    "ap": 0,
     "stats": {
       "obsession": 20,
       "affection": 20,
@@ -11,7 +11,7 @@
       "suspicion": 20
     },
     "counts": {
-      "lie": 27,
+      "lie": 28,
       "care": 8,
       "talk": 11,
       "inspect": 4,
@@ -29,18 +29,32 @@
       "d16": true
     },
     "shuichiExpr": "wary",
-    "omaExpr": "serious",
-    "currentSceneId": "hsus_lie_1",
+    "omaExpr": "grin",
+    "currentSceneId": "lie_9",
     "queue": [
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "wary",
+        "oma": "grin",
+        "text": "아까 복도에서 경찰 사이렌 소리가 들렸는데, 내가 “여긴 빈집이에요~”라고 싹싹 빌어서 돌려보냈지! 니시시!"
+      },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "wary",
         "oma": "serious",
-        "text": "……그 방패 뒤에 무엇이 있는지, 끝까지 추적할 거야, 오마군."
+        "text": "……진짜야? 아니면 날 초조하게 만들려고 지어낸 얘기야?"
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "confused",
+        "oma": "grin",
+        "text": "비밀~♡ 근데 진짜여도 가짜여도, 사이하라쨩이 내 옆에 있는 건 변함없잖아?"
       }
     ],
-    "pendingNextDay": false,
+    "pendingNextDay": true,
     "endingId": null,
     "epilogueQueue": []
   },
