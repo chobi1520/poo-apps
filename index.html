@@ -330,16 +330,48 @@
     }
 
     .bgm-now-title {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--text-main);
       background: var(--card-soft);
       border-radius: 10px;
-      padding: 7px 10px;
+      padding: 8px 10px;
       margin-bottom: 10px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      line-height: 1.42;
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .bgm-source-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: var(--card-soft);
+      border: 1px solid var(--border-light);
+      border-radius: 9px;
+      padding: 5px 8px;
+      margin-bottom: 10px;
+      font-size: 0.68rem;
+      color: var(--text-sub);
+    }
+
+    .bgm-source-url {
+      flex: 1;
+      min-width: 0;
+      color: var(--point-red);
+      text-decoration: none;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      word-break: break-all;
+      line-height: 1.35;
+    }
+
+    .bgm-source-url:hover {
+      text-decoration: underline;
     }
 
     .bgm-controls {
@@ -390,11 +422,11 @@
     .bgm-playlist {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
       margin-top: 8px;
       padding-top: 8px;
       border-top: 1px solid var(--border-light);
-      max-height: 165px;
+      max-height: 220px;
       overflow-y: auto;
     }
 
@@ -404,13 +436,14 @@
 
     .bgm-track-item {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 6px;
-      padding: 5px 8px;
+      padding: 6px 8px;
       border-radius: 8px;
       background: transparent;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
+      line-height: 1.38;
       cursor: pointer;
     }
 
@@ -426,20 +459,36 @@
 
     .bgm-track-name {
       flex: 1;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      min-width: 0;
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
+    .bgm-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .bgm-link-btn,
     .bgm-del-btn {
       border: none;
       background: transparent;
       color: var(--text-muted);
       font-size: 0.72rem;
       font-weight: 700;
-      padding: 2px 5px;
+      padding: 2px 4px;
       cursor: pointer;
-      flex-shrink: 0;
+      text-decoration: none;
+      line-height: 1;
+    }
+
+    .bgm-link-btn:hover {
+      color: var(--point-red);
     }
 
     .bgm-del-btn:hover {
@@ -1335,6 +1384,7 @@
             </div>
           </div>
           <div id="bgmNowTitle" class="bgm-now-title">등록된 곡이 없습니다</div>
+          <div id="bgmSourceBar" class="bgm-source-bar" style="display:none;"></div>
           <div class="bgm-controls">
             <button type="button" class="bgm-ctrl-btn" onclick="prevBgmTrack()" title="이전 곡">⏮</button>
             <button type="button" class="bgm-ctrl-btn play-main" id="bgmPlayPauseBtn" onclick="toggleBgmPlay()" title="재생/일시정지">▶</button>
@@ -1572,7 +1622,6 @@
     let deepSearchIndex = [];
 
     /* ---------------- YouTube 숨김 오디오 BGM 플레이어 ---------------- */
-    // repeatMode: 'all' (전체 반복) | 'one' (한 곡 반복) | 'single' (한 곡만 재생 후 정지)
     let ytPlayer = null;
     let ytApiReady = false;
     let currentBgmIndex = 0;
@@ -1612,6 +1661,14 @@
         const m = trimmed.match(re);
         if (m && m[1]) return m[1];
       }
+      return '';
+    }
+
+    function getTrackYoutubeUrl(track) {
+      if (!track) return '';
+      if (track.sourceUrl && /^https?:\/\//i.test(track.sourceUrl)) return track.sourceUrl;
+      if (track.playlistId) return `https://www.youtube.com/playlist?list=${encodeURIComponent(track.playlistId)}`;
+      if (track.videoId) return `https://www.youtube.com/watch?v=${encodeURIComponent(track.videoId)}`;
       return '';
     }
 
@@ -1709,9 +1766,23 @@
       updateBgmUiState();
     }
 
+    function copyBgmUrl(url) {
+      if (!url) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          alert('링크가 복사되었습니다.');
+        }).catch(() => {
+          prompt('링크 주소:', url);
+        });
+      } else {
+        prompt('링크 주소:', url);
+      }
+    }
+
     function updateBgmUiState() {
       const list = hubData.bgmList || [];
       const nowEl = document.getElementById('bgmNowTitle');
+      const sourceBarEl = document.getElementById('bgmSourceBar');
       const btnEl = document.getElementById('bgmPlayPauseBtn');
       const modeBtn = document.getElementById('bgmRepeatModeBtn');
 
@@ -1728,6 +1799,10 @@
 
       if (!list.length) {
         nowEl.textContent = '등록된 곡이 없습니다 (+ 버튼으로 추가)';
+        if (sourceBarEl) {
+          sourceBarEl.style.display = 'none';
+          sourceBarEl.innerHTML = '';
+        }
         btnEl.textContent = '▶';
         return;
       }
@@ -1739,6 +1814,20 @@
         : (track.title || track.videoId || track.playlistId);
       nowEl.textContent = `${isBgmPlaying ? '🎶 ' : ''}${displayTitle}`;
       btnEl.textContent = isBgmPlaying ? '⏸' : '▶';
+
+      const trackUrl = getTrackYoutubeUrl(track);
+      if (sourceBarEl) {
+        if (trackUrl) {
+          sourceBarEl.style.display = 'flex';
+          sourceBarEl.innerHTML = `
+            <a href="${escapeHtml(trackUrl)}" target="_blank" rel="noopener noreferrer" class="bgm-source-url">${escapeHtml(trackUrl)}</a>
+            <button type="button" class="mini-btn" onclick="copyBgmUrl('${escapeHtml(trackUrl)}')" title="주소 복사">복사</button>
+          `;
+        } else {
+          sourceBarEl.style.display = 'none';
+          sourceBarEl.innerHTML = '';
+        }
+      }
 
       document.querySelectorAll('.bgm-track-item').forEach((el, idx) => {
         el.classList.toggle('active', idx === currentBgmIndex);
@@ -1756,10 +1845,14 @@
         listEl.innerHTML = list.map((t, idx) => {
           const prefix = t.playlistId ? '📂 ' : '';
           const label = t.title || t.videoId || t.playlistId;
+          const url = getTrackYoutubeUrl(t);
           return `
             <div class="bgm-track-item ${idx === currentBgmIndex ? 'active' : ''}" onclick="playBgmAt(${idx})">
               <span class="bgm-track-name">${idx + 1}. ${prefix}${escapeHtml(label)}</span>
-              <button type="button" class="bgm-del-btn" onclick="event.stopPropagation(); removeBgmTrack(${idx})" title="삭제">✕</button>
+              <span class="bgm-item-actions" onclick="event.stopPropagation()">
+                ${url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="bgm-link-btn" title="${escapeHtml(url)}">🔗</a>` : ''}
+                <button type="button" class="bgm-del-btn" onclick="removeBgmTrack(${idx})" title="삭제">✕</button>
+              </span>
             </div>
           `;
         }).join('');
@@ -1865,10 +1958,15 @@
       }
 
       if (!Array.isArray(hubData.bgmList)) hubData.bgmList = [];
+      const canonicalUrl = playlistId
+        ? `https://www.youtube.com/playlist?list=${encodeURIComponent(playlistId)}`
+        : `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`;
+
       hubData.bgmList.push({
         id: Date.now(),
         videoId: playlistId ? '' : videoId,
         playlistId: playlistId || '',
+        sourceUrl: /^https?:\/\//i.test(rawUrl) ? rawUrl : canonicalUrl,
         title: customTitle || (playlistId ? `재생목록 (${playlistId})` : `YouTube (${videoId})`),
         customTitle: Boolean(customTitle)
       });
