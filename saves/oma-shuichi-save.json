@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 10:58:31",
+  "updatedAt": "2026. 12. 9. 오후 10:58:34",
   "autoSave": {
     "screen": "play",
-    "day": 1,
-    "ap": 0,
+    "day": 2,
+    "ap": 3,
     "stats": {
       "obsession": 5,
       "affection": 6,
@@ -24,39 +24,18 @@
       "day5NightDone": false,
       "hairpinFound": false
     },
-    "shuichiExpr": "confused",
+    "shuichiExpr": "blush",
     "omaExpr": "grin",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "confused",
-        "oma": "grin",
-        "text": "포도 맛 탄산음료 대신 따뜻한 홍차와 먹기 좋게 자른 음식을 건넸다. 수갑이 스쳐 붉어진 손목엔 천천히 연고를 발라주었다."
-      },
-      {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "confused",
-        "oma": "blush",
-        "text": "……오마 군. 날 가둬둔 건 너잖아.\n그런데 왜…… 이렇게까지 조심스럽게 다루는 거야? 꼭 소중한 걸 대하듯이……."
-      },
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "blush",
-        "oma": "blush",
-        "text": "소중하니까 당연하지! 내 보물인 사이하라쨩한테 흉터라도 남으면 곤란하니까 말야.\n……뭐, 망가뜨릴 땐 내 손으로 예쁘게 망가뜨리고 싶어서 그런 걸지도 모르고. 니시시."
-      },
-      {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
         "shuichi": "blush",
         "oma": "grin",
-        "text": "……이상해. 화를 내야 정상인데, 네 손이 닿은 곳이 자꾸 따뜻하게 느껴져……."
+        "text": "2일차 아침이 밝았다.\n창문 없는 비밀 아지트 안, 침대 위 사이하라의 눈빛은 어제보다 한층 더 내 쪽으로 기울어 있었다."
       }
     ],
-    "pendingNextDay": true,
+    "pendingNextDay": false,
     "endingId": null,
     "epilogueQueue": []
   },
