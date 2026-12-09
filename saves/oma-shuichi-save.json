@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:17:55",
+  "updatedAt": "2026. 12. 10. 오전 2:18:02",
   "autoSave": {
     "screen": "play",
     "day": 9,
-    "ap": 3,
+    "ap": 2,
     "stats": {
       "obsession": 20,
-      "affection": 15,
+      "affection": 16,
       "confusion": 20,
-      "suspicion": 9
+      "suspicion": 8
     },
     "counts": {
       "lie": 12,
       "care": 1,
       "talk": 4,
-      "inspect": 7,
+      "inspect": 8,
       "intimate": 0
     },
     "flags": {
@@ -23,16 +23,23 @@
       "d6": true,
       "d8": true
     },
-    "shuichiExpr": "broken",
+    "shuichiExpr": "confused",
     "omaExpr": "grin",
-    "currentSceneId": "day_9",
+    "currentSceneId": "insp_4",
     "queue": [
       {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "broken",
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "confused",
         "oma": "grin",
-        "text": "12월 22일 아침이 밝았다. (18일 중 9일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라의 눈빛은 어제와 또 미세하게 달라져 있었다."
+        "text": "흠~ 수갑 길이가 딱 좋네. 침대까지 닿으니까 내 전용 죽부인 역할도 완벽하고! 내 죽부인은 171cm여야 하니까 말야~"
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "blush",
+        "oma": "grin",
+        "text": "엄청 구체적인 수치네…… 아니, 그걸 왜 당연하다는 듯이 말하는 거야!"
       }
     ],
     "pendingNextDay": false,
