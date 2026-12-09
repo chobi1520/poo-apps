@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 6:16:34",
+  "updatedAt": "2026. 12. 10. 오전 6:16:36",
   "autoSave": {
     "screen": "play",
     "day": 10,
     "ap": 0,
     "stats": {
       "obsession": 10,
-      "affection": 6,
+      "affection": 7,
       "confusion": 10,
       "suspicion": 9
     },
@@ -21,25 +21,26 @@
       "d2": true,
       "d4": true,
       "d6": true,
-      "d8": true
+      "d8": true,
+      "d10": true
     },
-    "shuichiExpr": "confused",
+    "shuichiExpr": "blush",
     "omaExpr": "grin",
-    "currentSceneId": "insp_4",
+    "currentSceneId": "ev_d10",
     "queue": [
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "confused",
-        "oma": "grin",
-        "text": "흠~ 수갑 길이가 딱 좋네. 침대까지 닿으니까 내 전용 죽부인 역할도 완벽하고! 내 죽부인은 171cm여야 하니까 말야~"
-      },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "blush",
+        "oma": "serious",
+        "text": "……오마군. 내 모자는 어디 갔어? ……굳이 안 찾아도 괜찮지만."
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "blush",
         "oma": "grin",
-        "text": "엄청 구체적인 수치네…… 아니, 그걸 왜 당연하다는 듯이 말하는 거야!"
+        "text": "니시시, 모자 없어도 사이하라쨩은 충분히 귀엽거든~ 내일 크리스마스 이브 기대하라고!"
       }
     ],
     "pendingNextDay": true,
