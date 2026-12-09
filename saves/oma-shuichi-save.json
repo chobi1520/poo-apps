@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 6:14:01",
+  "updatedAt": "2026. 12. 10. 오전 6:14:06",
   "autoSave": {
     "screen": "play",
     "day": 4,
-    "ap": 2,
+    "ap": 1,
     "stats": {
       "obsession": 10,
       "affection": 2,
@@ -11,7 +11,7 @@
       "suspicion": 10
     },
     "counts": {
-      "lie": 4,
+      "lie": 5,
       "care": 0,
       "talk": 3,
       "inspect": 3,
@@ -21,29 +21,56 @@
       "d2": true
     },
     "shuichiExpr": "wary",
-    "omaExpr": "grin",
-    "currentSceneId": "lie_4",
+    "omaExpr": "serious",
+    "currentSceneId": "hsus_lie_1",
     "queue": [
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "wary",
+        "oma": "serious",
+        "text": "……오마군. 방금 말에서 두 번째 전제가 첫 번째랑 어긋났어.\n계속 거짓말로 덮으려 해봤자, 이제 네 패턴은 전부 읽혔어."
+      },
       {
         "speaker": "오마 코키치",
         "type": "oma",
         "shuichi": "wary",
         "oma": "grin",
-        "text": "어제 자면서 사이하라쨩이 뭐라고 잠꼬대했는지 알아?\n(사이하라쨩 흉내) “오마군에게 사랑받지 못하면 죽어버릴 거야~!” 라고 울먹였다니까!"
-      },
-      {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "confused",
-        "oma": "grin",
-        "text": "……그런 얘기는 한 적 없어. 언제나 있는 오마군의 거짓말이겠지."
-      },
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "blush",
-        "oma": "blush",
-        "text": "거짓말이라고 단정 짓지 말고 좀 더 생각해 봐! 잠결에 내 옷자락을 꽉 붙잡고 안 놔줬던 건 기억 안 나?"
+        "text": "오호라~ 꽤 날카로워졌네, 사이하라쨩! 그럼 이건 어때?",
+        "choices": [
+          {
+            "label": "“내 거짓말은 진심을 숨기기 위한 방패야. 꿰뚫어 볼 수 있겠어?”",
+            "eff": {
+              "suspicion": 1,
+              "obsession": 1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "wary",
+                "oma": "serious",
+                "text": "……그 방패 뒤에 무엇이 있는지, 끝까지 추적할 거야, 오마군."
+              }
+            ]
+          },
+          {
+            "label": "“사실은 다 들켰어~ 니시시, 무섭지?”라며 실토하는 척한다",
+            "eff": {
+              "suspicion": 1,
+              "confusion": 1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "confused",
+                "oma": "grin",
+                "text": "……또 그런 식으로 진담과 농담을 섞어서 혼란을 주려는 거지!"
+              }
+            ]
+          }
+        ]
       }
     ],
     "pendingNextDay": false,
