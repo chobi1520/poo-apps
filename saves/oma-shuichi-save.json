@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:31:01",
+  "updatedAt": "2026. 12. 10. 오전 2:31:07",
   "autoSave": {
     "screen": "play",
     "day": 2,
-    "ap": 2,
+    "ap": 1,
     "stats": {
       "obsession": 7,
-      "affection": 2,
-      "confusion": 8,
-      "suspicion": 16
+      "affection": 4,
+      "confusion": 10,
+      "suspicion": 15
     },
     "counts": {
       "lie": 3,
-      "care": 1,
+      "care": 2,
       "talk": 0,
       "inspect": 0,
       "intimate": 0
@@ -20,28 +20,28 @@
     "flags": {},
     "shuichiExpr": "blush",
     "omaExpr": "grin",
-    "currentSceneId": "care_8",
+    "currentSceneId": "care_7",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
         "shuichi": "blush",
         "oma": "grin",
-        "text": "따뜻한 우유에 꿀을 살짝 탄 머그잔을 건네자, 사이하라쨩이 양손으로 감싸 쥐었다."
+        "text": "수건으로 젖은 머리를 꼼꼼히 닦아주고 빗질까지 해주었다. 사이하라쨩은 졸린 듯 눈을 깜박였다."
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "blush",
-        "oma": "grin",
-        "text": "……달고 따뜻하네. 밤에 잠이 잘 올 것 같아."
+        "oma": "blush",
+        "text": "……오마군 손길, 이상하게 안심이 돼. 감금당한 주제에 이런 생각 하는 내가 이상한 거겠지."
       },
       {
         "speaker": "오마 코키치",
         "type": "oma",
         "shuichi": "blush",
         "oma": "blush",
-        "text": "푹 자고 나면 내가 또 예쁘게 깨워줄게. 니시시~"
+        "text": "이상한 거 아니야. 네가 있어야 할 자리가 원래 여기였을 뿐이니까."
       }
     ],
     "pendingNextDay": false,
@@ -129,6 +129,7 @@
     "ev_d14",
     "ev_d16",
     "ev_d17",
-    "hsus_lie_1"
+    "hsus_lie_1",
+    "care_8"
   ]
 }
