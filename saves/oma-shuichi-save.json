@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:31:10",
+  "updatedAt": "2026. 12. 10. 오전 2:31:13",
   "autoSave": {
     "screen": "play",
     "day": 2,
@@ -7,8 +7,8 @@
     "stats": {
       "obsession": 8,
       "affection": 4,
-      "confusion": 10,
-      "suspicion": 17
+      "confusion": 11,
+      "suspicion": 16
     },
     "counts": {
       "lie": 3,
@@ -17,24 +17,26 @@
       "inspect": 0,
       "intimate": 0
     },
-    "flags": {},
+    "flags": {
+      "d2": true
+    },
     "shuichiExpr": "wary",
-    "omaExpr": "serious",
-    "currentSceneId": "hsus_talk_1",
+    "omaExpr": "grin",
+    "currentSceneId": "ev_d2",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
         "shuichi": "wary",
-        "oma": "serious",
-        "text": "사이하라쨩이 좁은 시야로 방 구석의 환기구와 문틈, 내 손목의 열쇠 위치까지 한 번에 훑어보았다."
+        "oma": "grin",
+        "text": "12월 15일 밤. 침대 머리맡에 작은 탁상시계와 책 한 권이 새로 놓여 있었다."
       },
       {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
+        "speaker": "오마 코키치",
+        "type": "oma",
         "shuichi": "wary",
-        "oma": "serious",
-        "text": "……오마군. 넌 왜 굳이 나한테 여지를 남기는 거야?\n완전히 차단할 수도 있었을 텐데, 일부러 허점을 만드는 이유가 있을 거 아냐."
+        "oma": "grin",
+        "text": "시간 감각 잃어버리면 재미없잖아~ 밤낮 구분 정도는 하게 해줄게, 사이하라쨩!"
       }
     ],
     "pendingNextDay": true,
@@ -124,6 +126,7 @@
     "ev_d17",
     "hsus_lie_1",
     "care_8",
-    "care_7"
+    "care_7",
+    "hsus_talk_1"
   ]
 }
