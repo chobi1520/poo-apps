@@ -1,33 +1,40 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:14:50",
+  "updatedAt": "2026. 12. 10. 오전 2:14:56",
   "autoSave": {
     "screen": "play",
     "day": 2,
-    "ap": 3,
+    "ap": 2,
     "stats": {
-      "obsession": 5,
-      "affection": 2,
-      "confusion": 7,
+      "obsession": 6,
+      "affection": 4,
+      "confusion": 8,
       "suspicion": 6
     },
     "counts": {
-      "lie": 3,
+      "lie": 4,
       "care": 0,
       "talk": 0,
       "inspect": 0,
       "intimate": 0
     },
     "flags": {},
-    "shuichiExpr": "confused",
-    "omaExpr": "grin",
-    "currentSceneId": "day_2",
+    "shuichiExpr": "blush",
+    "omaExpr": "serious",
+    "currentSceneId": "lie_10",
     "queue": [
       {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "confused",
-        "oma": "grin",
-        "text": "12월 15일 아침이 밝았다. (18일 중 2일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라의 눈빛은 어제와 또 미세하게 달라져 있었다."
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "blush",
+        "oma": "serious",
+        "text": "사실 나, 어릴 적부터 진짜로 믿고 싶은 사람이 한 명 있었거든.\n……그게 누군지는 안 가르쳐 줄 거지만. 니시시."
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "blush",
+        "oma": "blush",
+        "text": "……그런 식으로 여운 남기지 마. 나도 모르게 자꾸 상상하게 되잖아."
       }
     ],
     "pendingNextDay": false,
