@@ -132,6 +132,12 @@
       border-color: var(--accent);
     }
 
+    .mini-btn.active-toggle {
+      color: var(--mint);
+      border-color: rgba(133, 206, 209, 0.5);
+      background: rgba(133, 206, 209, 0.12);
+    }
+
     .mini-btn.pink {
       color: #ff9bb0;
       border-color: rgba(217, 76, 106, 0.45);
@@ -253,17 +259,48 @@
       letter-spacing: 0.03em;
     }
 
-    /* 사이하라 10단계 네모박스 상태 게이지 */
+    /* 사이하라 10단계 네모박스 상태 게이지 (접기/펼치기) */
     .stat-panel {
       width: 100%;
       max-width: 560px;
-      background: rgba(14, 16, 24, 0.9);
+      background: rgba(14, 16, 24, 0.92);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 14px;
+      padding: 9px 14px;
+    }
+
+    .stat-panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--sub);
+    }
+
+    .stat-panel-header:hover {
+      color: var(--text);
+    }
+
+    .stat-summary-mini {
+      font-size: 12px;
+      color: var(--mint);
+      font-weight: 700;
+    }
+
+    .stat-panel-body {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid rgba(48, 53, 73, 0.75);
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px 16px;
+    }
+
+    .stat-panel.collapsed .stat-panel-body {
+      display: none;
     }
 
     .stat-row {
@@ -688,7 +725,7 @@
     @media (max-width: 560px) {
       .sprite-box { width: 158px; height: 158px; }
       .duo-stage { gap: 10px; }
-      .stat-panel { grid-template-columns: 1fr; }
+      .stat-panel-body { grid-template-columns: 1fr; }
       .actions-wrap { grid-template-columns: 1fr; }
       .align-sliders { grid-template-columns: 1fr; }
       .dialogue-text { font-size: 17px; }
@@ -709,6 +746,7 @@
     const HUB_TOKEN_KEY = 'gh_app_studio_pat_v1';
     const REPO_SAVE_PATH = 'saves/oma-shuichi-save.json';
     const REPO_SPRITE_PATH = 'saves/oma-shuichi-sprites.json';
+    const STAT_COLLAPSED_KEY = 'oma_shuichi_stat_collapsed_v1';
     const TOTAL_DAYS = 18; // 12월 14일 ~ 12월 31일
 
     let ghToken = localStorage.getItem(HUB_TOKEN_KEY) || '';
@@ -720,6 +758,7 @@
     let syncMessage = 'GitHub 확인 중';
     let saveInProgress = false;
     let saveQueued = false;
+    let isStatCollapsed = localStorage.getItem(STAT_COLLAPSED_KEY) === 'true';
 
     let cloudData = {
       updatedAt: null,
@@ -753,6 +792,12 @@
       { key: 'oma_blush',        char: '오마',     label: '장난 / 홍조 (blush)' },
       { key: 'oma_intimate',     char: '오마',     label: '19+ 밀착 (intimate)' }
     ];
+
+    function toggleStatPanel() {
+      isStatCollapsed = !isStatCollapsed;
+      localStorage.setItem(STAT_COLLAPSED_KEY, String(isStatCollapsed));
+      render();
+    }
 
     function detectRepoName() {
       const host = window.location.hostname;
@@ -1270,25 +1315,35 @@
 
     function renderStatPanel() {
       const s = state.stats;
-      // 0~20 내부 수치를 0~10 네모박스 칸으로 환산
       const to10 = (v) => Math.max(0, Math.min(10, Math.round(v / 2)));
+      const obs = to10(s.obsession);
+      const aff = to10(s.affection);
+      const con = to10(s.confusion);
+      const sus = to10(s.suspicion);
+
       const rows = [
-        { label: '집착', val: to10(s.obsession), cls: 'on-obs' },
-        { label: '끌림', val: to10(s.affection), cls: 'on-aff' },
-        { label: '혼란', val: to10(s.confusion), cls: 'on-con' },
-        { label: '경계', val: to10(s.suspicion), cls: 'on-sus' }
+        { label: '집착', val: obs, cls: 'on-obs' },
+        { label: '끌림', val: aff, cls: 'on-aff' },
+        { label: '혼란', val: con, cls: 'on-con' },
+        { label: '경계', val: sus, cls: 'on-sus' }
       ];
       return `
-        <div class="stat-panel" aria-label="사이하라 상태">
-          ${rows.map(r => `
-            <div class="stat-row">
-              <span class="stat-name">${r.label}</span>
-              <div class="stat-boxes">
-                ${Array.from({ length: 10 }, (_, i) => `<span class="stat-box ${i < r.val ? r.cls : ''}"></span>`).join('')}
+        <div class="stat-panel ${isStatCollapsed ? 'collapsed' : ''}" aria-label="사이하라 상태">
+          <div class="stat-panel-header" onclick="toggleStatPanel()">
+            <span>${isStatCollapsed ? '▸' : '▾'} 사이하라 상태</span>
+            <span class="stat-summary-mini">집착 ${obs} · 끌림 ${aff} · 혼란 ${con} · 경계 ${sus}</span>
+          </div>
+          <div class="stat-panel-body">
+            ${rows.map(r => `
+              <div class="stat-row">
+                <span class="stat-name">${r.label}</span>
+                <div class="stat-boxes">
+                  ${Array.from({ length: 10 }, (_, i) => `<span class="stat-box ${i < r.val ? r.cls : ''}"></span>`).join('')}
+                </div>
+                <span class="stat-num">${r.val}/10</span>
               </div>
-              <span class="stat-num">${r.val}/10</span>
-            </div>
-          `).join('')}
+            `).join('')}
+          </div>
         </div>
       `;
     }
@@ -1704,7 +1759,7 @@
           { speaker: '오마 코키치', type: 'oma', shuichi: 'wary', oma: 'grin', text: '니시시… 드디어 일어났네, 사이하라쨩?\n12월 14일부터 31일까지, 딱 18일 동안 나랑 같이 두근두근 비밀 생활을 해보자고!' },
           { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'wary', oma: 'grin', text: '……오마 군. 여긴 대체 어디야……?\n내 손목에 이걸 채워두고, 무슨 생각을 하는 거야…….' },
           { speaker: '오마 코키치', type: 'oma', shuichi: 'confused', oma: 'blush', text: '무슨 생각이라니, 너무해! 나는 그냥 사이하라쨩을 너무너무 좋아해서, 아무도 못 보게 나만 갖고 싶었을 뿐인데?\n……뭐, 거짓말이지만!' },
-          { speaker: '지문', type: 'narr', shuichi: 'wary', oma: 'serious', text: '잘 돌본다고 곁에 남는 것도, 기댄다고 믿는 것도 아니다.\n18일 동안 그의 표정과 말, 그리고 네모칸에 드러나는 마음의 변화를 지켜보아야 한다.' }
+          { speaker: '지문', type: 'narr', shuichi: 'wary', oma: 'serious', text: '잘 돌본다고 곁에 남는 것도, 기댄다고 믿는 것도 아니다.\n18일 동안 그의 표정과 말, 그리고 상태 게이지에 드러나는 마음의 변화를 지켜보아야 한다.' }
         ],
         pendingNextDay: false,
         endingId: null,
@@ -2307,6 +2362,7 @@
             <span id="syncPill" class="sync-pill ${pillClass}">${syncMessage}</span>
           </div>
           <div class="top-actions">
+            <button class="mini-btn ${isStatCollapsed ? '' : 'active-toggle'}" onclick="toggleStatPanel()">${isStatCollapsed ? '▸ 상태' : '▾ 상태'}</button>
             <button class="mini-btn" onclick="openSpriteModal()">🖼️ 도트이미지</button>
             <button class="mini-btn" onclick="openSaveModal()">☁️ 세이브</button>
             <button class="mini-btn" onclick="openEndingsModal()">도감(${unlocked.length}/3)</button>
