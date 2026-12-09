@@ -1,35 +1,42 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:15:39",
+  "updatedAt": "2026. 12. 10. 오전 2:15:42",
   "autoSave": {
     "screen": "play",
     "day": 4,
-    "ap": 3,
+    "ap": 2,
     "stats": {
-      "obsession": 16,
-      "affection": 6,
-      "confusion": 18,
+      "obsession": 17,
+      "affection": 8,
+      "confusion": 20,
       "suspicion": 7
     },
     "counts": {
       "lie": 7,
       "care": 0,
-      "talk": 2,
+      "talk": 3,
       "inspect": 0,
       "intimate": 0
     },
     "flags": {
       "d2": true
     },
-    "shuichiExpr": "broken",
-    "omaExpr": "grin",
-    "currentSceneId": "day_4",
+    "shuichiExpr": "blush",
+    "omaExpr": "serious",
+    "currentSceneId": "talk_7",
     "queue": [
       {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "broken",
-        "oma": "grin",
-        "text": "12월 17일 아침이 밝았다. (18일 중 4일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라의 눈빛은 어제와 또 미세하게 달라져 있었다."
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "blush",
+        "oma": "serious",
+        "text": "있잖아, 슈이치. 내가 아까 “좋아해”라고 했을 때, 넌 사실 조금 기뻤지?"
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "blush",
+        "oma": "blush",
+        "text": "……치사해. 내가 오마 군한테 약한 걸 알면서 그런 식으로 떠보지 마.\n……싫지는 않았어. 오히려…… 조금 안심했을지도 몰라."
       }
     ],
     "pendingNextDay": false,
