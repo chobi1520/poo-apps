@@ -1,33 +1,47 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:30:59",
+  "updatedAt": "2026. 12. 10. 오전 2:31:01",
   "autoSave": {
     "screen": "play",
     "day": 2,
-    "ap": 3,
+    "ap": 2,
     "stats": {
       "obsession": 7,
-      "affection": 0,
-      "confusion": 7,
-      "suspicion": 17
+      "affection": 2,
+      "confusion": 8,
+      "suspicion": 16
     },
     "counts": {
       "lie": 3,
-      "care": 0,
+      "care": 1,
       "talk": 0,
       "inspect": 0,
       "intimate": 0
     },
     "flags": {},
-    "shuichiExpr": "wary",
+    "shuichiExpr": "blush",
     "omaExpr": "grin",
-    "currentSceneId": "day_2",
+    "currentSceneId": "care_8",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "wary",
+        "shuichi": "blush",
         "oma": "grin",
-        "text": "12월 15일 아침이 밝았다. (18일 중 2일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라쨩의 눈빛은 어제와 또 미세하게 달라져 있었다."
+        "text": "따뜻한 우유에 꿀을 살짝 탄 머그잔을 건네자, 사이하라쨩이 양손으로 감싸 쥐었다."
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "blush",
+        "oma": "grin",
+        "text": "……달고 따뜻하네. 밤에 잠이 잘 올 것 같아."
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "blush",
+        "oma": "blush",
+        "text": "푹 자고 나면 내가 또 예쁘게 깨워줄게. 니시시~"
       }
     ],
     "pendingNextDay": false,
