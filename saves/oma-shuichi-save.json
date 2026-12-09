@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:18:22",
+  "updatedAt": "2026. 12. 10. 오전 2:18:27",
   "autoSave": {
     "screen": "play",
     "day": 10,
-    "ap": 2,
+    "ap": 1,
     "stats": {
       "obsession": 20,
-      "affection": 16,
+      "affection": 17,
       "confusion": 20,
       "suspicion": 8
     },
@@ -14,7 +14,7 @@
       "lie": 12,
       "care": 1,
       "talk": 4,
-      "inspect": 11,
+      "inspect": 12,
       "intimate": 0
     },
     "flags": {
@@ -23,16 +23,37 @@
       "d6": true,
       "d8": true
     },
-    "shuichiExpr": "wary",
+    "shuichiExpr": "confused",
     "omaExpr": "grin",
-    "currentSceneId": "insp_3",
+    "currentSceneId": "insp_2",
     "queue": [
+      {
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "confused",
+        "oma": "grin",
+        "text": "수갑을 확인하는 척하며, 주머니에서 검은 펜을 꺼내 사이하라의 손목 안쪽에 「오마 코키치 것」이라고 적어버렸다."
+      },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "wary",
+        "shuichi": "blush",
         "oma": "grin",
-        "text": "……치사하게 먹는 걸로 협박하지 마, 오마 군!"
+        "text": "뭐야 이건……! “오마 코키치 것”이라니, 사람을 물건 취급하지 마!"
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "blush",
+        "oma": "grin",
+        "text": "뭐냐니, 내 거에 이름 적어놓은 거지~ 아, 다행히 수성이니까 너무 울상 짓지 마."
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "blush",
+        "oma": "blush",
+        "text": "……(수성이라 다행인데…… 왜인지 지우기 싫다는 생각이 드는 건 뭐지…….)"
       }
     ],
     "pendingNextDay": false,
