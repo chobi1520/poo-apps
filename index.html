@@ -1330,7 +1330,7 @@
           <div class="bgm-top-row">
             <span class="bgm-label">🎵 BGM PLAYER</span>
             <div style="display:flex; gap:4px;">
-              <button type="button" class="cat-edit-icon-btn" onclick="openBgmModal()" title="노래 추가">+</button>
+              <button type="button" class="cat-edit-icon-btn" onclick="openBgmModal()" title="노래 또는 재생목록 추가">+</button>
               <button type="button" class="cat-edit-icon-btn" onclick="toggleBgmList()" title="재생목록 접기/펼치기" id="bgmListToggleBtn">▾</button>
             </div>
           </div>
@@ -1385,16 +1385,16 @@
     </div>
   </div>
 
-  <!-- BGM 곡 추가 모달 -->
+  <!-- BGM 곡/재생목록 추가 모달 -->
   <div id="bgmModal" class="modal-bg" onclick="if(event.target===this) closeBgmModal()">
     <div class="modal-card">
-      <h3>🎵 BGM 노래 추가하기</h3>
+      <h3>🎵 BGM 노래 또는 재생목록 추가</h3>
       <form onsubmit="handleAddBgmTrack(event)">
-        <label class="field-label">유튜브 링크 (영상 URL 또는 공유 링크)</label>
-        <input type="text" id="bgmUrlInput" class="input-box" placeholder="https://youtu.be/... 또는 https://www.youtube.com/watch?v=..." required />
+        <label class="field-label">유튜브 링크 (단일 영상 또는 재생목록 list=... 링크)</label>
+        <input type="text" id="bgmUrlInput" class="input-box" placeholder="https://www.youtube.com/playlist?list=... 또는 https://youtu.be/..." required />
 
-        <label class="field-label">표시할 노래 제목 (비워두면 자동 제목/ID 표시)</label>
-        <input type="text" id="bgmTitleInput" class="input-box" placeholder="예: 잔잔한 카페 피아노 BGM" />
+        <label class="field-label">표시할 제목 (비워두면 자동 제목/ID 표시)</label>
+        <input type="text" id="bgmTitleInput" class="input-box" placeholder="예: 내 재생목록 또는 잔잔한 피아노" />
 
         <div style="display:flex; gap:8px; margin-top:8px;">
           <button type="button" class="ghost-action-btn" style="flex:1; padding:11px;" onclick="closeBgmModal()">취소</button>
@@ -1579,6 +1579,7 @@
     let isBgmPlaying = false;
     let isBgmListCollapsed = false;
     let bgmRepeatMode = localStorage.getItem(BGM_MODE_KEY) || 'all';
+    let currentPlayingTrackTitle = '';
 
     (function loadYoutubeIframeApi() {
       const tag = document.createElement('script');
@@ -1590,6 +1591,14 @@
       ytApiReady = true;
       initYtPlayerIfNeeded();
     };
+
+    function extractYoutubePlaylistId(url) {
+      if (!url) return '';
+      const trimmed = url.trim();
+      if (/^(PL|OLAK5uy_|RD|UU|FL)[a-zA-Z0-9_-]+$/.test(trimmed)) return trimmed;
+      const m = trimmed.match(/[?&]list=([a-zA-Z0-9_-]+)/);
+      return m && m[1] ? m[1] : '';
+    }
 
     function extractYoutubeId(url) {
       if (!url) return '';
@@ -1606,13 +1615,32 @@
       return '';
     }
 
+    function applyTrackToYtPlayer(track, autoPlay = true) {
+      if (!ytPlayer || !track) return;
+      currentPlayingTrackTitle = '';
+      if (track.playlistId) {
+        if (typeof ytPlayer.loadPlaylist === 'function') {
+          if (autoPlay) {
+            ytPlayer.loadPlaylist({ list: track.playlistId, listType: 'playlist', index: 0 });
+          } else if (typeof ytPlayer.cuePlaylist === 'function') {
+            ytPlayer.cuePlaylist({ list: track.playlistId, listType: 'playlist', index: 0 });
+          }
+        }
+      } else if (track.videoId) {
+        if (autoPlay && typeof ytPlayer.loadVideoById === 'function') {
+          ytPlayer.loadVideoById(track.videoId);
+        } else if (!autoPlay && typeof ytPlayer.cueVideoById === 'function') {
+          ytPlayer.cueVideoById(track.videoId);
+        }
+      }
+    }
+
     function initYtPlayerIfNeeded() {
       if (!ytApiReady || ytPlayer) return;
       const firstTrack = (hubData.bgmList && hubData.bgmList[0]) || null;
-      ytPlayer = new YT.Player('ytAudioPlayer', {
+      const initConfig = {
         height: '1',
         width: '1',
-        videoId: firstTrack ? firstTrack.videoId : '',
         playerVars: {
           autoplay: 0,
           controls: 0,
@@ -1621,14 +1649,20 @@
         },
         events: {
           onReady: () => {
+            if (firstTrack) {
+              applyTrackToYtPlayer(firstTrack, false);
+            }
             renderBgmPlayer();
           },
           onStateChange: (event) => {
+            const data = ytPlayer.getVideoData ? ytPlayer.getVideoData() : null;
+            if (data && data.title) {
+              currentPlayingTrackTitle = data.title;
+            }
             if (event.data === YT.PlayerState.PLAYING) {
               isBgmPlaying = true;
-              const data = ytPlayer.getVideoData ? ytPlayer.getVideoData() : null;
               const track = hubData.bgmList[currentBgmIndex];
-              if (track && !track.customTitle && data && data.title) {
+              if (track && !track.playlistId && !track.customTitle && data && data.title) {
                 track.title = data.title;
               }
               updateBgmUiState();
@@ -1658,7 +1692,13 @@
             }
           }
         }
-      });
+      };
+
+      if (firstTrack && firstTrack.videoId) {
+        initConfig.videoId = firstTrack.videoId;
+      }
+
+      ytPlayer = new YT.Player('ytAudioPlayer', initConfig);
     }
 
     function cycleBgmRepeatMode() {
@@ -1694,7 +1734,10 @@
 
       if (currentBgmIndex >= list.length) currentBgmIndex = 0;
       const track = list[currentBgmIndex];
-      nowEl.textContent = `${isBgmPlaying ? '🎶 ' : ''}${track.title || track.videoId}`;
+      const displayTitle = (track.playlistId && currentPlayingTrackTitle)
+        ? `${track.title} · ${currentPlayingTrackTitle}`
+        : (track.title || track.videoId || track.playlistId);
+      nowEl.textContent = `${isBgmPlaying ? '🎶 ' : ''}${displayTitle}`;
       btnEl.textContent = isBgmPlaying ? '⏸' : '▶';
 
       document.querySelectorAll('.bgm-track-item').forEach((el, idx) => {
@@ -1710,12 +1753,16 @@
       if (!list.length) {
         listEl.innerHTML = '';
       } else {
-        listEl.innerHTML = list.map((t, idx) => `
-          <div class="bgm-track-item ${idx === currentBgmIndex ? 'active' : ''}" onclick="playBgmAt(${idx})">
-            <span class="bgm-track-name">${idx + 1}. ${escapeHtml(t.title || t.videoId)}</span>
-            <button type="button" class="bgm-del-btn" onclick="event.stopPropagation(); removeBgmTrack(${idx})" title="삭제">✕</button>
-          </div>
-        `).join('');
+        listEl.innerHTML = list.map((t, idx) => {
+          const prefix = t.playlistId ? '📂 ' : '';
+          const label = t.title || t.videoId || t.playlistId;
+          return `
+            <div class="bgm-track-item ${idx === currentBgmIndex ? 'active' : ''}" onclick="playBgmAt(${idx})">
+              <span class="bgm-track-name">${idx + 1}. ${prefix}${escapeHtml(label)}</span>
+              <button type="button" class="bgm-del-btn" onclick="event.stopPropagation(); removeBgmTrack(${idx})" title="삭제">✕</button>
+            </div>
+          `;
+        }).join('');
       }
       updateBgmUiState();
     }
@@ -1725,10 +1772,8 @@
       if (!list.length || idx < 0 || idx >= list.length) return;
       currentBgmIndex = idx;
       const track = list[currentBgmIndex];
-      if (ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
-        ytPlayer.loadVideoById(track.videoId);
-        isBgmPlaying = true;
-      }
+      applyTrackToYtPlayer(track, true);
+      isBgmPlaying = true;
       renderBgmPlayer();
     }
 
@@ -1740,21 +1785,28 @@
       }
       if (!ytPlayer || typeof ytPlayer.getPlayerState !== 'function') return;
       const state = ytPlayer.getPlayerState();
+      const track = list[currentBgmIndex];
       if (state === YT.PlayerState.PLAYING) {
         ytPlayer.pauseVideo();
+      } else if (state === YT.PlayerState.PAUSED) {
+        ytPlayer.playVideo();
       } else {
-        const curUrl = ytPlayer.getVideoUrl ? ytPlayer.getVideoUrl() : '';
-        if (!curUrl || !curUrl.includes(list[currentBgmIndex].videoId)) {
-          ytPlayer.loadVideoById(list[currentBgmIndex].videoId);
-        } else {
-          ytPlayer.playVideo();
-        }
+        applyTrackToYtPlayer(track, true);
       }
     }
 
     function nextBgmTrack(autoAdvance = false) {
       const list = hubData.bgmList || [];
       if (!list.length) return;
+      const curTrack = list[currentBgmIndex];
+      if (curTrack && curTrack.playlistId && ytPlayer && typeof ytPlayer.getPlaylist === 'function') {
+        const pl = ytPlayer.getPlaylist();
+        const plIdx = typeof ytPlayer.getPlaylistIndex === 'function' ? ytPlayer.getPlaylistIndex() : -1;
+        if (Array.isArray(pl) && pl.length > 0 && plIdx >= 0 && plIdx < pl.length - 1) {
+          ytPlayer.nextVideo();
+          return;
+        }
+      }
       currentBgmIndex = (currentBgmIndex + 1) % list.length;
       if (isBgmPlaying || autoAdvance) {
         playBgmAt(currentBgmIndex);
@@ -1766,6 +1818,14 @@
     function prevBgmTrack() {
       const list = hubData.bgmList || [];
       if (!list.length) return;
+      const curTrack = list[currentBgmIndex];
+      if (curTrack && curTrack.playlistId && ytPlayer && typeof ytPlayer.getPlaylistIndex === 'function') {
+        const plIdx = ytPlayer.getPlaylistIndex();
+        if (plIdx > 0) {
+          ytPlayer.previousVideo();
+          return;
+        }
+      }
       currentBgmIndex = (currentBgmIndex - 1 + list.length) % list.length;
       if (isBgmPlaying) {
         playBgmAt(currentBgmIndex);
@@ -1796,17 +1856,20 @@
       e.preventDefault();
       const rawUrl = document.getElementById('bgmUrlInput').value.trim();
       const customTitle = document.getElementById('bgmTitleInput').value.trim();
+      const playlistId = extractYoutubePlaylistId(rawUrl);
       const videoId = extractYoutubeId(rawUrl);
-      if (!videoId) {
-        alert('올바른 유튜브 링크를 입력해 주세요.');
+
+      if (!playlistId && !videoId) {
+        alert('올바른 유튜브 영상 또는 재생목록 링크를 입력해 주세요.');
         return;
       }
 
       if (!Array.isArray(hubData.bgmList)) hubData.bgmList = [];
       hubData.bgmList.push({
         id: Date.now(),
-        videoId,
-        title: customTitle || `YouTube (${videoId})`,
+        videoId: playlistId ? '' : videoId,
+        playlistId: playlistId || '',
+        title: customTitle || (playlistId ? `재생목록 (${playlistId})` : `YouTube (${videoId})`),
         customTitle: Boolean(customTitle)
       });
 
@@ -1825,6 +1888,7 @@
       if (!list.length) {
         currentBgmIndex = 0;
         isBgmPlaying = false;
+        currentPlayingTrackTitle = '';
         if (ytPlayer && typeof ytPlayer.stopVideo === 'function') ytPlayer.stopVideo();
       } else if (wasCurrent) {
         currentBgmIndex = idx % list.length;
