@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:54:47",
+  "updatedAt": "2026. 12. 9. 오후 11:55:01",
   "autoSave": {
     "screen": "play",
     "day": 12,
-    "ap": 2,
+    "ap": 1,
     "stats": {
       "obsession": 20,
       "affection": 20,
       "confusion": 20,
-      "suspicion": 0
+      "suspicion": 1
     },
     "counts": {
       "lie": 8,
       "care": 7,
-      "talk": 7,
+      "talk": 8,
       "inspect": 7,
       "intimate": 5
     },
@@ -22,30 +22,30 @@
       "d8": true,
       "d11": true
     },
-    "shuichiExpr": "confused",
+    "shuichiExpr": "wary",
     "omaExpr": "serious",
-    "currentSceneId": "lie_8",
+    "currentSceneId": "talk_1",
     "queue": [
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "wary",
+        "oma": "serious",
+        "text": "오마 군…… 넌 예전부터 그랬어. 늘 거짓말 뒤에 숨어서, 진짜 속마음을 들키지 않으려 했지.\n날 여기 가둔 것도 결국 네가 꾸민 게임의 일부인 거야?"
+      },
       {
         "speaker": "오마 코키치",
         "type": "oma",
         "shuichi": "confused",
         "oma": "serious",
-        "text": "난 거짓말쟁이잖아? 그러니까 내가 “사이하라쨩을 좋아해”라고 말하면 거짓말일지도 몰라.\n……반대로 “거짓말이야”라고 말한 게 거짓말일 수도 있고."
+        "text": "어라, 시시한 추리네. 게임이라니, 섭섭하잖아.\n난 그냥 사이하라쨩의 눈동자에 다른 녀석이 비치는 게 죽을 만큼 싫었을 뿐이야."
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "blush",
-        "oma": "blush",
-        "text": "……거짓말이라고 말한 게 거짓말이라는 거야? 흑인지 백인지 가려야 속이 시원한데, 오마 군은 정말 치사해."
-      },
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "blush",
-        "oma": "blush",
-        "text": "응, 맞아. 내가 너한테 푹 빠져버린 건 절대 거짓말 아니야. 니시시."
+        "oma": "serious",
+        "text": "……! 그런 식으로 말하면, 내가 무슨 표정을 지어야 할지 모르겠잖아……!"
       }
     ],
     "pendingNextDay": false,
@@ -94,6 +94,7 @@
     "day_11",
     "insp_6",
     "ev_d11",
-    "day_12"
+    "day_12",
+    "lie_8"
   ]
 }
