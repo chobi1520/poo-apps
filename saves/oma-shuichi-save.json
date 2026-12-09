@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:23:42",
+  "updatedAt": "2026. 12. 10. 오전 2:23:43",
   "autoSave": {
     "screen": "play",
     "day": 14,
@@ -24,25 +24,26 @@
       "d8": true,
       "d10": true,
       "d11": true,
-      "d12": true
+      "d12": true,
+      "d14": true
     },
     "shuichiExpr": "confused",
-    "omaExpr": "grin",
-    "currentSceneId": "care_10",
+    "omaExpr": "serious",
+    "currentSceneId": "ev_d14",
     "queue": [
       {
-        "speaker": "오마 코키치",
-        "type": "oma",
+        "speaker": "지문",
+        "type": "narr",
         "shuichi": "confused",
-        "oma": "grin",
-        "text": "사과를 토끼 모양으로 깎아 왔어! 귀가 살짝 삐뚤어졌지만 애정 보정으로 봐줘~"
+        "oma": "serious",
+        "text": "12월 27일 밤. 12월도 막바지로 치닫자, 방 안의 공기가 한층 더 무겁고 짙어졌다."
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "grin",
-        "text": "……오마 군이 칼질을 직접 했다니 믿기지 않네. 잘 먹을게, 고마워."
+        "shuichi": "confused",
+        "oma": "serious",
+        "text": "……남은 날이 얼마 안 남았네. 오마 군은…… 마지막 날에 어떤 선택을 할 거야?"
       }
     ],
     "pendingNextDay": true,
@@ -125,6 +126,7 @@
     "ev_d6",
     "insp_7",
     "insp_9",
-    "ev_d10"
+    "ev_d10",
+    "care_10"
   ]
 }
