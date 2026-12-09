@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:18:44",
+  "updatedAt": "2026. 12. 10. 오전 2:18:48",
   "autoSave": {
     "screen": "play",
     "day": 11,
-    "ap": 1,
+    "ap": 0,
     "stats": {
       "obsession": 20,
       "affection": 20,
@@ -14,7 +14,7 @@
       "lie": 14,
       "care": 1,
       "talk": 4,
-      "inspect": 13,
+      "inspect": 14,
       "intimate": 0
     },
     "flags": {
@@ -25,32 +25,60 @@
       "d10": true
     },
     "shuichiExpr": "wary",
-    "omaExpr": "serious",
-    "currentSceneId": "insp_6",
+    "omaExpr": "grin",
+    "currentSceneId": "insp_3",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
         "shuichi": "wary",
-        "oma": "serious",
-        "text": "사이하라의 셔츠 주머니에서 작은 녹음기를 발견했다. 내가 방에 들어올 때마다 내 말을 기록하려 했던 모양이다."
+        "oma": "grin",
+        "text": "방 구석의 택배 상자를 열어 보이자, 프릴이 달린 메이드복과 토끼 귀 머리띠가 튀어나왔다."
       },
       {
         "speaker": "오마 코키치",
         "type": "oma",
         "shuichi": "confused",
-        "oma": "serious",
-        "text": "어라, 도청기랑 녹음기라니~ 탐정답긴 한데, 내 목소리가 그렇게 듣고 싶었으면 그냥 달라고 하지 그랬어?"
-      },
-      {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "blush",
         "oma": "grin",
-        "text": "그, 그런 목적이 아니라…… 네 거짓말의 모순을 찾으려고 했을 뿐이야!"
+        "text": "짜잔~ 랜덤박스에서 나온 건데, 사이하라쨩이라면 잘 어울릴 것 같아서! 나중에 입어볼래?",
+        "choices": [
+          {
+            "label": "토끼 귀 머리띠만 씌워주고 귀엽다고 칭찬한다",
+            "eff": {
+              "affection": 2,
+              "confusion": 2,
+              "suspicion": -1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "blush",
+                "oma": "blush",
+                "text": "……진짜 잠깐만이야. 그렇게 웃으면서 귀엽다고 하지 마……."
+              }
+            ]
+          },
+          {
+            "label": "“안 입으면 오늘 저녁은 없어~”라며 장난스럽게 협박한다",
+            "eff": {
+              "obsession": 2,
+              "suspicion": 1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "wary",
+                "oma": "grin",
+                "text": "……치사하게 먹는 걸로 협박하지 마, 오마 군!"
+              }
+            ]
+          }
+        ]
       }
     ],
-    "pendingNextDay": false,
+    "pendingNextDay": true,
     "endingId": null,
     "epilogueQueue": []
   },
