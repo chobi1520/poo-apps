@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:33:38",
+  "updatedAt": "2026. 12. 10. 오전 2:33:44",
   "autoSave": {
     "screen": "play",
     "day": 8,
@@ -8,7 +8,7 @@
       "obsession": 20,
       "affection": 20,
       "confusion": 20,
-      "suspicion": 20
+      "suspicion": 19
     },
     "counts": {
       "lie": 6,
@@ -23,58 +23,16 @@
       "d6": true,
       "d8": true
     },
-    "shuichiExpr": "confused",
+    "shuichiExpr": "blush",
     "omaExpr": "blush",
     "currentSceneId": "ev_d8",
     "queue": [
       {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "confused",
-        "oma": "blush",
-        "text": "12월 21일, 동짓날의 긴 밤. 잠든 척하던 사이하라쨩이 어둠 속에서 조심스럽게 나를 불렀다."
-      },
-      {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
+        "speaker": "오마 코키치",
+        "type": "oma",
         "shuichi": "blush",
         "oma": "blush",
-        "text": "……오마군. 아직 안 자고 있지? ……추워서 그래. 잠깐만, 옆에 있어 주면 안 될까.",
-        "choices": [
-          {
-            "label": "이불 속으로 들어가 등을 토닥이며 품에 안아준다",
-            "eff": {
-              "affection": 3,
-              "suspicion": -1
-            },
-            "next": [
-              {
-                "speaker": "오마 코키치",
-                "type": "oma",
-                "shuichi": "blush",
-                "oma": "blush",
-                "text": "니시시… 내 품에 안기는 건 사이하라쨩으로서 패배가 아니니까, 푹 자."
-              }
-            ]
-          },
-          {
-            "label": "“대신 내일 하루 종일 내 말 다 들어줘야 해~”라며 조건을 건다",
-            "eff": {
-              "obsession": 2,
-              "confusion": 2,
-              "suspicion": 1
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "blush",
-                "oma": "grin",
-                "text": "……알았어. 그러니까 지금은 옆에 있어 줘."
-              }
-            ]
-          }
-        ]
+        "text": "니시시… 내 품에 안기는 건 사이하라쨩으로서 패배가 아니니까, 푹 자."
       }
     ],
     "pendingNextDay": true,
