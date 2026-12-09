@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:11:42",
+  "updatedAt": "2026. 12. 9. 오후 11:18:25",
   "autoSave": {
     "screen": "play",
     "day": 1,
@@ -21,8 +21,7 @@
       "day2NightDone": false,
       "day3NightDone": false,
       "day4NightDone": false,
-      "day5NightDone": false,
-      "hairpinFound": false
+      "day5NightDone": false
     },
     "shuichiExpr": "wary",
     "omaExpr": "grin",
