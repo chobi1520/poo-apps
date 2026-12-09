@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:17:22",
+  "updatedAt": "2026. 12. 10. 오전 2:17:26",
   "autoSave": {
     "screen": "play",
     "day": 7,
-    "ap": 1,
+    "ap": 0,
     "stats": {
       "obsession": 20,
-      "affection": 14,
+      "affection": 15,
       "confusion": 20,
-      "suspicion": 9
+      "suspicion": 8
     },
     "counts": {
       "lie": 12,
       "care": 1,
       "talk": 4,
-      "inspect": 3,
+      "inspect": 4,
       "intimate": 0
     },
     "flags": {
@@ -22,26 +22,26 @@
       "d4": true,
       "d6": true
     },
-    "shuichiExpr": "wary",
-    "omaExpr": "serious",
-    "currentSceneId": "insp_9",
+    "shuichiExpr": "confused",
+    "omaExpr": "grin",
+    "currentSceneId": "insp_4",
     "queue": [
-      {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "wary",
-        "oma": "serious",
-        "text": "환풍구 그릴을 살피던 사이하라가 멈칫했다. 안쪽은 막혀 있었지만, 누군가 일부러 닦아둔 듯 깨끗했다."
-      },
       {
         "speaker": "오마 코키치",
         "type": "oma",
-        "shuichi": "wary",
+        "shuichi": "confused",
         "oma": "grin",
-        "text": "먼지라도 마시면 사이하라쨩 목 아프잖아~ 청소까지 해주는 상냥한 나한테 감사해야지? 니시시!"
+        "text": "흠~ 수갑 길이가 딱 좋네. 침대까지 닿으니까 내 전용 죽부인 역할도 완벽하고! 내 죽부인은 171cm여야 하니까 말야~"
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "blush",
+        "oma": "grin",
+        "text": "엄청 구체적인 수치네…… 아니, 그걸 왜 당연하다는 듯이 말하는 거야!"
       }
     ],
-    "pendingNextDay": false,
+    "pendingNextDay": true,
     "endingId": null,
     "epilogueQueue": []
   },
@@ -119,6 +119,7 @@
     "talk_8",
     "insp_8",
     "ev_d6",
-    "insp_7"
+    "insp_7",
+    "insp_9"
   ]
 }
