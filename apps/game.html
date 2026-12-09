@@ -186,7 +186,7 @@
     }
 
     .char-card.dim {
-      opacity: 0.52;
+      opacity: 0.48;
       transform: scale(0.95);
     }
 
@@ -196,10 +196,10 @@
     }
 
     .sprite-box {
-      width: 196px;
-      height: 196px;
+      width: 210px;
+      height: 210px;
       border: 2px solid #353b52;
-      background: #0b0c11;
+      background: #0a0b10;
       border-radius: 10px;
       display: flex;
       align-items: center;
@@ -224,19 +224,38 @@
       inset: 0;
       background: repeating-linear-gradient(
         to bottom,
-        rgba(255, 255, 255, 0.025) 0px,
-        rgba(255, 255, 255, 0.025) 1px,
+        rgba(255, 255, 255, 0.03) 0px,
+        rgba(255, 255, 255, 0.03) 1px,
         transparent 1px,
         transparent 3px
       );
       pointer-events: none;
     }
 
-    .sprite-canvas {
-      width: 192px;
-      height: 192px;
+    .pixel-sprite-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: bottom center;
       image-rendering: pixelated;
       image-rendering: crisp-edges;
+      display: block;
+    }
+
+    .empty-sprite-slot {
+      text-align: center;
+      padding: 16px 10px;
+      color: var(--sub);
+      font-size: 12px;
+      line-height: 1.5;
+      cursor: pointer;
+    }
+
+    .empty-sprite-slot strong {
+      display: block;
+      color: var(--text);
+      font-size: 13px;
+      margin-bottom: 4px;
     }
 
     .char-label {
@@ -448,7 +467,7 @@
       margin-bottom: 10px;
     }
 
-    .ending-list, .slot-list {
+    .ending-list, .slot-list, .sprite-editor-list {
       margin-top: 14px;
       display: flex;
       flex-direction: column;
@@ -456,15 +475,54 @@
       text-align: left;
     }
 
-    .ending-card, .slot-card {
+    .ending-card, .slot-card, .sprite-row {
       background: var(--panel-soft);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 11px 12px;
+      padding: 10px 12px;
       font-size: 13px;
     }
 
     .ending-card.locked { opacity: 0.55; }
+
+    .sprite-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sprite-mini-preview {
+      width: 56px;
+      height: 56px;
+      border-radius: 8px;
+      background: #0a0b10;
+      border: 1px solid var(--border);
+      object-fit: contain;
+      image-rendering: pixelated;
+      flex-shrink: 0;
+    }
+
+    .setting-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #10121a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+
+    .setting-bar select {
+      background: var(--panel-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 6px;
+      font-family: inherit;
+      font-size: 12px;
+    }
 
     /* 모달 */
     .modal-bg {
@@ -482,8 +540,8 @@
 
     .modal-box {
       width: 100%;
-      max-width: 470px;
-      max-height: 86vh;
+      max-width: 500px;
+      max-height: 88vh;
       overflow-y: auto;
       background: var(--panel);
       border: 1px solid var(--border);
@@ -493,29 +551,8 @@
 
     .modal-box h3 { font-size: 15.5px; margin-bottom: 8px; }
 
-    .url-input {
-      width: 100%;
-      background: #0d0e14;
-      color: var(--mint);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-family: monospace;
-      font-size: 12px;
-      margin-bottom: 8px;
-    }
-
-    .field-lbl {
-      display: block;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--sub);
-      margin: 6px 0 3px;
-    }
-
     @media (max-width: 520px) {
-      .sprite-box { width: 148px; height: 148px; }
-      .sprite-canvas { width: 144px; height: 144px; }
+      .sprite-box { width: 152px; height: 152px; }
       .duo-stage { gap: 10px; }
       .actions-wrap { grid-template-columns: 1fr; }
       .dialogue-text { font-size: 14.5px; }
@@ -531,16 +568,18 @@
 
   <script>
     /* =======================================================
-       GitHub 저장소 직접 저장 (Auto-Save + 3개 수동 슬롯)
+       GitHub 저장소 직접 저장 (세이브 + 흑백 도트 스프라이트)
        ======================================================= */
     const HUB_TOKEN_KEY = 'gh_app_studio_pat_v1';
     const REPO_SAVE_PATH = 'saves/oma-shuichi-save.json';
+    const REPO_SPRITE_PATH = 'saves/oma-shuichi-sprites.json';
 
     let ghToken = localStorage.getItem(HUB_TOKEN_KEY) || '';
     let ghOwner = '';
     let ghRepo = detectRepoName();
     let ghSaveSha = null;
-    let syncState = 'idle'; // idle | loading | saving | synced | error
+    let ghSpriteSha = null;
+    let syncState = 'idle';
     let syncMessage = 'GitHub 확인 중';
     let saveInProgress = false;
     let saveQueued = false;
@@ -551,6 +590,25 @@
       slots: { '1': null, '2': null, '3': null },
       endings: []
     };
+
+    // 흑백 도트로 변환된 스프라이트 DataURL 저장소
+    let pixelSprites = {
+      pixelSize: 96, // 64 | 96 | 128
+      images: {}     // key: shuichi_wary, shuichi_confused, ..., oma_grin, ...
+    };
+
+    const SPRITE_SLOTS = [
+      { key: 'shuichi_wary',     char: '사이하라', label: '기본 / 경계 (wary)' },
+      { key: 'shuichi_confused', char: '사이하라', label: '혼란 / 동요 (confused)' },
+      { key: 'shuichi_blush',    char: '사이하라', label: '홍조 / 끌림 (blush)' },
+      { key: 'shuichi_intimate', char: '사이하라', label: '19+ 밀착 (intimate)' },
+      { key: 'shuichi_broken',   char: '사이하라', label: '이성 붕괴 (broken)' },
+      { key: 'oma_grin',         char: '오마',     label: '니시시 기본 (grin)' },
+      { key: 'oma_serious',      char: '오마',     label: '서늘함 / 진지 (serious)' },
+      { key: 'oma_cry',          char: '오마',     label: '거짓 울음 (cry)' },
+      { key: 'oma_blush',        char: '오마',     label: '장난 / 홍조 (blush)' },
+      { key: 'oma_intimate',     char: '오마',     label: '19+ 밀착 (intimate)' }
+    ];
 
     function detectRepoName() {
       const host = window.location.hostname;
@@ -613,6 +671,7 @@
         ghOwner = user.login;
         if (!ghRepo) ghRepo = `${ghOwner}.github.io`;
 
+        // 1) 세이브 파일 로드
         try {
           const file = await ghFetch(`https://api.github.com/repos/${ghOwner}/${ghRepo}/contents/${REPO_SAVE_PATH}`);
           ghSaveSha = file.sha;
@@ -623,13 +682,27 @@
             slots: { '1': null, '2': null, '3': null, ...(parsed.slots || {}) },
             endings: Array.isArray(parsed.endings) ? parsed.endings : []
           };
-          setSyncStatus('synced', '● GitHub 동기화됨');
-        } catch (e) {
-          // 아직 세이브 파일이 없는 경우 (정상)
+        } catch {
           ghSaveSha = null;
-          setSyncStatus('synced', '● GitHub 준비됨');
         }
-      } catch (e) {
+
+        // 2) 흑백 도트 스프라이트 파일 로드
+        try {
+          const spFile = await ghFetch(`https://api.github.com/repos/${ghOwner}/${ghRepo}/contents/${REPO_SPRITE_PATH}`);
+          ghSpriteSha = spFile.sha;
+          const spParsed = JSON.parse(base64ToUtf8(spFile.content));
+          if (spParsed && spParsed.images) {
+            pixelSprites = {
+              pixelSize: spParsed.pixelSize || 96,
+              images: spParsed.images || {}
+            };
+          }
+        } catch {
+          ghSpriteSha = null;
+        }
+
+        setSyncStatus('synced', '● GitHub 동기화됨');
+      } catch {
         setSyncStatus('error', '⚠️ GitHub 연결 실패');
       }
       render();
@@ -640,95 +713,237 @@
         setSyncStatus('error', '⚠️ GitHub 미연결');
         return false;
       }
-      if (saveInProgress) {
-        saveQueued = true;
-        return true;
-      }
+      if (saveInProgress) { saveQueued = true; return true; }
       saveInProgress = true;
       setSyncStatus('saving', '↻ GitHub 저장 중...');
 
       try {
         cloudData.updatedAt = new Date().toLocaleString('ko-KR');
-        const payloadContent = utf8ToBase64(JSON.stringify(cloudData, null, 2));
-
-        // 최신 SHA 확인 (다른 기기에서 저장했을 경우 충돌 방지)
         try {
           const latest = await ghFetch(`https://api.github.com/repos/${ghOwner}/${ghRepo}/contents/${REPO_SAVE_PATH}`);
           ghSaveSha = latest.sha;
-        } catch {
-          ghSaveSha = null;
-        }
+        } catch { ghSaveSha = null; }
 
-        const body = { message: commitMsg, content: payloadContent };
+        const body = { message: commitMsg, content: utf8ToBase64(JSON.stringify(cloudData, null, 2)) };
         if (ghSaveSha) body.sha = ghSaveSha;
 
         const res = await ghFetch(`https://api.github.com/repos/${ghOwner}/${ghRepo}/contents/${REPO_SAVE_PATH}`, {
-          method: 'PUT',
-          body: JSON.stringify(body)
+          method: 'PUT', body: JSON.stringify(body)
         });
         ghSaveSha = res.content.sha;
         setSyncStatus('synced', '● GitHub 저장됨');
         return true;
-      } catch (err) {
+      } catch {
         setSyncStatus('error', '⚠️ 저장 실패');
         return false;
       } finally {
         saveInProgress = false;
-        if (saveQueued) {
-          saveQueued = false;
-          commitCloudData('Auto-save queued update');
-        }
+        if (saveQueued) { saveQueued = false; commitCloudData('Auto-save queued update'); }
       }
     }
 
-    function autoSaveToGithub() {
-      if (state.screen === 'play') {
-        cloudData.autoSave = JSON.parse(JSON.stringify(state));
-        commitCloudData(`Auto-save Day ${state.day}`);
+    async function commitSpritesToGithub() {
+      if (!ghToken || !ghOwner || !ghRepo) {
+        alert('GitHub에 연결되어 있지 않습니다. 푸딩허브에서 먼저 로그인해 주세요.');
+        return false;
+      }
+      setSyncStatus('saving', '↻ 도트 이미지 저장 중...');
+      try {
+        try {
+          const latest = await ghFetch(`https://api.github.com/repos/${ghOwner}/${ghRepo}/contents/${REPO_SPRITE_PATH}`);
+          ghSpriteSha = latest.sha;
+        } catch { ghSpriteSha = null; }
+
+        const body = {
+          message: 'Update monochrome pixel sprites',
+          content: utf8ToBase64(JSON.stringify(pixelSprites))
+        };
+        if (ghSpriteSha) body.sha = ghSpriteSha;
+
+        const res = await ghFetch(`https://api.github.com/repos/${ghOwner}/${ghRepo}/contents/${REPO_SPRITE_PATH}`, {
+          method: 'PUT', body: JSON.stringify(body)
+        });
+        ghSpriteSha = res.content.sha;
+        setSyncStatus('synced', '● 도트 저장 완료');
+        return true;
+      } catch (e) {
+        setSyncStatus('error', '⚠️ 도트 저장 실패');
+        alert('도트 이미지 저장에 실패했습니다.');
+        return false;
       }
     }
 
-    async function saveToSlot(slotNum) {
-      if (state.screen !== 'play') {
-        alert('플레이 중에만 슬롯에 저장할 수 있습니다.');
-        return;
-      }
-      const timeIdx = Math.min(2, Math.max(0, 3 - state.ap));
-      const label = `DAY ${state.day} · ${TIME_LABELS[timeIdx]}`;
-      cloudData.slots[String(slotNum)] = {
-        savedAt: new Date().toLocaleString('ko-KR'),
-        label,
-        state: JSON.parse(JSON.stringify(state))
+    /* =======================================================
+       이미지 -> 흑백 도트(Bayer 4x4 디더링 + 4단계 명암) 변환 엔진
+       ======================================================= */
+    const BAYER_4X4 = [
+      [ 0,  8,  2, 10],
+      [12,  4, 14,  6],
+      [ 3, 11,  1,  9],
+      [15,  7, 13,  5]
+    ];
+
+    function convertFileToMonoPixelArt(file, targetSize, callback) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          // 상반신/얼굴이 잘 보이도록 정사각형 비율로 크롭 (윗부분 우선)
+          const canvas = document.createElement('canvas');
+          canvas.width = targetSize;
+          canvas.height = targetSize;
+          const ctx = canvas.getContext('2d');
+          ctx.imageSmoothingEnabled = true;
+
+          const scale = Math.max(targetSize / img.width, targetSize / img.height);
+          const drawW = img.width * scale;
+          const drawH = img.height * scale;
+          const offsetX = (targetSize - drawW) / 2;
+          const offsetY = 0; // 위키 스탠딩은 얼굴이 상단에 있으므로 top 정렬
+
+          ctx.clearRect(0, 0, targetSize, targetSize);
+          ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+
+          const imgData = ctx.getImageData(0, 0, targetSize, targetSize);
+          const d = imgData.data;
+
+          // 4단계 흑백 팔레트 (토끼아저씨 감금생활 스타일)
+          const palette = [18, 86, 174, 242];
+
+          for (let y = 0; y < targetSize; y++) {
+            for (let x = 0; x < targetSize; x++) {
+              const i = (y * targetSize + x) * 4;
+              const a = d[i + 3];
+              if (a < 80) {
+                d[i + 3] = 0; // 투명 배경 유지
+                continue;
+              }
+              // 흑백 휘도 계산 + 대비 강화
+              let gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+              gray = (gray - 128) * 1.25 + 128;
+
+              // Bayer 4x4 디더링 적용
+              const threshold = (BAYER_4X4[y % 4][x % 4] / 16 - 0.5) * 48;
+              const val = Math.max(0, Math.min(255, gray + threshold));
+
+              // 가장 가까운 4단계 흑백 톤 매핑
+              const idx = Math.min(3, Math.floor((val / 256) * 4));
+              const c = palette[idx];
+              d[i] = c;
+              d[i + 1] = c;
+              d[i + 2] = c;
+              d[i + 3] = 255;
+            }
+          }
+
+          ctx.putImageData(imgData, 0, 0);
+          callback(canvas.toDataURL('image/png'));
+        };
+        img.src = e.target.result;
       };
-      const ok = await commitCloudData(`Manual save slot ${slotNum} (${label})`);
+      reader.readAsDataURL(file);
+    }
+
+    function handleSpriteUpload(slotKey, event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      convertFileToMonoPixelArt(file, pixelSprites.pixelSize || 96, (dataUrl) => {
+        pixelSprites.images[slotKey] = dataUrl;
+        openSpriteModal();
+        render();
+      });
+    }
+
+    function removeSpriteSlot(slotKey) {
+      delete pixelSprites.images[slotKey];
+      openSpriteModal();
+      render();
+    }
+
+    function changePixelResolution(val) {
+      pixelSprites.pixelSize = Number(val) || 96;
+    }
+
+    async function saveSpritesAndClose() {
+      const ok = await commitSpritesToGithub();
       if (ok) {
-        openSaveModal();
-      } else {
-        alert('GitHub 저장에 실패했습니다. 푸딩허브 로그인 상태를 확인해 주세요.');
+        closeModal();
+        render();
       }
     }
 
-    function loadFromSlot(slotNum) {
-      const slot = cloudData.slots[String(slotNum)];
-      if (!slot || !slot.state) return;
-      state = JSON.parse(JSON.stringify(slot.state));
-      closeModal();
-      render();
+    function getSpriteSrc(charKey, expr) {
+      const imgs = pixelSprites.images || {};
+      if (imgs[`${charKey}_${expr}`]) return imgs[`${charKey}_${expr}`];
+      // 해당 표정이 없으면 같은 캐릭터의 기본 이미지 사용
+      const fallback = charKey === 'shuichi' ? imgs['shuichi_wary'] : imgs['oma_grin'];
+      if (fallback) return fallback;
+      // 아무거나 등록된 첫 이미지
+      const anyKey = Object.keys(imgs).find(k => k.startsWith(`${charKey}_`));
+      return anyKey ? imgs[anyKey] : '';
     }
 
-    function loadAutoSave() {
-      if (!cloudData.autoSave) return;
-      state = JSON.parse(JSON.stringify(cloudData.autoSave));
-      closeModal();
-      render();
-    }
-
-    function unlockEnding(id) {
-      if (!cloudData.endings.includes(id)) {
-        cloudData.endings.push(id);
+    function renderSpriteBox(charKey, expr, charName) {
+      const src = getSpriteSrc(charKey, expr);
+      if (src) {
+        return `<img class="pixel-sprite-img" src="${src}" alt="${charName}" />`;
       }
-      cloudData.autoSave = null;
-      commitCloudData(`Unlock ending: ${id}`);
+      return `
+        <div class="empty-sprite-slot" onclick="openSpriteModal()">
+          <strong>${charName}</strong>
+          위키 PNG 이미지를 넣으면<br/>자동으로 흑백 도트 변환!
+        </div>
+      `;
+    }
+
+    function openSpriteModal() {
+      const box = document.getElementById('modalContent');
+      box.innerHTML = `
+        <h3>🖼️ 공식 이미지 → 흑백 도트 변환기</h3>
+        <p style="font-size:12px; color:#a0a8c0; margin-bottom:10px;">
+          위키에서 저장한 사이하라·오마 PNG 파일을 선택하면 <strong>원본 그대로 흑백 도트</strong>로 자동 변환되어 GitHub 저장소에 저장됩니다. (기본 1장만 넣어도 모든 표정에 적용 가능)
+        </p>
+
+        <div class="setting-bar">
+          <label>도트 해상도:
+            <select onchange="changePixelResolution(this.value)">
+              <option value="64" ${pixelSprites.pixelSize === 64 ? 'selected' : ''}>64px (거친 레트로 도트)</option>
+              <option value="96" ${pixelSprites.pixelSize === 96 ? 'selected' : ''}>96px (추천 · 선명한 흑백 도트)</option>
+              <option value="128" ${pixelSprites.pixelSize === 128 ? 'selected' : ''}>128px (고해상도 도트)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="sprite-editor-list">
+          ${SPRITE_SLOTS.map(slot => {
+            const cur = pixelSprites.images[slot.key] || '';
+            return `
+              <div class="sprite-row">
+                ${cur
+                  ? `<img class="sprite-mini-preview" src="${cur}" alt="${slot.label}" />`
+                  : `<div class="sprite-mini-preview" style="display:flex;align-items:center;justify-content:center;font-size:10px;color:#6c748c;">없음</div>`
+                }
+                <div style="flex:1; min-width:0;">
+                  <div style="font-weight:800; color:${slot.char === '오마' ? '#d3b5ff' : '#9ee3e6'}; font-size:12.5px;">
+                    [${slot.char}] ${slot.label}
+                  </div>
+                  <div style="display:flex; gap:6px; margin-top:6px; flex-wrap:wrap;">
+                    <label class="mini-btn" style="cursor:pointer;">
+                      📁 이미지 선택 (자동 도트화)
+                      <input type="file" accept="image/*" style="display:none;" onchange="handleSpriteUpload('${slot.key}', event)" />
+                    </label>
+                    ${cur ? `<button class="mini-btn pink" onclick="removeSpriteSlot('${slot.key}')">삭제</button>` : ''}
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <button class="primary-btn" style="margin-top:14px;" onclick="saveSpritesAndClose()">☁️ GitHub 저장소에 도트 저장</button>
+        <button class="secondary-btn" onclick="closeModal()">닫기</button>
+      `;
+      document.getElementById('modalBg').classList.add('open');
     }
 
     /* =======================================================
@@ -758,18 +973,12 @@
     const TIME_LABELS = ['아침', '저녁', '밤'];
 
     let state = {
-      screen: 'title', // title | play | ending | epilogue
+      screen: 'title',
       day: 1,
       ap: 3,
       stats: { obsession: 1, affection: 0, confusion: 1, suspicion: 2 },
       counts: { lie: 0, care: 0, talk: 0, inspect: 0, intimate: 0 },
-      flags: {
-        day2NightDone: false,
-        day3NightDone: false,
-        day4NightDone: false,
-        day5NightDone: false,
-        hairpinFound: false
-      },
+      flags: { day2NightDone: false, day3NightDone: false, day4NightDone: false, day5NightDone: false, hairpinFound: false },
       shuichiExpr: 'wary',
       omaExpr: 'grin',
       queue: [],
@@ -778,6 +987,47 @@
       epilogueQueue: []
     };
 
+    function autoSaveToGithub() {
+      if (state.screen === 'play') {
+        cloudData.autoSave = JSON.parse(JSON.stringify(state));
+        commitCloudData(`Auto-save Day ${state.day}`);
+      }
+    }
+
+    async function saveToSlot(slotNum) {
+      if (state.screen !== 'play') return;
+      const timeIdx = Math.min(2, Math.max(0, 3 - state.ap));
+      const label = `DAY ${state.day} · ${TIME_LABELS[timeIdx]}`;
+      cloudData.slots[String(slotNum)] = {
+        savedAt: new Date().toLocaleString('ko-KR'),
+        label,
+        state: JSON.parse(JSON.stringify(state))
+      };
+      const ok = await commitCloudData(`Manual save slot ${slotNum} (${label})`);
+      if (ok) openSaveModal();
+    }
+
+    function loadFromSlot(slotNum) {
+      const slot = cloudData.slots[String(slotNum)];
+      if (!slot || !slot.state) return;
+      state = JSON.parse(JSON.stringify(slot.state));
+      closeModal();
+      render();
+    }
+
+    function loadAutoSave() {
+      if (!cloudData.autoSave) return;
+      state = JSON.parse(JSON.stringify(cloudData.autoSave));
+      closeModal();
+      render();
+    }
+
+    function unlockEnding(id) {
+      if (!cloudData.endings.includes(id)) cloudData.endings.push(id);
+      cloudData.autoSave = null;
+      commitCloudData(`Unlock ending: ${id}`);
+    }
+
     function startNewGame() {
       state = {
         screen: 'play',
@@ -785,40 +1035,16 @@
         ap: 3,
         stats: { obsession: 1, affection: 0, confusion: 1, suspicion: 2 },
         counts: { lie: 0, care: 0, talk: 0, inspect: 0, intimate: 0 },
-        flags: {
-          day2NightDone: false,
-          day3NightDone: false,
-          day4NightDone: false,
-          day5NightDone: false,
-          hairpinFound: false
-        },
+        flags: { day2NightDone: false, day3NightDone: false, day4NightDone: false, day5NightDone: false, hairpinFound: false },
         shuichiExpr: 'wary',
         omaExpr: 'grin',
         queue: [
-          {
-            speaker: '지문', type: 'narr', shuichi: 'wary', oma: 'grin',
-            text: '창문 하나 없는 지하 아지트. 침대 기둥에 연결된 수갑이 짤랑거리는 소리가 정적을 갈랐다.\n그 쇳소리만 들어도 가슴이 간질거릴 만큼 기분이 좋았다.'
-          },
-          {
-            speaker: '오마 코키치', type: 'oma', shuichi: 'wary', oma: 'grin',
-            text: '니시시… 드디어 일어났네, 사이하라쨩?\n설마 초고교급 탐정님이 내 장난에 이렇게 허무하게 넘어올 줄은 몰랐는데 말야!'
-          },
-          {
-            speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'wary', oma: 'grin',
-            text: '……오마 군. 여긴 대체 어디야……?\n내 손목에 이걸 채워두고, 무슨 생각을 하는 거야…….'
-          },
-          {
-            speaker: '오마 코키치', type: 'oma', shuichi: 'confused', oma: 'blush',
-            text: '무슨 생각이라니, 너무해! 나는 그냥 사이하라쨩을 너무너무 좋아해서, 아무도 못 보게 나만 갖고 싶었을 뿐인데?\n……뭐, 거짓말이지만!'
-          },
-          {
-            speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'confused', oma: 'serious',
-            text: '……거짓말이라고 하기엔, 오마 군의 눈이 전혀 웃고 있지 않아.\n대체 뭘 하려는 거야……?'
-          },
-          {
-            speaker: '지문', type: 'narr', shuichi: 'wary', oma: 'serious',
-            text: '거짓말이 아니었다. 나는 이 탐정을 미치도록 사랑한다.\n앞으로 7일. 네가 나를 증오하는 척하면서 사실은 얼마나 흔들리고 있는지, 직접 증명해 보이겠어.'
-          }
+          { speaker: '지문', type: 'narr', shuichi: 'wary', oma: 'grin', text: '창문 하나 없는 지하 아지트. 침대 기둥에 연결된 수갑이 짤랑거리는 소리가 정적을 갈랐다.\n그 쇳소리만 들어도 가슴이 간질거릴 만큼 기분이 좋았다.' },
+          { speaker: '오마 코키치', type: 'oma', shuichi: 'wary', oma: 'grin', text: '니시시… 드디어 일어났네, 사이하라쨩?\n설마 초고교급 탐정님이 내 장난에 이렇게 허무하게 넘어올 줄은 몰랐는데 말야!' },
+          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'wary', oma: 'grin', text: '……오마 군. 여긴 대체 어디야……?\n내 손목에 이걸 채워두고, 무슨 생각을 하는 거야…….' },
+          { speaker: '오마 코키치', type: 'oma', shuichi: 'confused', oma: 'blush', text: '무슨 생각이라니, 너무해! 나는 그냥 사이하라쨩을 너무너무 좋아해서, 아무도 못 보게 나만 갖고 싶었을 뿐인데?\n……뭐, 거짓말이지만!' },
+          { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'confused', oma: 'serious', text: '……거짓말이라고 하기엔, 오마 군의 눈이 전혀 웃고 있지 않아.\n대체 뭘 하려는 거야……?' },
+          { speaker: '지문', type: 'narr', shuichi: 'wary', oma: 'serious', text: '거짓말이 아니었다. 나는 이 탐정을 미치도록 사랑한다.\n앞으로 7일. 네가 나를 증오하는 척하면서 사실은 얼마나 흔들리고 있는지, 직접 증명해 보이겠어.' }
         ],
         pendingNextDay: false,
         endingId: null,
@@ -925,7 +1151,6 @@
         }
       } else if (action === 'intimate') {
         s.obsession += 2; s.affection += 2; s.confusion += 2;
-
         if (idx === 1) {
           lines = [
             { speaker: '지문', type: 'narr', shuichi: 'blush', oma: 'grin', text: '침대 위로 올라가 사이하라의 턱을 가볍게 쥐었다. 체크무늬 스카프 끝이 그의 뺨을 스치자, 숨결이 눈에 띄게 가빠졌다.' },
@@ -967,7 +1192,6 @@
       state.queue = lines;
       state.shuichiExpr = lines[0].shuichi || state.shuichiExpr;
       state.omaExpr = lines[0].oma || state.omaExpr;
-
       if (state.ap <= 0) state.pendingNextDay = true;
       autoSaveToGithub();
       render();
@@ -1001,10 +1225,8 @@
 
       if (state.pendingNextDay) {
         state.pendingNextDay = false;
-
         if (state.day === 2 && !state.flags.day2NightDone) {
-          state.flags.day2NightDone = true;
-          state.stats.confusion += 1;
+          state.flags.day2NightDone = true; state.stats.confusion += 1;
           state.queue = [
             { speaker: '지문', type: 'narr', shuichi: 'confused', oma: 'serious', text: '2일차 밤. 조명이 꺼진 방 안에서 사이하라가 천장을 바라보며 중얼거렸다.' },
             { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'confused', oma: 'serious', text: '……이상해. 분명 납치당한 건데, 오마 군이 방을 나가면 오히려 불안해져.\n이건 그냥…… 닫힌 공간에 갇혀서 생기는 심리 현상일 뿐이야. 그럴 거야…….' },
@@ -1013,10 +1235,8 @@
           state.pendingNextDay = true; state.shuichiExpr = 'confused'; state.omaExpr = 'serious';
           autoSaveToGithub(); render(); return;
         }
-
         if (state.day === 3 && !state.flags.day3NightDone) {
-          state.flags.day3NightDone = true;
-          state.stats.confusion += 2; state.stats.affection += 2;
+          state.flags.day3NightDone = true; state.stats.confusion += 2; state.stats.affection += 2;
           state.queue = [
             { speaker: '지문', type: 'narr', shuichi: 'confused', oma: 'blush', text: '3일차의 깊은 밤. 정적이 내려앉은 아지트에서, 잠든 척하던 사이하라가 조심스럽게 나를 불렀다.' },
             { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush', text: '……오마 군. 아직 안 자고 있지?\n……추워서 그래. 잠깐만, 옆에 있어 주면 안 될까.' },
@@ -1026,10 +1246,8 @@
           state.pendingNextDay = true; state.shuichiExpr = 'confused'; state.omaExpr = 'blush';
           autoSaveToGithub(); render(); return;
         }
-
         if (state.day === 4 && !state.flags.day4NightDone) {
-          state.flags.day4NightDone = true;
-          state.stats.obsession += 1; state.stats.confusion += 1;
+          state.flags.day4NightDone = true; state.stats.obsession += 1; state.stats.confusion += 1;
           state.queue = [
             { speaker: '오마 코키치', type: 'oma', shuichi: 'confused', oma: 'serious', text: '사이하라쨩. 만약 내가 지금 “전부 장난이었어, 이제 나가도 돼”라고 하면…… 넌 웃으면서 나갈 거야?' },
             { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'serious', text: '……모르겠어. 처음엔 당장 나가고 싶었는데, 지금은……\n오마 군이 그런 말을 꺼내는 게 왜인지 조금 무서워.' },
@@ -1038,10 +1256,8 @@
           state.pendingNextDay = true; state.shuichiExpr = 'confused'; state.omaExpr = 'serious';
           autoSaveToGithub(); render(); return;
         }
-
         if (state.day === 5 && !state.flags.day5NightDone) {
-          state.flags.day5NightDone = true;
-          state.stats.obsession += 2; state.stats.affection += 2; state.stats.confusion += 2;
+          state.flags.day5NightDone = true; state.stats.obsession += 2; state.stats.affection += 2; state.stats.confusion += 2;
           state.queue = [
             { speaker: '지문', type: 'narr', shuichi: 'blush', oma: 'intimate', text: '<strong>[5일차 밤 · 특별 19세 이벤트]</strong>\n밤이 깊어지자, 먼저 내 소매를 붙잡아 당긴 것은 의외로 사이하라였다.' },
             { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'intimate', text: '오마 군…… 가지 마.\n나, 이제 네가 무슨 거짓말을 해도 상관없을 것 같아…… 그냥, 지금처럼 만져줘.' },
@@ -1052,40 +1268,24 @@
           state.pendingNextDay = true; state.shuichiExpr = 'intimate'; state.omaExpr = 'intimate';
           autoSaveToGithub(); render(); return;
         }
+        if (state.day >= 7) { triggerEnding(); return; }
 
-        if (state.day >= 7) {
-          triggerEnding();
-          return;
-        }
-
-        state.day += 1;
-        state.ap = 3;
+        state.day += 1; state.ap = 3;
         state.shuichiExpr = state.stats.affection >= 5 ? 'blush' : (state.stats.confusion >= 5 ? 'confused' : 'wary');
         state.omaExpr = 'grin';
         state.queue = [
-          {
-            speaker: '지문', type: 'narr', shuichi: state.shuichiExpr, oma: 'grin',
-            text: `${state.day}일차 아침이 밝았다.\n창문 없는 비밀 아지트 안, 침대 위 사이하라의 눈빛은 어제보다 한층 더 내 쪽으로 기울어 있었다.`
-          }
+          { speaker: '지문', type: 'narr', shuichi: state.shuichiExpr, oma: 'grin', text: `${state.day}일차 아침이 밝았다.\n창문 없는 비밀 아지트 안, 침대 위 사이하라의 눈빛은 어제보다 한층 더 내 쪽으로 기울어 있었다.` }
         ];
         autoSaveToGithub();
       }
-
       render();
     }
 
     function triggerEnding() {
       const { obsession, affection, confusion, suspicion } = state.stats;
       let eid = 'true';
-
-      if (suspicion >= 5 && affection < 6) {
-        eid = 'reverse';
-      } else if (obsession >= affection + 2 || (confusion >= 9 && affection < 7)) {
-        eid = 'obsession';
-      } else {
-        eid = 'true';
-      }
-
+      if (suspicion >= 5 && affection < 6) eid = 'reverse';
+      else if (obsession >= affection + 2 || (confusion >= 9 && affection < 7)) eid = 'obsession';
       state.screen = 'ending';
       state.endingId = eid;
       unlockEnding(eid);
@@ -1178,272 +1378,6 @@
       render();
     }
 
-    /* =======================================================
-       Danganronpa V3 위키 스프라이트 기반 64x64 도트 렌더러
-       (상황별 자세 + 표정 분기)
-       ======================================================= */
-    function drawShuichi(canvas, expr) {
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      ctx.imageSmoothingEnabled = false;
-      ctx.clearRect(0, 0, 64, 64);
-      const px = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
-
-      // 배경
-      px(0, 0, 64, 64, '#0c0d14');
-      px(2, 2, 60, 60, '#131724');
-
-      // 몸통 위치 오프셋 (broken일 때 축 처진 자세)
-      const dy = expr === 'broken' ? 2 : 0;
-
-      // 감색 핀스트라이프 교복(가쿠란) & 어깨
-      px(12, 44 + dy, 40, 20, '#192036');
-      for (let x = 15; x < 50; x += 5) px(x, 45 + dy, 1, 19, '#2a3557'); // 핀스트라이프
-      // 어깨 음영
-      px(12, 44 + dy, 4, 20, '#121728');
-      px(48, 44 + dy, 4, 20, '#121728');
-
-      // 칼라 & 셔츠
-      px(24, 41 + dy, 16, 23, '#e8ebf5');
-      px(22, 42 + dy, 4, 8, '#13182b');
-      px(38, 42 + dy, 4, 8, '#13182b');
-      // 목
-      px(27, 37 + dy, 10, 7, '#dbdfe9');
-      px(27, 37 + dy, 10, 2, '#b0b7ca');
-
-      if (expr === 'intimate') {
-        // 셔츠 단추가 풀려 쇄골과 붉은 키스마크가 드러남
-        px(24, 43 + dy, 16, 13, '#dbdfe9');
-        px(26, 46 + dy, 12, 1, '#c3c8d6'); // 쇄골 라인
-        px(31, 47 + dy, 4, 2, '#d94c6a'); // 키스마크 1
-        px(27, 50 + dy, 3, 2, '#c23b5c'); // 키스마크 2
-        // 수갑 채워진 손목이 올라온 포즈
-        px(13, 47, 7, 10, '#dbdfe9');
-        px(12, 53, 9, 3, '#8e97ad'); // 금속 수갑
-        px(10, 56, 2, 3, '#6c748c'); // 쇠사슬
-        px(11, 59, 2, 3, '#8e97ad');
-      } else {
-        // 가쿠란 단추 & 지퍼
-        px(31, 46 + dy, 2, 18, '#192036');
-        px(31, 49 + dy, 2, 2, '#a8b3cf');
-        px(31, 55 + dy, 2, 2, '#a8b3cf');
-      }
-
-      // 뒷머리 (짙은 남색)
-      px(16, 13 + dy, 32, 27, '#192035');
-      px(14, 19 + dy, 36, 18, '#192035');
-
-      // 얼굴 윤곽
-      px(21, 18 + dy, 22, 20, '#eff1f8');
-      px(23, 38 + dy, 18, 2, '#eff1f8');
-      // 귀
-      px(20, 25 + dy, 1, 5, '#dbdfe9');
-      px(43, 25 + dy, 1, 5, '#dbdfe9');
-
-      // 앞머리 + 사이하라 특유의 굽은 아호게(더듬이)
-      px(18, 10 + dy, 28, 10, '#222b45');
-      px(19, 18 + dy, 7, 7, '#222b45');
-      px(38, 18 + dy, 7, 6, '#222b45');
-      px(26, 18 + dy, 6, 5, '#222b45');
-      px(32, 18 + dy, 5, 4, '#222b45');
-      // 아호게
-      px(32, 6 + dy, 3, 4, '#222b45');
-      px(35, 5 + dy, 4, 2, '#222b45');
-      px(39, 6 + dy, 2, 2, '#222b45');
-
-      // 눈 (금회색 홍채 + 아래 속눈썹)
-      const drawEyes = (shiftX = 0, wet = false, dead = false) => {
-        px(23 + shiftX, 27 + dy, 5, 4, '#151926');
-        px(36 + shiftX, 27 + dy, 5, 4, '#151926');
-        // 아래 속눈썹 디테일
-        px(22 + shiftX, 31 + dy, 1, 1, '#151926');
-        px(41 + shiftX, 31 + dy, 1, 1, '#151926');
-        if (!dead) {
-          px(24 + shiftX, 28 + dy, 3, 3, '#c2bc8f');
-          px(37 + shiftX, 28 + dy, 3, 3, '#c2bc8f');
-          px(24 + shiftX, 27 + dy, 1, 1, '#ffffff');
-          px(37 + shiftX, 27 + dy, 1, 1, '#ffffff');
-          if (wet) {
-            px(26 + shiftX, 30 + dy, 1, 1, '#ffffff');
-            px(39 + shiftX, 30 + dy, 1, 1, '#ffffff');
-          }
-        }
-      };
-
-      if (expr === 'wary') {
-        // 턱에 손을 댄 탐정 특유의 경계/추리 포즈
-        px(22, 24, 6, 1, '#192035');
-        px(36, 24, 6, 1, '#192035');
-        drawEyes(0, false, false);
-        px(29, 34, 6, 1, '#586078');
-        // 턱에 댄 오른손
-        px(34, 38, 6, 5, '#eff1f8');
-        px(34, 38, 6, 1, '#c3c8d6');
-        px(36, 43, 6, 10, '#192036');
-      } else if (expr === 'confused') {
-        // 뺨 옆으로 손을 들어 당황/방어하는 포즈 + 식은땀
-        px(22, 25, 5, 1, '#192035');
-        px(37, 25, 5, 1, '#192035');
-        drawEyes(-1, false, false);
-        px(30, 34, 4, 2, '#586078');
-        px(41, 22, 2, 4, '#85CED1'); // 식은땀
-        // 방어하듯 올린 손
-        px(14, 35, 6, 7, '#eff1f8');
-        px(13, 42, 8, 12, '#192036');
-      } else if (expr === 'blush') {
-        // 시선을 피하며 옷깃을 쥔 수줍음 포즈
-        px(22, 25, 5, 1, '#192035');
-        px(37, 25, 5, 1, '#192035');
-        drawEyes(-1, true, false);
-        px(22, 32, 5, 2, '#e6839e');
-        px(37, 32, 5, 2, '#e6839e');
-        px(30, 35, 4, 1, '#a35268');
-        // 옷깃을 쥔 손
-        px(25, 43, 6, 5, '#eff1f8');
-      } else if (expr === 'intimate') {
-        px(22, 26, 5, 1, '#192035');
-        px(37, 26, 5, 1, '#192035');
-        drawEyes(0, true, false);
-        px(21, 32, 6, 2, '#d94c6a');
-        px(37, 32, 6, 2, '#d94c6a');
-        px(29, 34, 6, 3, '#a83453');
-        px(42, 23, 2, 4, '#85CED1');
-      } else if (expr === 'broken') {
-        px(21, 23 + dy, 22, 8, 'rgba(12,14,22,0.58)');
-        drawEyes(0, false, true);
-        px(30, 35 + dy, 4, 1, '#586078');
-      }
-    }
-
-    function drawOma(canvas, expr) {
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      ctx.imageSmoothingEnabled = false;
-      ctx.clearRect(0, 0, 64, 64);
-      const px = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
-
-      // 배경
-      px(0, 0, 64, 64, '#0c0d14');
-      px(2, 2, 60, 60, '#181426');
-
-      // grin 포즈: 머리 뒤로 양팔을 올린 니시시 자세
-      if (expr === 'grin') {
-        px(7, 28, 7, 17, '#e8eaf2');
-        px(50, 28, 7, 17, '#e8eaf2');
-        px(9, 22, 6, 8, '#d4d7e6');
-        px(49, 22, 6, 8, '#d4d7e6');
-      }
-
-      // 하얀 구속복 스타일 교복 & 스트랩
-      px(14, 46, 36, 18, '#ebedf5');
-      px(19, 49, 26, 2, '#c8cce0');
-      px(25, 48, 3, 16, '#2f3447'); // 검은 지퍼/스트랩
-      px(36, 48, 3, 16, '#2f3447');
-      px(28, 54, 8, 3, '#9b72cf'); // 보라 버클
-      // 목
-      px(28, 38, 8, 7, '#e5e3ee');
-
-      // 흑백 체크무늬 스카프 (intimate일 때는 느슨하게 풀어짐)
-      const scarfY = expr === 'intimate' ? 44 : 41;
-      for (let y = scarfY; y < scarfY + 8; y += 2) {
-        for (let x = 18; x < 46; x += 2) {
-          const isBlack = ((x + y) / 2) % 2 === 0;
-          px(x, y, 2, 2, isBlack ? '#151720' : '#f4f5fa');
-        }
-      }
-
-      // 보라/흑발 삐죽삐죽 웨이브 뒷머리
-      px(14, 13, 36, 28, '#281d3d');
-      px(11, 21, 5, 14, '#281d3d');
-      px(48, 21, 5, 14, '#281d3d');
-      px(12, 33, 5, 7, '#422d66'); // 끝부분 보라 그라데이션
-      px(47, 33, 5, 7, '#422d66');
-
-      // 얼굴 (창백한 피부)
-      px(21, 18, 22, 20, '#f5f3fa');
-      px(23, 38, 18, 2, '#f5f3fa');
-
-      // 앞머리 (삐죽삐죽)
-      px(17, 10, 30, 9, '#31234a');
-      px(19, 7, 6, 4, '#31234a');
-      px(29, 6, 8, 4, '#31234a');
-      px(40, 8, 5, 4, '#31234a');
-      px(19, 18, 6, 7, '#31234a');
-      px(26, 18, 5, 5, '#31234a');
-      px(33, 18, 5, 6, '#31234a');
-      px(40, 18, 5, 5, '#31234a');
-
-      // 눈 (보라색 눈동자)
-      const drawOmaEyes = (dark = false, wide = false) => {
-        px(23, 26, 5, 5, '#1b1429');
-        px(36, 26, 5, 5, '#1b1429');
-        px(24, 27, 3, 3, dark ? '#563985' : '#9b72cf');
-        px(37, 27, 3, 3, dark ? '#563985' : '#9b72cf');
-        if (!dark) {
-          px(24, 27, 1, 1, '#ffffff');
-          px(37, 27, 1, 1, '#ffffff');
-        }
-        if (wide) {
-          px(26, 29, 1, 1, '#ffffff');
-          px(39, 29, 1, 1, '#ffffff');
-        }
-      };
-
-      if (expr === 'grin') {
-        px(23, 24, 5, 1, '#281d3d');
-        px(36, 24, 5, 1, '#281d3d');
-        drawOmaEyes(false, false);
-        // 니시시 이빨 드러낸 웃음
-        px(26, 33, 12, 3, '#ffffff');
-        px(26, 33, 12, 1, '#281d3d');
-        px(26, 36, 12, 1, '#281d3d');
-        px(30, 34, 1, 2, '#c8cce0');
-        px(34, 34, 1, 2, '#c8cce0');
-      } else if (expr === 'serious') {
-        // 이마에 짙은 그림자 + 서늘한 눈빛
-        px(21, 22, 22, 7, 'rgba(18,12,30,0.52)');
-        px(23, 24, 5, 1, '#1b1429');
-        px(36, 24, 5, 1, '#1b1429');
-        drawOmaEyes(true, false);
-        px(28, 35, 8, 1, '#3b2959');
-      } else if (expr === 'cry') {
-        // 거짓 울음 포즈 (양손을 얼굴 옆에 올림 + 파란 눈물)
-        px(23, 25, 5, 1, '#281d3d');
-        px(36, 25, 5, 1, '#281d3d');
-        drawOmaEyes(false, true);
-        px(23, 31, 3, 6, '#85CED1');
-        px(38, 31, 3, 6, '#85CED1');
-        px(28, 34, 8, 3, '#a83453');
-        // 얼굴 옆에 올린 양손
-        px(14, 31, 6, 7, '#f5f3fa');
-        px(44, 31, 6, 7, '#f5f3fa');
-      } else if (expr === 'blush') {
-        // 입술에 검지를 댄 '쉿' 장난 포즈
-        px(23, 24, 5, 1, '#281d3d');
-        px(36, 24, 5, 1, '#281d3d');
-        drawOmaEyes(false, true);
-        px(22, 32, 5, 2, '#e6839e');
-        px(37, 32, 5, 2, '#e6839e');
-        px(29, 34, 6, 2, '#9e5167');
-        // 입술 앞 검지손가락
-        px(31, 35, 3, 8, '#f5f3fa');
-        px(30, 42, 6, 5, '#f5f3fa');
-      } else if (expr === 'intimate') {
-        // 밀착 포즈 (앞으로 뻗은 손 + 붉어진 얼굴)
-        px(23, 25, 5, 1, '#281d3d');
-        px(36, 25, 5, 1, '#281d3d');
-        drawOmaEyes(false, true);
-        px(21, 32, 6, 2, '#d94c6a');
-        px(37, 32, 6, 2, '#d94c6a');
-        px(28, 34, 8, 3, '#a83453');
-        // 뻗어 나온 손
-        px(44, 42, 8, 6, '#f5f3fa');
-      }
-    }
-
-    /* =======================================================
-       모달 (GitHub 세이브 슬롯 / 엔딩 도감)
-       ======================================================= */
     function openSaveModal() {
       const box = document.getElementById('modalContent');
       const auto = cloudData.autoSave;
@@ -1522,9 +1456,6 @@
     function closeModal() { document.getElementById('modalBg').classList.remove('open'); }
     function goTitle() { state.screen = 'title'; render(); }
 
-    /* =======================================================
-       화면 렌더링
-       ======================================================= */
     function render() {
       const app = document.getElementById('app');
       const unlocked = cloudData.endings || [];
@@ -1538,9 +1469,10 @@
             <div style="margin-bottom:14px;">
               <span id="syncPill" class="sync-pill ${pillClass}">${syncMessage}</span>
             </div>
-            <p class="title-sub">플레이어: 오마 코키치  /  감금 대상: 사이하라 슈이치\n\n거짓말 속에 숨긴 진심, 깨닫지 못한 끌림.\n모든 진행과 세이브는 GitHub 저장소에 자동 동기화됩니다.</p>
+            <p class="title-sub">플레이어: 오마 코키치  /  감금 대상: 사이하라 슈이치\n\n공식 스프라이트를 흑백 도트로 자동 변환해 즐기는 심리전 감금 게임.\n모든 세이브와 도트 이미지는 GitHub 저장소에 동기화됩니다.</p>
             <button class="primary-btn" onclick="startNewGame()">처음부터 시작하기</button>
             ${cloudData.autoSave ? `<button class="secondary-btn" onclick="loadAutoSave()">⚡ 자동저장 이어서 하기 (DAY ${cloudData.autoSave.day})</button>` : ''}
+            <button class="secondary-btn" onclick="openSpriteModal()">🖼️ 도트 이미지 설정 (공식 PNG 변환)</button>
             <button class="secondary-btn" onclick="openSaveModal()">☁️ GitHub 세이브 슬롯 불러오기</button>
             <button class="secondary-btn" onclick="openEndingsModal()">📖 엔딩 도감 & 후일담 (${unlocked.length} / 3)</button>
           </div>
@@ -1556,11 +1488,11 @@
             <span class="r18-tag">19+</span>
             <div class="duo-stage">
               <div class="char-card active">
-                <div class="sprite-box oma-box"><canvas id="omaCanvas" class="sprite-canvas" width="64" height="64"></canvas></div>
+                <div class="sprite-box oma-box">${renderSpriteBox('oma', story.oma, '오마 코키치')}</div>
                 <span class="char-label">오마 코키치</span>
               </div>
               <div class="char-card active">
-                <div class="sprite-box shuichi-box"><canvas id="shuichiCanvas" class="sprite-canvas" width="64" height="64"></canvas></div>
+                <div class="sprite-box shuichi-box">${renderSpriteBox('shuichi', story.shuichi, '사이하라 슈이치')}</div>
                 <span class="char-label">사이하라 슈이치</span>
               </div>
             </div>
@@ -1577,8 +1509,6 @@
             <button class="secondary-btn" onclick="goTitle()">타이틀로</button>
           </div>
         `;
-        drawOma(document.getElementById('omaCanvas'), story.oma);
-        drawShuichi(document.getElementById('shuichiCanvas'), story.shuichi);
         return;
       }
 
@@ -1602,11 +1532,11 @@
             <span class="r18-tag">19+ EPILOGUE</span>
             <div class="duo-stage">
               <div class="char-card ${omaCardState}">
-                <div class="sprite-box oma-box"><canvas id="omaCanvas" class="sprite-canvas" width="64" height="64"></canvas></div>
+                <div class="sprite-box oma-box">${renderSpriteBox('oma', state.omaExpr, '오마 코키치')}</div>
                 <span class="char-label">오마 코키치</span>
               </div>
               <div class="char-card ${shuichiCardState}">
-                <div class="sprite-box shuichi-box"><canvas id="shuichiCanvas" class="sprite-canvas" width="64" height="64"></canvas></div>
+                <div class="sprite-box shuichi-box">${renderSpriteBox('shuichi', state.shuichiExpr, '사이하라 슈이치')}</div>
                 <span class="char-label">사이하라 슈이치</span>
               </div>
             </div>
@@ -1621,12 +1551,9 @@
             </button>
           </div>
         `;
-        drawOma(document.getElementById('omaCanvas'), state.omaExpr);
-        drawShuichi(document.getElementById('shuichiCanvas'), state.shuichiExpr);
         return;
       }
 
-      // 플레이 화면
       const timeIdx = Math.min(2, Math.max(0, 3 - state.ap));
       const timeLabel = state.ap > 0 ? TIME_LABELS[timeIdx] : '밤';
       const currentLine = state.queue[0];
@@ -1645,6 +1572,7 @@
             <span id="syncPill" class="sync-pill ${pillClass}">${syncMessage}</span>
           </div>
           <div class="top-actions">
+            <button class="mini-btn" onclick="openSpriteModal()">🖼️ 도트이미지</button>
             <button class="mini-btn" onclick="openSaveModal()">☁️ 세이브</button>
             <button class="mini-btn" onclick="openEndingsModal()">도감(${unlocked.length}/3)</button>
             <button class="mini-btn" onclick="goTitle()">타이틀</button>
@@ -1655,11 +1583,11 @@
           <span class="r18-tag">19+</span>
           <div class="duo-stage">
             <div class="char-card ${omaCardState}">
-              <div class="sprite-box oma-box"><canvas id="omaCanvas" class="sprite-canvas" width="64" height="64"></canvas></div>
+              <div class="sprite-box oma-box">${renderSpriteBox('oma', state.omaExpr, '오마 코키치')}</div>
               <span class="char-label">오마 코키치</span>
             </div>
             <div class="char-card ${shuichiCardState}">
-              <div class="sprite-box shuichi-box"><canvas id="shuichiCanvas" class="sprite-canvas" width="64" height="64"></canvas></div>
+              <div class="sprite-box shuichi-box">${renderSpriteBox('shuichi', state.shuichiExpr, '사이하라 슈이치')}</div>
               <span class="char-label">사이하라 슈이치</span>
             </div>
           </div>
@@ -1706,9 +1634,6 @@
           </div>
         ` : ''}
       `;
-
-      drawOma(document.getElementById('omaCanvas'), state.omaExpr);
-      drawShuichi(document.getElementById('shuichiCanvas'), state.shuichiExpr);
     }
 
     document.addEventListener('keydown', (e) => {
