@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:31:49",
+  "updatedAt": "2026. 12. 10. 오전 2:31:54",
   "autoSave": {
     "screen": "play",
     "day": 4,
-    "ap": 1,
+    "ap": 0,
     "stats": {
       "obsession": 14,
-      "affection": 11,
-      "confusion": 17,
-      "suspicion": 18
+      "affection": 13,
+      "confusion": 18,
+      "suspicion": 17
     },
     "counts": {
       "lie": 4,
-      "care": 5,
+      "care": 6,
       "talk": 2,
       "inspect": 0,
       "intimate": 0
@@ -20,33 +20,33 @@
     "flags": {
       "d2": true
     },
-    "shuichiExpr": "broken",
-    "omaExpr": "blush",
-    "currentSceneId": "care_4",
+    "shuichiExpr": "confused",
+    "omaExpr": "grin",
+    "currentSceneId": "care_6",
     "queue": [
       {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "broken",
-        "oma": "blush",
-        "text": "따뜻한 수프를 숟가락으로 떠 입가에 대주자, 사이하라쨩은 말없이 입을 벌려 받아먹었다."
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "confused",
+        "oma": "grin",
+        "text": "오늘은 직접 빚은 만둣국이야! 먹어봐, 사이하라쨩! 아, 물론 독은 안 넣었어~"
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "broken",
-        "oma": "blush",
-        "text": "……오마군이 먹여주니까 따뜻해. 내가 직접 먹는 것보다 훨씬……\n오늘도 잘 먹었으니까, 이따가 또 안아줄 거지?"
+        "shuichi": "confused",
+        "oma": "grin",
+        "text": "굳이 그런 말을 덧붙이니까 더 불안하잖아…… (한 숟가락 떠먹고 눈을 동그랗게 떴다.) ……맛있어. 오마군, 의외로 요리 잘하네."
       },
       {
         "speaker": "오마 코키치",
         "type": "oma",
-        "shuichi": "broken",
-        "oma": "grin",
-        "text": "니시시… 응, 물론이지! 착하게 다 먹었으니까 밤에 잔뜩 상을 줄게."
+        "shuichi": "blush",
+        "oma": "blush",
+        "text": "당연하지! 내 애정이 듬뿍 담겼으니까~ 앞으로도 매일 내가 해주는 밥만 먹고 살자?"
       }
     ],
-    "pendingNextDay": false,
+    "pendingNextDay": true,
     "endingId": null,
     "epilogueQueue": []
   },
