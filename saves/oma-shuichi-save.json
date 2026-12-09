@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:54:01",
+  "updatedAt": "2026. 12. 9. 오후 11:54:05",
   "autoSave": {
     "screen": "play",
     "day": 10,
-    "ap": 2,
+    "ap": 1,
     "stats": {
       "obsession": 20,
       "affection": 20,
@@ -12,7 +12,7 @@
     },
     "counts": {
       "lie": 7,
-      "care": 6,
+      "care": 7,
       "talk": 6,
       "inspect": 5,
       "intimate": 4
@@ -22,29 +22,29 @@
       "d8": true
     },
     "shuichiExpr": "broken",
-    "omaExpr": "serious",
-    "currentSceneId": "lie_5",
+    "omaExpr": "blush",
+    "currentSceneId": "care_4",
     "queue": [
       {
-        "speaker": "오마 코키치",
-        "type": "oma",
+        "speaker": "지문",
+        "type": "narr",
         "shuichi": "broken",
-        "oma": "serious",
-        "text": "사실 바깥은 벌써 12월 31일이 지났어. 눈이 너무 많이 와서 이 방 말고는 다 얼어붙었거든."
+        "oma": "blush",
+        "text": "따뜻한 수프를 숟가락으로 떠 입가에 대주자, 사이하라는 말없이 입을 벌려 받아먹었다."
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "broken",
-        "oma": "serious",
-        "text": "……그래? 그럼…… 오마 군이 나가면 위험하잖아.\n나가지 말고, 여기 내 옆에만 있어 줘……."
+        "oma": "blush",
+        "text": "……오마 군이 먹여주니까 따뜻해. 내가 직접 먹는 것보다 훨씬……\n오늘도 잘 먹었으니까, 이따가 또 안아줄 거지?"
       },
       {
-        "speaker": "지문",
-        "type": "narr",
+        "speaker": "오마 코키치",
+        "type": "oma",
         "shuichi": "broken",
         "oma": "grin",
-        "text": "예전 같았으면 코웃음 쳤을 엉터리 거짓말을, 탐정은 아무 의심 없이 받아들였다. 그 순종적인 눈빛에 등골이 오싹할 만큼 기분이 좋았다."
+        "text": "니시시… 응, 물론이지! 착하게 다 먹었으니까 밤에 잔뜩 상을 줄게."
       }
     ],
     "pendingNextDay": false,
