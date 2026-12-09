@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:24:20",
+  "updatedAt": "2026. 12. 10. 오전 2:24:28",
   "autoSave": {
     "screen": "play",
     "day": 16,
-    "ap": 1,
+    "ap": 0,
     "stats": {
       "obsession": 20,
       "affection": 20,
       "confusion": 20,
-      "suspicion": 8
+      "suspicion": 9
     },
     "counts": {
-      "lie": 18,
+      "lie": 19,
       "care": 2,
       "talk": 7,
       "inspect": 20,
@@ -29,17 +29,24 @@
     },
     "shuichiExpr": "wary",
     "omaExpr": "grin",
-    "currentSceneId": "talk_1",
+    "currentSceneId": "lie_11",
     "queue": [
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "wary",
+        "oma": "grin",
+        "text": "이 방 벽지는 특수 방음이라 소리를 질러도 밖엔 고양이 울음소리로 들려! 심지어 내 목소리 톤으로 변환돼서 나간다니까?"
+      },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "wary",
+        "shuichi": "confused",
         "oma": "grin",
-        "text": "……알았어. 그 말이 진짜든 거짓이든, 절대 네 뜻대로 무너지진 않을 거야."
+        "text": "……목소리 변환은 또 무슨 황당한 소리야. 그래도 방음이 꽤 잘 되는 건 사실이네……."
       }
     ],
-    "pendingNextDay": false,
+    "pendingNextDay": true,
     "endingId": null,
     "epilogueQueue": []
   },
