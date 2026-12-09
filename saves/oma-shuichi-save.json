@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:00:02",
+  "updatedAt": "2026. 12. 9. 오후 11:00:04",
   "autoSave": {
     "screen": "play",
-    "day": 3,
-    "ap": 0,
+    "day": 4,
+    "ap": 3,
     "stats": {
       "obsession": 12,
       "affection": 18,
@@ -24,39 +24,18 @@
       "day5NightDone": false,
       "hairpinFound": true
     },
-    "shuichiExpr": "confused",
-    "omaExpr": "blush",
+    "shuichiExpr": "blush",
+    "omaExpr": "grin",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "confused",
-        "oma": "blush",
-        "text": "3일차의 깊은 밤. 정적이 내려앉은 아지트에서, 잠든 척하던 사이하라가 조심스럽게 나를 불렀다."
-      },
-      {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
         "shuichi": "blush",
-        "oma": "blush",
-        "text": "……오마 군. 아직 안 자고 있지?\n……추워서 그래. 잠깐만, 옆에 있어 주면 안 될까."
-      },
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "blush",
-        "oma": "intimate",
-        "text": "니시시… 드디어 솔직하게 부탁할 줄도 아네, 사이하라쨩.\n이리 와. 내 품에 안기는 건 탐정으로서 패배가 아니니까."
-      },
-      {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "intimate",
-        "oma": "intimate",
-        "text": "어둠 속에서 그의 허리를 끌어당겨 이불 속으로 밀어 넣었다. 사이하라는 내 체크무늬 스카프에 뺨을 묻은 채, 한참 동안이나 거친 숨을 고르며 떨어지지 않았다."
+        "oma": "grin",
+        "text": "4일차 아침이 밝았다.\n창문 없는 비밀 아지트 안, 침대 위 사이하라의 눈빛은 어제보다 한층 더 내 쪽으로 기울어 있었다."
       }
     ],
-    "pendingNextDay": true,
+    "pendingNextDay": false,
     "endingId": null,
     "epilogueQueue": []
   },
