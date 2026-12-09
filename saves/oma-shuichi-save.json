@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:16:50",
+  "updatedAt": "2026. 12. 10. 오전 2:16:54",
   "autoSave": {
     "screen": "play",
     "day": 6,
-    "ap": 2,
+    "ap": 1,
     "stats": {
       "obsession": 20,
-      "affection": 10,
+      "affection": 12,
       "confusion": 20,
       "suspicion": 10
     },
     "counts": {
       "lie": 12,
       "care": 1,
-      "talk": 3,
+      "talk": 4,
       "inspect": 0,
       "intimate": 0
     },
@@ -21,23 +21,30 @@
       "d2": true,
       "d4": true
     },
-    "shuichiExpr": "blush",
-    "omaExpr": "blush",
-    "currentSceneId": "care_9",
+    "shuichiExpr": "confused",
+    "omaExpr": "grin",
+    "currentSceneId": "talk_8",
     "queue": [
       {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "blush",
-        "oma": "blush",
-        "text": "목이 뻐근해 보인다는 핑계로 뒤에서 어깨를 주물러 주자, 사이하라의 어깨가 스르르 내려앉았다."
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "confused",
+        "oma": "grin",
+        "text": "탐정님, 오늘 내 행동에서 수상한 점이라도 찾았어? 어서 추리해 봐!"
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "blush",
+        "oma": "grin",
+        "text": "……장난칠 때랑 진지할 때 눈빛이 너무 다른 것. 그리고…… 내 반응을 유독 세심하게 살피는 점."
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "blush",
         "oma": "blush",
-        "text": "……거기, 힘 조절 잘하네. ……오마 군 손가락이 닿으니까 이상하게 힘이 빠져."
+        "text": "정답~♡ 사이하라쨩 표정 하나 놓치면 손해 보는 기분이 들거든. 니시시."
       }
     ],
     "pendingNextDay": false,
@@ -113,6 +120,7 @@
     "lie_7",
     "talk_9",
     "talk_10",
-    "talk_7"
+    "talk_7",
+    "care_9"
   ]
 }
