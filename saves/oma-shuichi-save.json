@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:24:43",
+  "updatedAt": "2026. 12. 10. 오전 2:24:47",
   "autoSave": {
     "screen": "play",
     "day": 17,
-    "ap": 2,
+    "ap": 1,
     "stats": {
       "obsession": 20,
       "affection": 20,
@@ -11,7 +11,7 @@
       "suspicion": 8
     },
     "counts": {
-      "lie": 19,
+      "lie": 20,
       "care": 2,
       "talk": 7,
       "inspect": 21,
@@ -28,23 +28,30 @@
       "d14": true,
       "d16": true
     },
-    "shuichiExpr": "confused",
-    "omaExpr": "grin",
-    "currentSceneId": "insp_7",
+    "shuichiExpr": "broken",
+    "omaExpr": "serious",
+    "currentSceneId": "lie_5",
     "queue": [
       {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "confused",
-        "oma": "grin",
-        "text": "벽시계 뒷면을 열어 보자 작은 메모지가 붙어 있었다. 「사이하라가 오늘도 무사히 숨 쉬고 있음 · 확인 완료」라고 적혀 있었다."
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "broken",
+        "oma": "serious",
+        "text": "사실 바깥은 벌써 12월 31일이 지났어. 눈이 너무 많이 와서 이 방 말고는 다 얼어붙었거든."
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "blush",
+        "shuichi": "broken",
         "oma": "serious",
-        "text": "……이런 데까지 메모를 남겨둔 거야? 오마 군, 진짜 집요하네……."
+        "text": "……그래? 그럼…… 오마 군이 나가면 위험하잖아.\n나가지 말고, 여기 내 옆에만 있어 줘……."
+      },
+      {
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "broken",
+        "oma": "grin",
+        "text": "예전 같았으면 코웃음 쳤을 엉터리 거짓말을, 탐정은 아무 의심 없이 받아들였다. 그 순종적인 눈빛에 등골이 오싹할 만큼 기분이 좋았다."
       }
     ],
     "pendingNextDay": false,
