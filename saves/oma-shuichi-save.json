@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 6:14:51",
+  "updatedAt": "2026. 12. 10. 오전 6:14:54",
   "autoSave": {
     "screen": "play",
-    "day": 5,
-    "ap": 0,
+    "day": 6,
+    "ap": 3,
     "stats": {
       "obsession": 10,
       "affection": 3,
@@ -21,33 +21,19 @@
       "d2": true,
       "d4": true
     },
-    "shuichiExpr": "blush",
-    "omaExpr": "blush",
-    "currentSceneId": "care_5",
+    "shuichiExpr": "broken",
+    "omaExpr": "grin",
+    "currentSceneId": "day_6",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "blush",
-        "oma": "blush",
-        "text": "사이하라쨩의 차가운 손끝을 두 손으로 감싸 쥐고 입김을 불어주었다. 그의 뺨이 미세하게 달아올랐다."
-      },
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "blush",
+        "shuichi": "broken",
         "oma": "grin",
-        "text": "엄청 차갑잖아! 사이하라쨩 수족냉증인 거 아니야? 난 몸도 마음도 따뜻한 남자니까, 이리 내놔."
-      },
-      {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "blush",
-        "text": "……오마군은 따뜻해서 좋네. 아니, 그게 아니라…… 왜 내가 손을 빼지 않는 걸까."
+        "text": "12월 19일 아침이 밝았다. (18일 중 6일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라쨩의 눈빛은 어제와 또 미세하게 달라져 있었다."
       }
     ],
-    "pendingNextDay": true,
+    "pendingNextDay": false,
     "endingId": null,
     "epilogueQueue": []
   },
