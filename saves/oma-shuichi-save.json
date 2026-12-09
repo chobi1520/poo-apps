@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:03:12",
+  "updatedAt": "2026. 12. 10. 오전 2:03:15",
   "autoSave": {
     "screen": "play",
     "day": 4,
@@ -17,31 +17,33 @@
       "inspect": 1,
       "intimate": 0
     },
-    "flags": {},
+    "flags": {
+      "d4": true
+    },
     "shuichiExpr": "confused",
     "omaExpr": "serious",
-    "currentSceneId": "lie_6",
+    "currentSceneId": "ev_d4",
     "queue": [
       {
-        "speaker": "오마 코키치",
-        "type": "oma",
+        "speaker": "지문",
+        "type": "narr",
         "shuichi": "confused",
         "oma": "serious",
-        "text": "사실 나, 불면증이라 최소 한 시간은 뒤척이지 않으면 못 자거든.\n근데 이상하지? 사이하라쨩이 옆에 있으면 눈 감자마자 금방 잠들어."
+        "text": "12월 17일 밤. 조명이 꺼진 방 안에서 사이하라가 천장을 바라보며 중얼거렸다."
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "blush",
+        "shuichi": "confused",
         "oma": "serious",
-        "text": "……그건, 나한테 그런 말을 들으면…… 내가 무슨 표정을 지어야 할지 모르겠잖아."
+        "text": "……이상해. 분명 납치당한 건데, 오마 군이 방을 나가면 오히려 불안해져.\n이건 그냥…… 닫힌 공간에 갇혀서 생기는 심리 현상일 뿐이야. 그럴 거야……."
       },
       {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "blush",
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "confused",
         "oma": "grin",
-        "text": "아차, 거짓말이라고 할 타이밍을 놓쳤네! 내 전용 죽부인인 주제에 건방지게 심쿵하고 있긴!"
+        "text": "문틈 너머로 그 혼잣말을 엿들으며, 나는 소리 없이 입꼬리를 올렸다. 니시시, 벌써 시작됐네."
       }
     ],
     "pendingNextDay": true,
