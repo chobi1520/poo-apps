@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:50:45",
+  "updatedAt": "2026. 12. 9. 오후 11:50:51",
   "autoSave": {
     "screen": "play",
     "day": 4,
-    "ap": 3,
+    "ap": 2,
     "stats": {
-      "obsession": 9,
-      "affection": 14,
-      "confusion": 18,
+      "obsession": 11,
+      "affection": 16,
+      "confusion": 20,
       "suspicion": 0
     },
     "counts": {
@@ -15,19 +15,40 @@
       "care": 2,
       "talk": 2,
       "inspect": 1,
-      "intimate": 2
+      "intimate": 3
     },
     "flags": {},
-    "shuichiExpr": "blush",
-    "omaExpr": "grin",
-    "currentSceneId": "day_4",
+    "shuichiExpr": "intimate",
+    "omaExpr": "intimate",
+    "currentSceneId": "int_3",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "blush",
-        "oma": "grin",
-        "text": "12월 17일 아침이 밝았다. (18일 중 4일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라의 눈빛은 어제와 또 미세하게 달라져 있었다."
+        "shuichi": "intimate",
+        "oma": "intimate",
+        "text": "<strong>[19세 밀착 전개]</strong>\n바지 속으로 손을 밀어 넣어 단단하게 부풀어 오른 중심을 쥐고 위아래로 천천히 쓸어올렸다."
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "intimate",
+        "oma": "intimate",
+        "text": "히익……! 그만, 그만해…… 으응…… 직접 만지니까 못 견디겠어……!"
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "intimate",
+        "oma": "intimate",
+        "text": "응응, 몸은 솔직하네! 입으로는 싫다면서 아랫입은 더 줘! 하고 있는 것 같은데?\n가도 좋으니까 참지 말고 내 손에 다 내보내."
+      },
+      {
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "intimate",
+        "oma": "intimate",
+        "text": "눈가에 맺힌 물기를 핥아 올리며 손의 속도를 높였다. 사이하라는 내 어깨를 부여잡고 짧은 비명과 함께 절정에 달했다."
       }
     ],
     "pendingNextDay": false,
@@ -49,6 +70,7 @@
     "talk_2",
     "int_1",
     "int_2",
-    "day_3"
+    "day_3",
+    "day_4"
   ]
 }
