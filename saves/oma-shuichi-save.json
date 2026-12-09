@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:17:38",
+  "updatedAt": "2026. 12. 10. 오전 2:17:43",
   "autoSave": {
     "screen": "play",
     "day": 8,
-    "ap": 2,
+    "ap": 1,
     "stats": {
       "obsession": 20,
       "affection": 15,
       "confusion": 20,
-      "suspicion": 9
+      "suspicion": 8
     },
     "counts": {
       "lie": 12,
       "care": 1,
       "talk": 4,
-      "inspect": 5,
+      "inspect": 6,
       "intimate": 0
     },
     "flags": {
@@ -22,16 +22,30 @@
       "d4": true,
       "d6": true
     },
-    "shuichiExpr": "wary",
-    "omaExpr": "serious",
-    "currentSceneId": "insp_1",
+    "shuichiExpr": "confused",
+    "omaExpr": "grin",
+    "currentSceneId": "insp_5",
     "queue": [
+      {
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "confused",
+        "oma": "grin",
+        "text": "침대 머리맡에 보라색 문어 인형과 파란 강아지 인형을 나란히 올려두었다."
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "blush",
+        "oma": "grin",
+        "text": "내가 잠시 자리 비울 때 외로워서 울지 말라고 내 분신을 두고 갈게! 나랑 닮았지?"
+      },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "wary",
-        "oma": "serious",
-        "text": "……윽. 역시 일부러 시험해 본 거였구나, 오마 군."
+        "shuichi": "blush",
+        "oma": "grin",
+        "text": "……머리스타일이 조금 닮긴 했네. 아니, 안 외로우니까 필요 없어…… (하지만 손이 자꾸 인형 쪽으로 갔다.)"
       }
     ],
     "pendingNextDay": false,
