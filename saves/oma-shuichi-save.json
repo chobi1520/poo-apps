@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:17:13",
+  "updatedAt": "2026. 12. 10. 오전 2:17:22",
   "autoSave": {
     "screen": "play",
     "day": 7,
-    "ap": 2,
+    "ap": 1,
     "stats": {
       "obsession": 20,
       "affection": 14,
       "confusion": 20,
-      "suspicion": 8
+      "suspicion": 9
     },
     "counts": {
       "lie": 12,
       "care": 1,
       "talk": 4,
-      "inspect": 2,
+      "inspect": 3,
       "intimate": 0
     },
     "flags": {
@@ -22,23 +22,23 @@
       "d4": true,
       "d6": true
     },
-    "shuichiExpr": "confused",
-    "omaExpr": "grin",
-    "currentSceneId": "insp_7",
+    "shuichiExpr": "wary",
+    "omaExpr": "serious",
+    "currentSceneId": "insp_9",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "confused",
-        "oma": "grin",
-        "text": "벽시계 뒷면을 열어 보자 작은 메모지가 붙어 있었다. 「사이하라가 오늘도 무사히 숨 쉬고 있음 · 확인 완료」라고 적혀 있었다."
+        "shuichi": "wary",
+        "oma": "serious",
+        "text": "환풍구 그릴을 살피던 사이하라가 멈칫했다. 안쪽은 막혀 있었지만, 누군가 일부러 닦아둔 듯 깨끗했다."
       },
       {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "serious",
-        "text": "……이런 데까지 메모를 남겨둔 거야? 오마 군, 진짜 집요하네……."
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "wary",
+        "oma": "grin",
+        "text": "먼지라도 마시면 사이하라쨩 목 아프잖아~ 청소까지 해주는 상냥한 나한테 감사해야지? 니시시!"
       }
     ],
     "pendingNextDay": false,
@@ -118,6 +118,7 @@
     "care_9",
     "talk_8",
     "insp_8",
-    "ev_d6"
+    "ev_d6",
+    "insp_7"
   ]
 }
