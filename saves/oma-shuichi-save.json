@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:50:51",
+  "updatedAt": "2026. 12. 9. 오후 11:51:10",
   "autoSave": {
     "screen": "play",
     "day": 4,
-    "ap": 2,
+    "ap": 1,
     "stats": {
-      "obsession": 11,
-      "affection": 16,
+      "obsession": 13,
+      "affection": 17,
       "confusion": 20,
       "suspicion": 0
     },
@@ -14,41 +14,41 @@
       "lie": 2,
       "care": 2,
       "talk": 2,
-      "inspect": 1,
+      "inspect": 2,
       "intimate": 3
     },
     "flags": {},
-    "shuichiExpr": "intimate",
-    "omaExpr": "intimate",
-    "currentSceneId": "int_3",
+    "shuichiExpr": "confused",
+    "omaExpr": "grin",
+    "currentSceneId": "insp_2",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "intimate",
-        "oma": "intimate",
-        "text": "<strong>[19세 밀착 전개]</strong>\n바지 속으로 손을 밀어 넣어 단단하게 부풀어 오른 중심을 쥐고 위아래로 천천히 쓸어올렸다."
+        "shuichi": "confused",
+        "oma": "grin",
+        "text": "수갑을 확인하는 척하며, 주머니에서 검은 펜을 꺼내 사이하라의 손목 안쪽에 「오마 코키치 것」이라고 적어버렸다."
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "intimate",
-        "oma": "intimate",
-        "text": "히익……! 그만, 그만해…… 으응…… 직접 만지니까 못 견디겠어……!"
+        "shuichi": "blush",
+        "oma": "grin",
+        "text": "뭐야 이건……! “오마 코키치 것”이라니, 사람을 물건 취급하지 마!"
       },
       {
         "speaker": "오마 코키치",
         "type": "oma",
-        "shuichi": "intimate",
-        "oma": "intimate",
-        "text": "응응, 몸은 솔직하네! 입으로는 싫다면서 아랫입은 더 줘! 하고 있는 것 같은데?\n가도 좋으니까 참지 말고 내 손에 다 내보내."
+        "shuichi": "blush",
+        "oma": "grin",
+        "text": "뭐냐니, 내 거에 이름 적어놓은 거지~ 아, 다행히 수성이니까 너무 울상 짓지 마."
       },
       {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "intimate",
-        "oma": "intimate",
-        "text": "눈가에 맺힌 물기를 핥아 올리며 손의 속도를 높였다. 사이하라는 내 어깨를 부여잡고 짧은 비명과 함께 절정에 달했다."
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "blush",
+        "oma": "blush",
+        "text": "……(수성이라 다행인데…… 왜인지 지우기 싫다는 생각이 드는 건 뭐지…….)"
       }
     ],
     "pendingNextDay": false,
@@ -71,6 +71,7 @@
     "int_1",
     "int_2",
     "day_3",
-    "day_4"
+    "day_4",
+    "int_3"
   ]
 }
