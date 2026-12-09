@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:15:01",
+  "updatedAt": "2026. 12. 10. 오전 2:15:06",
   "autoSave": {
     "screen": "play",
     "day": 2,
-    "ap": 1,
+    "ap": 0,
     "stats": {
-      "obsession": 8,
+      "obsession": 10,
       "affection": 4,
-      "confusion": 10,
-      "suspicion": 7
+      "confusion": 11,
+      "suspicion": 8
     },
     "counts": {
-      "lie": 5,
+      "lie": 6,
       "care": 0,
       "talk": 0,
       "inspect": 0,
@@ -20,24 +20,31 @@
     "flags": {},
     "shuichiExpr": "wary",
     "omaExpr": "grin",
-    "currentSceneId": "lie_11",
+    "currentSceneId": "lie_9",
     "queue": [
       {
         "speaker": "오마 코키치",
         "type": "oma",
         "shuichi": "wary",
         "oma": "grin",
-        "text": "이 방 벽지는 특수 방음이라 소리를 질러도 밖엔 고양이 울음소리로 들려! 심지어 내 목소리 톤으로 변환돼서 나간다니까?"
+        "text": "아까 복도에서 경찰 사이렌 소리가 들렸는데, 내가 “여긴 빈집이에요~”라고 싹싹 빌어서 돌려보냈지! 니시시!"
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
+        "shuichi": "wary",
+        "oma": "serious",
+        "text": "……진짜야? 아니면 날 초조하게 만들려고 지어낸 얘기야?"
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
         "shuichi": "confused",
         "oma": "grin",
-        "text": "……목소리 변환은 또 무슨 황당한 소리야. 그래도 방음이 꽤 잘 되는 건 사실이네……."
+        "text": "비밀~♡ 근데 진짜여도 가짜여도, 사이하라쨩이 내 옆에 있는 건 변함없잖아?"
       }
     ],
-    "pendingNextDay": false,
+    "pendingNextDay": true,
     "endingId": null,
     "epilogueQueue": []
   },
@@ -103,6 +110,7 @@
     "talk_5",
     "lie_3",
     "lie_1",
-    "lie_10"
+    "lie_10",
+    "lie_11"
   ]
 }
