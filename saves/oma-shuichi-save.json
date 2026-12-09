@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:00:00",
+  "updatedAt": "2026. 12. 9. 오후 11:00:02",
   "autoSave": {
     "screen": "play",
     "day": 3,
     "ap": 0,
     "stats": {
       "obsession": 12,
-      "affection": 16,
-      "confusion": 17,
+      "affection": 18,
+      "confusion": 19,
       "suspicion": 0
     },
     "counts": {
@@ -19,48 +19,41 @@
     },
     "flags": {
       "day2NightDone": true,
-      "day3NightDone": false,
+      "day3NightDone": true,
       "day4NightDone": false,
       "day5NightDone": false,
       "hairpinFound": true
     },
-    "shuichiExpr": "intimate",
-    "omaExpr": "intimate",
+    "shuichiExpr": "confused",
+    "omaExpr": "blush",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "intimate",
-        "oma": "intimate",
-        "text": "<strong>[19세 심화 전개]</strong>\n내가 다가서자마자 사이하라가 반사적으로 입술을 벌려 숨을 들이켰다. 저항하던 손길은 이제 내 하얀 구속복 자락을 꽉 붙잡고 있었다."
+        "shuichi": "confused",
+        "oma": "blush",
+        "text": "3일차의 깊은 밤. 정적이 내려앉은 아지트에서, 잠든 척하던 사이하라가 조심스럽게 나를 불렀다."
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "blush",
+        "oma": "blush",
+        "text": "……오마 군. 아직 안 자고 있지?\n……추워서 그래. 잠깐만, 옆에 있어 주면 안 될까."
       },
       {
         "speaker": "오마 코키치",
         "type": "oma",
-        "shuichi": "intimate",
+        "shuichi": "blush",
         "oma": "intimate",
-        "text": "니시시… 봐봐, 이제는 내가 먼저 안 건드려도 눈빛이 애원하고 있잖아.\n오늘도 사이하라쨩의 이성을 전부 녹여줄게."
+        "text": "니시시… 드디어 솔직하게 부탁할 줄도 아네, 사이하라쨩.\n이리 와. 내 품에 안기는 건 탐정으로서 패배가 아니니까."
       },
       {
         "speaker": "지문",
         "type": "narr",
         "shuichi": "intimate",
         "oma": "intimate",
-        "text": "뒤에서 끌어안은 채 허리를 밀착시키고, 귀에 숨결을 불어넣으며 천천히 깊숙이 밀어 넣었다. 수갑이 침대 기둥에 부딪치며 규칙적인 금속음을 울렸다."
-      },
-      {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "intimate",
-        "oma": "intimate",
-        "text": "하아, 으읏……! 오마 군…… 아니, 코키치……! 거기, 계속 닿아…… 나, 이상해질 것 같아……!"
-      },
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "intimate",
-        "oma": "intimate",
-        "text": "이상해져도 돼. 어차피 여긴 나랑 너밖에 없으니까.\n네가 내 이름을 부를 때마다 미칠 것 같아, 슈이치……."
+        "text": "어둠 속에서 그의 허리를 끌어당겨 이불 속으로 밀어 넣었다. 사이하라는 내 체크무늬 스카프에 뺨을 묻은 채, 한참 동안이나 거친 숨을 고르며 떨어지지 않았다."
       }
     ],
     "pendingNextDay": true,
