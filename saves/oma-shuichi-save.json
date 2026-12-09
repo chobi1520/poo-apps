@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:13:36",
+  "updatedAt": "2026. 12. 10. 오전 2:13:42",
   "autoSave": {
     "screen": "play",
     "day": 1,
-    "ap": 2,
+    "ap": 1,
     "stats": {
-      "obsession": 3,
-      "affection": 1,
-      "confusion": 4,
+      "obsession": 4,
+      "affection": 2,
+      "confusion": 6,
       "suspicion": 4
     },
     "counts": {
-      "lie": 1,
+      "lie": 2,
       "care": 0,
       "talk": 0,
       "inspect": 0,
