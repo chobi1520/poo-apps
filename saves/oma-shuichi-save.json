@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:54:05",
+  "updatedAt": "2026. 12. 9. 오후 11:54:08",
   "autoSave": {
     "screen": "play",
     "day": 10,
-    "ap": 1,
+    "ap": 0,
     "stats": {
       "obsession": 20,
       "affection": 20,
@@ -15,39 +15,39 @@
       "care": 7,
       "talk": 6,
       "inspect": 5,
-      "intimate": 4
+      "intimate": 5
     },
     "flags": {
       "d4": true,
       "d8": true
     },
-    "shuichiExpr": "broken",
-    "omaExpr": "blush",
-    "currentSceneId": "care_4",
+    "shuichiExpr": "intimate",
+    "omaExpr": "intimate",
+    "currentSceneId": "int_5",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "broken",
-        "oma": "blush",
-        "text": "따뜻한 수프를 숟가락으로 떠 입가에 대주자, 사이하라는 말없이 입을 벌려 받아먹었다."
-      },
-      {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "broken",
-        "oma": "blush",
-        "text": "……오마 군이 먹여주니까 따뜻해. 내가 직접 먹는 것보다 훨씬……\n오늘도 잘 먹었으니까, 이따가 또 안아줄 거지?"
+        "shuichi": "intimate",
+        "oma": "intimate",
+        "text": "<strong>[19세 심화 전개]</strong>\n사이하라를 침대 위에 엎드리게 한 뒤, 뒤에서 허리를 꽉 쥐고 깊숙이 밀어 넣었다. 수갑이 침대 기둥에 부딪치며 규칙적인 쇳소리를 냈다."
       },
       {
         "speaker": "오마 코키치",
         "type": "oma",
-        "shuichi": "broken",
-        "oma": "grin",
-        "text": "니시시… 응, 물론이지! 착하게 다 먹었으니까 밤에 잔뜩 상을 줄게."
+        "shuichi": "intimate",
+        "oma": "intimate",
+        "text": "니시시… 뒤 자극만으로 이렇게 흥분하다니, 사이하라쨩 이제 완전 솔직해졌네.\n여기, 기분 좋아? 안쪽 벽이 미친 듯이 조여오고 있는데."
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "intimate",
+        "oma": "intimate",
+        "text": "하아, 으읏……! 안 놀린다고 했으면서……! 거기, 계속 닿아…… 나, 이상해질 것 같아……!"
       }
     ],
-    "pendingNextDay": false,
+    "pendingNextDay": true,
     "endingId": null,
     "epilogueQueue": []
   },
