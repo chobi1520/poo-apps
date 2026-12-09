@@ -196,8 +196,8 @@
     }
 
     .sprite-box {
-      width: 210px;
-      height: 210px;
+      width: 214px;
+      height: 214px;
       border: 2px solid #353b52;
       background: #0a0b10;
       border-radius: 10px;
@@ -216,20 +216,6 @@
     .char-card.active .sprite-box.shuichi-box {
       border-color: var(--mint);
       box-shadow: 0 0 14px rgba(133, 206, 209, 0.25);
-    }
-
-    .sprite-box::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: repeating-linear-gradient(
-        to bottom,
-        rgba(255, 255, 255, 0.03) 0px,
-        rgba(255, 255, 255, 0.03) 1px,
-        transparent 1px,
-        transparent 3px
-      );
-      pointer-events: none;
     }
 
     .pixel-sprite-img {
@@ -492,8 +478,8 @@
     }
 
     .sprite-mini-preview {
-      width: 56px;
-      height: 56px;
+      width: 60px;
+      height: 60px;
       border-radius: 8px;
       background: #0a0b10;
       border: 1px solid var(--border);
@@ -502,10 +488,10 @@
       flex-shrink: 0;
     }
 
-    .setting-bar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
+    .setting-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 8px;
       background: #10121a;
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -514,12 +500,20 @@
       font-size: 12px;
     }
 
-    .setting-bar select {
+    .setting-grid label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      color: var(--sub);
+      font-weight: 700;
+    }
+
+    .setting-grid select {
       background: var(--panel-soft);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 3px 6px;
+      padding: 5px 6px;
       font-family: inherit;
       font-size: 12px;
     }
@@ -540,7 +534,7 @@
 
     .modal-box {
       width: 100%;
-      max-width: 500px;
+      max-width: 510px;
       max-height: 88vh;
       overflow-y: auto;
       background: var(--panel);
@@ -552,7 +546,7 @@
     .modal-box h3 { font-size: 15.5px; margin-bottom: 8px; }
 
     @media (max-width: 520px) {
-      .sprite-box { width: 152px; height: 152px; }
+      .sprite-box { width: 154px; height: 154px; }
       .duo-stage { gap: 10px; }
       .actions-wrap { grid-template-columns: 1fr; }
       .dialogue-text { font-size: 14.5px; }
@@ -568,7 +562,7 @@
 
   <script>
     /* =======================================================
-       GitHub 저장소 직접 저장 (세이브 + 흑백 도트 스프라이트)
+       GitHub 저장소 직접 저장 (세이브 + 깔끔한 흑백 도트 스프라이트)
        ======================================================= */
     const HUB_TOKEN_KEY = 'gh_app_studio_pat_v1';
     const REPO_SAVE_PATH = 'saves/oma-shuichi-save.json';
@@ -591,10 +585,12 @@
       endings: []
     };
 
-    // 흑백 도트로 변환된 스프라이트 DataURL 저장소
+    // 도트 변환 설정 + 변환된 이미지 저장소
     let pixelSprites = {
-      pixelSize: 96, // 64 | 96 | 128
-      images: {}     // key: shuichi_wary, shuichi_confused, ..., oma_grin, ...
+      pixelSize: 112,      // 80 | 112 | 144
+      style: 'clean',      // clean (깔끔한 6단계 셀 도트) | dither (레트로 디더링)
+      outline: 'white',    // white (흰색 1px) | silver (은회색 1px) | none (없음)
+      images: {}
     };
 
     const SPRITE_SLOTS = [
@@ -671,7 +667,6 @@
         ghOwner = user.login;
         if (!ghRepo) ghRepo = `${ghOwner}.github.io`;
 
-        // 1) 세이브 파일 로드
         try {
           const file = await ghFetch(`https://api.github.com/repos/${ghOwner}/${ghRepo}/contents/${REPO_SAVE_PATH}`);
           ghSaveSha = file.sha;
@@ -682,24 +677,21 @@
             slots: { '1': null, '2': null, '3': null, ...(parsed.slots || {}) },
             endings: Array.isArray(parsed.endings) ? parsed.endings : []
           };
-        } catch {
-          ghSaveSha = null;
-        }
+        } catch { ghSaveSha = null; }
 
-        // 2) 흑백 도트 스프라이트 파일 로드
         try {
           const spFile = await ghFetch(`https://api.github.com/repos/${ghOwner}/${ghRepo}/contents/${REPO_SPRITE_PATH}`);
           ghSpriteSha = spFile.sha;
           const spParsed = JSON.parse(base64ToUtf8(spFile.content));
           if (spParsed && spParsed.images) {
             pixelSprites = {
-              pixelSize: spParsed.pixelSize || 96,
+              pixelSize: spParsed.pixelSize || 112,
+              style: spParsed.style || 'clean',
+              outline: spParsed.outline || 'white',
               images: spParsed.images || {}
             };
           }
-        } catch {
-          ghSpriteSha = null;
-        }
+        } catch { ghSpriteSha = null; }
 
         setSyncStatus('synced', '● GitHub 동기화됨');
       } catch {
@@ -755,7 +747,7 @@
         } catch { ghSpriteSha = null; }
 
         const body = {
-          message: 'Update monochrome pixel sprites',
+          message: 'Update clean monochrome pixel sprites with outline',
           content: utf8ToBase64(JSON.stringify(pixelSprites))
         };
         if (ghSpriteSha) body.sha = ghSpriteSha;
@@ -766,7 +758,7 @@
         ghSpriteSha = res.content.sha;
         setSyncStatus('synced', '● 도트 저장 완료');
         return true;
-      } catch (e) {
+      } catch {
         setSyncStatus('error', '⚠️ 도트 저장 실패');
         alert('도트 이미지 저장에 실패했습니다.');
         return false;
@@ -774,7 +766,7 @@
     }
 
     /* =======================================================
-       이미지 -> 흑백 도트(Bayer 4x4 디더링 + 4단계 명암) 변환 엔진
+       깔끔한 6단계 흑백 셀 도트 + 1px 픽셀 테두리선 자동 변환 엔진
        ======================================================= */
     const BAYER_4X4 = [
       [ 0,  8,  2, 10],
@@ -783,23 +775,30 @@
       [15,  7, 13,  5]
     ];
 
-    function convertFileToMonoPixelArt(file, targetSize, callback) {
+    function convertFileToMonoPixelArt(file, options, callback) {
+      const targetSize = options.pixelSize || 112;
+      const style = options.style || 'clean';
+      const outlineMode = options.outline || 'white';
+
       const reader = new FileReader();
       reader.onload = (e) => {
         const img = new Image();
         img.onload = () => {
-          // 상반신/얼굴이 잘 보이도록 정사각형 비율로 크롭 (윗부분 우선)
+          const pad = 2; // 1px 테두리가 잘리지 않도록 여백 확보
+          const innerSize = targetSize - pad * 2;
           const canvas = document.createElement('canvas');
           canvas.width = targetSize;
           canvas.height = targetSize;
           const ctx = canvas.getContext('2d');
           ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
 
-          const scale = Math.max(targetSize / img.width, targetSize / img.height);
+          // 얼굴·상반신이 잘 보이도록 비율 유지 크롭 (상단 기준)
+          const scale = Math.max(innerSize / img.width, innerSize / img.height);
           const drawW = img.width * scale;
           const drawH = img.height * scale;
-          const offsetX = (targetSize - drawW) / 2;
-          const offsetY = 0; // 위키 스탠딩은 얼굴이 상단에 있으므로 top 정렬
+          const offsetX = pad + (innerSize - drawW) / 2;
+          const offsetY = pad;
 
           ctx.clearRect(0, 0, targetSize, targetSize);
           ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
@@ -807,32 +806,62 @@
           const imgData = ctx.getImageData(0, 0, targetSize, targetSize);
           const d = imgData.data;
 
-          // 4단계 흑백 팔레트 (토끼아저씨 감금생활 스타일)
-          const palette = [18, 86, 174, 242];
+          // 어두운 머리와 교복이 새까맣게 뭉개지지 않도록 조정한 6단계 흑백 팔레트
+          const palette = [28, 66, 112, 162, 208, 245];
+          const opaque = new Uint8Array(targetSize * targetSize);
 
           for (let y = 0; y < targetSize; y++) {
             for (let x = 0; x < targetSize; x++) {
-              const i = (y * targetSize + x) * 4;
-              const a = d[i + 3];
-              if (a < 80) {
-                d[i + 3] = 0; // 투명 배경 유지
+              const idx = y * targetSize + x;
+              const i = idx * 4;
+              if (d[i + 3] < 100) {
+                d[i + 3] = 0;
                 continue;
               }
-              // 흑백 휘도 계산 + 대비 강화
+              opaque[idx] = 1;
+
+              // 흑백 휘도 계산 (어두운 영역 약간 보정 + 부드러운 대비)
               let gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-              gray = (gray - 128) * 1.25 + 128;
+              gray = Math.pow(gray / 255, 0.92) * 255; // 어두운 디테일 살리기
+              gray = (gray - 128) * 1.12 + 128;
 
-              // Bayer 4x4 디더링 적용
-              const threshold = (BAYER_4X4[y % 4][x % 4] / 16 - 0.5) * 48;
-              const val = Math.max(0, Math.min(255, gray + threshold));
+              if (style === 'dither') {
+                const threshold = (BAYER_4X4[y % 4][x % 4] / 16 - 0.5) * 26;
+                gray += threshold;
+              }
 
-              // 가장 가까운 4단계 흑백 톤 매핑
-              const idx = Math.min(3, Math.floor((val / 256) * 4));
-              const c = palette[idx];
+              const clamped = Math.max(0, Math.min(255, gray));
+              const pIdx = Math.min(palette.length - 1, Math.floor((clamped / 256) * palette.length));
+              const c = palette[pIdx];
               d[i] = c;
               d[i + 1] = c;
               d[i + 2] = c;
               d[i + 3] = 255;
+            }
+          }
+
+          // 1px 캐릭터 실루엣 테두리선 생성 (4방향 인접 검사)
+          if (outlineMode !== 'none') {
+            const outColor = outlineMode === 'silver' ? [168, 178, 204] : [242, 244, 250];
+            for (let y = 0; y < targetSize; y++) {
+              for (let x = 0; x < targetSize; x++) {
+                const idx = y * targetSize + x;
+                if (opaque[idx]) continue;
+
+                const hasNeighbor =
+                  (x > 0 && opaque[idx - 1]) ||
+                  (x < targetSize - 1 && opaque[idx + 1]) ||
+                  (y > 0 && opaque[idx - targetSize]) ||
+                  (y < targetSize - 1 && opaque[idx + targetSize]);
+
+                if (hasNeighbor) {
+                  const i = idx * 4;
+                  d[i] = outColor[0];
+                  d[i + 1] = outColor[1];
+                  d[i + 2] = outColor[2];
+                  d[i + 3] = 255;
+                }
+              }
             }
           }
 
@@ -847,7 +876,7 @@
     function handleSpriteUpload(slotKey, event) {
       const file = event.target.files[0];
       if (!file) return;
-      convertFileToMonoPixelArt(file, pixelSprites.pixelSize || 96, (dataUrl) => {
+      convertFileToMonoPixelArt(file, pixelSprites, (dataUrl) => {
         pixelSprites.images[slotKey] = dataUrl;
         openSpriteModal();
         render();
@@ -860,8 +889,8 @@
       render();
     }
 
-    function changePixelResolution(val) {
-      pixelSprites.pixelSize = Number(val) || 96;
+    function updateSpriteOption(key, val) {
+      pixelSprites[key] = key === 'pixelSize' ? Number(val) : val;
     }
 
     async function saveSpritesAndClose() {
@@ -875,10 +904,8 @@
     function getSpriteSrc(charKey, expr) {
       const imgs = pixelSprites.images || {};
       if (imgs[`${charKey}_${expr}`]) return imgs[`${charKey}_${expr}`];
-      // 해당 표정이 없으면 같은 캐릭터의 기본 이미지 사용
       const fallback = charKey === 'shuichi' ? imgs['shuichi_wary'] : imgs['oma_grin'];
       if (fallback) return fallback;
-      // 아무거나 등록된 첫 이미지
       const anyKey = Object.keys(imgs).find(k => k.startsWith(`${charKey}_`));
       return anyKey ? imgs[anyKey] : '';
     }
@@ -891,7 +918,7 @@
       return `
         <div class="empty-sprite-slot" onclick="openSpriteModal()">
           <strong>${charName}</strong>
-          위키 PNG 이미지를 넣으면<br/>자동으로 흑백 도트 변환!
+          위키 PNG 이미지를 넣으면<br/>테두리선 포함 흑백 도트 변환!
         </div>
       `;
     }
@@ -899,17 +926,30 @@
     function openSpriteModal() {
       const box = document.getElementById('modalContent');
       box.innerHTML = `
-        <h3>🖼️ 공식 이미지 → 흑백 도트 변환기</h3>
+        <h3>🖼️ 공식 이미지 → 깔끔한 흑백 도트 변환기</h3>
         <p style="font-size:12px; color:#a0a8c0; margin-bottom:10px;">
-          위키에서 저장한 사이하라·오마 PNG 파일을 선택하면 <strong>원본 그대로 흑백 도트</strong>로 자동 변환되어 GitHub 저장소에 저장됩니다. (기본 1장만 넣어도 모든 표정에 적용 가능)
+          위키 PNG 파일을 선택하면 <strong>6단계 흑백 셀 도트 + 1px 테두리선</strong>으로 깔끔하게 변환됩니다. 설정을 바꾼 뒤 이미지를 선택하면 새 옵션이 적용됩니다.
         </p>
 
-        <div class="setting-bar">
-          <label>도트 해상도:
-            <select onchange="changePixelResolution(this.value)">
-              <option value="64" ${pixelSprites.pixelSize === 64 ? 'selected' : ''}>64px (거친 레트로 도트)</option>
-              <option value="96" ${pixelSprites.pixelSize === 96 ? 'selected' : ''}>96px (추천 · 선명한 흑백 도트)</option>
-              <option value="128" ${pixelSprites.pixelSize === 128 ? 'selected' : ''}>128px (고해상도 도트)</option>
+        <div class="setting-grid">
+          <label>도트 해상도
+            <select onchange="updateSpriteOption('pixelSize', this.value)">
+              <option value="80" ${pixelSprites.pixelSize === 80 ? 'selected' : ''}>80px (레트로)</option>
+              <option value="112" ${pixelSprites.pixelSize === 112 ? 'selected' : ''}>112px (추천 · 깔끔)</option>
+              <option value="144" ${pixelSprites.pixelSize === 144 ? 'selected' : ''}>144px (고선명)</option>
+            </select>
+          </label>
+          <label>도트 스타일
+            <select onchange="updateSpriteOption('style', this.value)">
+              <option value="clean" ${pixelSprites.style === 'clean' ? 'selected' : ''}>깔끔한 셀 도트 (추천)</option>
+              <option value="dither" ${pixelSprites.style === 'dither' ? 'selected' : ''}>약한 레트로 디더링</option>
+            </select>
+          </label>
+          <label>캐릭터 테두리선
+            <select onchange="updateSpriteOption('outline', this.value)">
+              <option value="white" ${pixelSprites.outline === 'white' ? 'selected' : ''}>흰색 1px 테두리 (추천)</option>
+              <option value="silver" ${pixelSprites.outline === 'silver' ? 'selected' : ''}>은회색 1px 테두리</option>
+              <option value="none" ${pixelSprites.outline === 'none' ? 'selected' : ''}>테두리 없음</option>
             </select>
           </label>
         </div>
@@ -929,7 +969,7 @@
                   </div>
                   <div style="display:flex; gap:6px; margin-top:6px; flex-wrap:wrap;">
                     <label class="mini-btn" style="cursor:pointer;">
-                      📁 이미지 선택 (자동 도트화)
+                      📁 이미지 선택 (도트화)
                       <input type="file" accept="image/*" style="display:none;" onchange="handleSpriteUpload('${slot.key}', event)" />
                     </label>
                     ${cur ? `<button class="mini-btn pink" onclick="removeSpriteSlot('${slot.key}')">삭제</button>` : ''}
@@ -1469,10 +1509,10 @@
             <div style="margin-bottom:14px;">
               <span id="syncPill" class="sync-pill ${pillClass}">${syncMessage}</span>
             </div>
-            <p class="title-sub">플레이어: 오마 코키치  /  감금 대상: 사이하라 슈이치\n\n공식 스프라이트를 흑백 도트로 자동 변환해 즐기는 심리전 감금 게임.\n모든 세이브와 도트 이미지는 GitHub 저장소에 동기화됩니다.</p>
+            <p class="title-sub">플레이어: 오마 코키치  /  감금 대상: 사이하라 슈이치\n\n공식 스프라이트를 테두리선 포함 흑백 도트로 변환해 즐기는 심리전 감금 게임.\n모든 세이브와 도트 이미지는 GitHub 저장소에 동기화됩니다.</p>
             <button class="primary-btn" onclick="startNewGame()">처음부터 시작하기</button>
             ${cloudData.autoSave ? `<button class="secondary-btn" onclick="loadAutoSave()">⚡ 자동저장 이어서 하기 (DAY ${cloudData.autoSave.day})</button>` : ''}
-            <button class="secondary-btn" onclick="openSpriteModal()">🖼️ 도트 이미지 설정 (공식 PNG 변환)</button>
+            <button class="secondary-btn" onclick="openSpriteModal()">🖼️ 도트 이미지 설정 (테두리선 변환)</button>
             <button class="secondary-btn" onclick="openSaveModal()">☁️ GitHub 세이브 슬롯 불러오기</button>
             <button class="secondary-btn" onclick="openEndingsModal()">📖 엔딩 도감 & 후일담 (${unlocked.length} / 3)</button>
           </div>
