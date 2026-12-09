@@ -1,54 +1,40 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 6:12:30",
+  "updatedAt": "2026. 12. 10. 오전 6:12:34",
   "autoSave": {
     "screen": "play",
     "day": 2,
-    "ap": 2,
+    "ap": 1,
     "stats": {
       "obsession": 7,
       "affection": 2,
-      "confusion": 7,
-      "suspicion": 6
+      "confusion": 8,
+      "suspicion": 8
     },
     "counts": {
       "lie": 1,
       "care": 0,
       "talk": 2,
-      "inspect": 1,
+      "inspect": 2,
       "intimate": 0
     },
     "flags": {},
-    "shuichiExpr": "confused",
-    "omaExpr": "grin",
-    "currentSceneId": "insp_2",
+    "shuichiExpr": "wary",
+    "omaExpr": "serious",
+    "currentSceneId": "hsus_insp_1",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "confused",
-        "oma": "grin",
-        "text": "수갑을 확인하는 척하며, 주머니에서 검은 펜을 꺼내 사이하라쨩의 손목 안쪽에 「오마 코키치 것」이라고 적어버렸다."
+        "shuichi": "wary",
+        "oma": "serious",
+        "text": "수갑의 잠금핀 구조를 살피던 사이하라쨩이 조용히 눈을 가늘게 떴다. 단순한 족쇄가 아니라 시간차 해정 장치의 흔적이 보였다."
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "grin",
-        "text": "뭐야 이건……! “오마 코키치 것”이라니, 사람을 물건 취급하지 마!"
-      },
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "blush",
-        "oma": "grin",
-        "text": "뭐냐니, 내 거에 이름 적어놓은 거지~ 아, 다행히 수성이니까 너무 울상 짓지 마."
-      },
-      {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "blush",
-        "text": "……(수성이라 다행인데…… 왜인지 지우기 싫다는 생각이 드는 건 뭐지…….)"
+        "shuichi": "wary",
+        "oma": "serious",
+        "text": "……이 구조, 12월 31일에 맞춰 세팅돼 있네.\n오마군, 네가 노리는 결말이 뭔지 이제 윤곽이 잡혔어."
       }
     ],
     "pendingNextDay": false,
