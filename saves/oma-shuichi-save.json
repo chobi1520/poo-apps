@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:55:18",
+  "updatedAt": "2026. 12. 9. 오후 11:55:22",
   "autoSave": {
     "screen": "play",
     "day": 13,
-    "ap": 3,
+    "ap": 2,
     "stats": {
       "obsession": 20,
       "affection": 20,
       "confusion": 20,
-      "suspicion": 1
+      "suspicion": 0
     },
     "counts": {
       "lie": 9,
-      "care": 7,
+      "care": 8,
       "talk": 8,
       "inspect": 7,
       "intimate": 5
@@ -23,16 +23,30 @@
       "d11": true,
       "d12": true
     },
-    "shuichiExpr": "broken",
+    "shuichiExpr": "confused",
     "omaExpr": "grin",
-    "currentSceneId": "day_13",
+    "currentSceneId": "care_1",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "broken",
+        "shuichi": "confused",
         "oma": "grin",
-        "text": "12월 26일 아침이 밝았다. (18일 중 13일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라의 눈빛은 어제와 또 미세하게 달라져 있었다."
+        "text": "갓 내린 따뜻한 커피와 랩으로 싼 샌드위치를 내밀었다. 사이하라가 경계하면서도 향기에 시선을 뺏겼다."
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "confused",
+        "oma": "grin",
+        "text": "사이하라쨩은 커피 중독이니까 없으면 죽겠지~ 처자식을 굶기면 안 되니까 특별히 만들어 왔어!"
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "blush",
+        "oma": "grin",
+        "text": "처자식…… 아니, 날 가둬둔 건 오마 군이면서 왜 이렇게까지 챙겨주는 거야.\n……후후, 그래도 커피 향기는 좋네. 고마워."
       }
     ],
     "pendingNextDay": false,
@@ -84,6 +98,7 @@
     "day_12",
     "lie_8",
     "talk_1",
-    "ev_d12"
+    "ev_d12",
+    "day_13"
   ]
 }
