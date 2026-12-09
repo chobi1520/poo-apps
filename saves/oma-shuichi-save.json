@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:18:15",
+  "updatedAt": "2026. 12. 10. 오전 2:18:17",
   "autoSave": {
     "screen": "play",
     "day": 10,
-    "ap": 3,
+    "ap": 2,
     "stats": {
       "obsession": 20,
       "affection": 16,
@@ -14,7 +14,7 @@
       "lie": 12,
       "care": 1,
       "talk": 4,
-      "inspect": 10,
+      "inspect": 11,
       "intimate": 0
     },
     "flags": {
@@ -23,16 +23,58 @@
       "d6": true,
       "d8": true
     },
-    "shuichiExpr": "broken",
+    "shuichiExpr": "wary",
     "omaExpr": "grin",
-    "currentSceneId": "day_10",
+    "currentSceneId": "insp_3",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "broken",
+        "shuichi": "wary",
         "oma": "grin",
-        "text": "12월 23일 아침이 밝았다. (18일 중 10일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라의 눈빛은 어제와 또 미세하게 달라져 있었다."
+        "text": "방 구석의 택배 상자를 열어 보이자, 프릴이 달린 메이드복과 토끼 귀 머리띠가 튀어나왔다."
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "confused",
+        "oma": "grin",
+        "text": "짜잔~ 랜덤박스에서 나온 건데, 사이하라쨩이라면 잘 어울릴 것 같아서! 나중에 입어볼래?",
+        "choices": [
+          {
+            "label": "토끼 귀 머리띠만 씌워주고 귀엽다고 칭찬한다",
+            "eff": {
+              "affection": 2,
+              "confusion": 2,
+              "suspicion": -1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "blush",
+                "oma": "blush",
+                "text": "……진짜 잠깐만이야. 그렇게 웃으면서 귀엽다고 하지 마……."
+              }
+            ]
+          },
+          {
+            "label": "“안 입으면 오늘 저녁은 없어~”라며 장난스럽게 협박한다",
+            "eff": {
+              "obsession": 2,
+              "suspicion": 1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "wary",
+                "oma": "grin",
+                "text": "……치사하게 먹는 걸로 협박하지 마, 오마 군!"
+              }
+            ]
+          }
+        ]
       }
     ],
     "pendingNextDay": false,
