@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:55:41",
+  "updatedAt": "2026. 12. 9. 오후 11:55:51",
   "autoSave": {
     "screen": "play",
     "day": 14,
-    "ap": 1,
+    "ap": 0,
     "stats": {
       "obsession": 20,
       "affection": 20,
@@ -14,7 +14,7 @@
       "lie": 10,
       "care": 8,
       "talk": 9,
-      "inspect": 8,
+      "inspect": 9,
       "intimate": 6
     },
     "flags": {
@@ -23,33 +23,40 @@
       "d11": true,
       "d12": true
     },
-    "shuichiExpr": "intimate",
-    "omaExpr": "intimate",
-    "currentSceneId": "int_6",
+    "shuichiExpr": "wary",
+    "omaExpr": "grin",
+    "currentSceneId": "insp_3",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "intimate",
-        "oma": "intimate",
-        "text": "<strong>[19세 극한 전개]</strong>\n침대에 누워 사이하라를 내 위로 끌어올렸다. 붉어진 얼굴로 망설이던 그가 천천히 허리를 낮추며 나를 받아들였다."
+        "shuichi": "wary",
+        "oma": "grin",
+        "text": "방 구석의 택배 상자를 열어 보이자, 프릴이 달린 메이드복과 토끼 귀 머리띠가 튀어나왔다."
       },
       {
         "speaker": "오마 코키치",
         "type": "oma",
-        "shuichi": "intimate",
-        "oma": "intimate",
-        "text": "하아… 스스로 움직여 볼래, 슈이치? 네가 나한테 얼마나 푹 빠졌는지 직접 보여줘."
+        "shuichi": "confused",
+        "oma": "grin",
+        "text": "짜잔~ 랜덤박스에서 나온 건데, 사이하라쨩이라면 잘 어울릴 것 같아서! 나중에 입어볼래?"
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "intimate",
-        "oma": "intimate",
-        "text": "으응……! 잘, 못할 텐데…… 아, 앗……! 오마 군이랑 하니까…… 오마 군이라서 좋은 거야……!"
+        "shuichi": "blush",
+        "oma": "grin",
+        "text": "뭐야 그게……!! 치마잖아! 난 남자고, 그런 취미 절대 없으니까 반품해!"
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "blush",
+        "oma": "blush",
+        "text": "에~ 여자가 좋았으면 여자애를 데려왔겠지. 난 사이하라쨩이 좋으니까 귀여운 모습을 잔뜩 보고 싶은 거야! 니시시~"
       }
     ],
-    "pendingNextDay": false,
+    "pendingNextDay": true,
     "endingId": null,
     "epilogueQueue": []
   },
@@ -101,6 +108,7 @@
     "ev_d12",
     "day_13",
     "care_1",
-    "day_14"
+    "day_14",
+    "int_6"
   ]
 }
