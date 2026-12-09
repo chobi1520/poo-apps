@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>니시시★ 사이하라쨩의 비밀 아지트</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/innks/NanumSquareRound@master/nanumsquareround.min.css" />
+  <style>
+    :root {
+      --bg: #0d0e13;
+      --panel: #151720;
+      --panel-soft: #1d202c;
+      --border: #303549;
+      --text: #eef0f7;
+      --sub: #a0a8c0;
+      --muted: #6c748c;
+      --accent: #9b72cf;
+      --accent-soft: rgba(155, 114, 207, 0.16);
+      --danger: #d94c6a;
+      --mint: #85CED1;
+      --font: 'NanumSquareRound', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.68;
+      padding: 14px 10px 30px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .game-shell {
+      width: 100%;
+      max-width: 720px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 38px rgba(0, 0, 0, 0.48);
+    }
+
+    /* 상단 상태바 */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 11px 16px;
+      background: #101219;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .day-badge {
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--mint);
+    }
+
+    .ap-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-left: 8px;
+    }
+
+    .ap-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 6px var(--accent);
+    }
+
+    .ap-dot.used {
+      background: #2b3040;
+      box-shadow: none;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      background: var(--panel-soft);
+      color: var(--sub);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    /* 캐릭터 스테이지 (오마 & 사이하라) */
+    .stage {
+      position: relative;
+      background:
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0, rgba(255,255,255,0.015) 12px, transparent 12px, transparent 24px),
+        radial-gradient(circle at 50% 35%, #232638 0%, #0d0e14 78%);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .r18-tag {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #ff9bb0;
+      background: rgba(217, 76, 106, 0.16);
+      border: 1px solid rgba(217, 76, 106, 0.4);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .duo-stage {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .char-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .char-card.dim {
+      opacity: 0.52;
+      transform: scale(0.95);
+    }
+
+    .char-card.active {
+      opacity: 1;
+      transform: scale(1.02);
+    }
+
+    .sprite-box {
+      width: 164px;
+      height: 164px;
+      border: 2px solid #353b52;
+      background: #0b0c11;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .char-card.active .sprite-box.oma-box {
+      border-color: var(--accent);
+      box-shadow: 0 0 14px rgba(155, 114, 207, 0.28);
+    }
+
+    .char-card.active .sprite-box.shuichi-box {
+      border-color: var(--mint);
+      box-shadow: 0 0 14px rgba(133, 206, 209, 0.25);
+    }
+
+    .sprite-box::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.025) 0px,
+        rgba(255, 255, 255, 0.025) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none;
+    }
+
+    .sprite-canvas {
+      width: 156px;
+      height: 156px;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    .sprite-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: top center;
+      display: block;
+    }
+
+    .char-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--sub);
+      letter-spacing: 0.03em;
+    }
+
+    .status-whisper {
+      font-size: 12.5px;
+      color: var(--sub);
+      background: rgba(16, 18, 25, 0.88);
+      border: 1px solid var(--border);
+      padding: 5px 13px;
+      border-radius: 999px;
+      text-align: center;
+      max-width: 96%;
+    }
+
+    /* 대화창 영역 */
+    .dialogue-wrap {
+      padding: 18px 18px 14px;
+      min-height: 196px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .speaker-name {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 2px 10px;
+      border-radius: 6px;
+      margin-bottom: 7px;
+    }
+
+    .speaker-oma { background: var(--accent-soft); color: #d3b5ff; border: 1px solid rgba(155, 114, 207, 0.4); }
+    .speaker-shuichi { background: rgba(133, 206, 209, 0.14); color: #9ee3e6; border: 1px solid rgba(133, 206, 209, 0.4); }
+    .speaker-narr { background: rgba(255, 255, 255, 0.06); color: var(--sub); border: 1px solid var(--border); }
+
+    .dialogue-text {
+      font-size: 15px;
+      color: var(--text);
+      white-space: pre-line;
+      min-height: 96px;
+    }
+
+    .dialogue-text strong {
+      color: #ff9bb0;
+    }
+
+    .next-btn {
+      align-self: flex-end;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 18px;
+      font-size: 13.5px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .next-btn:hover { filter: brightness(1.08); }
+
+    /* 행동 버튼 영역 */
+    .actions-wrap {
+      padding: 0 18px 20px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .action-btn {
+      background: var(--panel-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    }
+
+    .action-btn:hover {
+      border-color: var(--accent);
+      background: #242838;
+      transform: translateY(-1px);
+    }
+
+    .action-btn.intimate {
+      border-color: rgba(217, 76, 106, 0.48);
+      background: rgba(217, 76, 106, 0.09);
+    }
+
+    .action-btn.intimate:hover {
+      border-color: var(--danger);
+      background: rgba(217, 76, 106, 0.19);
+    }
+
+    .action-btn.full {
+      grid-column: 1 / -1;
+      text-align: center;
+      font-weight: 800;
+    }
+
+    .action-title {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .action-desc {
+      display: block;
+      font-size: 11.5px;
+      color: var(--sub);
+    }
+
+    /* 타이틀 / 엔딩 화면 */
+    .center-screen {
+      padding: 28px 20px 26px;
+      text-align: center;
+    }
+
+    .title-eyebrow {
+      font-size: 11.5px;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .title-main {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .title-sub {
+      font-size: 13.5px;
+      color: var(--sub);
+      margin-bottom: 20px;
+      white-space: pre-line;
+    }
+
+    .primary-btn {
+      width: 100%;
+      max-width: 290px;
+      padding: 12px 16px;
+      border-radius: 11px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      margin: 4px auto;
+      display: block;
+    }
+
+    .secondary-btn {
+      width: 100%;
+      max-width: 290px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--panel-soft);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      margin: 6px auto 0;
+      display: block;
+    }
+
+    .ending-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: rgba(217, 76, 106, 0.18);
+      color: #ff9bb0;
+      border: 1px solid rgba(217, 76, 106, 0.45);
+      margin-bottom: 10px;
+    }
+
+    .ending-list {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .ending-card {
+      background: var(--panel-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+
+    .ending-card.locked { opacity: 0.55; }
+
+    /* 모달 */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.74);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 99;
+    }
+
+    .modal-bg.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 470px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .modal-box h3 {
+      font-size: 15.5px;
+      margin-bottom: 8px;
+    }
+
+    .code-input, .url-input {
+      width: 100%;
+      background: #0d0e14;
+      color: var(--mint);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: monospace;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .code-input { min-height: 74px; resize: none; }
+
+    .field-lbl {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--sub);
+      margin: 6px 0 3px;
+    }
+
+    @media (max-width: 520px) {
+      .sprite-box { width: 132px; height: 132px; }
+      .sprite-canvas { width: 126px; height: 126px; }
+      .duo-stage { gap: 10px; }
+      .actions-wrap { grid-template-columns: 1fr; }
+      .dialogue-text { font-size: 14.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="game-shell" id="app"></div>
+
+  <div class="modal-bg" id="modalBg" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box" id="modalContent"></div>
+  </div>
+
+  <script>
+    const SAVE_KEY = 'oma_shuichi_captive_v2_save';
+    const ENDINGS_KEY = 'oma_shuichi_captive_v2_endings';
+    const SPRITE_URL_KEY = 'oma_shuichi_captive_v2_sprites';
+
+    const ENDING_META = {
+      true: {
+        id: 'true',
+        code: 'END 01 · TRUE',
+        title: '진정한 이해자의 거짓말',
+        hint: '사이하라쨩의 끌림을 키우고, 거짓말 너머의 진심을 스치게 하세요.'
+      },
+      obsession: {
+        id: 'obsession',
+        code: 'END 02 · OBSESSION',
+        title: '새장 속의 탐정님',
+        hint: '집착과 혼란을 극한까지 몰아붙여 이성의 경계를 무너뜨리세요.'
+      },
+      reverse: {
+        id: 'reverse',
+        code: 'END 03 · REVERSE',
+        title: '역전된 족쇄',
+        hint: '경계심과 추리력을 남겨둔 채 7일차 밤을 맞이하세요.'
+      }
+    };
+
+    const TIME_LABELS = ['아침', '저녁', '밤'];
+
+    let customSprites = (() => {
+      try {
+        return JSON.parse(localStorage.getItem(SPRITE_URL_KEY)) || {};
+      } catch {
+        return {};
+      }
+    })();
+
+    let state = {
+      screen: 'title',
+      day: 1,
+      ap: 3,
+      stats: { obsession: 1, affection: 0, confusion: 1, suspicion: 2 },
+      counts: { lie: 0, care: 0, talk: 0, inspect: 0, intimate: 0 },
+      flags: {
+        day2NightDone: false,
+        day3NightDone: false,
+        day4NightDone: false,
+        day5NightDone: false,
+        hairpinFound: false
+      },
+      shuichiExpr: 'wary',   // wary | confused | blush | intimate | broken
+      omaExpr: 'grin',       // grin | serious | blush | intimate | cry
+      queue: [],
+      pendingNextDay: false,
+      endingId: null
+    };
+
+    function getUnlockedEndings() {
+      try { return JSON.parse(localStorage.getItem(ENDINGS_KEY)) || []; }
+      catch { return []; }
+    }
+
+    function unlockEnding(id) {
+      const list = getUnlockedEndings();
+      if (!list.includes(id)) {
+        list.push(id);
+        localStorage.setItem(ENDINGS_KEY, JSON.stringify(list));
+      }
+    }
+
+    function saveGame() {
+      if (state.screen === 'play') {
+        localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+      }
+    }
+
+    function hasSave() { return Boolean(localStorage.getItem(SAVE_KEY)); }
+
+    function loadGame() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(SAVE_KEY));
+        if (saved && saved.day) { state = saved; render(); }
+      } catch {}
+    }
+
+    function startNewGame() {
+      state = {
+        screen: 'play',
+        day: 1,
+        ap: 3,
+        stats: { obsession: 1, affection: 0, confusion: 1, suspicion: 2 },
+        counts: { lie: 0, care: 0, talk: 0, inspect: 0, intimate: 0 },
+        flags: {
+          day2NightDone: false,
+          day3NightDone: false,
+          day4NightDone: false,
+          day5NightDone: false,
+          hairpinFound: false
+        },
+        shuichiExpr: 'wary',
+        omaExpr: 'grin',
+        queue: [
+          {
+            speaker: '지문', type: 'narr', shuichi: 'wary', oma: 'grin',
+            text: '창문 하나 없는 지하 아지트. 침대 기둥에 연결된 수갑이 짤랑거리는 소리가 정적을 갈랐다.\n그 쇳소리만 들어도 가슴이 간질거릴 만큼 기분이 좋았다.'
+          },
+          {
+            speaker: '오마 코키치', type: 'oma', shuichi: 'wary', oma: 'grin',
+            text: '니시시… 드디어 일어났네, 사이하라쨩?\n설마 초고교급 탐정님이 내 장난에 이렇게 허무하게 넘어올 줄은 몰랐는데 말야!'
+          },
+          {
+            speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'wary', oma: 'grin',
+            text: '……오마 군. 여긴 대체 어디야……?\n내 손목에 이걸 채워두고, 무슨 생각을 하는 거야…….'
+          },
+          {
+            speaker: '오마 코키치', type: 'oma', shuichi: 'confused', oma: 'blush',
+            text: '무슨 생각이라니, 너무해! 나는 그냥 사이하라쨩을 너무너무 좋아해서, 아무도 못 보게 나만 갖고 싶었을 뿐인데?\n……뭐, 거짓말이지만!'
+          },
+          {
+            speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'confused', oma: 'serious',
+            text: '……거짓말이라고 하기엔, 오마 군의 눈이 전혀 웃고 있지 않아.\n대체 뭘 하려는 거야……?'
+          },
+          {
+            speaker: '지문', type: 'narr', shuichi: 'wary', oma: 'serious',
+            text: '거짓말이 아니었다. 나는 이 탐정을 미치도록 사랑한다.\n앞으로 7일. 네가 나를 증오하는 척하면서 사실은 얼마나 흔들리고 있는지, 직접 증명해 보이겠어.'
+          }
+        ],
+        pendingNextDay: false,
+        endingId: null
+      };
+      saveGame();
+      render();
+    }
+
+    function getStatusWhisper() {
+      const { affection, confusion, suspicion, obsession } = state.stats;
+      if (state.shuichiExpr === 'intimate') return '거친 숨결을 토해내며, 붉어진 얼굴로 시선을 피하지 못한다.';
+      if (confusion >= 8 && obsession >= 6) return '초점이 흐려진 금회색 눈동자가 오직 내 손끝만을 쫓고 있다.';
+      if (affection >= 6 && confusion >= 4) return '탐정으로서의 이성과 이름 모를 끌림 사이에서 위태롭게 흔들린다.';
+      if (suspicion >= 5) return '숨을 고르며 내 말의 모순과 방의 구조를 집요하게 추리하고 있다.';
+      if (affection >= 3) return '경계하는 척하지만, 내가 가까워질 때마다 호흡이 눈에 띄게 빨라진다.';
+      return '날카롭게 경계하면서도, 내 진심을 헤아리지 못해 동요하고 있다.';
+    }
+
+    function chooseAction(action) {
+      if (state.queue.length > 0) return;
+      const s = state.stats;
+      state.counts[action] = (state.counts[action] || 0) + 1;
+      const idx = state.counts[action];
+      let lines = [];
+
+      if (action === 'lie') {
+        s.obsession += 1;
+        if (idx % 3 === 1) {
+          s.confusion += 2;
+          s.suspicion += 1;
+          lines = [
+            { speaker: '오마 코키치', type: 'oma', shuichi: 'wary', oma: 'grin', text: '있잖아, 사이하라쨩. 바깥 애들은 전부 네가 스스로 잠적했다고 믿고 있어.\n“탐정 일에 지쳐서 사라졌대”라고 내가 아주 그럴듯하게 꾸며놨거든. 니시시!' },
+            { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'wary', oma: 'grin', text: '……그것도 거짓말, 이지? 내가 아무 말 없이 사라질 리 없다는 걸 모두가 알 텐데.' },
+            { speaker: '오마 코키치', type: 'oma', shuichi: 'confused', oma: 'serious', text: '글쎄? 세계 전부를 속이면 그건 “진실”이 되잖아?\n지금 여기 있는 사이하라쨩도…… 어쩌면 이미 자기 마음한테 속고 있는 걸지도 몰라.' },
+            { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'serious', text: '……무슨 소리를 하는 거야, 오마 군. 그런 애매한 말로 날 흔들지 마…….' }
+          ];
+        } else if (idx % 3 === 2) {
+          s.confusion += 2;
+          s.affection += 1;
+          lines = [
+            { speaker: '오마 코키치', type: 'oma', shuichi: 'confused', oma: 'cry', text: '우와앙—! 너무해, 사이하라쨩! 난 네가 날 진정한 이해자라고 생각해 줄 줄 알았는데!\n이렇게 차갑게 굴면 나, 진짜 상처받아서 열쇠를 어딘가 버려버릴지도 몰라!' },
+            { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'confused', oma: 'cry', text: '잠깐, 오마 군……! 거짓 울음인 거 아는데도, 그렇게 울면……' },
+            { speaker: '오마 코키치', type: 'oma', shuichi: 'blush', oma: 'grin', text: '타하~! 걸렸네! 거짓 울음인 거 알면서도 결국 내 쪽으로 몸을 기울였잖아?\n사이하라쨩은 역시 나한테 약하니까 말야. 니시시!' },
+            { speaker: '지문', type: 'narr', shuichi: 'blush', oma: 'grin', text: '사이하라가 당황해 고개를 숙였다. 속았다는 분함보다, 내가 울었을 때 순간적으로 가슴이 철렁했던 사실에 더 혼란스러워하는 얼굴이었다.' }
+          ];
+        } else {
+          s.affection += 2;
+          s.confusion += 1;
+          lines = [
+            { speaker: '오마 코키치', type: 'oma', shuichi: 'confused', oma: 'serious', text: '사실 나, 사이하라쨩을 만나기 위해 태어난 걸지도 몰라.\n네가 날 싫어해도 상관없어. 평생 나만 기억하게 만들면 내 승리니까.' },
+            { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'serious', text: '……제발, 그런 말을 진심 같은 얼굴로 하지 마.\n어디까지가 거짓말인지 알 수 없게 되잖아……!' },
+            { speaker: '오마 코키치', type: 'oma', shuichi: 'blush', oma: 'blush', text: '니시시… 그럼 탐정님이 직접 맞춰봐. 지금 내가 짓는 표정은, 진짜일까 거짓일까?' }
+          ];
+        }
+      } else if (action === 'care') {
+        s.affection += 2;
+        s.confusion += 1;
+        s.suspicion = Math.max(0, s.suspicion - 1);
+        if (idx % 2 === 1) {
+          lines = [
+            { speaker: '지문', type: 'narr', shuichi: 'confused', oma: 'grin', text: '포도 맛 탄산음료 대신 따뜻한 홍차와 먹기 좋게 자른 음식을 건넸다. 수갑이 스쳐 붉어진 손목엔 천천히 연고를 발라주었다.' },
+            { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'confused', oma: 'blush', text: '……오마 군. 날 가둬둔 건 너잖아.\n그런데 왜…… 이렇게까지 조심스럽게 다루는 거야? 꼭 소중한 걸 대하듯이…….' },
+            { speaker: '오마 코키치', type: 'oma', shuichi: 'blush', oma: 'blush', text: '소중하니까 당연하지! 내 보물인 사이하라쨩한테 흉터라도 남으면 곤란하니까 말야.\n……뭐, 망가뜨릴 땐 내 손으로 예쁘게 망가뜨리고 싶어서 그런 걸지도 모르고. 니시시.' },
+            { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'grin', text: '……이상해. 화를 내야 정상인데, 네 손이 닿은 곳이 자꾸 따뜻하게 느껴져…….' }
+          ];
+        } else {
+          lines = [
+            { speaker: '지문', type: 'narr', shuichi: 'blush', oma: 'blush', text: '흩어진 앞머리를 손가락으로 정리해 주며 뺨을 천천히 쓸었다. 사이하라는 고개를 피하려다 멈칫했다.' },
+            { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush', text: '오마 군…… 손, 차가워.\n……아니, 그보다 왜 내가 피하지 않는 걸까. 머리는 거부하는데, 몸이……' },
+            { speaker: '오마 코키치', type: 'oma', shuichi: 'blush', oma: 'grin', text: '그야 사이하라쨩도 내 손길이 싫지 않으니까 그렇지! 인정해버리면 편할 텐데 말야~' }
+          ];
+        }
+      } else if (action === 'talk') {
+        if (s.affection >= 4 || idx % 2 === 0) {
+          s.affection += 2;
+          s.confusion += 1;
+          lines = [
+            { speaker: '오마 코키치', type: 'oma', shuichi: 'confused', oma: 'serious', text: '있잖아, 사이하라쨩. 솔직하게 대답해 봐.\n지금 이 수갑을 풀어주면, 넌 진짜로 뒤도 안 돌아보고 경찰에 날 신고할 수 있어?' },
+            { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'confused', oma: 'serious', text: '당연히…… 그래야지. 그게 옳은 일이니까…….\n……그런데 왜, 네가 혼자 남겨진 모습을 떠올리면 가슴이 답답해지는 걸까.' },
+            { speaker: '오마 코키치', type: 'oma', shuichi: 'blush', oma: 'blush', text: '그건 네가 착해서가 아니야, 슈이치.\n네가 이미 나한테 마음을 뺏겨버렸기 때문이잖아? 니시시… 틀려?' },
+            { speaker: '지문', type: 'narr', shuichi: 'blush', oma: 'blush', text: '탐정은 반박하지 못했다. 평소처럼 논리적으로 부정해야 하는데, 입술만 달싹이며 귀끝까지 붉어졌다.' }
+          ];
+        } else {
+          s.suspicion += 1;
+          s.obsession += 1;
+          lines = [
+            { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'wary', oma: 'grin', text: '오마 군…… 넌 예전부터 그랬어. 늘 거짓말 뒤에 숨어서, 진짜 속마음을 들키지 않으려 했지.\n날 여기 가둔 것도 결국 어떤 게임의 일부인 거야?' },
+            { speaker: '오마 코키치', type: 'oma', shuichi: 'confused', oma: 'serious', text: '어라, 시시한 추리네. 게임이라니, 섭섭하잖아.\n난 그냥 사이하라쨩의 눈동자에 다른 녀석이 비치는 게 죽을 만큼 싫었을 뿐이야.' },
+            { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'serious', text: '……! 그런 식으로 말하면, 내가 무슨 표정을 지어야 할지 모르겠잖아……!' }
+          ];
+        }
+      } else if (action === 'inspect') {
+        s.obsession += 1;
+        if (!state.flags.hairpinFound && state.day >= 2) {
+          state.flags.hairpinFound = true;
+          s.suspicion = Math.max(0, s.suspicion - 2);
+          s.confusion += 2;
+          lines = [
+            { speaker: '지문', type: 'narr', shuichi: 'wary', oma: 'serious', text: '침대 매트리스 틈새를 들추자 구부러진 얇은 철사 조각이 나왔다. 수갑을 따기에 충분한 도구였다.' },
+            { speaker: '오마 코키치', type: 'oma', shuichi: 'confused', oma: 'serious', text: '어라~? 이거 어제부터 여기 있었네?\n근데 이상하다, 사이하라쨩. 초고교급 탐정님이라면 내가 잠든 사이에 벌써 풀고 도망쳤을 텐데, 왜 안 썼어?' },
+            { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'serious', text: '그, 그건…… 밖의 상황을 먼저 파악해야 했으니까……!' },
+            { speaker: '오마 코키치', type: 'oma', shuichi: 'blush', oma: 'grin', text: '거짓말~♡ 사실은 나랑 조금 더 있고 싶어서 스스로 타이밍을 미룬 거잖아?\n니시시, 거짓말은 내 전문인데 사이하라쨩까지 따라 하면 어떡해!' }
+          ];
+        } else {
+          s.suspicion = Math.max(0, s.suspicion - 1);
+          lines = [
+            { speaker: '지문', type: 'narr', shuichi: 'wary', oma: 'grin', text: '방 구석구석과 수갑의 이음새를 꼼꼼히 점검했다. 탈출을 시도한 흔적은 없었다.' },
+            { speaker: '오마 코키치', type: 'oma', shuichi: 'confused', oma: 'grin', text: '오~ 착하네, 사이하라쨩! 도망칠 생각 안 하고 얌전히 기다려 준 거야?' },
+            { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'confused', oma: 'grin', text: '……시끄러워. 도망칠 방법이 없어서 가만히 있는 것뿐이야…….' }
+          ];
+        }
+      } else if (action === 'intimate') {
+        // 19세 수위 단계별 전개 (1 -> 2 -> 3 -> 4+)
+        s.obsession += 2;
+        s.affection += 2;
+        s.confusion += 2;
+
+        if (idx === 1) {
+          lines = [
+            { speaker: '지문', type: 'narr', shuichi: 'blush', oma: 'grin', text: '침대 위로 올라가 사이하라의 턱을 가볍게 쥐었다. 체크무늬 스카프 끝이 그의 뺨을 스치자, 숨결이 눈에 띄게 가빠졌다.' },
+            { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush', text: '오, 오마 군…… 너무 가까워. 떨어져……!' },
+            { speaker: '오마 코키치', type: 'oma', shuichi: 'blush', oma: 'intimate', text: '싫은데~? 사이하라쨩 목덜미에서 맥박이 미친 듯이 뛰는 게 다 느껴지거든.\n입으로는 떨어지라면서, 왜 고개는 못 돌려?' },
+            { speaker: '지문', type: 'narr', shuichi: 'intimate', oma: 'intimate', text: '하얀 목선에 입술을 묻고 혀로 핥은 뒤, 자국이 남도록 강하게 빨아올렸다. 얇은 피부가 붉게 물들자 사이하라의 입에서 참지 못한 신음이 터졌다.' },
+            { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'intimate', oma: 'intimate', text: '……으, 읏……! 하지 마, 오마 군……! 거긴…… 이상한 기분이……!' }
+          ];
+        } else if (idx === 2) {
+          lines = [
+            { speaker: '지문', type: 'narr', shuichi: 'intimate', oma: 'intimate', text: '그의 허벅지 위에 올라타 감색 교복 단추를 하나씩 풀었다. 수갑에 묶인 양손이 내 어깨를 밀어냈지만, 손끝이 떨리며 힘이 빠져나갔다.' },
+            { speaker: '오마 코키치', type: 'oma', shuichi: 'intimate', oma: 'intimate', text: '니시시… 사이하라쨩, 네 몸은 너보다 훨씬 정직하네.\n셔츠만 벗겼는데도 숨을 헐떡이고, 젖꼭지가 이렇게 빳빳하게 섰잖아.' },
+            { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'intimate', oma: 'intimate', text: '아, 안 돼…… 보지 마……! 하아…… 너, 나한테 대체 무슨 짓을……!' },
+            { speaker: '지문', type: 'narr', shuichi: 'intimate', oma: 'intimate', text: '벌어진 셔츠 안으로 손을 넣어 민감한 가슴을 집요하게 꼬집고 쓸어내렸다. 이어 바지 위로 뜨겁게 부풀어 오른 중심을 손바닥으로 짓누르자, 사이하라가 허리를 튕기며 시트를 움켜쥐었다.' },
+            { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'intimate', oma: 'intimate', text: '으윽……! 싫어, 이러면 안 되는데…… 왜, 오마 군 손이 닿는데 이렇게 뜨거워지는 거야……!' }
+          ];
+        } else if (idx === 3) {
+          lines = [
+            { speaker: '지문', type: 'narr', shuichi: 'intimate', oma: 'intimate', text: '<strong>[19세 밀착 전개]</strong>\n더는 참지 않고 그의 입술을 깊게 삼켰다. 처음엔 굳어 있던 혀가 이내 열기에 녹아내리며 서툴게 나를 따라 얽혀오기 시작했다.' },
+            { speaker: '오마 코키치', type: 'oma', shuichi: 'intimate', oma: 'intimate', text: '하아…… 착해, 슈이치. 이제 거짓말 못 하겠지?\n내 손가락이 들어가는 것도, 네 안이 이렇게 뜨겁게 조여오는 것도 전부 네가 원해서잖아.' },
+            { speaker: '지문', type: 'narr', shuichi: 'intimate', oma: 'intimate', text: '바지를 끌어내리고 뜨겁게 달아오른 중심을 쥐어 흔들며, 젖은 손가락으로 깊숙한 곳을 천천히 풀어냈다. 억눌린 울음 같은 신음이 아지트를 가득 채웠다.' },
+            { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'intimate', oma: 'intimate', text: '아, 앗……! 오마 군, 잠깐…… 너무 깊어……! 머리가, 아무 생각도 안 나……!' },
+            { speaker: '지문', type: 'narr', shuichi: 'intimate', oma: 'intimate', text: '맞닿은 살결이 땀으로 미끄러졌다. 허리를 부딪치며 안쪽의 민감한 곳을 집요하게 찌를 때마다, 사이하라는 도망치기는커녕 묶인 팔로 내 목을 끌어안고 매달렸다.' },
+            { speaker: '오마 코키치', type: 'oma', shuichi: 'intimate', oma: 'intimate', text: '사랑해, 슈이치…… 이번엔 정말 거짓말 아니야.\n끝까지 내 안에서만 무너지게 해줄게…… 같이 가자.' },
+            { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'intimate', oma: 'intimate', text: '으아……! 코키치……! 나, 모르겠어…… 이 감정이 뭔지 모르겠는데…… 제발 놓지 마……!' }
+          ];
+        } else {
+          lines = [
+            { speaker: '지문', type: 'narr', shuichi: 'intimate', oma: 'intimate', text: '<strong>[19세 심화 전개]</strong>\n내가 다가서자마자 사이하라가 반사적으로 입술을 벌려 숨을 들이켰다. 저항하던 손길은 이제 내 하얀 구속복 자락을 꽉 붙잡고 있었다.' },
+            { speaker: '오마 코키치', type: 'oma', shuichi: 'intimate', oma: 'intimate', text: '니시시… 봐봐, 이제는 내가 먼저 안 건드려도 눈빛이 애원하고 있잖아.\n오늘도 사이하라쨩의 이성을 전부 녹여줄게.' },
+            { speaker: '지문', type: 'narr', shuichi: 'intimate', oma: 'intimate', text: '뒤에서 끌어안은 채 허리를 밀착시키고, 귀에 숨결을 불어넣으며 천천히 깊숙이 밀어 넣었다. 수갑이 침대 기둥에 부딪치며 규칙적인 금속음을 울렸다.' },
+            { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'intimate', oma: 'intimate', text: '하아, 으읏……! 오마 군…… 아니, 코키치……! 거기, 계속 닿아…… 나, 이상해질 것 같아……!' },
+            { speaker: '오마 코키치', type: 'oma', shuichi: 'intimate', oma: 'intimate', text: '이상해져도 돼. 어차피 여긴 나랑 너밖에 없으니까.\n네가 내 이름을 부를 때마다 미칠 것 같아, 슈이치…….' }
+          ];
+        }
+      }
+
+      state.ap -= 1;
+      state.queue = lines;
+      state.shuichiExpr = lines[0].shuichi || state.shuichiExpr;
+      state.omaExpr = lines[0].oma || state.omaExpr;
+
+      if (state.ap <= 0) state.pendingNextDay = true;
+      saveGame();
+      render();
+    }
+
+    function advanceDialogue() {
+      if (state.queue.length > 0) {
+        state.queue.shift();
+        if (state.queue.length > 0) {
+          state.shuichiExpr = state.queue[0].shuichi || state.shuichiExpr;
+          state.omaExpr = state.queue[0].oma || state.omaExpr;
+          saveGame();
+          render();
+          return;
+        }
+      }
+
+      if (state.pendingNextDay) {
+        state.pendingNextDay = false;
+
+        // 2일차 밤 심리전 이벤트
+        if (state.day === 2 && !state.flags.day2NightDone) {
+          state.flags.day2NightDone = true;
+          state.stats.confusion += 1;
+          state.queue = [
+            { speaker: '지문', type: 'narr', shuichi: 'confused', oma: 'serious', text: '2일차 밤. 조명이 꺼진 방 안에서 사이하라가 천장을 바라보며 중얼거렸다.' },
+            { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'confused', oma: 'serious', text: '……이상해. 분명 납치당한 건데, 오마 군이 방을 나가면 오히려 불안해져.\n이건 그냥…… 닫힌 공간에 갇혀서 생기는 심리 현상일 뿐이야. 그럴 거야…….' },
+            { speaker: '지문', type: 'narr', shuichi: 'confused', oma: 'grin', text: '문틈 너머로 그 혼잣말을 엿들으며, 나는 소리 없이 입꼬리를 올렸다. 니시시, 벌써 시작됐네.' }
+          ];
+          state.pendingNextDay = true;
+          state.shuichiExpr = 'confused';
+          state.omaExpr = 'serious';
+          saveGame(); render(); return;
+        }
+
+        // 3일차 밤 특별 이벤트
+        if (state.day === 3 && !state.flags.day3NightDone) {
+          state.flags.day3NightDone = true;
+          state.stats.confusion += 2;
+          state.stats.affection += 2;
+          state.queue = [
+            { speaker: '지문', type: 'narr', shuichi: 'confused', oma: 'blush', text: '3일차의 깊은 밤. 정적이 내려앉은 아지트에서, 잠든 척하던 사이하라가 조심스럽게 나를 불렀다.' },
+            { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'blush', text: '……오마 군. 아직 안 자고 있지?\n……추워서 그래. 잠깐만, 옆에 있어 주면 안 될까.' },
+            { speaker: '오마 코키치', type: 'oma', shuichi: 'blush', oma: 'intimate', text: '니시시… 드디어 솔직하게 부탁할 줄도 아네, 사이하라쨩.\n이리 와. 내 품에 안기는 건 탐정으로서 패배가 아니니까.' },
+            { speaker: '지문', type: 'narr', shuichi: 'intimate', oma: 'intimate', text: '어둠 속에서 그의 허리를 끌어당겨 이불 속으로 밀어 넣었다. 사이하라는 내 체크무늬 스카프에 뺨을 묻은 채, 한참 동안이나 거친 숨을 고르며 떨어지지 않았다.' }
+          ];
+          state.pendingNextDay = true;
+          state.shuichiExpr = 'confused';
+          state.omaExpr = 'blush';
+          saveGame(); render(); return;
+        }
+
+        // 4일차 밤 심리전 이벤트
+        if (state.day === 4 && !state.flags.day4NightDone) {
+          state.flags.day4NightDone = true;
+          state.stats.obsession += 1;
+          state.stats.confusion += 1;
+          state.queue = [
+            { speaker: '오마 코키치', type: 'oma', shuichi: 'confused', oma: 'serious', text: '사이하라쨩. 만약 내가 지금 “전부 장난이었어, 이제 나가도 돼”라고 하면…… 넌 웃으면서 나갈 거야?' },
+            { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'serious', text: '……모르겠어. 처음엔 당장 나가고 싶었는데, 지금은……\n오마 군이 그런 말을 꺼내는 게 왜인지 조금 무서워.' },
+            { speaker: '오마 코키치', type: 'oma', shuichi: 'blush', oma: 'grin', text: '타하~! 방금 건 거짓말이야! 내보내 줄 생각 따윈 처음부터 없었으니까 안심해, 사이하라쨩.' }
+          ];
+          state.pendingNextDay = true;
+          state.shuichiExpr = 'confused';
+          state.omaExpr = 'serious';
+          saveGame(); render(); return;
+        }
+
+        // 5일차 밤 특별 19세 이벤트
+        if (state.day === 5 && !state.flags.day5NightDone) {
+          state.flags.day5NightDone = true;
+          state.stats.obsession += 2;
+          state.stats.affection += 2;
+          state.stats.confusion += 2;
+          state.queue = [
+            { speaker: '지문', type: 'narr', shuichi: 'blush', oma: 'intimate', text: '<strong>[5일차 밤 · 특별 19세 이벤트]</strong>\n밤이 깊어지자, 먼저 내 소매를 붙잡아 당긴 것은 의외로 사이하라였다.' },
+            { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'blush', oma: 'intimate', text: '오마 군…… 가지 마.\n나, 이제 네가 무슨 거짓말을 해도 상관없을 것 같아…… 그냥, 지금처럼 만져줘.' },
+            { speaker: '오마 코키치', type: 'oma', shuichi: 'intimate', oma: 'intimate', text: '니시시…… 드디어 본심이 터졌네, 슈이치.\n네가 먼저 원한 거니까, 오늘 밤은 절대 봐주지 않을 거야.' },
+            { speaker: '지문', type: 'narr', shuichi: 'intimate', oma: 'intimate', text: '침대 위로 밀어 넘어뜨리고 옷을 벗겨내자, 사이하라가 붉게 달아오른 얼굴로 다리를 벌려 나를 받아들였다. 깊게 얽힌 숨결과 맞부딪치는 살결 소리가 밤새도록 방 안을 울렸다.' },
+            { speaker: '사이하라 슈이치', type: 'shuichi', shuichi: 'intimate', oma: 'intimate', text: '하아, 앗……! 코키치…… 왜 이렇게 가슴이 아플 만큼 좋은 거야……\n나…… 너한테 미쳐버린 걸까……!' }
+          ];
+          state.pendingNextDay = true;
+          state.shuichiExpr = 'intimate';
+          state.omaExpr = 'intimate';
+          saveGame(); render(); return;
+        }
+
+        if (state.day >= 7) {
+          triggerEnding();
+          return;
+        }
+
+        state.day += 1;
+        state.ap = 3;
+        state.shuichiExpr = state.stats.affection >= 5 ? 'blush' : (state.stats.confusion >= 5 ? 'confused' : 'wary');
+        state.omaExpr = 'grin';
+        state.queue = [
+          {
+            speaker: '지문', type: 'narr', shuichi: state.shuichiExpr, oma: 'grin',
+            text: `${state.day}일차 아침이 밝았다.\n창문 없는 비밀 아지트 안, 침대 위 사이하라의 눈빛은 어제보다 한층 더 내 쪽으로 기울어 있었다.`
+          }
+        ];
+      }
+
+      saveGame();
+      render();
+    }
+
+    function triggerEnding() {
+      const { obsession, affection, confusion, suspicion } = state.stats;
+      let eid = 'true';
+
+      if (suspicion >= 5 && affection < 6) {
+        eid = 'reverse';
+      } else if (obsession >= affection + 2 || (confusion >= 9 && affection < 7)) {
+        eid = 'obsession';
+      } else {
+        eid = 'true';
+      }
+
+      state.screen = 'ending';
+      state.endingId = eid;
+      unlockEnding(eid);
+      localStorage.removeItem(SAVE_KEY);
+      render();
+    }
+
+    function getEndingStory(eid) {
+      if (eid === 'true') {
+        return {
+          shuichi: 'intimate', oma: 'blush',
+          text:
+            '7일차 밤. 나는 사이하라의 수갑을 풀고, 아지트 출입문 열쇠를 그의 손바닥에 올려놓았다.\n' +
+            '“자, 이제 가도 돼, 사이하라쨩. 내가 널 사랑한다는 것도…… 뭐, 거짓말이었으니까.”\n\n' +
+            '마지막까지 거짓말 뒤에 숨으려던 내 손목을, 사이하라가 거칠게 잡아채며 벽으로 밀어붙였다.\n' +
+            '철컥—. 그는 스스로 문의 잠금장치를 걸어 잠그고, 떨리는 숨결로 내 입술을 덮쳤다.\n\n' +
+            '“거짓말하지 마, 코키치…… 네가 나를 사랑하는 것도, 내가 너한테서 도망치지 못하게 된 것도… 이제 다 알아버렸단 말이야.”\n\n' +
+            '탐정은 마침내 자신의 감정에 이름을 붙였다. 그날 밤, 두 사람은 열쇠 없는 방 안에서 서로를 집요하게 탐하며 완벽한 공범이 되었다.'
+        };
+      }
+      if (eid === 'obsession') {
+        return {
+          shuichi: 'broken', oma: 'grin',
+          text:
+            '7일차 밤. 나는 일부러 수갑을 풀어둔 채 방문을 살짝 열어두었다.\n' +
+            '하지만 사이하라는 침대 끝에서 한 발짝도 움직이지 않았다.\n\n' +
+            '“……오마 군, 문 닫아줘. 바깥은 너무 시끄럽고 무서워.\n' +
+            '난 이제 네가 주는 것만 먹고, 네가 만져줄 때만 살아있는 기분이 들어.”\n\n' +
+            '초점이 흐려진 금회색 눈동자가 간절하게 나를 올려다보았다. 탐정의 이성은 완전히 녹아내려, 오직 나의 집착과 온기만이 그의 세계가 되었다.\n' +
+            '나는 미소 지으며 문을 잠갔다. “니시시… 착하네, 사이하라쨩.” 떨리는 그의 몸을 품에 안고, 나는 다시금 깊은 밤 속으로 끌어내렸다.'
+        };
+      }
+      return {
+        shuichi: 'wary', oma: 'blush',
+        text:
+          '7일차 밤. 방심한 순간, 수갑을 풀어낸 사이하라가 순식간에 나를 침대 위로 제압했다.\n' +
+          '차가운 쇠사슬이 이번에는 내 손목에 채워졌다. 탈출에 성공한 탐정이었지만, 그는 문 쪽으로 가지 않았다.\n\n' +
+          '“……네 트릭도, 자물쇠 구조도 전부 파악했어. 언제든 경찰을 부를 수 있어.”\n' +
+          '내 위에 올라탄 사이하라의 뺨이 뜨겁게 달아올라 있었다. 그가 내 체크무늬 스카프를 쥐며 거칠게 속삭였다.\n\n' +
+          '“그런데 왜… 네가 날 사랑한다고 했던 그 말이 거짓말인지 아닌지 확인하기 전에는 못 나가겠는 거야. 대답해, 코키치. 지금 여기서 증명해.”\n\n' +
+          '감금의 주인이 뒤바뀐 밤. 나는 “니시시… 드디어 재밌어졌네”라고 웃으며 그의 목에 팔을 감았다.'
+      };
+    }
+
+    /* =======================================================
+       Danganronpa V3 스프라이트 갤러리 기반 도트 렌더러 (48x48)
+       ======================================================= */
+    function drawShuichi(canvas, expr) {
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+      ctx.clearRect(0, 0, 48, 48);
+      const px = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
+
+      // 배경
+      px(0, 0, 48, 48, '#0c0d13');
+      px(2, 2, 44, 44, '#131622');
+
+      // 감색 핀스트라이프 교복(가쿠란) & 어깨
+      px(9, 34, 30, 14, '#1b2136');
+      // 핀스트라이프 세로줄
+      for (let x = 11; x < 38; x += 4) px(x, 35, 1, 13, '#28314d');
+      // 칼라 및 흰 셔츠
+      px(18, 32, 12, 16, '#e6e9f2');
+      px(17, 33, 3, 6, '#141929');
+      px(28, 33, 3, 6, '#141929');
+      // 목
+      px(20, 29, 8, 6, '#d9dce6');
+      px(20, 29, 8, 2, '#aeb5c7');
+
+      if (expr === 'intimate') {
+        // 셔츠가 흐트러지고 쇄골/붉은 키스마크 표현
+        px(19, 33, 10, 9, '#d9dce6');
+        px(23, 35, 3, 2, '#d94c6a');
+        px(21, 38, 2, 1, '#b83c58');
+      } else {
+        // 교복 단추/지퍼 라인
+        px(23, 36, 2, 12, '#1b2136');
+        px(23, 38, 2, 1, '#9ea8c4');
+        px(23, 42, 2, 1, '#9ea8c4');
+      }
+
+      // 뒷머리 (짙은 남색)
+      px(11, 10, 26, 22, '#1a2033');
+      px(10, 15, 28, 14, '#1a2033');
+
+      // 얼굴
+      px(15, 14, 18, 16, '#edeff7');
+      px(17, 30, 14, 1, '#edeff7');
+      // 귀
+      px(14, 20, 1, 4, '#d9dce6');
+      px(33, 20, 1, 4, '#d9dce6');
+
+      // 앞머리 & 특유의 굽은 아호게(더듬이)
+      px(13, 8, 22, 8, '#232b42');
+      px(14, 14, 6, 5, '#232b42');
+      px(28, 14, 6, 4, '#232b42');
+      px(20, 14, 5, 4, '#232b42');
+      px(25, 14, 3, 3, '#232b42');
+      // 아호게
+      px(24, 5, 2, 3, '#232b42');
+      px(26, 4, 3, 2, '#232b42');
+      px(29, 5, 2, 1, '#232b42');
+
+      // 눈 (금회색 눈동자 + 사이하라 특유의 아래 속눈썹)
+      const drawEyes = (yOff = 0, wet = false, dead = false) => {
+        px(17, 21 + yOff, 4, 3, '#171b26');
+        px(27, 21 + yOff, 4, 3, '#171b26');
+        // 아래 속눈썹
+        px(16, 24 + yOff, 1, 1, '#171b26');
+        px(31, 24 + yOff, 1, 1, '#171b26');
+        if (!dead) {
+          px(18, 22 + yOff, 2, 2, '#b9b489'); // 금회색 홍채
+          px(28, 22 + yOff, 2, 2, '#b9b489');
+          px(18, 21 + yOff, 1, 1, '#ffffff'); // 하이라이트
+          px(28, 21 + yOff, 1, 1, '#ffffff');
+          if (wet) {
+            px(19, 23 + yOff, 1, 1, '#ffffff');
+            px(29, 23 + yOff, 1, 1, '#ffffff');
+          }
+        }
+      };
+
+      if (expr === 'wary') {
+        px(16, 19, 5, 1, '#1a2033');
+        px(27, 19, 5, 1, '#1a2033');
+        drawEyes(0, false, false);
+        px(21, 27, 6, 1, '#585f75');
+      } else if (expr === 'confused') {
+        px(16, 19, 4, 1, '#1a2033');
+        px(28, 19, 4, 1, '#1a2033');
+        drawEyes(0, false, false);
+        px(22, 27, 4, 1, '#585f75');
+        px(32, 17, 2, 3, '#85CED1'); // 식은땀
+      } else if (expr === 'blush') {
+        px(16, 19, 4, 1, '#1a2033');
+        px(28, 19, 4, 1, '#1a2033');
+        drawEyes(0, true, false);
+        px(16, 25, 4, 1, '#e6839e');
+        px(28, 25, 4, 1, '#e6839e');
+        px(22, 27, 4, 1, '#9e5167');
+      } else if (expr === 'intimate') {
+        px(16, 20, 4, 1, '#1a2033');
+        px(28, 20, 4, 1, '#1a2033');
+        drawEyes(0, true, false);
+        px(15, 25, 5, 2, '#d94c6a');
+        px(28, 25, 5, 2, '#d94c6a');
+        px(22, 27, 4, 2, '#a33552');
+        px(32, 18, 2, 3, '#85CED1');
+      } else if (expr === 'broken') {
+        px(15, 18, 18, 5, 'rgba(13,15,24,0.52)');
+        drawEyes(0, false, true);
+        px(22, 27, 4, 1, '#585f75');
+      }
+    }
+
+    function drawOma(canvas, expr) {
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+      ctx.clearRect(0, 0, 48, 48);
+      const px = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
+
+      // 배경
+      px(0, 0, 48, 48, '#0c0d13');
+      px(2, 2, 44, 44, '#171424');
+
+      // 하얀 구속복 스타일 교복 + 스트랩
+      px(10, 35, 28, 13, '#e8eaf2');
+      px(14, 37, 20, 2, '#c5c9d9');
+      px(19, 36, 2, 12, '#303445'); // 검은 지퍼/끈
+      px(27, 36, 2, 12, '#303445');
+      px(21, 41, 6, 2, '#9b72cf'); // 보라 포인트 버클
+
+      // 목
+      px(21, 29, 6, 5, '#e2e0eb');
+
+      // 오마 특유의 흑백 체크무늬 스카프
+      for (let y = 32; y < 38; y += 2) {
+        for (let x = 13; x < 35; x += 2) {
+          const isBlack = ((x + y) / 2) % 2 === 0;
+          px(x, y, 2, 2, isBlack ? '#151720' : '#f2f3f8');
+        }
+      }
+
+      // 보라/흑발 삐죽삐죽 웨이브 뒷머리
+      px(10, 10, 28, 22, '#281d3d');
+      px(8, 16, 4, 11, '#281d3d');
+      px(36, 16, 4, 11, '#281d3d');
+      px(9, 25, 4, 5, '#3b2959');  // 끝부분 보라 그라데이션
+      px(35, 25, 4, 5, '#3b2959');
+
+      // 얼굴 (창백한 피부)
+      px(15, 14, 18, 16, '#f3f1f7');
+      px(17, 30, 14, 1, '#f3f1f7');
+
+      // 앞머리 (삐죽삐죽)
+      px(12, 8, 24, 7, '#2f2247');
+      px(14, 6, 5, 3, '#2f2247');
+      px(22, 5, 6, 3, '#2f2247');
+      px(30, 7, 4, 3, '#2f2247');
+      px(14, 14, 5, 5, '#2f2247');
+      px(20, 14, 4, 4, '#2f2247');
+      px(26, 14, 4, 5, '#2f2247');
+      px(31, 14, 3, 4, '#2f2247');
+
+      // 눈 (보라색 눈동자)
+      const drawOmaEyes = (dark = false, wide = false) => {
+        px(17, 20, 4, 4, '#1b1429');
+        px(27, 20, 4, 4, '#1b1429');
+        px(18, 21, 2, 2, dark ? '#563985' : '#9b72cf');
+        px(28, 21, 2, 2, dark ? '#563985' : '#9b72cf');
+        if (!dark) {
+          px(18, 21, 1, 1, '#ffffff');
+          px(28, 21, 1, 1, '#ffffff');
+        }
+        if (wide) {
+          px(19, 22, 1, 1, '#ffffff');
+          px(29, 22, 1, 1, '#ffffff');
+        }
+      };
+
+      if (expr === 'grin') {
+        px(17, 19, 4, 1, '#281d3d');
+        px(27, 19, 4, 1, '#281d3d');
+        drawOmaEyes(false, false);
+        // 니시시 웃는 입
+        px(20, 26, 8, 2, '#ffffff');
+        px(20, 26, 8, 1, '#281d3d');
+        px(20, 28, 8, 1, '#281d3d');
+      } else if (expr === 'serious') {
+        px(15, 17, 18, 5, 'rgba(18,12,30,0.48)'); // 서늘한 그림자
+        px(17, 19, 4, 1, '#1b1429');
+        px(27, 19, 4, 1, '#1b1429');
+        drawOmaEyes(true, false);
+        px(21, 27, 6, 1, '#3b2959');
+      } else if (expr === 'blush') {
+        px(17, 19, 4, 1, '#281d3d');
+        px(27, 19, 4, 1, '#281d3d');
+        drawOmaEyes(false, true);
+        px(16, 25, 4, 1, '#e6839e');
+        px(28, 25, 4, 1, '#e6839e');
+        px(21, 27, 6, 1, '#9e5167');
+      } else if (expr === 'intimate') {
+        px(17, 19, 4, 1, '#281d3d');
+        px(27, 19, 4, 1, '#281d3d');
+        drawOmaEyes(false, true);
+        px(15, 25, 5, 2, '#d94c6a');
+        px(28, 25, 5, 2, '#d94c6a');
+        px(21, 27, 6, 2, '#a33552');
+      } else if (expr === 'cry') {
+        px(17, 20, 4, 1, '#281d3d');
+        px(27, 20, 4, 1, '#281d3d');
+        drawOmaEyes(false, true);
+        px(17, 24, 2, 4, '#85CED1'); // 거짓 눈물
+        px(29, 24, 2, 4, '#85CED1');
+        px(21, 27, 6, 2, '#a33552');
+      }
+    }
+
+    function renderSpriteSlot(charKey, expr, canvasId) {
+      const url = customSprites[`${charKey}_${expr}`] || customSprites[`${charKey}_default`];
+      if (url && url.trim()) {
+        return `<img class="sprite-img" src="${escapeHtml(url.trim())}" alt="${charKey}" onerror="this.style.display='none'; document.getElementById('${canvasId}').style.display='block';" /><canvas id="${canvasId}" class="sprite-canvas" width="48" height="48" style="display:none;"></canvas>`;
+      }
+      return `<canvas id="${canvasId}" class="sprite-canvas" width="48" height="48"></canvas>`;
+    }
+
+    function openSpriteModal() {
+      const box = document.getElementById('modalContent');
+      box.innerHTML = `
+        <h3>🖼️ 위키 스프라이트 이미지 커스텀</h3>
+        <p style="font-size:12px; color:#a0a8c0; margin-bottom:10px;">
+          Danganronpa Wiki 스프라이트 갤러리에서 원하는 이미지 주소(URL)를 복사해 붙여넣으면 도트 대신 공식 스탠딩이 표시됩니다. 비워두면 기본 도트 스프라이트가 나옵니다.
+        </p>
+
+        <label class="field-lbl">사이하라 슈이치 · 기본/경계 (wary)</label>
+        <input class="url-input" id="sp_s_wary" value="${escapeHtml(customSprites.shuichi_wary || '')}" placeholder="이미지 URL (선택)" />
+        <label class="field-lbl">사이하라 슈이치 · 혼란/홍조 (confused / blush)</label>
+        <input class="url-input" id="sp_s_blush" value="${escapeHtml(customSprites.shuichi_blush || '')}" placeholder="이미지 URL (선택)" />
+        <label class="field-lbl">사이하라 슈이치 · 밀착/붕괴 (intimate / broken)</label>
+        <input class="url-input" id="sp_s_intimate" value="${escapeHtml(customSprites.shuichi_intimate || '')}" placeholder="이미지 URL (선택)" />
+
+        <label class="field-lbl" style="margin-top:12px;">오마 코키치 · 기본/니시시 (grin)</label>
+        <input class="url-input" id="sp_o_grin" value="${escapeHtml(customSprites.oma_grin || '')}" placeholder="이미지 URL (선택)" />
+        <label class="field-lbl">오마 코키치 · 진지/서늘함 (serious)</label>
+        <input class="url-input" id="sp_o_serious" value="${escapeHtml(customSprites.oma_serious || '')}" placeholder="이미지 URL (선택)" />
+        <label class="field-lbl">오마 코키치 · 홍조/밀착 (blush / intimate)</label>
+        <input class="url-input" id="sp_o_intimate" value="${escapeHtml(customSprites.oma_intimate || '')}" placeholder="이미지 URL (선택)" />
+
+        <div style="display:flex; gap:8px; margin-top:10px;">
+          <button class="mini-btn" style="flex:1; padding:9px;" onclick="resetSprites()">기본 도트로 초기화</button>
+          <button class="mini-btn" style="flex:1; padding:9px; color:#fff; background:#9b72cf; border-color:#9b72cf;" onclick="saveSprites()">저장 및 적용</button>
+        </div>
+        <button class="secondary-btn" style="margin-top:10px;" onclick="closeModal()">닫기</button>
+      `;
+      document.getElementById('modalBg').classList.add('open');
+    }
+
+    function saveSprites() {
+      const sWary = document.getElementById('sp_s_wary').value.trim();
+      const sBlush = document.getElementById('sp_s_blush').value.trim();
+      const sInt = document.getElementById('sp_s_intimate').value.trim();
+      const oGrin = document.getElementById('sp_o_grin').value.trim();
+      const oSer = document.getElementById('sp_o_serious').value.trim();
+      const oInt = document.getElementById('sp_o_intimate').value.trim();
+
+      customSprites = {
+        shuichi_default: sWary,
+        shuichi_wary: sWary,
+        shuichi_confused: sBlush || sWary,
+        shuichi_blush: sBlush || sWary,
+        shuichi_intimate: sInt || sBlush || sWary,
+        shuichi_broken: sInt || sWary,
+        oma_default: oGrin,
+        oma_grin: oGrin,
+        oma_cry: oGrin,
+        oma_serious: oSer || oGrin,
+        oma_blush: oInt || oGrin,
+        oma_intimate: oInt || oSer || oGrin
+      };
+      localStorage.setItem(SPRITE_URL_KEY, JSON.stringify(customSprites));
+      closeModal();
+      render();
+    }
+
+    function resetSprites() {
+      customSprites = {};
+      localStorage.removeItem(SPRITE_URL_KEY);
+      closeModal();
+      render();
+    }
+
+    function openEndingsModal() {
+      const unlocked = getUnlockedEndings();
+      const box = document.getElementById('modalContent');
+      box.innerHTML = `
+        <h3>📖 엔딩 도감 (${unlocked.length} / 3)</h3>
+        <div class="ending-list">
+          ${Object.values(ENDING_META).map(e => {
+            const isOpen = unlocked.includes(e.id);
+            return `
+              <div class="ending-card ${isOpen ? '' : 'locked'}">
+                <div style="font-weight:800; color:${isOpen ? '#d3b5ff' : '#8b92a8'};">
+                  ${e.code} — ${isOpen ? e.title : '??? (미해금)'}
+                </div>
+                <div style="font-size:12px; color:#a0a8c0; margin-top:3px;">${e.hint}</div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+        <button class="secondary-btn" style="margin-top:14px;" onclick="closeModal()">닫기</button>
+      `;
+      document.getElementById('modalBg').classList.add('open');
+    }
+
+    function openSaveCodeModal() {
+      const currentCode = btoa(unescape(encodeURIComponent(JSON.stringify({
+        save: state.screen === 'play' ? state : null,
+        endings: getUnlockedEndings()
+      }))));
+      const box = document.getElementById('modalContent');
+      box.innerHTML = `
+        <h3>💾 PC ↔ 모바일 세이브 코드</h3>
+        <p style="font-size:12px; color:#a0a8c0; margin-bottom:8px;">아래 코드를 복사해 다른 기기에 붙여넣고 [불러오기]를 누르세요.</p>
+        <textarea class="code-input" id="saveCodeBox">${currentCode}</textarea>
+        <div style="display:flex; gap:8px;">
+          <button class="mini-btn" style="flex:1; padding:9px;" onclick="copySaveCode()">코드 복사</button>
+          <button class="mini-btn" style="flex:1; padding:9px; color:#fff; background:#9b72cf; border-color:#9b72cf;" onclick="importSaveCode()">코드 불러오기</button>
+        </div>
+        <button class="secondary-btn" style="margin-top:10px;" onclick="closeModal()">닫기</button>
+      `;
+      document.getElementById('modalBg').classList.add('open');
+    }
+
+    function copySaveCode() {
+      const el = document.getElementById('saveCodeBox');
+      el.select();
+      document.execCommand('copy');
+      alert('세이브 코드가 복사되었습니다.');
+    }
+
+    function importSaveCode() {
+      try {
+        const raw = document.getElementById('saveCodeBox').value.trim();
+        const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
+        if (Array.isArray(parsed.endings)) localStorage.setItem(ENDINGS_KEY, JSON.stringify(parsed.endings));
+        if (parsed.save && parsed.save.day) { state = parsed.save; saveGame(); }
+        closeModal();
+        render();
+        alert('데이터를 불러왔습니다.');
+      } catch {
+        alert('올바르지 않은 세이브 코드입니다.');
+      }
+    }
+
+    function closeModal() { document.getElementById('modalBg').classList.remove('open'); }
+    function goTitle() { state.screen = 'title'; render(); }
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function render() {
+      const app = document.getElementById('app');
+      const unlocked = getUnlockedEndings();
+
+      if (state.screen === 'title') {
+        app.innerHTML = `
+          <div class="center-screen">
+            <div class="title-eyebrow">DANGANRONPA V3 · PSYCHOLOGICAL VN · 19+</div>
+            <h1 class="title-main">니시시★ 사이하라쨩의 비밀 아지트</h1>
+            <p class="title-sub">플레이어: 오마 코키치  /  감금 대상: 사이하라 슈이치\n\n거짓말 속에 숨긴 진심, 깨닫지 못한 끌림.\n7일 동안 탐정의 이성과 마음을 흔들어 엔딩에 도달하세요.</p>
+            <button class="primary-btn" onclick="startNewGame()">처음부터 시작하기</button>
+            ${hasSave() ? `<button class="secondary-btn" onclick="loadGame()">이어서 플레이하기</button>` : ''}
+            <button class="secondary-btn" onclick="openSpriteModal()">🖼️ 위키 스프라이트 이미지 설정</button>
+            <button class="secondary-btn" onclick="openEndingsModal()">📖 엔딩 도감 (${unlocked.length} / 3)</button>
+            <button class="secondary-btn" onclick="openSaveCodeModal()">💾 세이브 코드 백업 / 복원</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.screen === 'ending') {
+        const meta = ENDING_META[state.endingId];
+        const story = getEndingStory(state.endingId);
+        app.innerHTML = `
+          <div class="stage">
+            <span class="r18-tag">19+</span>
+            <div class="duo-stage">
+              <div class="char-card active">
+                <div class="sprite-box oma-box">${renderSpriteSlot('oma', story.oma, 'omaCanvas')}</div>
+                <span class="char-label">오마 코키치</span>
+              </div>
+              <div class="char-card active">
+                <div class="sprite-box shuichi-box">${renderSpriteSlot('shuichi', story.shuichi, 'shuichiCanvas')}</div>
+                <span class="char-label">사이하라 슈이치</span>
+              </div>
+            </div>
+          </div>
+          <div class="center-screen" style="text-align:left; padding-top:20px;">
+            <div style="text-align:center;">
+              <span class="ending-badge">${meta.code}</span>
+              <h2 class="title-main">${meta.title}</h2>
+            </div>
+            <p class="dialogue-text" style="margin:14px 0 22px;">${story.text}</p>
+            <button class="primary-btn" onclick="startNewGame()">다른 선택으로 다시 시작</button>
+            <button class="secondary-btn" onclick="openEndingsModal()">엔딩 도감 보기 (${unlocked.length} / 3)</button>
+            <button class="secondary-btn" onclick="goTitle()">타이틀로</button>
+          </div>
+        `;
+        drawOma(document.getElementById('omaCanvas'), story.oma);
+        drawShuichi(document.getElementById('shuichiCanvas'), story.shuichi);
+        return;
+      }
+
+      const timeIdx = Math.min(2, Math.max(0, 3 - state.ap));
+      const timeLabel = state.ap > 0 ? TIME_LABELS[timeIdx] : '밤';
+      const currentLine = state.queue[0];
+
+      const speakerType = currentLine ? currentLine.type : 'oma';
+      const speakerClass = speakerType === 'oma' ? 'speaker-oma' : speakerType === 'shuichi' ? 'speaker-shuichi' : 'speaker-narr';
+
+      const omaCardState = speakerType === 'oma' ? 'active' : (speakerType === 'shuichi' ? 'dim' : '');
+      const shuichiCardState = speakerType === 'shuichi' ? 'active' : (speakerType === 'oma' ? 'dim' : '');
+
+      app.innerHTML = `
+        <div class="top-bar">
+          <div>
+            <span class="day-badge">DAY ${state.day} / 7 · ${timeLabel}</span>
+            <span class="ap-dots" title="오늘 남은 행동">
+              ${[1, 2, 3].map(n => `<span class="ap-dot ${n <= state.ap ? '' : 'used'}"></span>`).join('')}
+            </span>
+          </div>
+          <div class="top-actions">
+            <button class="mini-btn" onclick="openSpriteModal()">🖼️ 이미지</button>
+            <button class="mini-btn" onclick="openEndingsModal()">도감(${unlocked.length}/3)</button>
+            <button class="mini-btn" onclick="openSaveCodeModal()">코드저장</button>
+            <button class="mini-btn" onclick="goTitle()">타이틀</button>
+          </div>
+        </div>
+
+        <div class="stage">
+          <span class="r18-tag">19+</span>
+          <div class="duo-stage">
+            <div class="char-card ${omaCardState}">
+              <div class="sprite-box oma-box">${renderSpriteSlot('oma', state.omaExpr, 'omaCanvas')}</div>
+              <span class="char-label">오마 코키치</span>
+            </div>
+            <div class="char-card ${shuichiCardState}">
+              <div class="sprite-box shuichi-box">${renderSpriteSlot('shuichi', state.shuichiExpr, 'shuichiCanvas')}</div>
+              <span class="char-label">사이하라 슈이치</span>
+            </div>
+          </div>
+          <div class="status-whisper">${getStatusWhisper()}</div>
+        </div>
+
+        <div class="dialogue-wrap">
+          ${currentLine ? `
+            <div>
+              <span class="speaker-name ${speakerClass}">${currentLine.speaker}</span>
+              <div class="dialogue-text">${currentLine.text}</div>
+            </div>
+            <button class="next-btn" onclick="advanceDialogue()">다음 ▸</button>
+          ` : `
+            <div>
+              <span class="speaker-name speaker-oma">오마 코키치</span>
+              <div class="dialogue-text">니시시… 자, 이번엔 사이하라쨩이랑 뭘 하고 놀아볼까?</div>
+            </div>
+          `}
+        </div>
+
+        ${!currentLine ? `
+          <div class="actions-wrap">
+            <button class="action-btn" onclick="chooseAction('lie')">
+              <span class="action-title">1. 거짓말하기</span>
+              <span class="action-desc">거짓 울음과 진심을 섞어 이성을 흔든다</span>
+            </button>
+            <button class="action-btn" onclick="chooseAction('care')">
+              <span class="action-title">2. 다정하게 돌보기</span>
+              <span class="action-desc">홍차와 연고를 챙겨주며 혼란을 준다</span>
+            </button>
+            <button class="action-btn intimate" onclick="chooseAction('intimate')">
+              <span class="action-title">3. 가까이 다가가기 ♥</span>
+              <span class="action-desc">19세 밀착 접촉 · 4단계 수위 상승</span>
+            </button>
+            <button class="action-btn" onclick="chooseAction('talk')">
+              <span class="action-title">4. 취조 및 대화</span>
+              <span class="action-desc">탐정의 속마음과 숨긴 감정을 파고든다</span>
+            </button>
+            <button class="action-btn full" onclick="chooseAction('inspect')">
+              <span class="action-title">5. 방 안과 수갑 확인하기</span>
+              <span class="action-desc">탈출 흔적이나 숨겨둔 단서가 있는지 살핀다</span>
+            </button>
+          </div>
+        ` : ''}
+      `;
+
+      drawOma(document.getElementById('omaCanvas'), state.omaExpr);
+      drawShuichi(document.getElementById('shuichiCanvas'), state.shuichiExpr);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (document.getElementById('modalBg').classList.contains('open')) return;
+      if (state.screen !== 'play') return;
+
+      if (state.queue.length > 0 && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        advanceDialogue();
+      } else if (state.queue.length === 0) {
+        const map = { '1': 'lie', '2': 'care', '3': 'intimate', '4': 'talk', '5': 'inspect' };
+        if (map[e.key]) chooseAction(map[e.key]);
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
