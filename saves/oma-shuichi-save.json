@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 6:16:27",
+  "updatedAt": "2026. 12. 10. 오전 6:16:31",
   "autoSave": {
     "screen": "play",
     "day": 10,
-    "ap": 2,
+    "ap": 1,
     "stats": {
       "obsession": 10,
       "affection": 5,
@@ -14,7 +14,7 @@
       "lie": 14,
       "care": 2,
       "talk": 6,
-      "inspect": 6,
+      "inspect": 7,
       "intimate": 0
     },
     "flags": {
@@ -24,22 +24,22 @@
       "d8": true
     },
     "shuichiExpr": "wary",
-    "omaExpr": "grin",
-    "currentSceneId": "lie_1",
+    "omaExpr": "serious",
+    "currentSceneId": "hsus_insp_1",
     "queue": [
+      {
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "wary",
+        "oma": "serious",
+        "text": "수갑의 잠금핀 구조를 살피던 사이하라쨩이 조용히 눈을 가늘게 떴다. 단순한 족쇄가 아니라 시간차 해정 장치의 흔적이 보였다."
+      },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "wary",
-        "oma": "grin",
-        "text": "……! 말도 안 되는 소리를 그렇게 태연하게 하지 마…… 바깥 사람들이 오해하면 어쩌려고."
-      },
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "blush",
-        "oma": "grin",
-        "text": "오해가 아니라 예언이지~ 곧 진짜 그렇게 될 거니까! 니시시!"
+        "oma": "serious",
+        "text": "……이 구조, 12월 31일에 맞춰 세팅돼 있네.\n오마군, 네가 노리는 결말이 뭔지 이제 윤곽이 잡혔어."
       }
     ],
     "pendingNextDay": false,
