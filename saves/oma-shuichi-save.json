@@ -1,61 +1,54 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:02:21",
+  "updatedAt": "2026. 12. 10. 오전 2:02:27",
   "autoSave": {
     "screen": "play",
     "day": 1,
-    "ap": 3,
+    "ap": 2,
     "stats": {
       "obsession": 2,
-      "affection": 0,
-      "confusion": 2,
+      "affection": 2,
+      "confusion": 4,
       "suspicion": 4
     },
     "counts": {
       "lie": 0,
       "care": 0,
-      "talk": 0,
+      "talk": 1,
       "inspect": 0,
       "intimate": 0
     },
     "flags": {},
-    "shuichiExpr": "wary",
+    "shuichiExpr": "confused",
     "omaExpr": "grin",
-    "currentSceneId": "intro",
+    "currentSceneId": "talk_2",
     "queue": [
-      {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "wary",
-        "oma": "grin",
-        "text": "12월 14일. 창문 없는 지하 비밀 아지트.\n침대 기둥에 연결된 수갑이 짤랑거리는 소리가 정적을 갈랐다."
-      },
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "wary",
-        "oma": "grin",
-        "text": "니시시… 드디어 일어났네, 사이하라쨩?\n12월 14일부터 31일까지, 딱 18일 동안 나랑 같이 두근두근 비밀 생활을 해보자고!"
-      },
-      {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "wary",
-        "oma": "grin",
-        "text": "……오마 군. 여긴 대체 어디야……?\n내 손목에 이걸 채워두고, 무슨 생각을 하는 거야……."
-      },
       {
         "speaker": "오마 코키치",
         "type": "oma",
         "shuichi": "confused",
-        "oma": "blush",
-        "text": "무슨 생각이라니, 너무해! 나는 그냥 사이하라쨩을 너무너무 좋아해서, 아무도 못 보게 나만 갖고 싶었을 뿐인데?\n……뭐, 거짓말이지만!"
+        "oma": "grin",
+        "text": "사이하라쨩, 심심한데 진실게임 할래? 원래부터 난 거짓말하면 두드러기가 생기는 체질이었는걸~\n첫 질문은 가볍게! 사이하라쨩, 내 얼굴에 대해 어떻게 생각해?"
       },
       {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "wary",
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "blush",
+        "oma": "grin",
+        "text": "……뭐야 갑자기. ……귀여워. 가끔 진지할 땐 멋있기도 하고……."
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "blush",
+        "oma": "blush",
+        "text": "오~ 의외로 솔직하네? 그럼 다음 질문! 지금 이 수갑을 풀어주면, 넌 진짜 뒤도 안 돌아보고 도망칠 수 있어?"
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "confused",
         "oma": "serious",
-        "text": "잘 돌본다고 곁에 남는 것도, 기댄다고 믿는 것도 아니다.\n18일 동안 그의 표정과 말, 그리고 상태 게이지에 드러나는 마음의 변화를 지켜보아야 한다."
+        "text": "당연히…… 그래야지. ……그런데 왜, 오마 군을 혼자 두고 가는 장면이 자꾸 마음에 걸리는 걸까."
       }
     ],
     "pendingNextDay": false,
