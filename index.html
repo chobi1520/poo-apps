@@ -364,8 +364,12 @@
       border-radius: 10px;
       padding: 8px 10px;
       margin-bottom: 10px;
-      line-height: 1.42;
-      white-space: normal;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
       overflow-wrap: anywhere;
       word-break: break-word;
       cursor: pointer;
@@ -430,7 +434,7 @@
       border: 1px solid var(--border-light);
       border-radius: 10px;
       padding: 8px 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       font-size: 0.72rem;
     }
 
@@ -447,6 +451,16 @@
       text-decoration: underline;
     }
 
+    .pl-limit-note {
+      font-size: 0.7rem;
+      color: var(--text-sub);
+      background: color-mix(in srgb, #85CED1 18%, transparent);
+      border-radius: 8px;
+      padding: 6px 9px;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
     .pl-section-label {
       font-size: 0.75rem;
       font-weight: 800;
@@ -455,6 +469,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .pl-list-box {
@@ -1409,8 +1425,8 @@
           <div class="bgm-top-row">
             <span class="bgm-label">🎵 BGM PLAYER</span>
             <div class="bgm-top-btns">
-              <button type="button" class="bgm-pill-btn" onclick="openBgmModal()" title="노래 또는 재생목록 추가">+</button>
-              <button type="button" class="bgm-pill-btn" onclick="openBgmPlaylistModal()" title="재생목록 및 개별 곡 보기">📋</button>
+              <button type="button" class="bgm-pill-btn" onclick="openBgmModal()" title="노래 또는 재생목록 추가">+ 추가</button>
+              <button type="button" class="bgm-pill-btn" onclick="openBgmPlaylistModal()" title="재생목록 및 개별 곡 보기">📋 목록(<span id="bgmCountBadge">0</span>)</button>
             </div>
           </div>
           <div id="bgmNowTitle" class="bgm-now-title" onclick="openBgmPlaylistModal()" title="클릭하여 전체 목록 및 개별 곡 보기">등록된 곡이 없습니다</div>
@@ -1487,6 +1503,8 @@
           <span>📂 현재 재생목록 안의 개별 곡</span>
           <span id="bgmInnerCountText" style="font-weight:600;"></span>
         </div>
+        <div id="bgmInnerLimitNote" class="pl-limit-note" style="display:none;"></div>
+        <input type="text" id="bgmInnerSearchInput" class="input-box" style="padding:7px 10px; font-size:0.78rem; margin-bottom:8px;" placeholder="재생목록 내 곡 제목 / 번호 검색..." oninput="renderInnerPlaylistTracks()" />
         <div id="bgmInnerTracksList" class="pl-list-box"></div>
       </div>
     </div>
@@ -1686,7 +1704,10 @@
     let bgmRepeatMode = localStorage.getItem(BGM_MODE_KEY) || 'all';
     let currentPlayingTrackTitle = '';
     const ytTitleCache = {};
-    const ytTitleFetching = new Set();
+    const ytTitleQueue = [];
+    const ytTitleQueuedSet = new Set();
+    let ytActiveFetches = 0;
+    let ytTitleRenderTimer = null;
 
     (function loadYoutubeIframeApi() {
       const tag = document.createElement('script');
@@ -1730,24 +1751,41 @@
       return '';
     }
 
-    async function fetchYoutubeVideoTitle(videoId) {
-      if (!videoId || ytTitleCache[videoId] || ytTitleFetching.has(videoId)) return;
-      ytTitleFetching.add(videoId);
-      try {
-        const oembedUrl = `https://www.youtube.com/oembed?url=${encodeURIComponent('https://www.youtube.com/watch?v=' + videoId)}&format=json`;
-        const res = await fetch(oembedUrl);
-        if (res.ok) {
-          const data = await res.json();
-          if (data && data.title) {
-            ytTitleCache[videoId] = data.title;
-            if (document.getElementById('bgmPlaylistModal').classList.contains('open')) {
-              renderInnerPlaylistTracks();
-            }
-          }
+    function scheduleInnerPlaylistRender() {
+      if (ytTitleRenderTimer) return;
+      ytTitleRenderTimer = setTimeout(() => {
+        ytTitleRenderTimer = null;
+        if (document.getElementById('bgmPlaylistModal').classList.contains('open')) {
+          renderInnerPlaylistTracks(false);
         }
-      } catch (e) {
-      } finally {
-        ytTitleFetching.delete(videoId);
+      }, 220);
+    }
+
+    function enqueueYoutubeVideoTitle(videoId) {
+      if (!videoId || ytTitleCache[videoId] || ytTitleQueuedSet.has(videoId)) return;
+      ytTitleQueuedSet.add(videoId);
+      ytTitleQueue.push(videoId);
+      pumpYoutubeTitleQueue();
+    }
+
+    function pumpYoutubeTitleQueue() {
+      while (ytActiveFetches < 5 && ytTitleQueue.length > 0) {
+        const videoId = ytTitleQueue.shift();
+        ytActiveFetches++;
+        const oembedUrl = `https://www.youtube.com/oembed?url=${encodeURIComponent('https://www.youtube.com/watch?v=' + videoId)}&format=json`;
+        fetch(oembedUrl)
+          .then(res => (res.ok ? res.json() : null))
+          .then(data => {
+            if (data && data.title) {
+              ytTitleCache[videoId] = data.title;
+              scheduleInnerPlaylistRender();
+            }
+          })
+          .catch(() => {})
+          .finally(() => {
+            ytActiveFetches--;
+            pumpYoutubeTitleQueue();
+          });
       }
     }
 
@@ -1804,7 +1842,7 @@
               }
               updateBgmUiState();
               if (document.getElementById('bgmPlaylistModal').classList.contains('open')) {
-                renderInnerPlaylistTracks();
+                renderInnerPlaylistTracks(false);
               }
             } else if (event.data === YT.PlayerState.PAUSED) {
               isBgmPlaying = false;
@@ -1863,8 +1901,10 @@
     }
 
     function openBgmPlaylistModal() {
+      const searchInput = document.getElementById('bgmInnerSearchInput');
+      if (searchInput) searchInput.value = '';
       renderBgmPlayer();
-      renderInnerPlaylistTracks();
+      renderInnerPlaylistTracks(true);
       document.getElementById('bgmPlaylistModal').classList.add('open');
     }
 
@@ -1877,13 +1917,15 @@
       ytPlayer.playVideoAt(plIdx);
       isBgmPlaying = true;
       updateBgmUiState();
-      renderInnerPlaylistTracks();
+      renderInnerPlaylistTracks(false);
     }
 
-    function renderInnerPlaylistTracks() {
+    function renderInnerPlaylistTracks(shouldEnqueueAll = true) {
       const sectionEl = document.getElementById('bgmInnerPlaylistSection');
       const listEl = document.getElementById('bgmInnerTracksList');
       const countEl = document.getElementById('bgmInnerCountText');
+      const noteEl = document.getElementById('bgmInnerLimitNote');
+      const searchInput = document.getElementById('bgmInnerSearchInput');
       if (!sectionEl || !listEl || !countEl) return;
 
       const list = hubData.bgmList || [];
@@ -1900,26 +1942,56 @@
       if (!Array.isArray(plIds) || plIds.length === 0) {
         sectionEl.style.display = 'block';
         countEl.textContent = '';
+        if (noteEl) noteEl.style.display = 'none';
+        if (searchInput) searchInput.style.display = 'none';
         listEl.innerHTML = `<div style="font-size:0.75rem; color:var(--text-sub); padding:8px;">재생을 한 번 시작하면 플레이리스트 안의 개별 곡 목록이 표시됩니다.</div>`;
         return;
       }
 
       sectionEl.style.display = 'block';
-      countEl.textContent = `총 ${plIds.length}곡`;
+      if (searchInput) searchInput.style.display = 'block';
 
-      plIds.slice(0, 60).forEach(vid => {
-        if (!ytTitleCache[vid]) fetchYoutubeVideoTitle(vid);
-      });
+      if (noteEl) {
+        if (plIds.length >= 200) {
+          noteEl.style.display = 'block';
+          noteEl.textContent = 'YouTube 플레이어 구조상 한 번에 최대 200곡까지 불러옵니다. 201번 이후 곡은 상단 원본 링크에서 확인하거나 새 재생목록으로 나누어 추가해 주세요.';
+        } else {
+          noteEl.style.display = 'none';
+        }
+      }
 
-      listEl.innerHTML = plIds.map((vid, idx) => {
+      if (shouldEnqueueAll) {
+        plIds.forEach(vid => {
+          if (!ytTitleCache[vid]) enqueueYoutubeVideoTitle(vid);
+        });
+      }
+
+      const filterQ = (searchInput ? searchInput.value : '').trim().toLowerCase();
+      const mapped = plIds.map((vid, idx) => {
         const isCurrent = idx === activePlIdx;
         const titleText = (isCurrent && currentPlayingTrackTitle)
           ? currentPlayingTrackTitle
-          : (ytTitleCache[vid] || `트랙 ${idx + 1} (${vid})`);
-        const ytUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(vid)}&list=${encodeURIComponent(curTrack.playlistId)}`;
+          : (ytTitleCache[vid] || `곡 제목 불러오는 중... (${vid})`);
+        return { vid, idx, isCurrent, titleText };
+      });
+
+      const visibleTracks = filterQ
+        ? mapped.filter(item =>
+            String(item.idx + 1).includes(filterQ) ||
+            item.titleText.toLowerCase().includes(filterQ) ||
+            item.vid.toLowerCase().includes(filterQ)
+          )
+        : mapped;
+
+      countEl.textContent = filterQ
+        ? `검색 ${visibleTracks.length}곡 / 불러온 ${plIds.length}곡`
+        : `불러온 ${plIds.length}곡`;
+
+      listEl.innerHTML = visibleTracks.map(item => {
+        const ytUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(item.vid)}&list=${encodeURIComponent(curTrack.playlistId)}`;
         return `
-          <div class="bgm-track-item ${isCurrent ? 'active' : ''}" onclick="playInnerPlaylistIndex(${idx})">
-            <span class="bgm-track-name">${idx + 1}. ${escapeHtml(titleText)}</span>
+          <div class="bgm-track-item ${item.isCurrent ? 'active' : ''}" onclick="playInnerPlaylistIndex(${item.idx})">
+            <span class="bgm-track-name">${item.idx + 1}. ${escapeHtml(item.titleText)}</span>
             <span class="bgm-item-actions" onclick="event.stopPropagation()">
               <a href="${escapeHtml(ytUrl)}" target="_blank" rel="noopener noreferrer" class="bgm-link-btn" title="유튜브에서 열기">🔗</a>
             </span>
@@ -2023,7 +2095,7 @@
       applyTrackToYtPlayer(track, true);
       isBgmPlaying = true;
       renderBgmPlayer();
-      setTimeout(renderInnerPlaylistTracks, 600);
+      setTimeout(() => renderInnerPlaylistTracks(true), 600);
     }
 
     function toggleBgmPlay() {
@@ -2144,7 +2216,7 @@
       }
 
       renderBgmPlayer();
-      renderInnerPlaylistTracks();
+      renderInnerPlaylistTracks(false);
       if (currentGistId) await syncToGithub();
     }
 
