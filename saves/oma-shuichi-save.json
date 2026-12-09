@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:55:10",
+  "updatedAt": "2026. 12. 9. 오후 11:55:18",
   "autoSave": {
     "screen": "play",
-    "day": 12,
-    "ap": 0,
+    "day": 13,
+    "ap": 3,
     "stats": {
       "obsession": 20,
       "affection": 20,
@@ -23,40 +23,19 @@
       "d11": true,
       "d12": true
     },
-    "shuichiExpr": "intimate",
-    "omaExpr": "intimate",
-    "currentSceneId": "ev_d12",
+    "shuichiExpr": "broken",
+    "omaExpr": "grin",
+    "currentSceneId": "day_13",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "blush",
-        "oma": "intimate",
-        "text": "<strong>[12월 25일 밤 · 크리스마스 19세 특별 이벤트]</strong>\n밤이 깊어지자, 먼저 내 소매를 붙잡아 당긴 것은 의외로 사이하라였다."
-      },
-      {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "intimate",
-        "text": "오마 군…… 가지 마.\n나, 이제 네가 무슨 거짓말을 해도 상관없을 것 같아…… 그냥, 지금처럼 만져줘."
-      },
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "intimate",
-        "oma": "intimate",
-        "text": "니시시…… 드디어 본심이 터졌네, 슈이치. 네가 먼저 원한 거니까, 오늘 밤은 절대 봐주지 않을 거야."
-      },
-      {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "intimate",
-        "oma": "intimate",
-        "text": "침대 위로 밀어 넘어뜨리고 옷을 벗겨내자, 사이하라가 붉게 달아오른 얼굴로 다리를 벌려 나를 받아들였다. 깊게 얽힌 숨결과 맞부딪치는 살결 소리가 크리스마스의 밤을 가득 채웠다."
+        "shuichi": "broken",
+        "oma": "grin",
+        "text": "12월 26일 아침이 밝았다. (18일 중 13일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라의 눈빛은 어제와 또 미세하게 달라져 있었다."
       }
     ],
-    "pendingNextDay": true,
+    "pendingNextDay": false,
     "endingId": null,
     "epilogueQueue": []
   },
@@ -104,6 +83,7 @@
     "ev_d11",
     "day_12",
     "lie_8",
-    "talk_1"
+    "talk_1",
+    "ev_d12"
   ]
 }
