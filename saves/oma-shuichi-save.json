@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:55:59",
+  "updatedAt": "2026. 12. 9. 오후 11:56:02",
   "autoSave": {
     "screen": "play",
     "day": 15,
-    "ap": 1,
+    "ap": 0,
     "stats": {
       "obsession": 20,
       "affection": 20,
@@ -13,7 +13,7 @@
     "counts": {
       "lie": 11,
       "care": 9,
-      "talk": 9,
+      "talk": 10,
       "inspect": 9,
       "intimate": 6
     },
@@ -23,33 +23,40 @@
       "d11": true,
       "d12": true
     },
-    "shuichiExpr": "broken",
-    "omaExpr": "blush",
-    "currentSceneId": "care_4",
+    "shuichiExpr": "confused",
+    "omaExpr": "grin",
+    "currentSceneId": "talk_3",
     "queue": [
       {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "broken",
-        "oma": "blush",
-        "text": "따뜻한 수프를 숟가락으로 떠 입가에 대주자, 사이하라는 말없이 입을 벌려 받아먹었다."
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "confused",
+        "oma": "grin",
+        "text": "사이하라쨩은 매번 확인하고 싶어 하네~ 그렇게 내 진심이 궁금하면, 서로 심장소리 듣기 할까?"
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "broken",
-        "oma": "blush",
-        "text": "……오마 군이 먹여주니까 따뜻해. 내가 직접 먹는 것보다 훨씬……\n오늘도 잘 먹었으니까, 이따가 또 안아줄 거지?"
+        "shuichi": "confused",
+        "oma": "grin",
+        "text": "……좋아. 오마 군이 심장이 뛰는 사람이 맞긴 한지 궁금해서."
       },
       {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "broken",
-        "oma": "grin",
-        "text": "니시시… 응, 물론이지! 착하게 다 먹었으니까 밤에 잔뜩 상을 줄게."
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "blush",
+        "oma": "blush",
+        "text": "그의 손을 잡아 내 왼쪽 가슴 위에 가져다 댔다. 빠르고 선명하게 뛰는 고동이 전해지자, 사이하라의 눈이 동그래졌다."
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "blush",
+        "oma": "blush",
+        "text": "……정말, 빨리 뛰고 있어. 오마 군…… 나 때문에 이렇게 뛰는 거야?"
       }
     ],
-    "pendingNextDay": false,
+    "pendingNextDay": true,
     "endingId": null,
     "epilogueQueue": []
   },
