@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:53:37",
+  "updatedAt": "2026. 12. 9. 오후 11:53:46",
   "autoSave": {
     "screen": "play",
     "day": 9,
-    "ap": 2,
+    "ap": 1,
     "stats": {
       "obsession": 20,
       "affection": 20,
@@ -12,7 +12,7 @@
     },
     "counts": {
       "lie": 6,
-      "care": 5,
+      "care": 6,
       "talk": 5,
       "inspect": 5,
       "intimate": 4
@@ -22,29 +22,29 @@
       "d8": true
     },
     "shuichiExpr": "confused",
-    "omaExpr": "serious",
-    "currentSceneId": "lie_6",
+    "omaExpr": "grin",
+    "currentSceneId": "care_6",
     "queue": [
       {
         "speaker": "오마 코키치",
         "type": "oma",
         "shuichi": "confused",
-        "oma": "serious",
-        "text": "사실 나, 불면증이라 최소 한 시간은 뒤척이지 않으면 못 자거든.\n근데 이상하지? 사이하라쨩이 옆에 있으면 눈 감자마자 금방 잠들어."
+        "oma": "grin",
+        "text": "오늘은 직접 빚은 만둣국이야! 먹어봐, 사이하라쨩! 아, 물론 독은 안 넣었어~"
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "serious",
-        "text": "……그건, 나한테 그런 말을 들으면…… 내가 무슨 표정을 지어야 할지 모르겠잖아."
+        "shuichi": "confused",
+        "oma": "grin",
+        "text": "굳이 그런 말을 덧붙이니까 더 불안하잖아…… (한 숟가락 떠먹고 눈을 동그랗게 떴다.) ……맛있어. 오마 군, 의외로 요리 잘하네."
       },
       {
         "speaker": "오마 코키치",
         "type": "oma",
         "shuichi": "blush",
-        "oma": "grin",
-        "text": "아차, 거짓말이라고 할 타이밍을 놓쳤네! 내 전용 죽부인인 주제에 건방지게 심쿵하고 있긴!"
+        "oma": "blush",
+        "text": "당연하지! 내 애정이 듬뿍 담겼으니까~ 앞으로도 매일 내가 해주는 밥만 먹고 살자?"
       }
     ],
     "pendingNextDay": false,
@@ -84,6 +84,7 @@
     "day_8",
     "insp_5",
     "ev_d8",
-    "day_9"
+    "day_9",
+    "lie_6"
   ]
 }
