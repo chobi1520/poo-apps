@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:33:31",
+  "updatedAt": "2026. 12. 10. 오전 2:33:34",
   "autoSave": {
     "screen": "play",
     "day": 8,
-    "ap": 2,
+    "ap": 1,
     "stats": {
       "obsession": 20,
       "affection": 20,
@@ -14,7 +14,7 @@
       "lie": 6,
       "care": 6,
       "talk": 8,
-      "inspect": 2,
+      "inspect": 3,
       "intimate": 0
     },
     "flags": {
@@ -24,14 +24,21 @@
     },
     "shuichiExpr": "wary",
     "omaExpr": "serious",
-    "currentSceneId": "hsus_lie_1",
+    "currentSceneId": "hsus_insp_1",
     "queue": [
+      {
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "wary",
+        "oma": "serious",
+        "text": "수갑의 잠금핀 구조를 살피던 사이하라쨩이 조용히 눈을 가늘게 떴다. 단순한 족쇄가 아니라 시간차 해정 장치의 흔적이 보였다."
+      },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "wary",
         "oma": "serious",
-        "text": "……그 방패 뒤에 무엇이 있는지, 끝까지 추적할 거야, 오마군."
+        "text": "……이 구조, 12월 31일에 맞춰 세팅돼 있네.\n오마군, 네가 노리는 결말이 뭔지 이제 윤곽이 잡혔어."
       }
     ],
     "pendingNextDay": false,
