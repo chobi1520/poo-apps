@@ -1,40 +1,54 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:02:55",
+  "updatedAt": "2026. 12. 10. 오전 2:02:58",
   "autoSave": {
     "screen": "play",
     "day": 3,
-    "ap": 2,
+    "ap": 1,
     "stats": {
-      "obsession": 6,
+      "obsession": 7,
       "affection": 10,
-      "confusion": 15,
-      "suspicion": 3
+      "confusion": 17,
+      "suspicion": 1
     },
     "counts": {
       "lie": 2,
       "care": 1,
       "talk": 4,
-      "inspect": 0,
+      "inspect": 1,
       "intimate": 0
     },
     "flags": {},
-    "shuichiExpr": "broken",
+    "shuichiExpr": "wary",
     "omaExpr": "serious",
-    "currentSceneId": "talk_4",
+    "currentSceneId": "insp_1",
     "queue": [
+      {
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "wary",
+        "oma": "serious",
+        "text": "침대 매트리스 틈새를 들추자 구부러진 얇은 철사 조각이 나왔다. 수갑을 따기에 충분한 도구였다."
+      },
       {
         "speaker": "오마 코키치",
         "type": "oma",
-        "shuichi": "broken",
+        "shuichi": "confused",
         "oma": "serious",
-        "text": "사이하라쨩, 지금 무슨 생각해? 설마 또 탈출할 궁리하는 건 아니지?"
+        "text": "어라~? 이거 어제부터 여기 있었네? 초고교급 탐정님이라면 내가 잠든 사이에 벌써 풀고 도망쳤을 텐데, 왜 안 썼어?"
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "broken",
+        "shuichi": "blush",
         "oma": "serious",
-        "text": "……아니. 바깥에 나가도 뭘 해야 할지 이제 잘 기억이 안 나.\n그냥…… 오마 군이 다음에 언제 들어올지, 그 생각만 하고 있었어."
+        "text": "그, 그건…… 밖의 상황을 먼저 파악해야 했으니까……!"
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "blush",
+        "oma": "grin",
+        "text": "거짓말~♡ 사실은 나랑 조금 더 있고 싶어서 스스로 타이밍을 미룬 거잖아? 니시시!"
       }
     ],
     "pendingNextDay": false,
