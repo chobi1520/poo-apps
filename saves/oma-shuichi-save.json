@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 10:59:12",
+  "updatedAt": "2026. 12. 9. 오후 10:59:14",
   "autoSave": {
     "screen": "play",
-    "day": 2,
-    "ap": 0,
+    "day": 3,
+    "ap": 3,
     "stats": {
       "obsession": 9,
       "affection": 12,
@@ -24,32 +24,18 @@
       "day5NightDone": false,
       "hairpinFound": false
     },
-    "shuichiExpr": "confused",
-    "omaExpr": "serious",
+    "shuichiExpr": "blush",
+    "omaExpr": "grin",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "confused",
-        "oma": "serious",
-        "text": "2일차 밤. 조명이 꺼진 방 안에서 사이하라가 천장을 바라보며 중얼거렸다."
-      },
-      {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "confused",
-        "oma": "serious",
-        "text": "……이상해. 분명 납치당한 건데, 오마 군이 방을 나가면 오히려 불안해져.\n이건 그냥…… 닫힌 공간에 갇혀서 생기는 심리 현상일 뿐이야. 그럴 거야……."
-      },
-      {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "confused",
+        "shuichi": "blush",
         "oma": "grin",
-        "text": "문틈 너머로 그 혼잣말을 엿들으며, 나는 소리 없이 입꼬리를 올렸다. 니시시, 벌써 시작됐네."
+        "text": "3일차 아침이 밝았다.\n창문 없는 비밀 아지트 안, 침대 위 사이하라의 눈빛은 어제보다 한층 더 내 쪽으로 기울어 있었다."
       }
     ],
-    "pendingNextDay": true,
+    "pendingNextDay": false,
     "endingId": null,
     "epilogueQueue": []
   },
