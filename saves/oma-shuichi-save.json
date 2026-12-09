@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 2:14:47",
+  "updatedAt": "2026. 12. 10. 오전 2:14:50",
   "autoSave": {
     "screen": "play",
-    "day": 1,
-    "ap": 0,
+    "day": 2,
+    "ap": 3,
     "stats": {
       "obsession": 5,
       "affection": 2,
@@ -18,19 +18,19 @@
       "intimate": 0
     },
     "flags": {},
-    "shuichiExpr": "wary",
-    "omaExpr": "serious",
-    "currentSceneId": "lie_1",
+    "shuichiExpr": "confused",
+    "omaExpr": "grin",
+    "currentSceneId": "day_2",
     "queue": [
       {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "wary",
-        "oma": "serious",
-        "text": "……아니, 그럴 리 없어. 넌 언제나 사람이 가장 불안해하는 틈을 파고들려 하니까."
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "confused",
+        "oma": "grin",
+        "text": "12월 15일 아침이 밝았다. (18일 중 2일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라의 눈빛은 어제와 또 미세하게 달라져 있었다."
       }
     ],
-    "pendingNextDay": true,
+    "pendingNextDay": false,
     "endingId": null,
     "epilogueQueue": []
   },
@@ -94,6 +94,7 @@
     "care_3",
     "day_18",
     "talk_5",
-    "lie_3"
+    "lie_3",
+    "lie_1"
   ]
 }
