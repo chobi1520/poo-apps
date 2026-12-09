@@ -1,59 +1,73 @@
 {
-  "updatedAt": "2026. 12. 9. 오후 11:00:18",
+  "updatedAt": "2026. 12. 9. 오후 11:02:42",
   "autoSave": {
     "screen": "play",
-    "day": 4,
-    "ap": 2,
+    "day": 1,
+    "ap": 3,
     "stats": {
-      "obsession": 13,
-      "affection": 18,
-      "confusion": 21,
-      "suspicion": 1
+      "obsession": 1,
+      "affection": 0,
+      "confusion": 1,
+      "suspicion": 2
     },
     "counts": {
-      "lie": 1,
-      "care": 1,
-      "talk": 2,
-      "inspect": 1,
-      "intimate": 5
+      "lie": 0,
+      "care": 0,
+      "talk": 0,
+      "inspect": 0,
+      "intimate": 0
     },
     "flags": {
-      "day2NightDone": true,
-      "day3NightDone": true,
+      "day2NightDone": false,
+      "day3NightDone": false,
       "day4NightDone": false,
       "day5NightDone": false,
-      "hairpinFound": true
+      "hairpinFound": false
     },
     "shuichiExpr": "wary",
     "omaExpr": "grin",
     "queue": [
       {
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "wary",
+        "oma": "grin",
+        "text": "창문 하나 없는 지하 아지트. 침대 기둥에 연결된 수갑이 짤랑거리는 소리가 정적을 갈랐다.\n그 쇳소리만 들어도 가슴이 간질거릴 만큼 기분이 좋았다."
+      },
+      {
         "speaker": "오마 코키치",
         "type": "oma",
         "shuichi": "wary",
         "oma": "grin",
-        "text": "있잖아, 사이하라쨩. 바깥 애들은 전부 네가 스스로 잠적했다고 믿고 있어.\n“탐정 일에 지쳐서 사라졌대”라고 내가 아주 그럴듯하게 꾸며놨거든. 니시시!"
+        "text": "니시시… 드디어 일어났네, 사이하라쨩?\n설마 초고교급 탐정님이 내 장난에 이렇게 허무하게 넘어올 줄은 몰랐는데 말야!"
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "wary",
         "oma": "grin",
-        "text": "……그것도 거짓말, 이지? 내가 아무 말 없이 사라질 리 없다는 걸 모두가 알 텐데."
+        "text": "……오마 군. 여긴 대체 어디야……?\n내 손목에 이걸 채워두고, 무슨 생각을 하는 거야……."
       },
       {
         "speaker": "오마 코키치",
         "type": "oma",
         "shuichi": "confused",
-        "oma": "serious",
-        "text": "글쎄? 세계 전부를 속이면 그건 “진실”이 되잖아?\n지금 여기 있는 사이하라쨩도…… 어쩌면 이미 자기 마음한테 속고 있는 걸지도 몰라."
+        "oma": "blush",
+        "text": "무슨 생각이라니, 너무해! 나는 그냥 사이하라쨩을 너무너무 좋아해서, 아무도 못 보게 나만 갖고 싶었을 뿐인데?\n……뭐, 거짓말이지만!"
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "blush",
+        "shuichi": "confused",
         "oma": "serious",
-        "text": "……무슨 소리를 하는 거야, 오마 군. 그런 애매한 말로 날 흔들지 마……."
+        "text": "……거짓말이라고 하기엔, 오마 군의 눈이 전혀 웃고 있지 않아.\n대체 뭘 하려는 거야……?"
+      },
+      {
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "wary",
+        "oma": "serious",
+        "text": "거짓말이 아니었다. 나는 이 탐정을 미치도록 사랑한다.\n앞으로 7일. 네가 나를 증오하는 척하면서 사실은 얼마나 흔들리고 있는지, 직접 증명해 보이겠어."
       }
     ],
     "pendingNextDay": false,
