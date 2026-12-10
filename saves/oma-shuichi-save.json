@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:28:19",
+  "updatedAt": "2026. 12. 10. 오후 2:28:24",
   "autoSave": {
     "screen": "play",
     "day": 16,
     "ap": 1,
     "stats": {
-      "obsession": 9,
-      "affection": 2,
+      "obsession": 10,
+      "affection": 3,
       "confusion": 10,
-      "suspicion": 6
+      "suspicion": 5
     },
     "counts": {
       "lie": 32,
@@ -27,59 +27,16 @@
       "d12": true,
       "d14": true
     },
-    "shuichiExpr": "wary",
+    "shuichiExpr": "blush",
     "omaExpr": "serious",
     "currentSceneId": "talk_1",
     "queue": [
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "wary",
+        "shuichi": "blush",
         "oma": "serious",
-        "text": "오마군…… 날 여기 가둔 것도 결국 네가 꾸민 게임의 일부인 거야?"
-      },
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "confused",
-        "oma": "serious",
-        "text": "어라, 시시한 추리네. 게임이라니, 섭섭하잖아.",
-        "choices": [
-          {
-            "label": "“네 눈동자에 다른 사람이 비치는 게 죽을 만큼 싫었을 뿐이야.” (끌림 상승 · 경계 하락)",
-            "eff": {
-              "affection": 1,
-              "obsession": 1,
-              "suspicion": -1
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "blush",
-                "oma": "serious",
-                "text": "……! 그런 식으로 말하면, 내가 무슨 표정을 지어야 할지 모르겠잖아……!"
-              }
-            ]
-          },
-          {
-            "label": "“맞아~ 사이하라쨩을 무너뜨리는 최고의 게임이지!” (끌림 하락 · 경계 상승)",
-            "eff": {
-              "affection": -2,
-              "suspicion": 2,
-              "obsession": 1
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "wary",
-                "oma": "grin",
-                "text": "……알았어. 절대 오마군 뜻대로 무너지진 않을 거야."
-              }
-            ]
-          }
-        ]
+        "text": "……! 그런 식으로 말하면, 내가 무슨 표정을 지어야 할지 모르겠잖아……!"
       }
     ],
     "pendingNextDay": false,
