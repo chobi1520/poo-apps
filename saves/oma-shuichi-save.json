@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:29:02",
+  "updatedAt": "2026. 12. 10. 오후 2:29:05",
   "autoSave": {
     "screen": "play",
     "day": 18,
-    "ap": 3,
+    "ap": 2,
     "stats": {
       "obsession": 10,
-      "affection": 3,
+      "affection": 4,
       "confusion": 10,
-      "suspicion": 4
+      "suspicion": 3
     },
     "counts": {
       "lie": 33,
       "care": 6,
       "talk": 7,
-      "inspect": 3,
+      "inspect": 4,
       "intimate": 2
     },
     "flags": {
@@ -29,16 +29,23 @@
       "d16": true,
       "d17": true
     },
-    "shuichiExpr": "broken",
+    "shuichiExpr": "blush",
     "omaExpr": "grin",
-    "currentSceneId": "day_18",
+    "currentSceneId": "insp_12",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "broken",
+        "shuichi": "blush",
         "oma": "grin",
-        "text": "12월 31일 아침이 밝았다. (18일 중 18일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라쨩의 눈빛은 어제와 또 미세하게 달라져 있었다."
+        "text": "창문 없는 방에 은은한 조명 스탠드를 하나 더 켜주었다."
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "blush",
+        "oma": "grin",
+        "text": "……조금 더 환해졌네. 눈이 덜 피로해서 좋아."
       }
     ],
     "pendingNextDay": false,
