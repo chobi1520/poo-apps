@@ -1,40 +1,40 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 1:15:51",
+  "updatedAt": "2026. 12. 10. 오후 1:16:02",
   "autoSave": {
     "screen": "play",
     "day": 2,
-    "ap": 2,
+    "ap": 1,
     "stats": {
       "obsession": 4,
-      "affection": 2,
-      "confusion": 2,
+      "affection": 3,
+      "confusion": 1,
       "suspicion": 4
     },
     "counts": {
       "lie": 3,
       "care": 0,
-      "talk": 1,
+      "talk": 2,
       "inspect": 0,
       "intimate": 0
     },
     "flags": {},
-    "shuichiExpr": "blush",
-    "omaExpr": "blush",
-    "currentSceneId": "talk_15",
+    "shuichiExpr": "confused",
+    "omaExpr": "grin",
+    "currentSceneId": "talk_11",
     "queue": [
       {
         "speaker": "오마 코키치",
         "type": "oma",
-        "shuichi": "blush",
-        "oma": "blush",
-        "text": "내가 사라지면 사이하라쨩은 제일 먼저 뭘 할 것 같아?"
+        "shuichi": "confused",
+        "oma": "grin",
+        "text": "사이하라쨩은 추리할 때랑 나랑 있을 때 중에 언제 더 집중이 잘 돼?"
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "blush",
-        "oma": "blush",
-        "text": "……모르겠어. 아마 오마군을 찾으러 다닐 것 같은데, 그게 왜 그런지 나도 잘 모르겠어."
+        "oma": "grin",
+        "text": "……오마군이랑 있을 땐 다른 생각이 잘 안 들어서, 반대로 집중이 흐트러지네."
       }
     ],
     "pendingNextDay": false,
@@ -130,6 +130,7 @@
     "hsus_insp_1",
     "lie_14",
     "lie_13",
-    "lie_12"
+    "lie_12",
+    "talk_15"
   ]
 }
