@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:42:44",
+  "updatedAt": "2026. 12. 10. 오후 2:42:46",
   "autoSave": {
     "screen": "play",
     "day": 2,
-    "ap": 3,
+    "ap": 2,
     "stats": {
       "obsession": 1,
-      "affection": 4,
+      "affection": 5,
       "confusion": 1,
       "suspicion": 0
     },
@@ -14,20 +14,27 @@
       "lie": 1,
       "care": 2,
       "talk": 0,
-      "inspect": 0,
+      "inspect": 1,
       "intimate": 0
     },
     "flags": {},
-    "shuichiExpr": "confused",
-    "omaExpr": "grin",
-    "currentSceneId": "day_2",
+    "shuichiExpr": "blush",
+    "omaExpr": "blush",
+    "currentSceneId": "insp_8",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "confused",
-        "oma": "grin",
-        "text": "12월 15일 아침이 밝았다. (18일 중 2일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라쨩의 눈빛은 어제와 또 미세하게 달라져 있었다."
+        "shuichi": "blush",
+        "oma": "blush",
+        "text": "수갑 체인에 포근한 벨벳 천을 감아주자, 쇠가 부딪치던 날카로운 소리가 푹신하게 죽었다."
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "blush",
+        "oma": "blush",
+        "text": "……소리가 안 나니까, 이상하게 감금당한 실감이 덜 나네."
       }
     ],
     "pendingNextDay": false,
