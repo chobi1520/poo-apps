@@ -1,45 +1,36 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:42:52",
+  "updatedAt": "2026. 12. 10. 오후 2:43:11",
   "autoSave": {
     "screen": "play",
-    "day": 2,
-    "ap": 0,
+    "day": 1,
+    "ap": 3,
     "stats": {
-      "obsession": 2,
-      "affection": 4,
-      "confusion": 2,
-      "suspicion": 0
+      "obsession": 1,
+      "affection": 1,
+      "confusion": 1,
+      "suspicion": 2
     },
     "counts": {
-      "lie": 1,
-      "care": 2,
+      "lie": 0,
+      "care": 0,
       "talk": 0,
-      "inspect": 2,
-      "intimate": 1
+      "inspect": 0,
+      "intimate": 0
     },
-    "flags": {
-      "d2": true
-    },
+    "flags": {},
     "shuichiExpr": "wary",
-    "omaExpr": "grin",
-    "currentSceneId": "ev_d2",
+    "omaExpr": "serious",
+    "currentSceneId": "intro",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
         "shuichi": "wary",
-        "oma": "grin",
-        "text": "12월 15일 밤. 침대 머리맡에 작은 탁상시계와 책 한 권이 새로 놓여 있었다."
-      },
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "wary",
-        "oma": "grin",
-        "text": "시간 감각 잃어버리면 재미없잖아~ 밤낮 구분 정도는 하게 해줄게, 사이하라쨩!"
+        "oma": "serious",
+        "text": "18일 동안 그의 표정과 말, 그리고 상태 게이지에 드러나는 마음의 변화를 지켜보아야 한다."
       }
     ],
-    "pendingNextDay": true,
+    "pendingNextDay": false,
     "endingId": null,
     "epilogueQueue": []
   },
