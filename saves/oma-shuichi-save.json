@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:20:48",
+  "updatedAt": "2026. 12. 10. 오후 2:20:54",
   "autoSave": {
     "screen": "play",
     "day": 12,
-    "ap": 3,
+    "ap": 2,
     "stats": {
       "obsession": 10,
-      "affection": 2,
+      "affection": 3,
       "confusion": 10,
-      "suspicion": 6
+      "suspicion": 5
     },
     "counts": {
       "lie": 25,
-      "care": 1,
+      "care": 2,
       "talk": 4,
       "inspect": 2,
       "intimate": 1
@@ -25,16 +25,23 @@
       "d10": true,
       "d11": true
     },
-    "shuichiExpr": "broken",
+    "shuichiExpr": "confused",
     "omaExpr": "grin",
-    "currentSceneId": "day_12",
+    "currentSceneId": "care_12",
     "queue": [
       {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "broken",
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "confused",
         "oma": "grin",
-        "text": "12월 25일 아침이 밝았다. (18일 중 12일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라쨩의 눈빛은 어제와 또 미세하게 달라져 있었다."
+        "text": "오늘은 달콤한 푸딩도 챙겨왔어! 내 이름이랑 똑같으니까 더 맛있을 걸? 니시시!"
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "blush",
+        "oma": "grin",
+        "text": "……진짜 오마군답다. 그래도 부드럽고 맛있네."
       }
     ],
     "pendingNextDay": false,
