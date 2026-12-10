@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:22:56",
+  "updatedAt": "2026. 12. 10. 오후 2:22:58",
   "autoSave": {
     "screen": "play",
-    "day": 13,
-    "ap": 0,
+    "day": 14,
+    "ap": 3,
     "stats": {
       "obsession": 10,
       "affection": 0,
@@ -26,19 +26,19 @@
       "d11": true,
       "d12": true
     },
-    "shuichiExpr": "wary",
+    "shuichiExpr": "broken",
     "omaExpr": "grin",
-    "currentSceneId": "lie_15",
+    "currentSceneId": "day_14",
     "queue": [
       {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "wary",
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "broken",
         "oma": "grin",
-        "text": "……또 속았네. 이젠 절대 진심으로 받지 않을 거야."
+        "text": "12월 27일 아침이 밝았다. (18일 중 14일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라쨩의 눈빛은 어제와 또 미세하게 달라져 있었다."
       }
     ],
-    "pendingNextDay": true,
+    "pendingNextDay": false,
     "endingId": null,
     "epilogueQueue": []
   },
