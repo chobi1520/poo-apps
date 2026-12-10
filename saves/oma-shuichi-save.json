@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:22:49",
+  "updatedAt": "2026. 12. 10. 오후 2:22:56",
   "autoSave": {
     "screen": "play",
     "day": 13,
     "ap": 0,
     "stats": {
       "obsession": 10,
-      "affection": 2,
+      "affection": 0,
       "confusion": 9,
-      "suspicion": 3
+      "suspicion": 4
     },
     "counts": {
       "lie": 29,
@@ -26,57 +26,16 @@
       "d11": true,
       "d12": true
     },
-    "shuichiExpr": "blush",
-    "omaExpr": "blush",
+    "shuichiExpr": "wary",
+    "omaExpr": "grin",
     "currentSceneId": "lie_15",
     "queue": [
       {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "blush",
-        "oma": "blush",
-        "text": "사실 난 사이하라쨩이 생각하는 것만큼 나쁜 사람이 아니거든? ……어쩌면 진짜로 좋아할지도 모르고."
-      },
-      {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "blush",
-        "text": "……그렇게 조용히 말하면, 또 마음이 흔들리잖아.",
-        "choices": [
-          {
-            "label": "“흔들려도 돼. 내가 책임질 테니까.” (끌림·집착 상승)",
-            "eff": {
-              "affection": 1,
-              "obsession": 1
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "blush",
-                "oma": "blush",
-                "text": "……오마군……."
-              }
-            ]
-          },
-          {
-            "label": "“니시시, 방금 눈빛 완전 진지했지? 연습해 본 연기였는데~” (끌림 대폭 하락)",
-            "eff": {
-              "affection": -3,
-              "suspicion": 1
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "wary",
-                "oma": "grin",
-                "text": "……또 속았네. 이젠 절대 진심으로 받지 않을 거야."
-              }
-            ]
-          }
-        ]
+        "shuichi": "wary",
+        "oma": "grin",
+        "text": "……또 속았네. 이젠 절대 진심으로 받지 않을 거야."
       }
     ],
     "pendingNextDay": true,
