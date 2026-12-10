@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:32:42",
+  "updatedAt": "2026. 12. 10. 오후 2:32:45",
   "autoSave": {
     "screen": "play",
     "day": 15,
     "ap": 0,
     "stats": {
       "obsession": 10,
-      "affection": 2,
-      "confusion": 8,
+      "affection": 3,
+      "confusion": 7,
       "suspicion": 4
     },
     "counts": {
@@ -32,52 +32,11 @@
     "currentSceneId": "care_9",
     "queue": [
       {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "blush",
-        "oma": "blush",
-        "text": "뒤에서 어깨를 주물러 주자, 사이하라쨩의 어깨가 스르르 내려앉았다."
-      },
-      {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "blush",
         "oma": "blush",
-        "text": "……거기, 힘 조절 잘하네. ……오마군 손가락이 닿으니까 힘이 빠져.",
-        "choices": [
-          {
-            "label": "목덜미까지 부드럽게 풀어준다 (끌림 상승)",
-            "eff": {
-              "affection": 1,
-              "confusion": -1
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "blush",
-                "oma": "blush",
-                "text": "……하아, 정말 시원해."
-              }
-            ]
-          },
-          {
-            "label": "갑자기 옆구리를 콕 찔러 깜짝 놀래킨다 (끌림·혼란 하락)",
-            "eff": {
-              "affection": -2,
-              "confusion": -1
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "wary",
-                "oma": "grin",
-                "text": "……으앗! 진지하게 안마해 주는 줄 알았는데 역시 장난이었구나."
-              }
-            ]
-          }
-        ]
+        "text": "……하아, 정말 시원해."
       }
     ],
     "pendingNextDay": true,
