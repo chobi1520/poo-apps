@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:42:14",
+  "updatedAt": "2026. 12. 10. 오후 2:42:15",
   "autoSave": {
     "screen": "play",
     "day": 3,
-    "ap": 3,
+    "ap": 2,
     "stats": {
       "obsession": 5,
       "affection": 4,
@@ -11,7 +11,7 @@
       "suspicion": 2
     },
     "counts": {
-      "lie": 4,
+      "lie": 5,
       "care": 2,
       "talk": 0,
       "inspect": 0,
@@ -21,15 +21,57 @@
       "d2": true
     },
     "shuichiExpr": "confused",
-    "omaExpr": "grin",
-    "currentSceneId": "day_3",
+    "omaExpr": "serious",
+    "currentSceneId": "lie_6",
     "queue": [
       {
-        "speaker": "지문",
-        "type": "narr",
+        "speaker": "오마 코키치",
+        "type": "oma",
         "shuichi": "confused",
-        "oma": "grin",
-        "text": "12월 16일 아침이 밝았다. (18일 중 3일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라쨩의 눈빛은 어제와 또 미세하게 달라져 있었다."
+        "oma": "serious",
+        "text": "사실 나, 불면증인데 사이하라쨩이 옆에 있으면 눈 감자마자 금방 잠들어."
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "blush",
+        "oma": "serious",
+        "text": "……나한테 그런 말을 들으면…… 내가 무슨 표정을 지어야 할지 모르겠잖아.",
+        "choices": [
+          {
+            "label": "“내 전용 죽부인이니까 당연히 옆에 있어야지~” (집착 상승 · 끌림 하락)",
+            "eff": {
+              "obsession": 1,
+              "affection": -1,
+              "confusion": 1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "wary",
+                "oma": "grin",
+                "text": "……죽부인 취급이라니, 역시 진지하게 들을 필요가 없었네."
+              }
+            ]
+          },
+          {
+            "label": "“오늘도 옆에서 같이 자줄 거지?” (끌림·경계 감소)",
+            "eff": {
+              "affection": 1,
+              "suspicion": -1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "blush",
+                "oma": "blush",
+                "text": "……오마군이 잠들 때까지는 같이 있어 줄게."
+              }
+            ]
+          }
+        ]
       }
     ],
     "pendingNextDay": false,
