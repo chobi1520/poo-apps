@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:27:53",
+  "updatedAt": "2026. 12. 10. 오후 2:27:55",
   "autoSave": {
     "screen": "play",
     "day": 15,
-    "ap": 2,
+    "ap": 1,
     "stats": {
       "obsession": 8,
       "affection": 0,
       "confusion": 10,
-      "suspicion": 5
+      "suspicion": 6
     },
     "counts": {
       "lie": 32,
-      "care": 4,
+      "care": 5,
       "talk": 4,
       "inspect": 2,
       "intimate": 1
@@ -27,16 +27,23 @@
       "d12": true,
       "d14": true
     },
-    "shuichiExpr": "confused",
-    "omaExpr": "serious",
-    "currentSceneId": "hstat_care_1",
+    "shuichiExpr": "wary",
+    "omaExpr": "grin",
+    "currentSceneId": "care_14",
     "queue": [
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "wary",
+        "oma": "grin",
+        "text": "오늘은 간식 없음~ 죄수한테 너무 잘해주면 버릇 나빠지잖아?"
+      },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "confused",
-        "oma": "serious",
-        "text": "……오마군? 갑자기 왜 이렇게 거리를 두는 거야……."
+        "shuichi": "wary",
+        "oma": "grin",
+        "text": "……맞아, 내가 여기 갇혀 있다는 사실을 잊을 뻔했네."
       }
     ],
     "pendingNextDay": false,
