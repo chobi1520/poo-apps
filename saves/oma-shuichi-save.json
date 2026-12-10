@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:20:01",
+  "updatedAt": "2026. 12. 10. 오후 2:20:03",
   "autoSave": {
     "screen": "play",
-    "day": 10,
-    "ap": 0,
+    "day": 11,
+    "ap": 3,
     "stats": {
       "obsession": 10,
       "affection": 1,
@@ -24,26 +24,19 @@
       "d8": true,
       "d10": true
     },
-    "shuichiExpr": "blush",
+    "shuichiExpr": "broken",
     "omaExpr": "grin",
-    "currentSceneId": "ev_d10",
+    "currentSceneId": "day_11",
     "queue": [
       {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "serious",
-        "text": "……오마군. 내 모자는 어디 갔어? ……굳이 안 찾아도 괜찮지만."
-      },
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "blush",
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "broken",
         "oma": "grin",
-        "text": "니시시, 모자 없어도 사이하라쨩은 충분히 귀엽거든~ 내일 크리스마스 이브 기대하라고!"
+        "text": "12월 24일 아침이 밝았다. (18일 중 11일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라쨩의 눈빛은 어제와 또 미세하게 달라져 있었다."
       }
     ],
-    "pendingNextDay": true,
+    "pendingNextDay": false,
     "endingId": null,
     "epilogueQueue": []
   },
