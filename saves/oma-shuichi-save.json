@@ -1,43 +1,43 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 1:16:02",
+  "updatedAt": "2026. 12. 10. 오후 1:16:05",
   "autoSave": {
     "screen": "play",
     "day": 2,
-    "ap": 1,
+    "ap": 0,
     "stats": {
-      "obsession": 4,
-      "affection": 3,
+      "obsession": 5,
+      "affection": 4,
       "confusion": 1,
-      "suspicion": 4
+      "suspicion": 3
     },
     "counts": {
-      "lie": 3,
+      "lie": 4,
       "care": 0,
       "talk": 2,
       "inspect": 0,
       "intimate": 0
     },
     "flags": {},
-    "shuichiExpr": "confused",
-    "omaExpr": "grin",
-    "currentSceneId": "talk_11",
+    "shuichiExpr": "blush",
+    "omaExpr": "blush",
+    "currentSceneId": "lie_15",
     "queue": [
       {
         "speaker": "오마 코키치",
         "type": "oma",
-        "shuichi": "confused",
-        "oma": "grin",
-        "text": "사이하라쨩은 추리할 때랑 나랑 있을 때 중에 언제 더 집중이 잘 돼?"
+        "shuichi": "blush",
+        "oma": "blush",
+        "text": "사실 난 사이하라쨩이 생각하는 것만큼 나쁜 사람이 아니거든? ……어쩌면 진짜로 좋아할지도 모르고."
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "blush",
-        "oma": "grin",
-        "text": "……오마군이랑 있을 땐 다른 생각이 잘 안 들어서, 반대로 집중이 흐트러지네."
+        "oma": "blush",
+        "text": "……그렇게 조용히 말하면, 또 마음이 흔들리잖아."
       }
     ],
-    "pendingNextDay": false,
+    "pendingNextDay": true,
     "endingId": null,
     "epilogueQueue": []
   },
@@ -131,6 +131,7 @@
     "lie_14",
     "lie_13",
     "lie_12",
-    "talk_15"
+    "talk_15",
+    "talk_11"
   ]
 }
