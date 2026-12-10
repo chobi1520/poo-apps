@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:43:19",
+  "updatedAt": "2026. 12. 10. 오후 2:43:22",
   "autoSave": {
     "screen": "play",
-    "day": 3,
+    "day": 4,
     "ap": 2,
     "stats": {
-      "obsession": 2,
-      "affection": 5,
-      "confusion": 2,
+      "obsession": 4,
+      "affection": 7,
+      "confusion": 3,
       "suspicion": 0
     },
     "counts": {
       "lie": 0,
-      "care": 7,
+      "care": 10,
       "talk": 0,
       "inspect": 0,
       "intimate": 0
@@ -20,23 +20,23 @@
     "flags": {
       "d2": true
     },
-    "shuichiExpr": "blush",
+    "shuichiExpr": "confused",
     "omaExpr": "grin",
-    "currentSceneId": "care_15",
+    "currentSceneId": "care_10",
     "queue": [
       {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "blush",
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "confused",
         "oma": "grin",
-        "text": "수갑이 닿는 부위에 폭신한 패드를 덧대주었다."
+        "text": "사과를 토끼 모양으로 깎아 왔어! 귀가 살짝 삐뚤어졌지만 애정 보정으로 봐줘~"
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "blush",
-        "oma": "blush",
-        "text": "……이러면 덜 아프겠네. 오마군, 은근히 세심한 데가 있어."
+        "oma": "grin",
+        "text": "……오마군이 칼질을 직접 했다니 믿기지 않네. 잘 먹을게, 고마워."
       }
     ],
     "pendingNextDay": false,
