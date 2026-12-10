@@ -1,6 +1,88 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:26:59",
-  "autoSave": null,
+  "updatedAt": "2026. 12. 10. 오후 2:27:44",
+  "autoSave": {
+    "screen": "play",
+    "day": 14,
+    "ap": 0,
+    "stats": {
+      "obsession": 10,
+      "affection": 0,
+      "confusion": 9,
+      "suspicion": 6
+    },
+    "counts": {
+      "lie": 32,
+      "care": 3,
+      "talk": 4,
+      "inspect": 2,
+      "intimate": 1
+    },
+    "flags": {
+      "d2": true,
+      "d4": true,
+      "d6": true,
+      "d8": true,
+      "d10": true,
+      "d11": true,
+      "d12": true
+    },
+    "shuichiExpr": "broken",
+    "omaExpr": "serious",
+    "currentSceneId": "lie_5",
+    "queue": [
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "broken",
+        "oma": "serious",
+        "text": "사실 바깥은 벌써 12월 31일이 지났어. 눈이 너무 많이 와서 이 방 말고는 다 얼어붙었거든."
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "broken",
+        "oma": "serious",
+        "text": "……그래? 그럼…… 나가지 말고, 여기 내 옆에만 있어 줘…….",
+        "choices": [
+          {
+            "label": "“응, 바깥세상 따윈 잊고 나랑만 있자.” (집착·혼란 상승)",
+            "eff": {
+              "obsession": 2,
+              "confusion": 1
+            },
+            "next": [
+              {
+                "speaker": "지문",
+                "type": "narr",
+                "shuichi": "broken",
+                "oma": "grin",
+                "text": "탐정은 아무 의심 없이 순종적으로 고개를 끄덕였다."
+              }
+            ]
+          },
+          {
+            "label": "“농담이야~ 달력 아직 12월인데 너무 쉽게 속네?” (혼란·끌림 하락)",
+            "eff": {
+              "confusion": -2,
+              "affection": -1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "confused",
+                "oma": "grin",
+                "text": "……아. 내가 또 판단력이 흐려져 있었구나……."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "pendingNextDay": true,
+    "endingId": null,
+    "epilogueQueue": []
+  },
   "slots": {
     "1": {
       "savedAt": "2026. 12. 10. 오후 2:23:49",
