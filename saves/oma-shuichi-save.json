@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:18:34",
+  "updatedAt": "2026. 12. 10. 오후 2:18:42",
   "autoSave": {
     "screen": "play",
     "day": 9,
@@ -8,7 +8,7 @@
       "obsession": 10,
       "affection": 3,
       "confusion": 8,
-      "suspicion": 2
+      "suspicion": 4
     },
     "counts": {
       "lie": 17,
@@ -24,56 +24,15 @@
       "d8": true
     },
     "shuichiExpr": "wary",
-    "omaExpr": "grin",
+    "omaExpr": "serious",
     "currentSceneId": "lie_9",
     "queue": [
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "wary",
-        "oma": "grin",
-        "text": "아까 복도에서 경찰 사이렌 소리가 들렸는데, 내가 “여긴 빈집이에요~”라고 돌려보냈지! 니시시!"
-      },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "wary",
         "oma": "serious",
-        "text": "……진짜야? 아니면 날 초조하게 만들려고 지어낸 얘기야?",
-        "choices": [
-          {
-            "label": "“바깥 구조대가 널 포기하도록 내가 완벽히 조작해 뒀어.” (집착·경계 상승)",
-            "eff": {
-              "obsession": 1,
-              "suspicion": 2
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "wary",
-                "oma": "serious",
-                "text": "……오마군, 반드시 이 방의 위치를 역추적해 낼 거야."
-              }
-            ]
-          },
-          {
-            "label": "“거짓말이야~ 사실 아직 아무도 못 찾았을 뿐!” (경계·혼란 하락)",
-            "eff": {
-              "suspicion": -1,
-              "confusion": -1
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "confused",
-                "oma": "grin",
-                "text": "……그렇겠지. 괜히 초조해질 뻔했어."
-              }
-            ]
-          }
-        ]
+        "text": "……오마군, 반드시 이 방의 위치를 역추적해 낼 거야."
       }
     ],
     "pendingNextDay": false,
