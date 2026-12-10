@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 1:16:09",
+  "updatedAt": "2026. 12. 10. 오후 1:16:12",
   "autoSave": {
     "screen": "play",
     "day": 3,
-    "ap": 2,
+    "ap": 1,
     "stats": {
-      "obsession": 6,
+      "obsession": 7,
       "affection": 5,
-      "confusion": 3,
+      "confusion": 4,
       "suspicion": 2
     },
     "counts": {
-      "lie": 5,
+      "lie": 6,
       "care": 0,
       "talk": 2,
       "inspect": 0,
@@ -22,28 +22,57 @@
     },
     "shuichiExpr": "confused",
     "omaExpr": "serious",
-    "currentSceneId": "lie_6",
+    "currentSceneId": "lie_8",
     "queue": [
       {
         "speaker": "오마 코키치",
         "type": "oma",
         "shuichi": "confused",
         "oma": "serious",
-        "text": "사실 나, 불면증이라 최소 한 시간은 뒤척이지 않으면 못 자거든.\n근데 이상하지? 사이하라쨩이 옆에 있으면 눈 감자마자 금방 잠들어."
+        "text": "난 거짓말쟁이잖아? 그러니까 내가 “사이하라쨩을 좋아해”라고 말하면 거짓말일지도 몰라.\n……반대로 “거짓말이야”라고 말한 게 거짓말일 수도 있고."
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "blush",
-        "oma": "serious",
-        "text": "……그건, 나한테 그런 말을 들으면…… 내가 무슨 표정을 지어야 할지 모르겠잖아."
-      },
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "blush",
-        "oma": "grin",
-        "text": "아차, 거짓말이라고 할 타이밍을 놓쳤네! 내 전용 죽부인인 주제에 건방지게 심쿵하고 있긴!"
+        "oma": "blush",
+        "text": "……거짓말이라고 말한 게 거짓말이라는 거야? 흑인지 백인지 가려야 속이 시원한데, 오마군은 정말 치사해.",
+        "choices": [
+          {
+            "label": "“정답은 사이하라쨩이 직접 입술로 확인해 봐~”",
+            "eff": {
+              "affection": 1,
+              "suspicion": -1,
+              "confusion": -1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "blush",
+                "oma": "blush",
+                "text": "……그런 식으로 말하면 반칙이잖아. 얼굴 다 붉어졌는데……."
+              }
+            ]
+          },
+          {
+            "label": "“평생 답 안 알려줄 거야. 평생 나만 고민해.”",
+            "eff": {
+              "obsession": 1,
+              "confusion": 1,
+              "suspicion": 1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "confused",
+                "oma": "grin",
+                "text": "……정말 얄미운데, 이상하게 머릿속에서 지워지질 않아……."
+              }
+            ]
+          }
+        ]
       }
     ],
     "pendingNextDay": false,
