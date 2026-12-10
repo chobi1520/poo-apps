@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:17:04",
+  "updatedAt": "2026. 12. 10. 오후 2:17:09",
   "autoSave": {
     "screen": "play",
     "day": 7,
-    "ap": 2,
+    "ap": 1,
     "stats": {
       "obsession": 10,
       "affection": 3,
@@ -11,7 +11,7 @@
       "suspicion": 8
     },
     "counts": {
-      "lie": 14,
+      "lie": 15,
       "care": 0,
       "talk": 3,
       "inspect": 2,
@@ -22,16 +22,74 @@
       "d4": true,
       "d6": true
     },
-    "shuichiExpr": "wary",
+    "shuichiExpr": "blush",
     "omaExpr": "grin",
-    "currentSceneId": "lie_7",
+    "currentSceneId": "hstat_lie_1",
     "queue": [
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "wary",
+        "shuichi": "blush",
         "oma": "grin",
-        "text": "……정말 최악이네, 오마군. 실망이야."
+        "text": "……오마군. 요즘 자꾸 네 말에 휘둘리는 기분이 들어. 그게 조금 무서울 정도로……."
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "blush",
+        "oma": "grin",
+        "text": "어라라? 진지하게 빠지려고 하면 곤란한데~ 어떻게 반응할까?",
+        "choices": [
+          {
+            "label": "“푸흡, 진짜로 믿은 거야? 전부 심심풀이 연극이었는데~” (끌림 대폭 하락)",
+            "eff": {
+              "affection": -3,
+              "suspicion": 1,
+              "confusion": 1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "wary",
+                "oma": "grin",
+                "text": "……그렇지. 내가 잠깐 착각했어. 다신 속지 않을 거야."
+              }
+            ]
+          },
+          {
+            "label": "“사실은 다 들켰어~ 니시시, 무섭지?”라며 한 발 물러선다 (경계 대폭 하락)",
+            "eff": {
+              "suspicion": -3,
+              "confusion": -1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "confused",
+                "oma": "grin",
+                "text": "……갑자기 그렇게 태도를 바꾸면, 경계하던 기운이 빠지잖아."
+              }
+            ]
+          },
+          {
+            "label": "“무서워할 필요 없어. 내가 곁에 있을 거니까.” (끌림 상승)",
+            "eff": {
+              "affection": 1,
+              "obsession": 1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "blush",
+                "oma": "blush",
+                "text": "……그런 식으로 말하면 또 마음이 기울어버리잖아."
+              }
+            ]
+          }
+        ]
       }
     ],
     "pendingNextDay": false,
