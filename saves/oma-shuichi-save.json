@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:26:21",
+  "updatedAt": "2026. 12. 10. 오후 2:26:29",
   "autoSave": {
     "screen": "play",
     "day": 18,
-    "ap": 2,
+    "ap": 1,
     "stats": {
       "obsession": 6,
       "affection": 0,
@@ -13,7 +13,7 @@
     "counts": {
       "lie": 39,
       "care": 4,
-      "talk": 4,
+      "talk": 5,
       "inspect": 4,
       "intimate": 1
     },
@@ -29,16 +29,58 @@
       "d16": true,
       "d17": true
     },
-    "shuichiExpr": "confused",
+    "shuichiExpr": "blush",
     "omaExpr": "serious",
-    "currentSceneId": "hstat_care_1",
+    "currentSceneId": "hstat_talk_1",
     "queue": [
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "confused",
+        "shuichi": "blush",
         "oma": "serious",
-        "text": "……오마군? 갑자기 왜 이렇게 거리를 두는 거야……."
+        "text": "……오마군. 요즘 너랑 있는 시간이 싫지 않다는 게, 나 스스로도 이상해."
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "blush",
+        "oma": "grin",
+        "text": "니시시… 사이하라쨩이 그렇게 나오면 재미가 반감되는데~ 뭐라고 대답할까?",
+        "choices": [
+          {
+            "label": "“스톡홀름 증후군일 뿐이야. 나한테 정들지 마, 기분 나쁘니까~” (끌림 대폭 하락)",
+            "eff": {
+              "affection": -3,
+              "confusion": -1,
+              "suspicion": 1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "wary",
+                "oma": "grin",
+                "text": "……그래, 네 말대로 단순한 심리적 착각일 뿐이야. 정신 차려야지."
+              }
+            ]
+          },
+          {
+            "label": "“내가 지는 모습도 네가 봐주길 바라서 그런 걸지도?” (경계 대폭 하락)",
+            "eff": {
+              "suspicion": -3,
+              "affection": 1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "blush",
+                "oma": "blush",
+                "text": "……그런 말 들으면 더 이상 날을 세울 수가 없잖아."
+              }
+            ]
+          }
+        ]
       }
     ],
     "pendingNextDay": false,
