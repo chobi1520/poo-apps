@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:26:48",
+  "updatedAt": "2026. 12. 10. 오후 2:26:58",
   "autoSave": {
     "screen": "play",
     "day": 18,
@@ -7,8 +7,8 @@
     "stats": {
       "obsession": 6,
       "affection": 0,
-      "confusion": 8,
-      "suspicion": 9
+      "confusion": 7,
+      "suspicion": 8
     },
     "counts": {
       "lie": 40,
@@ -29,57 +29,16 @@
       "d16": true,
       "d17": true
     },
-    "shuichiExpr": "wary",
-    "omaExpr": "grin",
+    "shuichiExpr": "confused",
+    "omaExpr": "serious",
     "currentSceneId": "lie_11",
     "queue": [
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "wary",
-        "oma": "grin",
-        "text": "이 방 벽지는 특수 방음이라 소리를 질러도 밖엔 고양이 울음소리로 들려!"
-      },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "confused",
-        "oma": "grin",
-        "text": "……또 황당한 소리네. 그래도 방음이 잘 되는 건 사실이야.",
-        "choices": [
-          {
-            "label": "“그러니까 밤에 아무리 큰 소리를 내도 괜찮아~ 니시시!” (혼란·경계 상승)",
-            "eff": {
-              "confusion": 1,
-              "suspicion": 1
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "blush",
-                "oma": "grin",
-                "text": "……이, 이상한 상상 하게 만들지 마!"
-              }
-            ]
-          },
-          {
-            "label": "“사실 일반 방음재야. 다만 이 건물 자체가 외진 곳에 있을 뿐.” (혼란·경계 하락)",
-            "eff": {
-              "confusion": -1,
-              "suspicion": -1
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "confused",
-                "oma": "serious",
-                "text": "……그렇구나. 의외로 솔직하게 대답해 주네."
-              }
-            ]
-          }
-        ]
+        "oma": "serious",
+        "text": "……그렇구나. 의외로 솔직하게 대답해 주네."
       }
     ],
     "pendingNextDay": true,
