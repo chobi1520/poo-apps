@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 1:16:20",
+  "updatedAt": "2026. 12. 10. 오후 1:16:22",
   "autoSave": {
     "screen": "play",
     "day": 4,
-    "ap": 1,
+    "ap": 0,
     "stats": {
       "obsession": 9,
       "affection": 7,
-      "confusion": 4,
-      "suspicion": 2
+      "confusion": 5,
+      "suspicion": 3
     },
     "counts": {
-      "lie": 7,
+      "lie": 8,
       "care": 0,
       "talk": 3,
       "inspect": 1,
@@ -21,25 +21,25 @@
       "d2": true
     },
     "shuichiExpr": "wary",
-    "omaExpr": "serious",
-    "currentSceneId": "talk_12",
+    "omaExpr": "grin",
+    "currentSceneId": "lie_14",
     "queue": [
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "wary",
+        "oma": "grin",
+        "text": "이 방 천장에는 초소형 카메라가 일곱 개 달려 있어! 눈 깜박이는 횟수까지 전부 녹화 중이라구~"
+      },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "wary",
-        "oma": "serious",
-        "text": "……오마군. 넌 왜 언제나 장난 뒤에서 한 걸음 물러서 있는 거야?"
-      },
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "confused",
         "oma": "grin",
-        "text": "가까이 가면 사이하라쨩한테 잡혀버릴지도 모르잖아? 니시시!"
+        "text": "……일곱 개는 너무 많잖아. 그래도 혹시 모르니 시선을 조심해야겠네."
       }
     ],
-    "pendingNextDay": false,
+    "pendingNextDay": true,
     "endingId": null,
     "epilogueQueue": []
   },
@@ -136,6 +136,7 @@
     "talk_15",
     "talk_11",
     "lie_15",
-    "insp_15"
+    "insp_15",
+    "talk_12"
   ]
 }
