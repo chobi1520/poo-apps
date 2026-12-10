@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:28:37",
+  "updatedAt": "2026. 12. 10. 오후 2:28:42",
   "autoSave": {
     "screen": "play",
     "day": 17,
     "ap": 2,
     "stats": {
       "obsession": 10,
-      "affection": 3,
+      "affection": 4,
       "confusion": 10,
-      "suspicion": 6
+      "suspicion": 5
     },
     "counts": {
       "lie": 33,
@@ -28,58 +28,16 @@
       "d14": true,
       "d16": true
     },
-    "shuichiExpr": "confused",
-    "omaExpr": "serious",
+    "shuichiExpr": "blush",
+    "omaExpr": "blush",
     "currentSceneId": "lie_8",
     "queue": [
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "confused",
-        "oma": "serious",
-        "text": "내가 “사이하라쨩을 좋아해”라고 말하면 거짓말일지도 몰라. ……반대로 “거짓말이야”라고 말한 게 거짓말일 수도 있고."
-      },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "blush",
         "oma": "blush",
-        "text": "……흑인지 백인지 가려야 속이 시원한데, 오마군은 정말 치사해.",
-        "choices": [
-          {
-            "label": "“정답은 사이하라쨩이 직접 입술로 확인해 봐~” (끌림 상승 · 경계 하락)",
-            "eff": {
-              "affection": 1,
-              "suspicion": -1
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "blush",
-                "oma": "blush",
-                "text": "……그런 식으로 말하면 반칙이잖아."
-              }
-            ]
-          },
-          {
-            "label": "“사실 둘 다 거짓말이야~ 난 아무도 안 좋아해!” (끌림 대폭 하락)",
-            "eff": {
-              "affection": -3,
-              "confusion": -1,
-              "suspicion": 1
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "wary",
-                "oma": "grin",
-                "text": "……그래. 이제야 오마군다운 대답이 나왔네."
-              }
-            ]
-          }
-        ]
+        "text": "……그런 식으로 말하면 반칙이잖아."
       }
     ],
     "pendingNextDay": false,
