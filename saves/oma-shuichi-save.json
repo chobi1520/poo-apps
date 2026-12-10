@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:18:09",
+  "updatedAt": "2026. 12. 10. 오후 2:18:19",
   "autoSave": {
     "screen": "play",
     "day": 8,
     "ap": 0,
     "stats": {
       "obsession": 10,
-      "affection": 1,
+      "affection": 3,
       "confusion": 8,
-      "suspicion": 3
+      "suspicion": 2
     },
     "counts": {
       "lie": 16,
@@ -23,57 +23,16 @@
       "d6": true,
       "d8": true
     },
-    "shuichiExpr": "confused",
+    "shuichiExpr": "blush",
     "omaExpr": "blush",
     "currentSceneId": "ev_d8",
     "queue": [
       {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "confused",
-        "oma": "blush",
-        "text": "12월 21일, 동짓날의 긴 밤. 잠든 척하던 사이하라쨩이 어둠 속에서 조심스럽게 나를 불렀다."
-      },
-      {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
+        "speaker": "오마 코키치",
+        "type": "oma",
         "shuichi": "blush",
         "oma": "blush",
-        "text": "……오마군. 아직 안 자고 있지? ……추워서 그래. 잠깐만, 옆에 있어 주면 안 될까.",
-        "choices": [
-          {
-            "label": "이불 속으로 들어가 등을 토닥이며 품에 안아준다 (끌림 상승 · 경계 하락)",
-            "eff": {
-              "affection": 2,
-              "suspicion": -1
-            },
-            "next": [
-              {
-                "speaker": "오마 코키치",
-                "type": "oma",
-                "shuichi": "blush",
-                "oma": "blush",
-                "text": "니시시… 내 품에 안기는 건 사이하라쨩으로서 패배가 아니니까, 푹 자."
-              }
-            ]
-          },
-          {
-            "label": "“여분 담요 던져줄 테니까 혼자 덮고 자~” (끌림 대폭 하락)",
-            "eff": {
-              "affection": -2,
-              "suspicion": 1
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "wary",
-                "oma": "grin",
-                "text": "……그래, 내가 쓸데없는 부탁을 했네."
-              }
-            ]
-          }
-        ]
+        "text": "니시시… 내 품에 안기는 건 사이하라쨩으로서 패배가 아니니까, 푹 자."
       }
     ],
     "pendingNextDay": true,
