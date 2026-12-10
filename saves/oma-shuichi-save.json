@@ -1,33 +1,42 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:43:16",
+  "updatedAt": "2026. 12. 10. 오후 2:43:19",
   "autoSave": {
     "screen": "play",
-    "day": 2,
+    "day": 3,
     "ap": 2,
     "stats": {
-      "obsession": 3,
-      "affection": 4,
-      "confusion": 1,
+      "obsession": 2,
+      "affection": 5,
+      "confusion": 2,
       "suspicion": 0
     },
     "counts": {
       "lie": 0,
-      "care": 4,
+      "care": 7,
       "talk": 0,
       "inspect": 0,
       "intimate": 0
     },
-    "flags": {},
+    "flags": {
+      "d2": true
+    },
     "shuichiExpr": "blush",
-    "omaExpr": "blush",
-    "currentSceneId": "care_9",
+    "omaExpr": "grin",
+    "currentSceneId": "care_15",
     "queue": [
+      {
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "blush",
+        "oma": "grin",
+        "text": "수갑이 닿는 부위에 폭신한 패드를 덧대주었다."
+      },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "blush",
         "oma": "blush",
-        "text": "……하아, 정말 시원해."
+        "text": "……이러면 덜 아프겠네. 오마군, 은근히 세심한 데가 있어."
       }
     ],
     "pendingNextDay": false,
