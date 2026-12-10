@@ -1,43 +1,36 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:42:46",
+  "updatedAt": "2026. 12. 10. 오후 2:42:51",
   "autoSave": {
     "screen": "play",
     "day": 2,
-    "ap": 2,
+    "ap": 0,
     "stats": {
-      "obsession": 1,
-      "affection": 5,
+      "obsession": 2,
+      "affection": 4,
       "confusion": 1,
-      "suspicion": 0
+      "suspicion": 1
     },
     "counts": {
       "lie": 1,
       "care": 2,
       "talk": 0,
-      "inspect": 1,
-      "intimate": 0
+      "inspect": 2,
+      "intimate": 1
     },
     "flags": {},
-    "shuichiExpr": "blush",
-    "omaExpr": "blush",
-    "currentSceneId": "insp_8",
+    "shuichiExpr": "wary",
+    "omaExpr": "grin",
+    "currentSceneId": "int_1",
     "queue": [
-      {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "blush",
-        "oma": "blush",
-        "text": "수갑 체인에 포근한 벨벳 천을 감아주자, 쇠가 부딪치던 날카로운 소리가 푹신하게 죽었다."
-      },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "blush",
-        "text": "……소리가 안 나니까, 이상하게 감금당한 실감이 덜 나네."
+        "shuichi": "wary",
+        "oma": "grin",
+        "text": "……놀리지 마, 오마군!"
       }
     ],
-    "pendingNextDay": false,
+    "pendingNextDay": true,
     "endingId": null,
     "epilogueQueue": []
   },
