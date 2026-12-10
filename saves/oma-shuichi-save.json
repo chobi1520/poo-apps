@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:42:51",
+  "updatedAt": "2026. 12. 10. 오후 2:42:52",
   "autoSave": {
     "screen": "play",
     "day": 2,
@@ -7,8 +7,8 @@
     "stats": {
       "obsession": 2,
       "affection": 4,
-      "confusion": 1,
-      "suspicion": 1
+      "confusion": 2,
+      "suspicion": 0
     },
     "counts": {
       "lie": 1,
@@ -17,17 +17,26 @@
       "inspect": 2,
       "intimate": 1
     },
-    "flags": {},
+    "flags": {
+      "d2": true
+    },
     "shuichiExpr": "wary",
     "omaExpr": "grin",
-    "currentSceneId": "int_1",
+    "currentSceneId": "ev_d2",
     "queue": [
       {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
+        "speaker": "지문",
+        "type": "narr",
         "shuichi": "wary",
         "oma": "grin",
-        "text": "……놀리지 마, 오마군!"
+        "text": "12월 15일 밤. 침대 머리맡에 작은 탁상시계와 책 한 권이 새로 놓여 있었다."
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "wary",
+        "oma": "grin",
+        "text": "시간 감각 잃어버리면 재미없잖아~ 밤낮 구분 정도는 하게 해줄게, 사이하라쨩!"
       }
     ],
     "pendingNextDay": true,
