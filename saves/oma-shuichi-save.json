@@ -1,6 +1,88 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:29:31",
-  "autoSave": null,
+  "updatedAt": "2026. 12. 10. 오후 2:31:17",
+  "autoSave": {
+    "screen": "play",
+    "day": 14,
+    "ap": 0,
+    "stats": {
+      "obsession": 10,
+      "affection": 0,
+      "confusion": 9,
+      "suspicion": 6
+    },
+    "counts": {
+      "lie": 32,
+      "care": 3,
+      "talk": 4,
+      "inspect": 2,
+      "intimate": 1
+    },
+    "flags": {
+      "d2": true,
+      "d4": true,
+      "d6": true,
+      "d8": true,
+      "d10": true,
+      "d11": true,
+      "d12": true
+    },
+    "shuichiExpr": "wary",
+    "omaExpr": "grin",
+    "currentSceneId": "lie_4",
+    "queue": [
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "wary",
+        "oma": "grin",
+        "text": "어제 자면서 사이하라쨩이 “오마군에게 사랑받지 못하면 죽어버릴 거야~!” 라고 잠꼬대했잖아!"
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "confused",
+        "oma": "grin",
+        "text": "……그런 얘기는 한 적 없어. 언제나 있는 오마군의 거짓말이겠지.",
+        "choices": [
+          {
+            "label": "“잠결에 내 옷자락을 꽉 붙잡고 안 놔줬던 건 기억 안 나?” (집착·끌림 상승)",
+            "eff": {
+              "obsession": 1,
+              "affection": 1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "blush",
+                "oma": "blush",
+                "text": "……그건, 추워서 그랬을 뿐이야……."
+              }
+            ]
+          },
+          {
+            "label": "“하긴, 사이하라쨩이 날 좋아할 리가 없지~ 내가 바보였네!” (끌림·집착 하락)",
+            "eff": {
+              "affection": -2,
+              "obsession": -1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "confused",
+                "oma": "grin",
+                "text": "……갑자기 그렇게 자조하듯 말하면 대답하기 곤란해지잖아."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "pendingNextDay": true,
+    "endingId": null,
+    "epilogueQueue": []
+  },
   "slots": {
     "1": {
       "savedAt": "2026. 12. 10. 오후 2:23:49",
