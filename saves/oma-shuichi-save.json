@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:17:23",
+  "updatedAt": "2026. 12. 10. 오후 2:17:26",
   "autoSave": {
     "screen": "play",
-    "day": 7,
-    "ap": 1,
+    "day": 8,
+    "ap": 3,
     "stats": {
       "obsession": 10,
-      "affection": 0,
+      "affection": 1,
       "confusion": 10,
-      "suspicion": 9
+      "suspicion": 7
     },
     "counts": {
       "lie": 15,
-      "care": 0,
+      "care": 1,
       "talk": 3,
       "inspect": 2,
       "intimate": 0
@@ -22,16 +22,16 @@
       "d4": true,
       "d6": true
     },
-    "shuichiExpr": "wary",
+    "shuichiExpr": "broken",
     "omaExpr": "grin",
-    "currentSceneId": "hstat_lie_1",
+    "currentSceneId": "day_8",
     "queue": [
       {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "wary",
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "broken",
         "oma": "grin",
-        "text": "……그렇지. 내가 잠깐 착각했어. 다신 속지 않을 거야."
+        "text": "12월 21일 아침이 밝았다. (18일 중 8일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라쨩의 눈빛은 어제와 또 미세하게 달라져 있었다."
       }
     ],
     "pendingNextDay": false,
@@ -134,6 +134,7 @@
     "insp_15",
     "talk_12",
     "insp_10",
-    "hstat_lie_1"
+    "hstat_lie_1",
+    "care_13"
   ]
 }
