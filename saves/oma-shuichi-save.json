@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:24:57",
+  "updatedAt": "2026. 12. 10. 오후 2:24:59",
   "autoSave": {
     "screen": "play",
     "day": 15,
     "ap": 0,
     "stats": {
       "obsession": 10,
-      "affection": 0,
-      "confusion": 10,
-      "suspicion": 10
+      "affection": 1,
+      "confusion": 9,
+      "suspicion": 9
     },
     "counts": {
       "lie": 35,
@@ -27,59 +27,16 @@
       "d12": true,
       "d14": true
     },
-    "shuichiExpr": "confused",
-    "omaExpr": "cry",
+    "shuichiExpr": "blush",
+    "omaExpr": "blush",
     "currentSceneId": "lie_2",
     "queue": [
       {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "confused",
-        "oma": "cry",
-        "text": "우에에에엥—! 사이하라쨩 바보오오오!! 난 네가 날 진정한 이해자라고 생각해 줄 줄 알았는데!"
-      },
-      {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "confused",
-        "oma": "cry",
-        "text": "잠깐, 오마군……! 거짓 울음인 거 아는데도……",
-        "choices": [
-          {
-            "label": "눈물 닦는 척하며 품 안으로 파고든다 (경계 하락 · 끌림 상승)",
-            "eff": {
-              "affection": 1,
-              "suspicion": -1,
-              "confusion": -1
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "blush",
-                "oma": "blush",
-                "text": "으, 으앗……! 결국 내가 위로해 주는 꼴이 됐잖아……."
-              }
-            ]
-          },
-          {
-            "label": "“짠~ 다 거짓 울음이지롱! 진심으로 걱정한 거야? 바보 같네!” (끌림 대폭 하락)",
-            "eff": {
-              "affection": -2,
-              "suspicion": 1,
-              "confusion": -1
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "wary",
-                "oma": "grin",
-                "text": "……하아. 내가 잠깐이라도 걱정해 준 게 어리석었네."
-              }
-            ]
-          }
-        ]
+        "shuichi": "blush",
+        "oma": "blush",
+        "text": "으, 으앗……! 결국 내가 위로해 주는 꼴이 됐잖아……."
       }
     ],
     "pendingNextDay": true,
