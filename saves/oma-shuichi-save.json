@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:42:15",
+  "updatedAt": "2026. 12. 10. 오후 2:42:17",
   "autoSave": {
     "screen": "play",
     "day": 3,
-    "ap": 2,
+    "ap": 1,
     "stats": {
-      "obsession": 5,
-      "affection": 4,
-      "confusion": 4,
+      "obsession": 6,
+      "affection": 3,
+      "confusion": 5,
       "suspicion": 2
     },
     "counts": {
-      "lie": 5,
+      "lie": 6,
       "care": 2,
       "talk": 0,
       "inspect": 0,
@@ -21,45 +21,29 @@
       "d2": true
     },
     "shuichiExpr": "confused",
-    "omaExpr": "serious",
-    "currentSceneId": "lie_6",
+    "omaExpr": "cry",
+    "currentSceneId": "lie_2",
     "queue": [
       {
         "speaker": "오마 코키치",
         "type": "oma",
         "shuichi": "confused",
-        "oma": "serious",
-        "text": "사실 나, 불면증인데 사이하라쨩이 옆에 있으면 눈 감자마자 금방 잠들어."
+        "oma": "cry",
+        "text": "우에에에엥—! 사이하라쨩 바보오오오!! 난 네가 날 진정한 이해자라고 생각해 줄 줄 알았는데!"
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "serious",
-        "text": "……나한테 그런 말을 들으면…… 내가 무슨 표정을 지어야 할지 모르겠잖아.",
+        "shuichi": "confused",
+        "oma": "cry",
+        "text": "잠깐, 오마군……! 거짓 울음인 거 아는데도……",
         "choices": [
           {
-            "label": "“내 전용 죽부인이니까 당연히 옆에 있어야지~” (집착 상승 · 끌림 하락)",
-            "eff": {
-              "obsession": 1,
-              "affection": -1,
-              "confusion": 1
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "wary",
-                "oma": "grin",
-                "text": "……죽부인 취급이라니, 역시 진지하게 들을 필요가 없었네."
-              }
-            ]
-          },
-          {
-            "label": "“오늘도 옆에서 같이 자줄 거지?” (끌림·경계 감소)",
+            "label": "눈물 닦는 척하며 품 안으로 파고든다 (경계 하락 · 끌림 상승)",
             "eff": {
               "affection": 1,
-              "suspicion": -1
+              "suspicion": -1,
+              "confusion": -1
             },
             "next": [
               {
@@ -67,7 +51,24 @@
                 "type": "shuichi",
                 "shuichi": "blush",
                 "oma": "blush",
-                "text": "……오마군이 잠들 때까지는 같이 있어 줄게."
+                "text": "으, 으앗……! 결국 내가 위로해 주는 꼴이 됐잖아……."
+              }
+            ]
+          },
+          {
+            "label": "“짠~ 다 거짓 울음이지롱! 진심으로 걱정한 거야? 바보 같네!” (끌림 대폭 하락)",
+            "eff": {
+              "affection": -2,
+              "suspicion": 1,
+              "confusion": -1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "wary",
+                "oma": "grin",
+                "text": "……하아. 내가 잠깐이라도 걱정해 준 게 어리석었네."
               }
             ]
           }
