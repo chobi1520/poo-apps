@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:24:05",
+  "updatedAt": "2026. 12. 10. 오후 2:24:06",
   "autoSave": {
     "screen": "play",
     "day": 14,
@@ -8,7 +8,7 @@
       "obsession": 10,
       "affection": 0,
       "confusion": 10,
-      "suspicion": 7
+      "suspicion": 8
     },
     "counts": {
       "lie": 32,
@@ -24,18 +24,26 @@
       "d8": true,
       "d10": true,
       "d11": true,
-      "d12": true
+      "d12": true,
+      "d14": true
     },
-    "shuichiExpr": "wary",
-    "omaExpr": "grin",
-    "currentSceneId": "hstat_lie_1",
+    "shuichiExpr": "confused",
+    "omaExpr": "serious",
+    "currentSceneId": "ev_d14",
     "queue": [
+      {
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "confused",
+        "oma": "serious",
+        "text": "12월 27일 밤. 12월도 막바지로 치닫자, 방 안의 공기가 한층 더 무겁고 짙어졌다."
+      },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "wary",
-        "oma": "grin",
-        "text": "……그렇지. 내가 잠깐 착각했어. 다신 속지 않을 거야."
+        "shuichi": "confused",
+        "oma": "serious",
+        "text": "……남은 날이 얼마 안 남았네. 오마군은…… 마지막 날에 어떤 선택을 할 거야?"
       }
     ],
     "pendingNextDay": true,
