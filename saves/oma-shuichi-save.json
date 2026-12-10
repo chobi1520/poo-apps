@@ -1,50 +1,6 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:34:09",
-  "autoSave": {
-    "screen": "play",
-    "day": 18,
-    "ap": 0,
-    "stats": {
-      "obsession": 10,
-      "affection": 3,
-      "confusion": 9,
-      "suspicion": 1
-    },
-    "counts": {
-      "lie": 37,
-      "care": 4,
-      "talk": 9,
-      "inspect": 3,
-      "intimate": 1
-    },
-    "flags": {
-      "d2": true,
-      "d4": true,
-      "d6": true,
-      "d8": true,
-      "d10": true,
-      "d11": true,
-      "d12": true,
-      "d14": true,
-      "d16": true,
-      "d17": true
-    },
-    "shuichiExpr": "wary",
-    "omaExpr": "grin",
-    "currentSceneId": "hstat_lie_1",
-    "queue": [
-      {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "wary",
-        "oma": "grin",
-        "text": "……그렇지. 내가 잠깐 착각했어. 다신 속지 않을 거야."
-      }
-    ],
-    "pendingNextDay": true,
-    "endingId": null,
-    "epilogueQueue": []
-  },
+  "updatedAt": "2026. 12. 10. 오후 2:34:11",
+  "autoSave": null,
   "slots": {
     "1": {
       "savedAt": "2026. 12. 10. 오후 2:23:49",
@@ -90,7 +46,8 @@
   "endings": [
     "true",
     "coldlock",
-    "reverse"
+    "reverse",
+    "obsession"
   ],
   "readScenes": [
     "intro",
