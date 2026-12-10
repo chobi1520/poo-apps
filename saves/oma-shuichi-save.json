@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:22:59",
+  "updatedAt": "2026. 12. 10. 오후 2:23:07",
   "autoSave": {
     "screen": "play",
     "day": 14,
@@ -7,8 +7,8 @@
     "stats": {
       "obsession": 10,
       "affection": 0,
-      "confusion": 9,
-      "suspicion": 4
+      "confusion": 8,
+      "suspicion": 5
     },
     "counts": {
       "lie": 30,
@@ -26,58 +26,16 @@
       "d11": true,
       "d12": true
     },
-    "shuichiExpr": "confused",
-    "omaExpr": "serious",
+    "shuichiExpr": "wary",
+    "omaExpr": "grin",
     "currentSceneId": "lie_8",
     "queue": [
       {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "confused",
-        "oma": "serious",
-        "text": "내가 “사이하라쨩을 좋아해”라고 말하면 거짓말일지도 몰라. ……반대로 “거짓말이야”라고 말한 게 거짓말일 수도 있고."
-      },
-      {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "blush",
-        "text": "……흑인지 백인지 가려야 속이 시원한데, 오마군은 정말 치사해.",
-        "choices": [
-          {
-            "label": "“정답은 사이하라쨩이 직접 입술로 확인해 봐~” (끌림 상승 · 경계 하락)",
-            "eff": {
-              "affection": 1,
-              "suspicion": -1
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "blush",
-                "oma": "blush",
-                "text": "……그런 식으로 말하면 반칙이잖아."
-              }
-            ]
-          },
-          {
-            "label": "“사실 둘 다 거짓말이야~ 난 아무도 안 좋아해!” (끌림 대폭 하락)",
-            "eff": {
-              "affection": -3,
-              "confusion": -1,
-              "suspicion": 1
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "wary",
-                "oma": "grin",
-                "text": "……그래. 이제야 오마군다운 대답이 나왔네."
-              }
-            ]
-          }
-        ]
+        "shuichi": "wary",
+        "oma": "grin",
+        "text": "……그래. 이제야 오마군다운 대답이 나왔네."
       }
     ],
     "pendingNextDay": false,
