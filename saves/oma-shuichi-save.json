@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:31:17",
+  "updatedAt": "2026. 12. 10. 오후 2:31:23",
   "autoSave": {
     "screen": "play",
     "day": 14,
     "ap": 0,
     "stats": {
       "obsession": 10,
-      "affection": 0,
+      "affection": 1,
       "confusion": 9,
-      "suspicion": 6
+      "suspicion": 7
     },
     "counts": {
       "lie": 32,
@@ -24,59 +24,26 @@
       "d8": true,
       "d10": true,
       "d11": true,
-      "d12": true
+      "d12": true,
+      "d14": true
     },
-    "shuichiExpr": "wary",
-    "omaExpr": "grin",
-    "currentSceneId": "lie_4",
+    "shuichiExpr": "confused",
+    "omaExpr": "serious",
+    "currentSceneId": "ev_d14",
     "queue": [
       {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "wary",
-        "oma": "grin",
-        "text": "어제 자면서 사이하라쨩이 “오마군에게 사랑받지 못하면 죽어버릴 거야~!” 라고 잠꼬대했잖아!"
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "confused",
+        "oma": "serious",
+        "text": "12월 27일 밤. 12월도 막바지로 치닫자, 방 안의 공기가 한층 더 무겁고 짙어졌다."
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "confused",
-        "oma": "grin",
-        "text": "……그런 얘기는 한 적 없어. 언제나 있는 오마군의 거짓말이겠지.",
-        "choices": [
-          {
-            "label": "“잠결에 내 옷자락을 꽉 붙잡고 안 놔줬던 건 기억 안 나?” (집착·끌림 상승)",
-            "eff": {
-              "obsession": 1,
-              "affection": 1
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "blush",
-                "oma": "blush",
-                "text": "……그건, 추워서 그랬을 뿐이야……."
-              }
-            ]
-          },
-          {
-            "label": "“하긴, 사이하라쨩이 날 좋아할 리가 없지~ 내가 바보였네!” (끌림·집착 하락)",
-            "eff": {
-              "affection": -2,
-              "obsession": -1
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "confused",
-                "oma": "grin",
-                "text": "……갑자기 그렇게 자조하듯 말하면 대답하기 곤란해지잖아."
-              }
-            ]
-          }
-        ]
+        "oma": "serious",
+        "text": "……남은 날이 얼마 안 남았네. 오마군은…… 마지막 날에 어떤 선택을 할 거야?"
       }
     ],
     "pendingNextDay": true,
