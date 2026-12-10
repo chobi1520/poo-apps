@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:36:31",
+  "updatedAt": "2026. 12. 10. 오후 2:36:32",
   "autoSave": {
     "screen": "play",
-    "day": 1,
-    "ap": 0,
+    "day": 2,
+    "ap": 2,
     "stats": {
       "obsession": 3,
       "affection": 2,
@@ -12,25 +12,66 @@
     },
     "counts": {
       "lie": 3,
-      "care": 0,
+      "care": 1,
       "talk": 0,
       "inspect": 0,
       "intimate": 0
     },
     "flags": {},
     "shuichiExpr": "blush",
-    "omaExpr": "blush",
-    "currentSceneId": "lie_10",
+    "omaExpr": "grin",
+    "currentSceneId": "care_8",
     "queue": [
+      {
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "blush",
+        "oma": "grin",
+        "text": "따뜻한 우유에 꿀을 살짝 탄 머그잔을 건네자, 사이하라쨩이 양손으로 감싸 쥐었다."
+      },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "blush",
-        "oma": "blush",
-        "text": "……확신할 순 없지만, 괜히 심장이 빨라지네."
+        "oma": "grin",
+        "text": "……달고 따뜻하네. 밤에 잠이 잘 올 것 같아.",
+        "choices": [
+          {
+            "label": "“푹 자고 나면 내가 또 예쁘게 깨워줄게~” (끌림 상승)",
+            "eff": {
+              "affection": 1,
+              "suspicion": -1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "blush",
+                "oma": "blush",
+                "text": "……잘 자, 오마군."
+              }
+            ]
+          },
+          {
+            "label": "“수면제 탄 거니까 얌전히 기절해 있어~ 니시시!” (끌림 하락 · 경계 상승)",
+            "eff": {
+              "affection": -2,
+              "suspicion": 2
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "wary",
+                "oma": "grin",
+                "text": "……윽, 마신 뒤에 그런 말 하지 마!"
+              }
+            ]
+          }
+        ]
       }
     ],
-    "pendingNextDay": true,
+    "pendingNextDay": false,
     "endingId": null,
     "epilogueQueue": []
   },
