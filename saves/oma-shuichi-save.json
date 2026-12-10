@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:33:25",
+  "updatedAt": "2026. 12. 10. 오후 2:33:34",
   "autoSave": {
     "screen": "play",
     "day": 17,
-    "ap": 1,
+    "ap": 0,
     "stats": {
       "obsession": 10,
-      "affection": 4,
+      "affection": 5,
       "confusion": 7,
-      "suspicion": 3
+      "suspicion": 2
     },
     "counts": {
       "lie": 35,
       "care": 4,
-      "talk": 8,
+      "talk": 9,
       "inspect": 2,
       "intimate": 1
     },
@@ -29,18 +29,25 @@
       "d16": true
     },
     "shuichiExpr": "blush",
-    "omaExpr": "grin",
-    "currentSceneId": "lie_11",
+    "omaExpr": "blush",
+    "currentSceneId": "talk_10",
     "queue": [
+      {
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "blush",
+        "oma": "blush",
+        "text": "사이하라쨩이 조용히 내 소매 끝을 손가락으로 만지작거렸다."
+      },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "blush",
-        "oma": "grin",
-        "text": "……이, 이상한 상상 하게 만들지 마!"
+        "oma": "blush",
+        "text": "……오마군. 내가 이렇게 흔들리고 있다는 거, 알면서 그러는 거지?"
       }
     ],
-    "pendingNextDay": false,
+    "pendingNextDay": true,
     "endingId": null,
     "epilogueQueue": []
   },
