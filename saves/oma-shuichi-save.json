@@ -1,41 +1,105 @@
 {
-  "updatedAt": "2026. 12. 10. 오전 10:05:32",
+  "updatedAt": "2026. 12. 10. 오전 11:44:15",
   "autoSave": {
     "screen": "play",
-    "day": 13,
-    "ap": 2,
+    "day": 1,
+    "ap": 3,
     "stats": {
-      "obsession": 10,
-      "affection": 10,
-      "confusion": 10,
-      "suspicion": 10
+      "obsession": 1,
+      "affection": 0,
+      "confusion": 1,
+      "suspicion": 3
     },
     "counts": {
-      "lie": 20,
-      "care": 2,
-      "talk": 6,
-      "inspect": 9,
+      "lie": 0,
+      "care": 0,
+      "talk": 0,
+      "inspect": 0,
       "intimate": 0
     },
-    "flags": {
-      "d2": true,
-      "d4": true,
-      "d6": true,
-      "d8": true,
-      "d10": true,
-      "d11": true,
-      "d12": true
-    },
-    "shuichiExpr": "confused",
+    "flags": {},
+    "shuichiExpr": "wary",
     "omaExpr": "grin",
-    "currentSceneId": "lie_8",
+    "currentSceneId": "intro",
     "queue": [
+      {
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "wary",
+        "oma": "grin",
+        "text": "12월 14일. 창문 없는 지하 비밀 아지트.\n침대 기둥에 연결된 수갑이 짤랑거리는 소리가 정적을 갈랐다."
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "wary",
+        "oma": "grin",
+        "text": "니시시… 드디어 일어났네, 사이하라쨩?\n12월 14일부터 31일까지, 딱 18일 동안 나랑 같이 두근두근 비밀 생활을 해보자고!"
+      },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "confused",
+        "shuichi": "wary",
         "oma": "grin",
-        "text": "……정말 얄미운데, 이상하게 머릿속에서 지워지질 않아……."
+        "text": "……오마군. 여긴 대체 어디야……?\n내 손목에 이걸 채워두고, 무슨 생각을 하는 거야……."
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "confused",
+        "oma": "blush",
+        "text": "무슨 생각이라니, 너무해! 첫날부터 어떤 태도로 나갈까?",
+        "choices": [
+          {
+            "label": "“너무 좋아해서 나만 갖고 싶었을 뿐인데? …뭐, 거짓말이지만!”",
+            "eff": {
+              "affection": 1,
+              "suspicion": -1
+            },
+            "next": [
+              {
+                "speaker": "지문",
+                "type": "narr",
+                "shuichi": "wary",
+                "oma": "serious",
+                "text": "18일 동안 그의 표정과 말, 그리고 상태 게이지에 드러나는 마음의 변화를 지켜보아야 한다."
+              }
+            ]
+          },
+          {
+            "label": "“사이하라쨩의 추리력이 어디까지 통하는지 시험해 볼 생각이야. 니시시!”",
+            "eff": {
+              "suspicion": 1,
+              "obsession": 1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "wary",
+                "oma": "grin",
+                "text": "……알았어. 그 트릭, 반드시 내가 먼저 풀어보일게."
+              }
+            ]
+          },
+          {
+            "label": "“12월 31일까지 넌 오직 내 것이라는 뜻이야.”",
+            "eff": {
+              "obsession": 1,
+              "confusion": 1,
+              "suspicion": 1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "confused",
+                "oma": "serious",
+                "text": "……농담으로 들리지 않는 눈빛이네, 오마군."
+              }
+            ]
+          }
+        ]
       }
     ],
     "pendingNextDay": false,
