@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:19:24",
+  "updatedAt": "2026. 12. 10. 오후 2:19:26",
   "autoSave": {
     "screen": "play",
     "day": 10,
-    "ap": 3,
+    "ap": 2,
     "stats": {
       "obsession": 10,
       "affection": 2,
@@ -11,7 +11,7 @@
       "suspicion": 4
     },
     "counts": {
-      "lie": 19,
+      "lie": 20,
       "care": 1,
       "talk": 4,
       "inspect": 2,
@@ -23,16 +23,59 @@
       "d6": true,
       "d8": true
     },
-    "shuichiExpr": "broken",
-    "omaExpr": "grin",
-    "currentSceneId": "day_10",
+    "shuichiExpr": "confused",
+    "omaExpr": "cry",
+    "currentSceneId": "lie_2",
     "queue": [
       {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "broken",
-        "oma": "grin",
-        "text": "12월 23일 아침이 밝았다. (18일 중 10일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라쨩의 눈빛은 어제와 또 미세하게 달라져 있었다."
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "confused",
+        "oma": "cry",
+        "text": "우에에에엥—! 사이하라쨩 바보오오오!! 난 네가 날 진정한 이해자라고 생각해 줄 줄 알았는데!"
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "confused",
+        "oma": "cry",
+        "text": "잠깐, 오마군……! 거짓 울음인 거 아는데도……",
+        "choices": [
+          {
+            "label": "눈물 닦는 척하며 품 안으로 파고든다 (경계 하락 · 끌림 상승)",
+            "eff": {
+              "affection": 1,
+              "suspicion": -1,
+              "confusion": -1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "blush",
+                "oma": "blush",
+                "text": "으, 으앗……! 결국 내가 위로해 주는 꼴이 됐잖아……."
+              }
+            ]
+          },
+          {
+            "label": "“짠~ 다 거짓 울음이지롱! 진심으로 걱정한 거야? 바보 같네!” (끌림 대폭 하락)",
+            "eff": {
+              "affection": -2,
+              "suspicion": 1,
+              "confusion": -1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "wary",
+                "oma": "grin",
+                "text": "……하아. 내가 잠깐이라도 걱정해 준 게 어리석었네."
+              }
+            ]
+          }
+        ]
       }
     ],
     "pendingNextDay": false,
