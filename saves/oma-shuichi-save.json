@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:27:51",
+  "updatedAt": "2026. 12. 10. 오후 2:27:53",
   "autoSave": {
     "screen": "play",
     "day": 15,
     "ap": 2,
     "stats": {
-      "obsession": 10,
+      "obsession": 8,
       "affection": 0,
       "confusion": 10,
-      "suspicion": 7
+      "suspicion": 5
     },
     "counts": {
       "lie": 32,
@@ -27,57 +27,16 @@
       "d12": true,
       "d14": true
     },
-    "shuichiExpr": "blush",
+    "shuichiExpr": "confused",
     "omaExpr": "serious",
     "currentSceneId": "hstat_care_1",
     "queue": [
       {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "blush",
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "confused",
         "oma": "serious",
-        "text": "간식을 내밀자 사이하라쨩이 당연하다는 듯 기대 어린 눈빛으로 나를 올려다보았다."
-      },
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "blush",
-        "oma": "serious",
-        "text": "호오~ 이제는 나한테 꽤 길들여진 표정이네? 어떻게 대할까?",
-        "choices": [
-          {
-            "label": "“착각하지 마~ 애완동물한테 사료 주는 것뿐이니까!” (끌림 대폭 하락)",
-            "eff": {
-              "affection": -3,
-              "suspicion": 1
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "wary",
-                "oma": "grin",
-                "text": "……알았어. 내가 쓸데없는 기대를 했네."
-              }
-            ]
-          },
-          {
-            "label": "말없이 수갑을 한 칸 느슨하게 풀어주고 물러난다 (경계·집착 하락)",
-            "eff": {
-              "suspicion": -2,
-              "obsession": -2
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "confused",
-                "oma": "serious",
-                "text": "……오마군? 갑자기 왜 이렇게 거리를 두는 거야……."
-              }
-            ]
-          }
-        ]
+        "text": "……오마군? 갑자기 왜 이렇게 거리를 두는 거야……."
       }
     ],
     "pendingNextDay": false,
