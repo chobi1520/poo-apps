@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:28:24",
+  "updatedAt": "2026. 12. 10. 오후 2:28:26",
   "autoSave": {
     "screen": "play",
     "day": 16,
-    "ap": 1,
+    "ap": 0,
     "stats": {
       "obsession": 10,
-      "affection": 3,
+      "affection": 2,
       "confusion": 10,
-      "suspicion": 5
+      "suspicion": 6
     },
     "counts": {
       "lie": 32,
       "care": 5,
       "talk": 6,
-      "inspect": 2,
+      "inspect": 3,
       "intimate": 2
     },
     "flags": {
@@ -27,19 +27,26 @@
       "d12": true,
       "d14": true
     },
-    "shuichiExpr": "blush",
+    "shuichiExpr": "wary",
     "omaExpr": "serious",
-    "currentSceneId": "talk_1",
+    "currentSceneId": "insp_11",
     "queue": [
+      {
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "wary",
+        "oma": "serious",
+        "text": "문고리 자물쇠를 이중으로 잠그며 쇳소리를 냈다."
+      },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "blush",
+        "shuichi": "wary",
         "oma": "serious",
-        "text": "……! 그런 식으로 말하면, 내가 무슨 표정을 지어야 할지 모르겠잖아……!"
+        "text": "……오늘도 꼼꼼하게 잠그네. 정말 놓칠 생각이 없구나."
       }
     ],
-    "pendingNextDay": false,
+    "pendingNextDay": true,
     "endingId": null,
     "epilogueQueue": []
   },
