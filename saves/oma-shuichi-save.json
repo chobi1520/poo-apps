@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:17:50",
+  "updatedAt": "2026. 12. 10. 오후 2:17:59",
   "autoSave": {
     "screen": "play",
     "day": 8,
-    "ap": 1,
+    "ap": 0,
     "stats": {
       "obsession": 10,
       "affection": 1,
@@ -11,7 +11,7 @@
       "suspicion": 5
     },
     "counts": {
-      "lie": 15,
+      "lie": 16,
       "care": 1,
       "talk": 4,
       "inspect": 2,
@@ -23,25 +23,59 @@
       "d6": true
     },
     "shuichiExpr": "wary",
-    "omaExpr": "serious",
-    "currentSceneId": "talk_14",
+    "omaExpr": "grin",
+    "currentSceneId": "lie_14",
     "queue": [
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "wary",
+        "oma": "grin",
+        "text": "이 방 천장에는 초소형 카메라가 일곱 개 달려 있어! 눈 깜박이는 횟수까지 전부 녹화 중이라구~"
+      },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "wary",
-        "oma": "serious",
-        "text": "……오늘 오마군, 평소보다 조용하네. 무슨 일 있어?"
-      },
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "confused",
         "oma": "grin",
-        "text": "그냥 사이하라쨩 쉬게 놔두려고 조용히 있었어~ 배려심 넘치지?"
+        "text": "……일곱 개는 너무 많잖아.",
+        "choices": [
+          {
+            "label": "“맞아, 네 일거수일투족을 밤마다 돌려보며 감상할 거거든!” (집착·경계 상승)",
+            "eff": {
+              "obsession": 2,
+              "suspicion": 1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "wary",
+                "oma": "grin",
+                "text": "……정말 소름 돋는 소리 하지 마, 오마군."
+              }
+            ]
+          },
+          {
+            "label": "“거짓말~ 감시 카메라 따윈 하나도 없어. 내 눈으로 직접 보면 되니까!” (경계 하락)",
+            "eff": {
+              "suspicion": -2,
+              "confusion": -1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "confused",
+                "oma": "grin",
+                "text": "……다행이네, 카메라는 없다는 거지."
+              }
+            ]
+          }
+        ]
       }
     ],
-    "pendingNextDay": false,
+    "pendingNextDay": true,
     "endingId": null,
     "epilogueQueue": []
   },
@@ -142,6 +176,7 @@
     "talk_12",
     "insp_10",
     "hstat_lie_1",
-    "care_13"
+    "care_13",
+    "talk_14"
   ]
 }
