@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:32:55",
+  "updatedAt": "2026. 12. 10. 오후 2:32:57",
   "autoSave": {
     "screen": "play",
     "day": 16,
@@ -25,18 +25,60 @@
       "d10": true,
       "d11": true,
       "d12": true,
-      "d14": true
+      "d14": true,
+      "d16": true
     },
     "shuichiExpr": "blush",
     "omaExpr": "blush",
-    "currentSceneId": "hstat_talk_1",
+    "currentSceneId": "ev_d16",
     "queue": [
+      {
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "blush",
+        "oma": "blush",
+        "text": "12월 29일 밤. 사이하라쨩이 조용히 내 이름을 불렀다."
+      },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "blush",
         "oma": "blush",
-        "text": "……그런 말 들으면 더 이상 날을 세울 수가 없잖아."
+        "text": "……오마군. 12월 31일이 와도, 나…… 쉽게 못 놓을 것 같아.",
+        "choices": [
+          {
+            "label": "“나도 마찬가지야, 사이하라쨩.” (끌림 상승)",
+            "eff": {
+              "affection": 1,
+              "confusion": 1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "blush",
+                "oma": "blush",
+                "text": "……응, 고마워."
+              }
+            ]
+          },
+          {
+            "label": "“감상적인 소리 하지 마. 이틀 뒤면 전부 끝나는 놀이인데~” (끌림 대폭 하락)",
+            "eff": {
+              "affection": -3,
+              "suspicion": 1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "wary",
+                "oma": "grin",
+                "text": "……그렇지, 놀이일 뿐이었지."
+              }
+            ]
+          }
+        ]
       }
     ],
     "pendingNextDay": true,
