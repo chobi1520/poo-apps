@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:43:38",
+  "updatedAt": "2026. 12. 10. 오후 9:23:39",
   "autoSave": {
     "screen": "play",
     "day": 5,
@@ -195,5 +195,8 @@
     "insp_12",
     "insp_14",
     "insp_13"
+  ],
+  "seenEndlessEvents": [
+    "ev_whisper_name"
   ]
 }
