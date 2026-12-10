@@ -1,42 +1,42 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 1:16:19",
+  "updatedAt": "2026. 12. 10. 오후 1:16:20",
   "autoSave": {
     "screen": "play",
     "day": 4,
-    "ap": 2,
+    "ap": 1,
     "stats": {
-      "obsession": 8,
+      "obsession": 9,
       "affection": 7,
       "confusion": 4,
-      "suspicion": 1
+      "suspicion": 2
     },
     "counts": {
       "lie": 7,
       "care": 0,
-      "talk": 2,
+      "talk": 3,
       "inspect": 1,
       "intimate": 0
     },
     "flags": {
       "d2": true
     },
-    "shuichiExpr": "blush",
-    "omaExpr": "grin",
-    "currentSceneId": "insp_15",
+    "shuichiExpr": "wary",
+    "omaExpr": "serious",
+    "currentSceneId": "talk_12",
     "queue": [
-      {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "blush",
-        "oma": "grin",
-        "text": "침대 시트를 새로 깔아주고 베개를 폭신하게 털어주었다."
-      },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "blush",
-        "text": "……냄새가 좋네. 오늘 밤은 잘 잘 수 있을 것 같아."
+        "shuichi": "wary",
+        "oma": "serious",
+        "text": "……오마군. 넌 왜 언제나 장난 뒤에서 한 걸음 물러서 있는 거야?"
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "confused",
+        "oma": "grin",
+        "text": "가까이 가면 사이하라쨩한테 잡혀버릴지도 모르잖아? 니시시!"
       }
     ],
     "pendingNextDay": false,
