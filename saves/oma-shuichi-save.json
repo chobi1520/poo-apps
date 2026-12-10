@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:19:34",
+  "updatedAt": "2026. 12. 10. 오후 2:19:41",
   "autoSave": {
     "screen": "play",
     "day": 10,
     "ap": 1,
     "stats": {
       "obsession": 10,
-      "affection": 0,
-      "confusion": 7,
+      "affection": 1,
+      "confusion": 8,
       "suspicion": 5
     },
     "counts": {
@@ -23,59 +23,16 @@
       "d6": true,
       "d8": true
     },
-    "shuichiExpr": "confused",
-    "omaExpr": "serious",
+    "shuichiExpr": "blush",
+    "omaExpr": "blush",
     "currentSceneId": "lie_3",
     "queue": [
       {
         "speaker": "오마 코키치",
         "type": "oma",
-        "shuichi": "confused",
-        "oma": "serious",
-        "text": "나, 사이하라쨩이 처음이니까. 몸도 마음도!\n어쩌면…… 사이하라쨩은 날 위해 태어난 걸지도 몰라!"
-      },
-      {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
         "shuichi": "blush",
-        "oma": "serious",
-        "text": "……제발, 그런 말을 진심 같은 얼굴로 하지 마……!",
-        "choices": [
-          {
-            "label": "“진심인데? 지금 내 표정 봐.” (끌림·집착 상승)",
-            "eff": {
-              "obsession": 1,
-              "affection": 1,
-              "confusion": 1
-            },
-            "next": [
-              {
-                "speaker": "오마 코키치",
-                "type": "oma",
-                "shuichi": "blush",
-                "oma": "blush",
-                "text": "니시시, 얼굴 다 빨개졌네~"
-              }
-            ]
-          },
-          {
-            "label": "“물론 새빨간 거짓말이지! 설마 설렌 건 아니지?” (끌림 대폭 하락)",
-            "eff": {
-              "affection": -2,
-              "confusion": -1,
-              "suspicion": 1
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "wary",
-                "oma": "grin",
-                "text": "……아, 안 설렜거든! 정말 못 말리는 거짓말쟁이네."
-              }
-            ]
-          }
-        ]
+        "oma": "blush",
+        "text": "니시시, 얼굴 다 빨개졌네~"
       }
     ],
     "pendingNextDay": false,
