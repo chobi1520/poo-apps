@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 1:16:05",
+  "updatedAt": "2026. 12. 10. 오후 1:16:07",
   "autoSave": {
     "screen": "play",
     "day": 2,
@@ -7,8 +7,8 @@
     "stats": {
       "obsession": 5,
       "affection": 4,
-      "confusion": 1,
-      "suspicion": 3
+      "confusion": 2,
+      "suspicion": 2
     },
     "counts": {
       "lie": 4,
@@ -17,24 +17,26 @@
       "inspect": 0,
       "intimate": 0
     },
-    "flags": {},
-    "shuichiExpr": "blush",
-    "omaExpr": "blush",
-    "currentSceneId": "lie_15",
+    "flags": {
+      "d2": true
+    },
+    "shuichiExpr": "wary",
+    "omaExpr": "grin",
+    "currentSceneId": "ev_d2",
     "queue": [
+      {
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "wary",
+        "oma": "grin",
+        "text": "12월 15일 밤. 침대 머리맡에 작은 탁상시계와 책 한 권이 새로 놓여 있었다."
+      },
       {
         "speaker": "오마 코키치",
         "type": "oma",
-        "shuichi": "blush",
-        "oma": "blush",
-        "text": "사실 난 사이하라쨩이 생각하는 것만큼 나쁜 사람이 아니거든? ……어쩌면 진짜로 좋아할지도 모르고."
-      },
-      {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "blush",
-        "text": "……그렇게 조용히 말하면, 또 마음이 흔들리잖아."
+        "shuichi": "wary",
+        "oma": "grin",
+        "text": "시간 감각 잃어버리면 재미없잖아~ 밤낮 구분 정도는 하게 해줄게, 사이하라쨩!"
       }
     ],
     "pendingNextDay": true,
@@ -132,6 +134,7 @@
     "lie_13",
     "lie_12",
     "talk_15",
-    "talk_11"
+    "talk_11",
+    "lie_15"
   ]
 }
