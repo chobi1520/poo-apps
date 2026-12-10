@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:28:47",
+  "updatedAt": "2026. 12. 10. 오후 2:28:50",
   "autoSave": {
     "screen": "play",
     "day": 17,
-    "ap": 1,
+    "ap": 0,
     "stats": {
       "obsession": 9,
-      "affection": 3,
+      "affection": 4,
       "confusion": 10,
-      "suspicion": 5
+      "suspicion": 4
     },
     "counts": {
       "lie": 33,
       "care": 6,
-      "talk": 6,
+      "talk": 7,
       "inspect": 3,
       "intimate": 2
     },
@@ -28,26 +28,26 @@
       "d14": true,
       "d16": true
     },
-    "shuichiExpr": "confused",
-    "omaExpr": "serious",
-    "currentSceneId": "care_11",
+    "shuichiExpr": "blush",
+    "omaExpr": "blush",
+    "currentSceneId": "talk_10",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "confused",
-        "oma": "serious",
-        "text": "식판만 문 앞에 두고 말없이 돌아서려 하자, 사이하라쨩이 의아한 듯 쳐다보았다."
+        "shuichi": "blush",
+        "oma": "blush",
+        "text": "사이하라쨩이 조용히 내 소매 끝을 손가락으로 만지작거렸다."
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "confused",
-        "oma": "serious",
-        "text": "……오늘은 금방 나가네. 뭐, 나로선 편하지만……."
+        "shuichi": "blush",
+        "oma": "blush",
+        "text": "……오마군. 내가 이렇게 흔들리고 있다는 거, 알면서 그러는 거지?"
       }
     ],
-    "pendingNextDay": false,
+    "pendingNextDay": true,
     "endingId": null,
     "epilogueQueue": []
   },
@@ -195,6 +195,7 @@
     "hstat_talk_1",
     "care_14",
     "talk_13",
-    "insp_11"
+    "insp_11",
+    "care_11"
   ]
 }
