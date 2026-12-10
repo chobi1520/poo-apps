@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 1:16:34",
+  "updatedAt": "2026. 12. 10. 오후 1:16:38",
   "autoSave": {
     "screen": "play",
     "day": 5,
     "ap": 1,
     "stats": {
       "obsession": 10,
-      "affection": 7,
-      "confusion": 7,
-      "suspicion": 4
+      "affection": 8,
+      "confusion": 6,
+      "suspicion": 2
     },
     "counts": {
       "lie": 9,
@@ -21,89 +21,16 @@
       "d2": true,
       "d4": true
     },
-    "shuichiExpr": "wary",
-    "omaExpr": "grin",
+    "shuichiExpr": "blush",
+    "omaExpr": "blush",
     "currentSceneId": "lie_1",
     "queue": [
       {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "wary",
-        "oma": "grin",
-        "text": "있잖아, 사이하라쨩. 바깥 애들은 전부 네가 스스로 잠적했다고 믿고 있어.\n“탐정 일에 지쳐서 사라졌대”라고 내가 아주 그럴듯하게 꾸며놨거든. 니시시!"
-      },
-      {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "wary",
-        "oma": "grin",
-        "text": "……그것도 거짓말, 이지? 내가 아무 말 없이 사라질 리 없다는 걸 오마군은 알 텐데."
-      },
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "confused",
-        "oma": "serious",
-        "text": "글쎄? 세계 전부를 속이면 그건 “진실”이 되잖아? 자, 사이하라쨩은 어떻게 대답할래?",
-        "choices": [
-          {
-            "label": "“네가 자발적으로 내 옆에 남은 거라고 소문냈어.”",
-            "eff": {
-              "obsession": 1,
-              "confusion": 1,
-              "suspicion": 1
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "wary",
-                "oma": "grin",
-                "text": "……! 말도 안 되는 소리를 그렇게 태연하게 하지 마…… 바깥 사람들이 오해하면 어쩌려고."
-              },
-              {
-                "speaker": "오마 코키치",
-                "type": "oma",
-                "shuichi": "blush",
-                "oma": "grin",
-                "text": "오해가 아니라 예언이지~ 곧 진짜 그렇게 될 거니까! 니시시!"
-              }
-            ]
-          },
-          {
-            "label": "“사실 모두가 사이하라쨩 따윈 금방 잊어버렸어.”",
-            "eff": {
-              "suspicion": 2,
-              "obsession": 1
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "wary",
-                "oma": "serious",
-                "text": "……아니, 그럴 리 없어. 오마군은 언제나 사람이 가장 불안해하는 틈을 파고들려 하니까."
-              }
-            ]
-          },
-          {
-            "label": "“……방금 건 농담. 그냥 사이하라쨩을 독점하고 싶었을 뿐이야.”",
-            "eff": {
-              "affection": 1,
-              "suspicion": -2,
-              "confusion": -1
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "blush",
-                "oma": "blush",
-                "text": "……치사하게 갑자기 진심 같은 얼굴 하지 마. 그런 말 들으면 화도 못 내겠잖아……."
-              }
-            ]
-          }
-        ]
+        "shuichi": "blush",
+        "oma": "blush",
+        "text": "……치사하게 갑자기 진심 같은 얼굴 하지 마. 그런 말 들으면 화도 못 내겠잖아……."
       }
     ],
     "pendingNextDay": false,
