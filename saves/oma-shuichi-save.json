@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:21:55",
+  "updatedAt": "2026. 12. 10. 오후 2:22:05",
   "autoSave": {
     "screen": "play",
     "day": 12,
     "ap": 0,
     "stats": {
       "obsession": 10,
-      "affection": 4,
+      "affection": 1,
       "confusion": 10,
-      "suspicion": 5
+      "suspicion": 6
     },
     "counts": {
       "lie": 26,
@@ -26,58 +26,16 @@
       "d11": true,
       "d12": true
     },
-    "shuichiExpr": "blush",
-    "omaExpr": "intimate",
+    "shuichiExpr": "wary",
+    "omaExpr": "grin",
     "currentSceneId": "ev_d12",
     "queue": [
       {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "blush",
-        "oma": "intimate",
-        "text": "<strong>[12월 25일 밤 · 크리스마스 19세 특별 이벤트]</strong>\n밤이 깊어지자, 먼저 내 소매를 붙잡아 당긴 것은 의외로 사이하라쨩이었다."
-      },
-      {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "intimate",
-        "text": "오마군…… 가지 마. 그냥, 지금처럼 만져줘.",
-        "choices": [
-          {
-            "label": "침대 위로 끌어안고 밤새도록 다정하게 사랑을 나눈다 (끌림·집착 상승)",
-            "intimate": true,
-            "eff": {
-              "affection": 2,
-              "obsession": 1
-            },
-            "next": [
-              {
-                "speaker": "지문",
-                "type": "narr",
-                "shuichi": "intimate",
-                "oma": "intimate",
-                "text": "깊게 얽힌 숨결과 맞부딪치는 살결 소리가 크리스마스의 밤을 가득 채웠다."
-              }
-            ]
-          },
-          {
-            "label": "“오늘은 피곤해서 패스~ 혼자 진정해!”라며 촛불을 끄고 나간다 (끌림 대폭 하락)",
-            "eff": {
-              "affection": -3,
-              "suspicion": 1
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "wary",
-                "oma": "grin",
-                "text": "……윽, 내가 무슨 짓을 하려던 거지…… 얼굴이 화끈거려."
-              }
-            ]
-          }
-        ]
+        "shuichi": "wary",
+        "oma": "grin",
+        "text": "……윽, 내가 무슨 짓을 하려던 거지…… 얼굴이 화끈거려."
       }
     ],
     "pendingNextDay": true,
