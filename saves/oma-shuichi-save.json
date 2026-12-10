@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:32:49",
+  "updatedAt": "2026. 12. 10. 오후 2:32:51",
   "autoSave": {
     "screen": "play",
     "day": 16,
-    "ap": 2,
+    "ap": 1,
     "stats": {
       "obsession": 10,
-      "affection": 4,
-      "confusion": 6,
+      "affection": 5,
+      "confusion": 7,
       "suspicion": 4
     },
     "counts": {
       "lie": 34,
       "care": 4,
-      "talk": 5,
+      "talk": 6,
       "inspect": 2,
       "intimate": 1
     },
@@ -27,23 +27,23 @@
       "d12": true,
       "d14": true
     },
-    "shuichiExpr": "blush",
-    "omaExpr": "serious",
-    "currentSceneId": "talk_7",
+    "shuichiExpr": "confused",
+    "omaExpr": "grin",
+    "currentSceneId": "talk_8",
     "queue": [
       {
         "speaker": "오마 코키치",
         "type": "oma",
-        "shuichi": "blush",
-        "oma": "serious",
-        "text": "있잖아, 사이하라쨩. 내가 아까 “좋아해”라고 했을 때, 넌 사실 조금 기뻤지?"
+        "shuichi": "confused",
+        "oma": "grin",
+        "text": "사이하라쨩, 오늘 내 행동에서 수상한 점이라도 찾았어? 어서 추리해 봐!"
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "blush",
-        "oma": "blush",
-        "text": "……싫지는 않았어. 오히려…… 조금 안심했을지도 몰라."
+        "oma": "grin",
+        "text": "……내 반응을 유독 세심하게 살피는 점."
       }
     ],
     "pendingNextDay": false,
