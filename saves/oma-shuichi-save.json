@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:25:12",
+  "updatedAt": "2026. 12. 10. 오후 2:25:14",
   "autoSave": {
     "screen": "play",
     "day": 16,
     "ap": 0,
     "stats": {
       "obsession": 10,
-      "affection": 3,
+      "affection": 1,
       "confusion": 9,
-      "suspicion": 9
+      "suspicion": 10
     },
     "counts": {
       "lie": 38,
@@ -32,52 +32,11 @@
     "currentSceneId": "lie_7",
     "queue": [
       {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "wary",
-        "oma": "grin",
-        "text": "사이하라쨩이 아끼던 추리소설 빨간 표지 그거, 내가 범인 이름에 형광펜으로 쫙 그어놨어!"
-      },
-      {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "confused",
+        "shuichi": "wary",
         "oma": "grin",
-        "text": "……이래놓고 또 거짓말인 거지?",
-        "choices": [
-          {
-            "label": "“책은 멀쩡하고, 대신 내 이름을 네 머릿속에 낙서해 놨지~” (끌림·집착 상승)",
-            "eff": {
-              "obsession": 1,
-              "affection": 1
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "blush",
-                "oma": "grin",
-                "text": "……치사하게 그런 말로 넘기지 마."
-              }
-            ]
-          },
-          {
-            "label": "“진짜로 그어놨지롱~ 난 심심하면 남 소중한 것도 망가뜨리거든!” (끌림 대폭 하락 · 경계 상승)",
-            "eff": {
-              "affection": -2,
-              "suspicion": 2
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "wary",
-                "oma": "grin",
-                "text": "……정말 최악이네, 오마군. 실망이야."
-              }
-            ]
-          }
-        ]
+        "text": "……정말 최악이네, 오마군. 실망이야."
       }
     ],
     "pendingNextDay": true,
