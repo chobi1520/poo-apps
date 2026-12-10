@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:33:34",
+  "updatedAt": "2026. 12. 10. 오후 2:33:36",
   "autoSave": {
     "screen": "play",
     "day": 17,
@@ -26,25 +26,70 @@
       "d11": true,
       "d12": true,
       "d14": true,
-      "d16": true
+      "d16": true,
+      "d17": true
     },
     "shuichiExpr": "blush",
-    "omaExpr": "blush",
-    "currentSceneId": "talk_10",
+    "omaExpr": "grin",
+    "currentSceneId": "ev_d17",
     "queue": [
       {
-        "speaker": "지문",
-        "type": "narr",
+        "speaker": "오마 코키치",
+        "type": "oma",
         "shuichi": "blush",
-        "oma": "blush",
-        "text": "사이하라쨩이 조용히 내 소매 끝을 손가락으로 만지작거렸다."
-      },
-      {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "blush",
-        "text": "……오마군. 내가 이렇게 흔들리고 있다는 거, 알면서 그러는 거지?"
+        "oma": "grin",
+        "text": "12월 30일 밤! 내일이면 드디어 12월 31일이네, 사이하라쨩. 마지막 밤을 앞두고 최종 방향을 정해볼까?",
+        "choices": [
+          {
+            "label": "“내일 밤엔 사이하라쨩이 원하는 대로 전부 맡겨줄게.” (END 01 진심 보정)",
+            "eff": {
+              "affection": 2,
+              "suspicion": -2
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "blush",
+                "oma": "blush",
+                "text": "……기억해 둘게, 오마군. 내일 밤엔 거짓말로 도망치지 마."
+              }
+            ]
+          },
+          {
+            "label": "“내일 밤엔 바깥세상 기억마저 전부 지워줄게.” (END 02 집착 보정)",
+            "eff": {
+              "obsession": 2,
+              "confusion": 2,
+              "affection": -1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "broken",
+                "oma": "grin",
+                "text": "……응. 오마군만 있으면 다른 건 아무것도 필요 없어……."
+              }
+            ]
+          },
+          {
+            "label": "“날 이길 수 있으면 직접 열쇠를 뺏어봐! 정 따윈 필요 없지?” (END 03·04 역전/냉철 보정)",
+            "eff": {
+              "suspicion": 2,
+              "affection": -3
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "wary",
+                "oma": "grin",
+                "text": "……후회하지 마, 오마군. 내일 밤엔 반드시 내가 주도권을 잡을 테니까."
+              }
+            ]
+          }
+        ]
       }
     ],
     "pendingNextDay": true,
