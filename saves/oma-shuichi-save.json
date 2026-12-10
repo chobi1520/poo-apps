@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:29:19",
+  "updatedAt": "2026. 12. 10. 오후 2:29:29",
   "autoSave": {
     "screen": "play",
     "day": 18,
-    "ap": 1,
+    "ap": 0,
     "stats": {
       "obsession": 10,
-      "affection": 2,
+      "affection": 0,
       "confusion": 10,
       "suspicion": 5
     },
@@ -14,7 +14,7 @@
       "lie": 34,
       "care": 6,
       "talk": 7,
-      "inspect": 4,
+      "inspect": 5,
       "intimate": 2
     },
     "flags": {
@@ -30,18 +30,25 @@
       "d17": true
     },
     "shuichiExpr": "wary",
-    "omaExpr": "serious",
-    "currentSceneId": "lie_1",
+    "omaExpr": "grin",
+    "currentSceneId": "insp_14",
     "queue": [
+      {
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "wary",
+        "oma": "grin",
+        "text": "사이하라쨩이 읽던 추리소설을 일부러 손이 닿지 않는 선반 맨 위로 올려두었다."
+      },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "wary",
-        "oma": "serious",
-        "text": "……그런 비열한 거짓말까지 쓰다니, 역시 오마군은 신용할 수 없어."
+        "oma": "grin",
+        "text": "……정말 유치한 장난이네, 오마군."
       }
     ],
-    "pendingNextDay": false,
+    "pendingNextDay": true,
     "endingId": null,
     "epilogueQueue": []
   },
