@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:20:54",
+  "updatedAt": "2026. 12. 10. 오후 2:21:01",
   "autoSave": {
     "screen": "play",
     "day": 12,
-    "ap": 2,
+    "ap": 1,
     "stats": {
       "obsession": 10,
-      "affection": 3,
+      "affection": 4,
       "confusion": 10,
-      "suspicion": 5
+      "suspicion": 4
     },
     "counts": {
       "lie": 25,
-      "care": 2,
+      "care": 3,
       "talk": 4,
       "inspect": 2,
       "intimate": 1
@@ -25,23 +25,23 @@
       "d10": true,
       "d11": true
     },
-    "shuichiExpr": "confused",
+    "shuichiExpr": "blush",
     "omaExpr": "grin",
-    "currentSceneId": "care_12",
+    "currentSceneId": "care_15",
     "queue": [
       {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "confused",
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "blush",
         "oma": "grin",
-        "text": "오늘은 달콤한 푸딩도 챙겨왔어! 내 이름이랑 똑같으니까 더 맛있을 걸? 니시시!"
+        "text": "수갑이 닿는 부위에 폭신한 패드를 덧대주었다."
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "blush",
-        "oma": "grin",
-        "text": "……진짜 오마군답다. 그래도 부드럽고 맛있네."
+        "oma": "blush",
+        "text": "……이러면 덜 아프겠네. 오마군, 은근히 세심한 데가 있어."
       }
     ],
     "pendingNextDay": false,
@@ -180,6 +180,7 @@
     "insp_10",
     "hstat_lie_1",
     "care_13",
-    "talk_14"
+    "talk_14",
+    "care_12"
   ]
 }
