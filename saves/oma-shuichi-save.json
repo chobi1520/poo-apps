@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:42:40",
+  "updatedAt": "2026. 12. 10. 오후 2:42:42",
   "autoSave": {
     "screen": "play",
     "day": 1,
-    "ap": 1,
+    "ap": 0,
     "stats": {
       "obsession": 1,
       "affection": 3,
@@ -11,26 +11,67 @@
       "suspicion": 0
     },
     "counts": {
-      "lie": 0,
+      "lie": 1,
       "care": 2,
       "talk": 0,
       "inspect": 0,
       "intimate": 0
     },
     "flags": {},
-    "shuichiExpr": "blush",
-    "omaExpr": "blush",
-    "currentSceneId": "care_1",
+    "shuichiExpr": "confused",
+    "omaExpr": "grin",
+    "currentSceneId": "lie_12",
     "queue": [
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "confused",
+        "oma": "grin",
+        "text": "아까 밖에서 내가 너무 바빠 보였지? 사실은 사이하라쨩 줄 간식 고르느라 진지했던 거야~"
+      },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "blush",
-        "oma": "blush",
-        "text": "……부끄럽지만, 고마워."
+        "oma": "grin",
+        "text": "……또 그런 식으로 얼버무리네.",
+        "choices": [
+          {
+            "label": "“진짜라니까? 네가 좋아하는 단 걸로 골랐어.” (끌림 상승 · 경계 하락)",
+            "eff": {
+              "affection": 1,
+              "suspicion": -1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "blush",
+                "oma": "blush",
+                "text": "……고마워. 기억해 줬구나."
+              }
+            ]
+          },
+          {
+            "label": "“거짓말~ 그냥 내 거 사면서 남는 거 하나 집어온 거야!” (끌림 대폭 하락)",
+            "eff": {
+              "affection": -2,
+              "suspicion": 1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "wary",
+                "oma": "grin",
+                "text": "……그렇지, 오마군이 나만을 위해 고를 리가 없지."
+              }
+            ]
+          }
+        ]
       }
     ],
-    "pendingNextDay": false,
+    "pendingNextDay": true,
     "endingId": null,
     "epilogueQueue": []
   },
