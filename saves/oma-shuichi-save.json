@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:20:15",
+  "updatedAt": "2026. 12. 10. 오후 2:20:23",
   "autoSave": {
     "screen": "play",
     "day": 11,
@@ -8,7 +8,7 @@
       "obsession": 10,
       "affection": 0,
       "confusion": 10,
-      "suspicion": 5
+      "suspicion": 6
     },
     "counts": {
       "lie": 24,
@@ -24,57 +24,16 @@
       "d8": true,
       "d10": true
     },
-    "shuichiExpr": "confused",
+    "shuichiExpr": "wary",
     "omaExpr": "grin",
     "currentSceneId": "lie_12",
     "queue": [
       {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "confused",
-        "oma": "grin",
-        "text": "아까 밖에서 내가 너무 바빠 보였지? 사실은 사이하라쨩 줄 간식 고르느라 진지했던 거야~"
-      },
-      {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "blush",
+        "shuichi": "wary",
         "oma": "grin",
-        "text": "……또 그런 식으로 얼버무리네.",
-        "choices": [
-          {
-            "label": "“진짜라니까? 네가 좋아하는 단 걸로 골랐어.” (끌림 상승 · 경계 하락)",
-            "eff": {
-              "affection": 1,
-              "suspicion": -1
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "blush",
-                "oma": "blush",
-                "text": "……고마워. 기억해 줬구나."
-              }
-            ]
-          },
-          {
-            "label": "“거짓말~ 그냥 내 거 사면서 남는 거 하나 집어온 거야!” (끌림 대폭 하락)",
-            "eff": {
-              "affection": -2,
-              "suspicion": 1
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "wary",
-                "oma": "grin",
-                "text": "……그렇지, 오마군이 나만을 위해 고를 리가 없지."
-              }
-            ]
-          }
-        ]
+        "text": "……그렇지, 오마군이 나만을 위해 고를 리가 없지."
       }
     ],
     "pendingNextDay": false,
