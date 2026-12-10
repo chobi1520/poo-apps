@@ -1,43 +1,43 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 1:15:48",
+  "updatedAt": "2026. 12. 10. 오후 1:15:51",
   "autoSave": {
     "screen": "play",
-    "day": 1,
-    "ap": 0,
+    "day": 2,
+    "ap": 2,
     "stats": {
-      "obsession": 3,
-      "affection": 1,
-      "confusion": 1,
+      "obsession": 4,
+      "affection": 2,
+      "confusion": 2,
       "suspicion": 4
     },
     "counts": {
       "lie": 3,
       "care": 0,
-      "talk": 0,
+      "talk": 1,
       "inspect": 0,
       "intimate": 0
     },
     "flags": {},
-    "shuichiExpr": "confused",
-    "omaExpr": "grin",
-    "currentSceneId": "lie_12",
+    "shuichiExpr": "blush",
+    "omaExpr": "blush",
+    "currentSceneId": "talk_15",
     "queue": [
       {
         "speaker": "오마 코키치",
         "type": "oma",
-        "shuichi": "confused",
-        "oma": "grin",
-        "text": "아까 밖에서 내가 너무 바빠 보였지? 사실은 사이하라쨩 줄 간식 고르느라 진지했던 거야~"
+        "shuichi": "blush",
+        "oma": "blush",
+        "text": "내가 사라지면 사이하라쨩은 제일 먼저 뭘 할 것 같아?"
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "blush",
-        "oma": "grin",
-        "text": "……또 그런 식으로 얼버무리네. 그래도 기분이 나쁘진 않네, 이상하게."
+        "oma": "blush",
+        "text": "……모르겠어. 아마 오마군을 찾으러 다닐 것 같은데, 그게 왜 그런지 나도 잘 모르겠어."
       }
     ],
-    "pendingNextDay": true,
+    "pendingNextDay": false,
     "endingId": null,
     "epilogueQueue": []
   },
@@ -129,6 +129,7 @@
     "care_5",
     "hsus_insp_1",
     "lie_14",
-    "lie_13"
+    "lie_13",
+    "lie_12"
   ]
 }
