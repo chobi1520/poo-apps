@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:36:18",
+  "updatedAt": "2026. 12. 10. 오후 2:36:21",
   "autoSave": {
     "screen": "play",
     "day": 1,
-    "ap": 3,
+    "ap": 2,
     "stats": {
       "obsession": 1,
       "affection": 1,
@@ -11,7 +11,7 @@
       "suspicion": 2
     },
     "counts": {
-      "lie": 0,
+      "lie": 1,
       "care": 0,
       "talk": 0,
       "inspect": 0,
@@ -19,15 +19,56 @@
     },
     "flags": {},
     "shuichiExpr": "wary",
-    "omaExpr": "serious",
-    "currentSceneId": "intro",
+    "omaExpr": "grin",
+    "currentSceneId": "lie_11",
     "queue": [
       {
-        "speaker": "지문",
-        "type": "narr",
+        "speaker": "오마 코키치",
+        "type": "oma",
         "shuichi": "wary",
-        "oma": "serious",
-        "text": "18일 동안 그의 표정과 말, 그리고 상태 게이지에 드러나는 마음의 변화를 지켜보아야 한다."
+        "oma": "grin",
+        "text": "이 방 벽지는 특수 방음이라 소리를 질러도 밖엔 고양이 울음소리로 들려!"
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "confused",
+        "oma": "grin",
+        "text": "……또 황당한 소리네. 그래도 방음이 잘 되는 건 사실이야.",
+        "choices": [
+          {
+            "label": "“그러니까 밤에 아무리 큰 소리를 내도 괜찮아~ 니시시!” (혼란·경계 상승)",
+            "eff": {
+              "confusion": 1,
+              "suspicion": 1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "blush",
+                "oma": "grin",
+                "text": "……이, 이상한 상상 하게 만들지 마!"
+              }
+            ]
+          },
+          {
+            "label": "“사실 일반 방음재야. 다만 이 건물 자체가 외진 곳에 있을 뿐.” (혼란·경계 하락)",
+            "eff": {
+              "confusion": -1,
+              "suspicion": -1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "confused",
+                "oma": "serious",
+                "text": "……그렇구나. 의외로 솔직하게 대답해 주네."
+              }
+            ]
+          }
+        ]
       }
     ],
     "pendingNextDay": false,
