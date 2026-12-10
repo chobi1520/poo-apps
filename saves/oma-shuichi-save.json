@@ -1,36 +1,43 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:43:33",
+  "updatedAt": "2026. 12. 10. 오후 2:43:38",
   "autoSave": {
     "screen": "play",
     "day": 5,
-    "ap": 2,
+    "ap": 1,
     "stats": {
       "obsession": 7,
-      "affection": 7,
+      "affection": 6,
       "confusion": 4,
-      "suspicion": 0
+      "suspicion": 2
     },
     "counts": {
       "lie": 1,
       "care": 10,
       "talk": 0,
-      "inspect": 0,
+      "inspect": 1,
       "intimate": 2
     },
     "flags": {
       "d2": true,
       "d4": true
     },
-    "shuichiExpr": "confused",
-    "omaExpr": "grin",
-    "currentSceneId": "lie_9",
+    "shuichiExpr": "wary",
+    "omaExpr": "serious",
+    "currentSceneId": "insp_6",
     "queue": [
+      {
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "wary",
+        "oma": "serious",
+        "text": "사이하라쨩의 셔츠 주머니에서 작은 녹음기를 발견해 압수했다."
+      },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "confused",
-        "oma": "grin",
-        "text": "……그렇겠지. 괜히 초조해질 뻔했어."
+        "shuichi": "wary",
+        "oma": "serious",
+        "text": "……역시 들켰네. 그래도 빈틈은 또 찾아낼 거야."
       }
     ],
     "pendingNextDay": false,
