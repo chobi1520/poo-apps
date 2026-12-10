@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:19:30",
+  "updatedAt": "2026. 12. 10. 오후 2:19:34",
   "autoSave": {
     "screen": "play",
     "day": 10,
-    "ap": 2,
+    "ap": 1,
     "stats": {
       "obsession": 10,
       "affection": 0,
@@ -11,7 +11,7 @@
       "suspicion": 5
     },
     "counts": {
-      "lie": 20,
+      "lie": 21,
       "care": 1,
       "talk": 4,
       "inspect": 2,
@@ -23,16 +23,59 @@
       "d6": true,
       "d8": true
     },
-    "shuichiExpr": "wary",
-    "omaExpr": "grin",
-    "currentSceneId": "lie_2",
+    "shuichiExpr": "confused",
+    "omaExpr": "serious",
+    "currentSceneId": "lie_3",
     "queue": [
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "confused",
+        "oma": "serious",
+        "text": "나, 사이하라쨩이 처음이니까. 몸도 마음도!\n어쩌면…… 사이하라쨩은 날 위해 태어난 걸지도 몰라!"
+      },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "wary",
-        "oma": "grin",
-        "text": "……하아. 내가 잠깐이라도 걱정해 준 게 어리석었네."
+        "shuichi": "blush",
+        "oma": "serious",
+        "text": "……제발, 그런 말을 진심 같은 얼굴로 하지 마……!",
+        "choices": [
+          {
+            "label": "“진심인데? 지금 내 표정 봐.” (끌림·집착 상승)",
+            "eff": {
+              "obsession": 1,
+              "affection": 1,
+              "confusion": 1
+            },
+            "next": [
+              {
+                "speaker": "오마 코키치",
+                "type": "oma",
+                "shuichi": "blush",
+                "oma": "blush",
+                "text": "니시시, 얼굴 다 빨개졌네~"
+              }
+            ]
+          },
+          {
+            "label": "“물론 새빨간 거짓말이지! 설마 설렌 건 아니지?” (끌림 대폭 하락)",
+            "eff": {
+              "affection": -2,
+              "confusion": -1,
+              "suspicion": 1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "wary",
+                "oma": "grin",
+                "text": "……아, 안 설렜거든! 정말 못 말리는 거짓말쟁이네."
+              }
+            ]
+          }
+        ]
       }
     ],
     "pendingNextDay": false,
