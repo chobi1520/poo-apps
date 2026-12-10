@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:19:13",
+  "updatedAt": "2026. 12. 10. 오후 2:19:22",
   "autoSave": {
     "screen": "play",
     "day": 9,
     "ap": 0,
     "stats": {
-      "obsession": 9,
-      "affection": 1,
+      "obsession": 10,
+      "affection": 2,
       "confusion": 8,
       "suspicion": 4
     },
@@ -24,56 +24,15 @@
       "d8": true
     },
     "shuichiExpr": "blush",
-    "omaExpr": "serious",
+    "omaExpr": "blush",
     "currentSceneId": "lie_10",
     "queue": [
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "blush",
-        "oma": "serious",
-        "text": "사실 나, 어릴 적부터 진짜로 믿고 싶은 사람이 한 명 있었거든. ……그게 누군지는 안 가르쳐 줄 거지만."
-      },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "blush",
         "oma": "blush",
-        "text": "……그런 식으로 여운 남기지 마. 나도 모르게 자꾸 상상하게 되잖아.",
-        "choices": [
-          {
-            "label": "“사이하라쨩이라면 정답을 이미 알고 있지 않아?” (끌림·집착 상승)",
-            "eff": {
-              "affection": 1,
-              "obsession": 1
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "blush",
-                "oma": "blush",
-                "text": "……확신할 순 없지만, 괜히 심장이 빨라지네."
-              }
-            ]
-          },
-          {
-            "label": "“참고로 사이하라쨩은 절대 아니니까 김칫국 마시지 마~” (끌림 대폭 하락)",
-            "eff": {
-              "affection": -2,
-              "suspicion": 1
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "wary",
-                "oma": "grin",
-                "text": "……아, 안 마셨거든! 괜한 소리 하지 마."
-              }
-            ]
-          }
-        ]
+        "text": "……확신할 순 없지만, 괜히 심장이 빨라지네."
       }
     ],
     "pendingNextDay": true,
