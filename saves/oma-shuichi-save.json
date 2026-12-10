@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:28:42",
+  "updatedAt": "2026. 12. 10. 오후 2:28:47",
   "autoSave": {
     "screen": "play",
     "day": 17,
-    "ap": 2,
+    "ap": 1,
     "stats": {
-      "obsession": 10,
-      "affection": 4,
+      "obsession": 9,
+      "affection": 3,
       "confusion": 10,
       "suspicion": 5
     },
     "counts": {
       "lie": 33,
-      "care": 5,
+      "care": 6,
       "talk": 6,
       "inspect": 3,
       "intimate": 2
@@ -28,16 +28,23 @@
       "d14": true,
       "d16": true
     },
-    "shuichiExpr": "blush",
-    "omaExpr": "blush",
-    "currentSceneId": "lie_8",
+    "shuichiExpr": "confused",
+    "omaExpr": "serious",
+    "currentSceneId": "care_11",
     "queue": [
+      {
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "confused",
+        "oma": "serious",
+        "text": "식판만 문 앞에 두고 말없이 돌아서려 하자, 사이하라쨩이 의아한 듯 쳐다보았다."
+      },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "blush",
-        "text": "……그런 식으로 말하면 반칙이잖아."
+        "shuichi": "confused",
+        "oma": "serious",
+        "text": "……오늘은 금방 나가네. 뭐, 나로선 편하지만……."
       }
     ],
     "pendingNextDay": false,
