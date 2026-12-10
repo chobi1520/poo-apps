@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 1:15:46",
+  "updatedAt": "2026. 12. 10. 오후 1:15:48",
   "autoSave": {
     "screen": "play",
     "day": 1,
-    "ap": 1,
+    "ap": 0,
     "stats": {
       "obsession": 3,
-      "affection": 0,
+      "affection": 1,
       "confusion": 1,
-      "suspicion": 5
+      "suspicion": 4
     },
     "counts": {
-      "lie": 2,
+      "lie": 3,
       "care": 0,
       "talk": 0,
       "inspect": 0,
@@ -19,25 +19,25 @@
     },
     "flags": {},
     "shuichiExpr": "confused",
-    "omaExpr": "serious",
-    "currentSceneId": "lie_13",
+    "omaExpr": "grin",
+    "currentSceneId": "lie_12",
     "queue": [
       {
         "speaker": "오마 코키치",
         "type": "oma",
         "shuichi": "confused",
-        "oma": "serious",
-        "text": "거짓말쟁이가 진실을 말하면 아무도 안 믿어주니까, 차라리 계속 거짓말만 하는 게 편할지도?"
+        "oma": "grin",
+        "text": "아까 밖에서 내가 너무 바빠 보였지? 사실은 사이하라쨩 줄 간식 고르느라 진지했던 거야~"
       },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "wary",
-        "oma": "serious",
-        "text": "……그건 오마군 자신을 속이는 거잖아. 난 적어도 오마군의 거짓말 뒤에 숨은 의도는 보려고 해."
+        "shuichi": "blush",
+        "oma": "grin",
+        "text": "……또 그런 식으로 얼버무리네. 그래도 기분이 나쁘진 않네, 이상하게."
       }
     ],
-    "pendingNextDay": false,
+    "pendingNextDay": true,
     "endingId": null,
     "epilogueQueue": []
   },
@@ -128,6 +128,7 @@
     "hsus_talk_1",
     "care_5",
     "hsus_insp_1",
-    "lie_14"
+    "lie_14",
+    "lie_13"
   ]
 }
