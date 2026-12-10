@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:25:21",
+  "updatedAt": "2026. 12. 10. 오후 2:25:24",
   "autoSave": {
     "screen": "play",
     "day": 17,
-    "ap": 3,
+    "ap": 2,
     "stats": {
       "obsession": 10,
       "affection": 2,
@@ -14,7 +14,7 @@
       "lie": 38,
       "care": 3,
       "talk": 4,
-      "inspect": 2,
+      "inspect": 3,
       "intimate": 1
     },
     "flags": {
@@ -28,16 +28,58 @@
       "d14": true,
       "d16": true
     },
-    "shuichiExpr": "broken",
-    "omaExpr": "grin",
-    "currentSceneId": "day_17",
+    "shuichiExpr": "wary",
+    "omaExpr": "serious",
+    "currentSceneId": "hstat_insp_1",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "broken",
-        "oma": "grin",
-        "text": "12월 30일 아침이 밝았다. (18일 중 17일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라쨩의 눈빛은 어제와 또 미세하게 달라져 있었다."
+        "shuichi": "wary",
+        "oma": "serious",
+        "text": "수갑과 문 잠금장치를 살피며 둘 사이의 거리를 재어 보았다."
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "confused",
+        "oma": "serious",
+        "text": "자, 오늘 점검의 마무리는 어떻게 할까?",
+        "choices": [
+          {
+            "label": "“넌 내 포로고 난 납치범이야. 사이좋은 척은 여기까지!” (끌림·혼란 하락)",
+            "eff": {
+              "affection": -2,
+              "confusion": -2,
+              "suspicion": 1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "wary",
+                "oma": "serious",
+                "text": "……그래. 관계를 착각하지 말아야겠지."
+              }
+            ]
+          },
+          {
+            "label": "“열쇠는 책상 위에 두고 갈게. 못 믿겠으면 직접 확인해 봐~” (경계·집착 하락)",
+            "eff": {
+              "suspicion": -3,
+              "obsession": -2
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "confused",
+                "oma": "serious",
+                "text": "……진짜로 두고 나가는 거야? 의도를 알 수가 없네."
+              }
+            ]
+          }
+        ]
       }
     ],
     "pendingNextDay": false,
