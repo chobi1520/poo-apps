@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:43:22",
+  "updatedAt": "2026. 12. 10. 오후 2:43:25",
   "autoSave": {
     "screen": "play",
     "day": 4,
-    "ap": 2,
+    "ap": 1,
     "stats": {
-      "obsession": 4,
+      "obsession": 5,
       "affection": 7,
-      "confusion": 3,
+      "confusion": 4,
       "suspicion": 0
     },
     "counts": {
@@ -15,28 +15,21 @@
       "care": 10,
       "talk": 0,
       "inspect": 0,
-      "intimate": 0
+      "intimate": 1
     },
     "flags": {
       "d2": true
     },
-    "shuichiExpr": "confused",
-    "omaExpr": "grin",
-    "currentSceneId": "care_10",
+    "shuichiExpr": "intimate",
+    "omaExpr": "intimate",
+    "currentSceneId": "int_1",
     "queue": [
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "confused",
-        "oma": "grin",
-        "text": "사과를 토끼 모양으로 깎아 왔어! 귀가 살짝 삐뚤어졌지만 애정 보정으로 봐줘~"
-      },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "grin",
-        "text": "……오마군이 칼질을 직접 했다니 믿기지 않네. 잘 먹을게, 고마워."
+        "shuichi": "intimate",
+        "oma": "intimate",
+        "text": "……으, 읏……! 하지 마, 오마군……!"
       }
     ],
     "pendingNextDay": false,
