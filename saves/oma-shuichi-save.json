@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:17:36",
+  "updatedAt": "2026. 12. 10. 오후 2:17:50",
   "autoSave": {
     "screen": "play",
     "day": 8,
-    "ap": 2,
+    "ap": 1,
     "stats": {
       "obsession": 10,
       "affection": 1,
-      "confusion": 10,
-      "suspicion": 7
+      "confusion": 9,
+      "suspicion": 5
     },
     "counts": {
       "lie": 15,
       "care": 1,
-      "talk": 3,
+      "talk": 4,
       "inspect": 2,
       "intimate": 1
     },
@@ -22,16 +22,23 @@
       "d4": true,
       "d6": true
     },
-    "shuichiExpr": "intimate",
-    "omaExpr": "intimate",
-    "currentSceneId": "int_1",
+    "shuichiExpr": "wary",
+    "omaExpr": "serious",
+    "currentSceneId": "talk_14",
     "queue": [
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "intimate",
-        "oma": "intimate",
-        "text": "……으, 읏……! 하지 마, 오마군……!"
+        "shuichi": "wary",
+        "oma": "serious",
+        "text": "……오늘 오마군, 평소보다 조용하네. 무슨 일 있어?"
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "confused",
+        "oma": "grin",
+        "text": "그냥 사이하라쨩 쉬게 놔두려고 조용히 있었어~ 배려심 넘치지?"
       }
     ],
     "pendingNextDay": false,
