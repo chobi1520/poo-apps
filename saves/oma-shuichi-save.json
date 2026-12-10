@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:20:37",
+  "updatedAt": "2026. 12. 10. 오후 2:20:46",
   "autoSave": {
     "screen": "play",
     "day": 11,
     "ap": 0,
     "stats": {
       "obsession": 10,
-      "affection": 1,
+      "affection": 2,
       "confusion": 10,
       "suspicion": 6
     },
@@ -26,56 +26,15 @@
       "d11": true
     },
     "shuichiExpr": "blush",
-    "omaExpr": "grin",
+    "omaExpr": "blush",
     "currentSceneId": "ev_d11",
     "queue": [
       {
-        "speaker": "지문",
-        "type": "narr",
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
         "shuichi": "blush",
-        "oma": "grin",
-        "text": "<strong>[12월 24일 · 크리스마스 이브]</strong>\n작은 생크림 케이크에 초를 꽂아 들고 들어가자, 사이하라쨩이 멍하니 불빛을 바라보았다."
-      },
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "blush",
-        "oma": "grin",
-        "text": "메리 크리스마스 이브, 사이하라쨩! 촛불 끄기 전에 소원 빌어볼까?",
-        "choices": [
-          {
-            "label": "“내년 크리스마스에도 사이하라쨩이 내 옆에 있게 해주세요~” (끌림·집착 상승)",
-            "eff": {
-              "affection": 1,
-              "obsession": 1
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "blush",
-                "oma": "blush",
-                "text": "……왜인지 이루어질 것 같아서 무섭네."
-              }
-            ]
-          },
-          {
-            "label": "“케이크는 내 거고, 사이하라쨩은 촛불 불기만 해~ 니시시!” (끌림 하락 · 경계 상승)",
-            "eff": {
-              "affection": -2,
-              "suspicion": 1
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "wary",
-                "oma": "grin",
-                "text": "……정말 이브날까지 약 올리는 데는 도가 텄구나."
-              }
-            ]
-          }
-        ]
+        "oma": "blush",
+        "text": "……왜인지 이루어질 것 같아서 무섭네."
       }
     ],
     "pendingNextDay": true,
