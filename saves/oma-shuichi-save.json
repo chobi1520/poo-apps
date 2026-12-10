@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:17:30",
+  "updatedAt": "2026. 12. 10. 오후 2:17:36",
   "autoSave": {
     "screen": "play",
     "day": 8,
@@ -22,75 +22,16 @@
       "d4": true,
       "d6": true
     },
-    "shuichiExpr": "blush",
-    "omaExpr": "grin",
+    "shuichiExpr": "intimate",
+    "omaExpr": "intimate",
     "currentSceneId": "int_1",
     "queue": [
       {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "blush",
-        "oma": "grin",
-        "text": "침대 위로 올라가 사이하라쨩의 턱을 가볍게 쥐었다. 숨결이 눈에 띄게 가빠졌다."
-      },
-      {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "blush",
-        "text": "오, 오마군…… 너무 가까워. 떨어져……!",
-        "choices": [
-          {
-            "label": "하얀 목선에 입술을 묻고 자국이 남도록 진하게 빨아올린다 (집착·혼란 상승)",
-            "intimate": true,
-            "eff": {
-              "obsession": 1,
-              "confusion": 1
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "intimate",
-                "oma": "intimate",
-                "text": "……으, 읏……! 하지 마, 오마군……!"
-              }
-            ]
-          },
-          {
-            "label": "이마와 뺨에 다정하게 입을 맞추며 긴장을 풀어준다 (끌림 상승 · 경계 하락)",
-            "intimate": true,
-            "eff": {
-              "affection": 1,
-              "suspicion": -2
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "blush",
-                "oma": "blush",
-                "text": "……하아. 그렇게 다정하게 키스하면, 밀어낼 수가 없잖아……."
-              }
-            ]
-          },
-          {
-            "label": "“푸흡, 진짜 키스할 줄 알았어?”라며 코끝만 톡 튕기고 물러난다 (끌림 대폭 하락)",
-            "eff": {
-              "affection": -2,
-              "suspicion": 1
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "wary",
-                "oma": "grin",
-                "text": "……놀리지 마, 오마군!"
-              }
-            ]
-          }
-        ]
+        "shuichi": "intimate",
+        "oma": "intimate",
+        "text": "……으, 읏……! 하지 마, 오마군……!"
       }
     ],
     "pendingNextDay": false,
