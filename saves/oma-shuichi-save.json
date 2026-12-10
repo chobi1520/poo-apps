@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:08:54",
+  "updatedAt": "2026. 12. 10. 오후 2:16:52",
   "autoSave": {
     "screen": "play",
     "day": 7,
-    "ap": 3,
+    "ap": 2,
     "stats": {
       "obsession": 10,
       "affection": 5,
@@ -11,7 +11,7 @@
       "suspicion": 6
     },
     "counts": {
-      "lie": 13,
+      "lie": 14,
       "care": 0,
       "talk": 3,
       "inspect": 2,
@@ -22,16 +22,57 @@
       "d4": true,
       "d6": true
     },
-    "shuichiExpr": "broken",
+    "shuichiExpr": "wary",
     "omaExpr": "grin",
-    "currentSceneId": "day_7",
+    "currentSceneId": "lie_7",
     "queue": [
       {
-        "speaker": "지문",
-        "type": "narr",
-        "shuichi": "broken",
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "wary",
         "oma": "grin",
-        "text": "12월 20일 아침이 밝았다. (18일 중 7일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라쨩의 눈빛은 어제와 또 미세하게 달라져 있었다."
+        "text": "사이하라쨩이 아끼던 추리소설 빨간 표지 그거, 내가 범인 이름에 형광펜으로 쫙 그어놨어!"
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "confused",
+        "oma": "grin",
+        "text": "……이래놓고 또 거짓말인 거지?",
+        "choices": [
+          {
+            "label": "“책은 멀쩡하고, 대신 내 이름을 네 머릿속에 낙서해 놨지~” (끌림·집착 상승)",
+            "eff": {
+              "obsession": 1,
+              "affection": 1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "blush",
+                "oma": "grin",
+                "text": "……치사하게 그런 말로 넘기지 마."
+              }
+            ]
+          },
+          {
+            "label": "“진짜로 그어놨지롱~ 난 심심하면 남 소중한 것도 망가뜨리거든!” (끌림 대폭 하락 · 경계 상승)",
+            "eff": {
+              "affection": -2,
+              "suspicion": 2
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "wary",
+                "oma": "grin",
+                "text": "……정말 최악이네, 오마군. 실망이야."
+              }
+            ]
+          }
+        ]
       }
     ],
     "pendingNextDay": false,
