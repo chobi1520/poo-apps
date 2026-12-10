@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:36:34",
+  "updatedAt": "2026. 12. 10. 오후 2:36:36",
   "autoSave": {
     "screen": "play",
     "day": 2,
-    "ap": 2,
+    "ap": 1,
     "stats": {
       "obsession": 3,
-      "affection": 3,
+      "affection": 4,
       "confusion": 3,
-      "suspicion": 3
+      "suspicion": 2
     },
     "counts": {
       "lie": 3,
-      "care": 1,
+      "care": 2,
       "talk": 0,
       "inspect": 0,
       "intimate": 0
@@ -20,14 +20,14 @@
     "flags": {},
     "shuichiExpr": "blush",
     "omaExpr": "blush",
-    "currentSceneId": "care_8",
+    "currentSceneId": "care_7",
     "queue": [
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
         "shuichi": "blush",
         "oma": "blush",
-        "text": "……잘 자, 오마군."
+        "text": "……응, 고마워, 오마군."
       }
     ],
     "pendingNextDay": false,
