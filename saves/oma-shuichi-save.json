@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 1:16:17",
+  "updatedAt": "2026. 12. 10. 오후 1:16:19",
   "autoSave": {
     "screen": "play",
     "day": 4,
-    "ap": 3,
+    "ap": 2,
     "stats": {
       "obsession": 8,
-      "affection": 6,
+      "affection": 7,
       "confusion": 4,
-      "suspicion": 2
+      "suspicion": 1
     },
     "counts": {
       "lie": 7,
       "care": 0,
       "talk": 2,
-      "inspect": 0,
+      "inspect": 1,
       "intimate": 0
     },
     "flags": {
@@ -22,14 +22,21 @@
     },
     "shuichiExpr": "blush",
     "omaExpr": "grin",
-    "currentSceneId": "day_4",
+    "currentSceneId": "insp_15",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
         "shuichi": "blush",
         "oma": "grin",
-        "text": "12월 17일 아침이 밝았다. (18일 중 4일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라쨩의 눈빛은 어제와 또 미세하게 달라져 있었다."
+        "text": "침대 시트를 새로 깔아주고 베개를 폭신하게 털어주었다."
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "blush",
+        "oma": "blush",
+        "text": "……냄새가 좋네. 오늘 밤은 잘 잘 수 있을 것 같아."
       }
     ],
     "pendingNextDay": false,
@@ -128,6 +135,7 @@
     "lie_12",
     "talk_15",
     "talk_11",
-    "lie_15"
+    "lie_15",
+    "insp_15"
   ]
 }
