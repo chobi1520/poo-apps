@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:27:58",
+  "updatedAt": "2026. 12. 10. 오후 2:28:13",
   "autoSave": {
     "screen": "play",
     "day": 16,
-    "ap": 3,
+    "ap": 2,
     "stats": {
-      "obsession": 8,
-      "affection": 1,
+      "obsession": 9,
+      "affection": 2,
       "confusion": 10,
       "suspicion": 6
     },
@@ -15,7 +15,7 @@
       "care": 5,
       "talk": 5,
       "inspect": 2,
-      "intimate": 1
+      "intimate": 2
     },
     "flags": {
       "d2": true,
@@ -27,16 +27,37 @@
       "d12": true,
       "d14": true
     },
-    "shuichiExpr": "broken",
-    "omaExpr": "grin",
-    "currentSceneId": "day_16",
+    "shuichiExpr": "intimate",
+    "omaExpr": "intimate",
+    "currentSceneId": "int_2",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "broken",
-        "oma": "grin",
-        "text": "12월 29일 아침이 밝았다. (18일 중 16일차)\n창문 없는 비밀 아지트 안, 침대 위 사이하라쨩의 눈빛은 어제와 또 미세하게 달라져 있었다."
+        "shuichi": "intimate",
+        "oma": "intimate",
+        "text": "그의 허벅지 위에 올라타 감색 교복 단추를 하나씩 풀었다. 수갑에 묶인 양손이 내 어깨를 밀어냈지만, 손끝이 떨리며 힘이 빠져나갔다."
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "intimate",
+        "oma": "intimate",
+        "text": "니시시… 사이하라쨩의 몸, 따끈따끈해서 기분 좋네.\n셔츠만 벗겼는데도 숨을 헐떡이고, 젖꼭지가 이렇게 빳빳하게 섰잖아. 진짜 야해빠져서는…"
+      },
+      {
+        "speaker": "사이하라 슈이치",
+        "type": "shuichi",
+        "shuichi": "intimate",
+        "oma": "intimate",
+        "text": "아, 안 돼…… 보지 마……! 하아…… 말을 꼭 그렇게 노골적으로……!"
+      },
+      {
+        "speaker": "지문",
+        "type": "narr",
+        "shuichi": "intimate",
+        "oma": "intimate",
+        "text": "벌어진 셔츠 안으로 손을 넣어 말랑한 돌기를 살살 긁고 꼬집었다. 이어 바지 위로 뜨겁게 부풀어 오른 중심을 손바닥으로 짓누르자, 사이하라쨩이 허리를 튕기며 시트를 움켜쥐었다."
       }
     ],
     "pendingNextDay": false,
