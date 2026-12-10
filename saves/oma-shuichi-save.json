@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:42:19",
+  "updatedAt": "2026. 12. 10. 오후 2:42:20",
   "autoSave": {
     "screen": "play",
     "day": 3,
-    "ap": 1,
+    "ap": 0,
     "stats": {
       "obsession": 6,
       "affection": 1,
@@ -14,25 +14,68 @@
       "lie": 6,
       "care": 2,
       "talk": 0,
-      "inspect": 0,
+      "inspect": 1,
       "intimate": 0
     },
     "flags": {
       "d2": true
     },
     "shuichiExpr": "wary",
-    "omaExpr": "grin",
-    "currentSceneId": "lie_2",
+    "omaExpr": "serious",
+    "currentSceneId": "insp_1",
     "queue": [
       {
-        "speaker": "사이하라 슈이치",
-        "type": "shuichi",
+        "speaker": "지문",
+        "type": "narr",
         "shuichi": "wary",
-        "oma": "grin",
-        "text": "……하아. 내가 잠깐이라도 걱정해 준 게 어리석었네."
+        "oma": "serious",
+        "text": "침대 매트리스 틈새에서 구부러진 얇은 철사 조각이 나왔다."
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "confused",
+        "oma": "serious",
+        "text": "어라~? 이거 어제부터 여기 있었네? 왜 안 썼어?",
+        "choices": [
+          {
+            "label": "철사를 압수하고 수갑을 한 칸 더 꽉 조인다 (경계 상승 · 끌림 하락)",
+            "eff": {
+              "obsession": 1,
+              "suspicion": 2,
+              "affection": -1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "wary",
+                "oma": "serious",
+                "text": "……윽. 역시 일부러 시험해 본 거였구나, 오마군."
+              }
+            ]
+          },
+          {
+            "label": "“사실은 나랑 더 있고 싶어서 안 쓴 거지?”라며 놀린다 (끌림 상승 · 경계 하락)",
+            "eff": {
+              "affection": 1,
+              "suspicion": -2,
+              "confusion": -1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "blush",
+                "oma": "grin",
+                "text": "그, 그런 목적이 아니라……!"
+              }
+            ]
+          }
+        ]
       }
     ],
-    "pendingNextDay": false,
+    "pendingNextDay": true,
     "endingId": null,
     "epilogueQueue": []
   },
