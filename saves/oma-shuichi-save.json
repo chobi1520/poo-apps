@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:26:42",
+  "updatedAt": "2026. 12. 10. 오후 2:26:48",
   "autoSave": {
     "screen": "play",
     "day": 18,
-    "ap": 1,
+    "ap": 0,
     "stats": {
       "obsession": 6,
       "affection": 0,
@@ -11,7 +11,7 @@
       "suspicion": 9
     },
     "counts": {
-      "lie": 39,
+      "lie": 40,
       "care": 4,
       "talk": 5,
       "inspect": 4,
@@ -31,17 +31,58 @@
     },
     "shuichiExpr": "wary",
     "omaExpr": "grin",
-    "currentSceneId": "hstat_talk_1",
+    "currentSceneId": "lie_11",
     "queue": [
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "wary",
+        "oma": "grin",
+        "text": "이 방 벽지는 특수 방음이라 소리를 질러도 밖엔 고양이 울음소리로 들려!"
+      },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "wary",
+        "shuichi": "confused",
         "oma": "grin",
-        "text": "……그래, 네 말대로 단순한 심리적 착각일 뿐이야. 정신 차려야지."
+        "text": "……또 황당한 소리네. 그래도 방음이 잘 되는 건 사실이야.",
+        "choices": [
+          {
+            "label": "“그러니까 밤에 아무리 큰 소리를 내도 괜찮아~ 니시시!” (혼란·경계 상승)",
+            "eff": {
+              "confusion": 1,
+              "suspicion": 1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "blush",
+                "oma": "grin",
+                "text": "……이, 이상한 상상 하게 만들지 마!"
+              }
+            ]
+          },
+          {
+            "label": "“사실 일반 방음재야. 다만 이 건물 자체가 외진 곳에 있을 뿐.” (혼란·경계 하락)",
+            "eff": {
+              "confusion": -1,
+              "suspicion": -1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "confused",
+                "oma": "serious",
+                "text": "……그렇구나. 의외로 솔직하게 대답해 주네."
+              }
+            ]
+          }
+        ]
       }
     ],
-    "pendingNextDay": false,
+    "pendingNextDay": true,
     "endingId": null,
     "epilogueQueue": []
   },
@@ -184,6 +225,7 @@
     "care_12",
     "care_15",
     "hstat_insp_1",
-    "hstat_care_1"
+    "hstat_care_1",
+    "hstat_talk_1"
   ]
 }
