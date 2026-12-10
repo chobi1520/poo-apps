@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 1:16:13",
+  "updatedAt": "2026. 12. 10. 오후 1:16:15",
   "autoSave": {
     "screen": "play",
     "day": 3,
-    "ap": 1,
+    "ap": 0,
     "stats": {
-      "obsession": 7,
+      "obsession": 8,
       "affection": 6,
-      "confusion": 3,
-      "suspicion": 1
+      "confusion": 4,
+      "suspicion": 2
     },
     "counts": {
-      "lie": 6,
+      "lie": 7,
       "care": 0,
       "talk": 2,
       "inspect": 0,
@@ -20,19 +20,33 @@
     "flags": {
       "d2": true
     },
-    "shuichiExpr": "blush",
-    "omaExpr": "blush",
-    "currentSceneId": "lie_8",
+    "shuichiExpr": "wary",
+    "omaExpr": "grin",
+    "currentSceneId": "lie_9",
     "queue": [
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "wary",
+        "oma": "grin",
+        "text": "아까 복도에서 경찰 사이렌 소리가 들렸는데, 내가 “여긴 빈집이에요~”라고 싹싹 빌어서 돌려보냈지! 니시시!"
+      },
       {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "blush",
-        "text": "……그런 식으로 말하면 반칙이잖아. 얼굴 다 붉어졌는데……."
+        "shuichi": "wary",
+        "oma": "serious",
+        "text": "……진짜야? 아니면 날 초조하게 만들려고 지어낸 얘기야?"
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "confused",
+        "oma": "grin",
+        "text": "비밀~♡ 근데 진짜여도 가짜여도, 사이하라쨩이 내 옆에 있는 건 변함없잖아?"
       }
     ],
-    "pendingNextDay": false,
+    "pendingNextDay": true,
     "endingId": null,
     "epilogueQueue": []
   },
