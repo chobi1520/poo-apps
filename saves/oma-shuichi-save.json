@@ -1,33 +1,75 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:42:36",
+  "updatedAt": "2026. 12. 10. 오후 2:42:38",
   "autoSave": {
     "screen": "play",
     "day": 1,
-    "ap": 3,
+    "ap": 1,
     "stats": {
       "obsession": 1,
-      "affection": 1,
+      "affection": 2,
       "confusion": 1,
-      "suspicion": 2
+      "suspicion": 1
     },
     "counts": {
       "lie": 0,
-      "care": 0,
+      "care": 2,
       "talk": 0,
       "inspect": 0,
       "intimate": 0
     },
     "flags": {},
-    "shuichiExpr": "wary",
-    "omaExpr": "serious",
-    "currentSceneId": "intro",
+    "shuichiExpr": "confused",
+    "omaExpr": "grin",
+    "currentSceneId": "care_1",
     "queue": [
       {
         "speaker": "지문",
         "type": "narr",
-        "shuichi": "wary",
-        "oma": "serious",
-        "text": "18일 동안 그의 표정과 말, 그리고 상태 게이지에 드러나는 마음의 변화를 지켜보아야 한다."
+        "shuichi": "confused",
+        "oma": "grin",
+        "text": "갓 내린 따뜻한 커피와 샌드위치를 내밀었다."
+      },
+      {
+        "speaker": "오마 코키치",
+        "type": "oma",
+        "shuichi": "confused",
+        "oma": "grin",
+        "text": "사이하라쨩은 커피 중독이니까 없으면 죽겠지~ 어떻게 먹여줄까?",
+        "choices": [
+          {
+            "label": "직접 입에 대주고 다정하게 먹여준다 (끌림 상승 · 경계 하락)",
+            "eff": {
+              "affection": 1,
+              "suspicion": -1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "blush",
+                "oma": "blush",
+                "text": "……부끄럽지만, 고마워."
+              }
+            ]
+          },
+          {
+            "label": "“독이 들었을지도 모르는데 마실 수 있어?”라며 떠본다 (끌림 하락 · 경계 상승)",
+            "eff": {
+              "affection": -1,
+              "suspicion": 2,
+              "obsession": 1
+            },
+            "next": [
+              {
+                "speaker": "사이하라 슈이치",
+                "type": "shuichi",
+                "shuichi": "wary",
+                "oma": "grin",
+                "text": "……역시 맘 편히 마실 수가 없네."
+              }
+            ]
+          }
+        ]
       }
     ],
     "pendingNextDay": false,
