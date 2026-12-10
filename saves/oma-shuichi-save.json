@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:23:22",
+  "updatedAt": "2026. 12. 10. 오후 2:23:45",
   "autoSave": {
     "screen": "play",
     "day": 14,
@@ -44,21 +44,21 @@
   },
   "slots": {
     "1": {
-      "savedAt": "2026. 12. 10. 오후 2:18:58",
-      "label": "12월 22일 · 저녁",
+      "savedAt": "2026. 12. 10. 오후 2:23:45",
+      "label": "12월 27일 · 밤",
       "state": {
         "screen": "play",
-        "day": 9,
-        "ap": 2,
+        "day": 14,
+        "ap": 1,
         "stats": {
           "obsession": 10,
-          "affection": 3,
-          "confusion": 8,
-          "suspicion": 4
+          "affection": 0,
+          "confusion": 9,
+          "suspicion": 6
         },
         "counts": {
-          "lie": 17,
-          "care": 1,
+          "lie": 31,
+          "care": 3,
           "talk": 4,
           "inspect": 2,
           "intimate": 1
@@ -67,10 +67,13 @@
           "d2": true,
           "d4": true,
           "d6": true,
-          "d8": true
+          "d8": true,
+          "d10": true,
+          "d11": true,
+          "d12": true
         },
         "shuichiExpr": "wary",
-        "omaExpr": "serious",
+        "omaExpr": "grin",
         "currentSceneId": null,
         "queue": [],
         "pendingNextDay": false,
