@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026. 12. 10. 오후 2:33:13",
+  "updatedAt": "2026. 12. 10. 오후 2:33:19",
   "autoSave": {
     "screen": "play",
     "day": 17,
     "ap": 2,
     "stats": {
       "obsession": 10,
-      "affection": 3,
-      "confusion": 7,
+      "affection": 4,
+      "confusion": 6,
       "suspicion": 2
     },
     "counts": {
@@ -29,63 +29,15 @@
       "d16": true
     },
     "shuichiExpr": "confused",
-    "omaExpr": "grin",
+    "omaExpr": "serious",
     "currentSceneId": "talk_2",
     "queue": [
       {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "confused",
-        "oma": "grin",
-        "text": "사이하라쨩, 심심한데 진실게임 할래? 사이하라쨩, 내 얼굴에 대해 어떻게 생각해?"
-      },
-      {
         "speaker": "사이하라 슈이치",
         "type": "shuichi",
-        "shuichi": "blush",
-        "oma": "grin",
-        "text": "……뭐야 갑자기. ……귀여워. 가끔 진지할 땐 멋있기도 하고……."
-      },
-      {
-        "speaker": "오마 코키치",
-        "type": "oma",
-        "shuichi": "blush",
-        "oma": "blush",
-        "text": "오~ 의외로 솔직하네? 그럼 다음 질문!",
-        "choices": [
-          {
-            "label": "“지금 수갑을 풀어주면, 진짜 뒤도 안 돌아보고 도망칠 수 있어?” (끌림 상승 · 혼란 하락)",
-            "eff": {
-              "affection": 1,
-              "confusion": -1
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "confused",
-                "oma": "serious",
-                "text": "당연히…… 그래야지. ……그런데 왜 자꾸 마음에 걸리는 걸까."
-              }
-            ]
-          },
-          {
-            "label": "“푸흡, 립서비스 고마워~ 난 사이하라쨩 얼굴 별론데!” (끌림 대폭 하락)",
-            "eff": {
-              "affection": -2,
-              "suspicion": 1
-            },
-            "next": [
-              {
-                "speaker": "사이하라 슈이치",
-                "type": "shuichi",
-                "shuichi": "wary",
-                "oma": "grin",
-                "text": "……먼저 물어봐 놓고 너무하네, 오마군."
-              }
-            ]
-          }
-        ]
+        "shuichi": "confused",
+        "oma": "serious",
+        "text": "당연히…… 그래야지. ……그런데 왜 자꾸 마음에 걸리는 걸까."
       }
     ],
     "pendingNextDay": false,
