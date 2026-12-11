@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026. 12. 12. 오전 12:55:43",
+  "updatedAt": "2026. 12. 12. 오전 12:55:55",
   "autoSave": {
     "screen": "play",
     "day": 5,
@@ -203,6 +203,7 @@
     "ev_lie_confession",
     "ev_sleepy_lap",
     "ev_tea_midnight",
-    "ev_pudding_share"
+    "ev_pudding_share",
+    "ev_promise_forever"
   ]
 }
