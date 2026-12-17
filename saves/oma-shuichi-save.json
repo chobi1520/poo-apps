@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026. 12. 18. 오전 1:35:17",
+  "updatedAt": "2026. 12. 18. 오전 1:36:02",
   "autoSave": {
     "screen": "play",
     "day": 5,
@@ -210,6 +210,7 @@
     "ev_class_trial_play",
     "ev_album_exchange",
     "ev_cat_hamburg",
-    "ev_watson_declaration"
+    "ev_watson_declaration",
+    "ev_mbti_minus"
   ]
 }
